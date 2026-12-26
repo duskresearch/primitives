@@ -1,0 +1,48 @@
+// Boussinesq convection in a box 1.94 wide and 1 deep, heated by a flame at one place on its edge.
+import { writeFileSync } from "node:fs";
+const W = 1.94, NX = 65, NY = 34, dx = W / (NX - 1), dy = 1 / (NY - 1), Ra = 3.2e5, Pr = 2, Q = 7, SIG = 0.2, HT = 16, HS = 3, HB = 0.5;
+const id = (i, j) => j * NX + i; // j up from the base
+function run(f, times) {
+  const n = NX * NY; let T = new Float64Array(n), T2 = new Float64Array(n), w = new Float64Array(n), w2 = new Float64Array(n), p = new Float64Array(n);
+  const q = (x, y) => Q * Math.exp(-((x - f[0]) ** 2 + (y - f[1]) ** 2) / (2 * SIG * SIG));
+  const dt = 0.2 * Math.min(dx, dy) ** 2 / Pr, out = []; let t = 0, k = 0, avgT = new Float64Array(n), avgP = new Float64Array(n), c = 0; const end = times.at(-1);
+  while (t < end) {
+    for (let it = 0; it < 6; it++) for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) { const a = id(i, j), g = ((p[a - 1] + p[a + 1]) / dx ** 2 + (p[a - NX] + p[a + NX]) / dy ** 2 + w[a]) / (2 / dx ** 2 + 2 / dy ** 2); p[a] += 1.6 * (g - p[a]); }
+    for (let i = 0; i < NX; i++) { w[id(i, 0)] = -2 * p[id(i, 1)] / dy ** 2; w[id(i, NY - 1)] = 0; }
+    for (let j = 0; j < NY; j++) { w[id(0, j)] = -2 * p[id(1, j)] / dx ** 2; w[id(NX - 1, j)] = -2 * p[id(NX - 2, j)] / dx ** 2; }
+    for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
+      const a = id(i, j), u = (p[a + NX] - p[a - NX]) / (2 * dy), v = -(p[a + 1] - p[a - 1]) / (2 * dx);
+      const adv = (F) => { const cx = u * (F[a + 1] - F[a - 1]) / (2 * dx) - 0.35 * Math.abs(u) * (F[a + 1] - 2 * F[a] + F[a - 1]) / (2 * dx), cy = v * (F[a + NX] - F[a - NX]) / (2 * dy) - 0.35 * Math.abs(v) * (F[a + NX] - 2 * F[a] + F[a - NX]) / (2 * dy); return cx + cy; };
+      const lap = (F) => (F[a + 1] - 2 * F[a] + F[a - 1]) / dx ** 2 + (F[a + NX] - 2 * F[a] + F[a - NX]) / dy ** 2;
+      T2[a] = T[a] + dt * (lap(T) - adv(T)); w2[a] = w[a] + dt * (Pr * lap(w) - adv(w) + Ra * Pr * (T[a + 1] - T[a - 1]) / (2 * dx));
+    }
+    [T, T2] = [T2, T]; [w, w2] = [w2, w];
+    for (let i = 0; i < NX; i++) { const x = -W / 2 + i * dx; T[id(i, 0)] = (T[id(i, 1)] + dy * q(x, 0)) / (1 + dy * HB); T[id(i, NY - 1)] = (T[id(i, NY - 2)] + dy * q(x, 1)) / (1 + dy * HT); }
+    for (let j = 1; j < NY - 1; j++) { const y = j * dy; T[id(0, j)] = (T[id(1, j)] + dx * q(-W / 2, y)) / (1 + dx * HS); T[id(NX - 1, j)] = (T[id(NX - 2, j)] + dx * q(W / 2, y)) / (1 + dx * HS); }
+    t += dt; if (t > end * 0.7) { c++; for (let a = 0; a < n; a++) { avgT[a] += T[a]; avgP[a] += p[a]; } }
+    while (k < times.length && t >= times[k]) { out.push({ t, T: T.slice(), p: p.slice() }); k++; }
+  }
+  return { out, T: avgT.map((v) => v / c), p: avgP.map((v) => v / c), last: { T, p } };
+}
+const show = (F, m) => { for (let j = NY - 1; j >= 0; j -= 3) console.log(Array.from({ length: 33 }, (_, i) => " .:-=+*#%@"[Math.max(0, Math.min(9, Math.floor((F[id(i * 2, j)] / m) * 10)))]).join("")); };
+const H = W / 2, spots = [[0, 0], [0.25 * H, 0], [0.5 * H, 0], [0.78 * H, 0], [H, 0.3], [H, 0.62], [0.72 * H, 1], [0.36 * H, 1], [0, 1]];
+const mx = (F) => F.reduce((a, b) => Math.max(a, Math.abs(b)), 0);
+const times = [0.0012, 0.003, 0.005, 0.0065, 0.0078, 0.0088, 0.0097, 0.0105, 0.0113, 0.0121, 0.013, 0.0142, 0.0158, 0.018, 0.022, 0.028, 0.037, 0.05, 0.08, 0.13, 0.2], N = times.length;
+const start = run(spots[0], times), steady = spots.map((f) => run(f, [0.45]));
+steady.forEach((s, i) => { let d = 0; for (let a = 0; a < NX * NY; a++) d = Math.max(d, Math.abs(s.T[a] - s.last.T[a])); console.log("spot", spots[i].map((v) => v.toFixed(2)).join(), "Tmax", mx(s.T).toFixed(3), "mid", s.T[id(32, 17)].toFixed(3), "min", Math.min(...s.T).toFixed(3), "psi", mx(s.p).toFixed(2), "unsteady", d.toFixed(3)); });
+start.out.forEach((o, i) => i % 3 === 0 && (console.log("t", o.t.toFixed(4), mx(o.T).toFixed(3), "psi", mx(o.p).toFixed(2)), show(o.T, 0.6)));
+for (const i of [0, 2, 5, 8]) { console.log("steady", i); show(steady[i].T, 0.6); }
+// write: temperature one character a point, stream function two
+const AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-*/=<>()[]{}!?;:.,|~^_@#%&$", B = AB.length, TM = Math.max(...steady.map((s) => mx(s.T)), ...start.out.map((o) => mx(o.T))), PM = Math.max(...steady.map((s) => mx(s.p)), ...start.out.map((o) => mx(o.p)));
+const samp = (F, x, y) => { const a = Math.min(NX - 1.001, x * (NX - 1)), b = Math.min(NY - 1.001, y * (NY - 1)), i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j; return (F[id(i, j)] * (1 - u) + F[id(i + 1, j)] * u) * (1 - v) + (F[id(i, j + 1)] * (1 - u) + F[id(i + 1, j + 1)] * u) * v; };
+const enT = (F, nx, ny, x1) => { let s = ""; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) s += AB[Math.round(Math.sqrt(Math.max(0, samp(F, x1 * i / (nx - 1), j / (ny - 1)) / TM)) * (B - 1))]; return s; };
+const enP = (F, nx, ny, x1) => { let s = ""; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = Math.round((samp(F, x1 * i / (nx - 1), j / (ny - 1)) / PM * 0.5 + 0.5) * (B * B - 1)); s += AB[Math.floor(v / B)] + AB[v % B]; } return s; };
+const js = `// Water heated at one place on the edge of its pot, solved ahead of time: heat carried by the flow, flow driven by the lighter warm water
+// (the Boussinesq equations in a box 1.94 wide and 1 deep, Rayleigh number 320 000, Prandtl number 2, losing heat at the surface and a little at the walls).
+// START: ${N} moments after the flame is lit under the middle, left half only. STEADY: where the water settles with the flame at each of SPOTS.
+// Rows go up from the base. T is stored as its square root, one character a point (41 x 24, or 21 x 24 for a half); the stream function takes two (25 x 14, or 13 x 14).
+export const AB = ${JSON.stringify(AB)}, WIDE = ${W}, TM = ${TM.toFixed(4)}, PM = ${PM.toFixed(3)};
+export const SPOTS = ${JSON.stringify(spots.map((f) => f.map((v) => +v.toFixed(3))))};
+export const START = [\n${start.out.map((o) => `  [${JSON.stringify(enT(o.T, 21, 24, 0.5))}, ${JSON.stringify(enP(o.p, 13, 14, 0.5))}],`).join("\n")}\n];
+export const STEADY = [\n${steady.map((o) => `  [${JSON.stringify(enT(o.T, 41, 24, 1))}, ${JSON.stringify(enP(o.p, 25, 14, 1))}],`).join("\n")}\n];\n`;
+writeFileSync("site/fields/cooking/_convection.mjs", js); console.log("TM", TM, "PM", PM, "bytes", js.length);

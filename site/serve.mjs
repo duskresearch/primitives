@@ -1,0 +1,12 @@
+// Serves site/dist the way the live site does.   node site/serve.mjs [port]      add --preview for what build.mjs --only made
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { dirname, extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+import http from "node:http";
+const here = dirname(fileURLToPath(import.meta.url)), type = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon", ".mp4": "video/mp4" };
+export function start(port = 0, dist = join(here, "dist")) {
+  const csp = existsSync(join(dist, "_headers")) ? readFileSync(join(dist, "_headers"), "utf8").match(/Content-Security-Policy: (.*)/)?.[1] : null;
+  const s = http.createServer((q, r) => { const u = normalize(decodeURIComponent(q.url.split("?")[0])); let f = join(dist, u === "/" ? "index.html" : u); if (!extname(f) && existsSync(f + ".html")) f += ".html"; if (csp) r.setHeader("content-security-policy", csp); if (!f.startsWith(dist) || !existsSync(f) || statSync(f).isDirectory()) { r.statusCode = 404; f = join(dist, "404.html"); } r.setHeader("content-type", type[extname(f)] ?? "application/octet-stream"); if (extname(f) === ".mp4") { const n = statSync(f).size, m = /^bytes=(\d+)-(\d*)$/.exec(q.headers.range ?? ""); r.setHeader("accept-ranges", "bytes"); if (m) { const a = +m[1], b = m[2] ? Math.min(n - 1, +m[2]) : n - 1; if (a > b) { r.statusCode = 416; r.setHeader("content-range", `bytes */${n}`); return r.end(); } r.statusCode = 206; r.setHeader("content-range", `bytes ${a}-${b}/${n}`); r.setHeader("content-length", b - a + 1); return createReadStream(f, { start: a, end: b }).pipe(r); } r.setHeader("content-length", n); } createReadStream(f).on("error", () => { r.statusCode = 503; r.end(); }).pipe(r); });
+  return new Promise((ok) => s.listen(port, "127.0.0.1", () => ok({ url: `http://127.0.0.1:${s.address().port}`, close: () => { s.closeAllConnections?.(); s.close(); } })));
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) console.log((await start(+(process.argv.slice(2).find((a) => /^\d+$/.test(a)) ?? 4600), process.argv.includes("--preview") ? join(here, ".shots/preview/dist") : undefined)).url);

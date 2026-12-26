@@ -1,131 +1,116 @@
-<div align="center">
-
-<img src=".github/icon.png" width="96" alt="" />
+<a href="https://primitiv.es"><img src=".github/readme/primitives.jpg" alt="Primitives. How things work, one drawing at a time. Eight simple solids of painted wood: a box, a cube, a ball, a cone, a rod, a ring and two discs." width="100%"></a>
 
 # Primitives
 
-**Instruments for the fundamentals of design.**
+**How things work, one drawing at a time.** Read it at **[primitiv.es](https://primitiv.es)**.
 
-Precise tools for everyday design decisions. One question per screen, and every answer is a link.
+Why is a rainbow round? How can one button push a pen's point out and also bring it back? How do two needles turn a ball of yarn into cloth?
 
-[![Live](https://img.shields.io/badge/live-primitiv.es-1a1a17?style=flat-square)](https://primitiv.es)
-[![Requests](https://img.shields.io/badge/requests-vote_or_suggest-1a1a17?style=flat-square)](https://primitiv.es/requests)
-[![License](https://img.shields.io/badge/license-MIT-6b6a63?style=flat-square)](LICENSE)
+Each page on Primitives asks one question and answers it with one drawing. You scroll, the drawing changes, and a few short lines say what happened. At the end the drawing is yours: pull the lever, let go of the weight, turn the ball of yarn.
 
-<img src=".github/og.png" width="760" alt="The marks for Color, Type, Shape and Motion around the Primitives mark" />
+There are 679 drawings in 44 fields. These are twelve of them.
 
-</div>
+<p>
+  <a href="https://primitiv.es/spacetime/black-hole"><img src=".github/readme/spacetime-black-hole.jpg" alt="Black hole" width="32.8%"></a>
+  <a href="https://primitiv.es/objects/zipper"><img src=".github/readme/objects-zipper.jpg" alt="Zipper" width="32.8%"></a>
+  <a href="https://primitiv.es/textiles/knit-stitch"><img src=".github/readme/textiles-knit-stitch.jpg" alt="Knit stitch" width="32.8%"></a>
+</p>
+<p>
+  <a href="https://primitiv.es/mechanics/pin-tumbler-lock"><img src=".github/readme/mechanics-pin-tumbler-lock.jpg" alt="Pin tumbler lock" width="32.8%"></a>
+  <a href="https://primitiv.es/mathematics/spiral"><img src=".github/readme/mathematics-spiral.jpg" alt="Spiral" width="32.8%"></a>
+  <a href="https://primitiv.es/animals/swimming"><img src=".github/readme/animals-swimming.jpg" alt="Swimming" width="32.8%"></a>
+</p>
+<p>
+  <a href="https://primitiv.es/weather/hurricane"><img src=".github/readme/weather-hurricane.jpg" alt="Hurricane" width="32.8%"></a>
+  <a href="https://primitiv.es/typography/serif"><img src=".github/readme/typography-serif.jpg" alt="Serif" width="32.8%"></a>
+  <a href="https://primitiv.es/language/word-order"><img src=".github/readme/language-word-order.jpg" alt="Word order" width="32.8%"></a>
+</p>
+<p>
+  <a href="https://primitiv.es/chess/pawn"><img src=".github/readme/chess-pawn.jpg" alt="Pawn" width="32.8%"></a>
+  <a href="https://primitiv.es/watches/gear-train"><img src=".github/readme/watches-gear-train.jpg" alt="Gear train" width="32.8%"></a>
+  <a href="https://primitiv.es/chemistry/boiling"><img src=".github/readme/chemistry-boiling.jpg" alt="Boiling" width="32.8%"></a>
+</p>
 
-## What it is
+## Worked out, then drawn
 
-Primitives is a set of small instruments for the elements all digital work is made of: color, type, grid, shape, motion and more. Each one answers a single question on a single screen. The tool comes first, a plain explanation sits underneath and cites the standard it follows, and related instruments come after. It is free and needs no account.
+The drawings are code. Each page works out where every part should be from its geometry or its physics, then draws it in your browser. A gear turns at the speed its teeth allow, and a ray of light bends by the angle the glass gives it. Where something had to be enlarged, slowed down or simplified to be visible, the page says so.
 
-It is for the work itself: setting up scales, palettes, grids and motion before they become tokens; checking something mid-task, like whether a gray is readable on white or what 18 px is in rem; learning why an answer is right; or finding one answer fast for a deck, a landing page or a favicon.
+Every question and every line is in the page itself, so it reads without JavaScript too. If you have asked your device for less motion, nothing moves on its own.
 
-## Every result is a link
+## The fields
 
-What you set lives in the address and nowhere else. Send it, bookmark it or paste it into a ticket, and whoever opens it sees exactly what you saw.
+**Light and sound**<br>
+[Optics](https://primitiv.es/optics) · [Color](https://primitiv.es/color) · [Perception](https://primitiv.es/perception) · [Photography](https://primitiv.es/photography) · [Cinema](https://primitiv.es/cinema) · [Music](https://primitiv.es/music)
 
-<div align="center">
-<a href="https://primitiv.es/color/contrast?a=c53637&b=e0f1ff"><img src=".github/contrast.png" width="760" alt="The Contrast instrument: red text on pale blue at 4.59 : 1, passing AA, with sliders for both colors in OKLCH" /></a>
-<br />
-<sub><code>primitiv.es/color/contrast?a=c53637&b=e0f1ff</code> opens exactly this.</sub>
-</div>
+**Force and matter**<br>
+[Mechanics](https://primitiv.es/mechanics) · [Motion](https://primitiv.es/motion) · [Electricity](https://primitiv.es/electricity) · [Chemistry](https://primitiv.es/chemistry) · [Materials](https://primitiv.es/materials) · [Water](https://primitiv.es/water) · [Spacetime](https://primitiv.es/spacetime)
 
-## The catalogue
+**Machines**<br>
+[Objects](https://primitiv.es/objects) · [Devices](https://primitiv.es/devices) · [Watches](https://primitiv.es/watches) · [Wheels](https://primitiv.es/wheels) · [Flight](https://primitiv.es/flight) · [Spaceflight](https://primitiv.es/spaceflight)
 
-Thirteen primitives and fifty instruments, shipped one primitive at a time. **Color** and **Type** are live, every instrument; the rest are planned.
+**Made by hand**<br>
+[Textiles](https://primitiv.es/textiles) · [Joinery](https://primitiv.es/joinery) · [Bookbinding](https://primitiv.es/bookbinding) · [Architecture](https://primitiv.es/architecture) · [Cooking](https://primitiv.es/cooking) · [Typography](https://primitiv.es/typography) · [Design](https://primitiv.es/design)
 
-| | Primitive | Instruments |
-|---|---|---|
-| 01 | **Color** | **[Pick](https://primitiv.es/color/pick)** · **[Scale](https://primitiv.es/color/scale)** · **[Contrast](https://primitiv.es/color/contrast)** · **[Harmony](https://primitiv.es/color/harmony)** · **[Convert](https://primitiv.es/color/convert)** · **[Blend](https://primitiv.es/color/blend)** |
-| 02 | **Type** | **[Scale](https://primitiv.es/type/scale)** · **[Specimen](https://primitiv.es/type/specimen)** · **[Measure](https://primitiv.es/type/measure)** · **[Units](https://primitiv.es/type/units)** · **[Fallback](https://primitiv.es/type/fallback)** |
-| 03 | **Grid** | Columns · Breakpoints · Baseline · Layout |
-| 04 | **Shape** | Form · Corner · Polygon · Blob · Favicon |
-| 05 | **Motion** | Ease · Spring · Duration · Stagger · Export |
-| 06 | **Space** | Scale · Inset · Tokens |
-| 07 | **Light** | Shadow · Elevation · Blur |
-| 08 | **Noise** | Grain · Gradient · Texture |
-| 09 | **Ratio** | Aspect · Proportion · Crop |
-| 10 | **Pattern** | Tile · Stripes · Export |
-| 11 | **Icon** | Grid · Stroke · Optical |
-| 12 | **Random** | UUID · Range · Dice · Shuffle · Seed |
-| 13 | **State** | Machine · Export |
+**Life**<br>
+[Cells](https://primitiv.es/cells) · [The body](https://primitiv.es/body) · [Plants](https://primitiv.es/plants) · [Animals](https://primitiv.es/animals)
 
-Something missing? Suggest it on the [requests board](https://primitiv.es/requests). Visitors vote, and the votes set the order.
+**Earth and sky**<br>
+[Astronomy](https://primitiv.es/astronomy) · [Weather](https://primitiv.es/weather) · [Geology](https://primitiv.es/geology) · [Cartography](https://primitiv.es/cartography)
 
-## The math, for people and agents
+**Mind and number**<br>
+[Mathematics](https://primitiv.es/mathematics) · [Statistics](https://primitiv.es/statistics) · [Computing](https://primitiv.es/computing) · [AI](https://primitiv.es/ai) · [The internet](https://primitiv.es/internet) · [Economics](https://primitiv.es/economics) · [Voting](https://primitiv.es/voting) · [Language](https://primitiv.es/language)
 
-Every instrument's logic lives in [`packages/primitives`](packages/primitives): pure functions, one plain object in and one out, no DOM and no I/O. The site imports them today. The same operations will be served as JSON endpoints and published as a package, so an agent can ask the questions a person does. Neither exists yet.
+**Play**<br>
+[Chess](https://primitiv.es/chess) · [Sports](https://primitiv.es/sports)
 
-```ts
-import { operations } from '@duskresearch/primitives/design/color';
+## Run it
 
-operations.contrast({ text: '#9a9a9a', background: '#ffffff' });
-// {
-//   ratio: 2.81,
-//   grade: 'Fails',
-//   passes: { bodyAA: false, largeAA: false, bodyAAA: false, largeAAA: false },
-//   fix: { text: { hex: '#767676', oklch: { l: 0.5662, c: 0, h: 0 } }, ratio: 4.53, direction: 'darken' },
-//   ...
-// }
-```
-
-## How it's built
-
-- **[Astro](https://astro.build)** with **[Svelte](https://svelte.dev)** islands. Instrument pages render on demand, so a shared link arrives with its state already in the HTML; everything else is prerendered.
-- **[Cloudflare Workers](https://workers.cloudflare.com)** with static assets, and **[D1](https://developers.cloudflare.com/d1/)** for requests, votes and the email list. No cookies and no accounts: a vote is a salted hash.
-- **Color math** by [culori](https://culorijs.org), in OKLCH so steps look even to the eye, with WCAG 2.x contrast measured on the colors as displayed.
-- **Type data** from Google Fonts' metadata, [Fontsource](https://fontsource.org) and [Capsize](https://seek-oss.github.io/capsize/): every family previews from Fontsource on jsDelivr, so no request reaches Google, and is measured (x-height, width, ascent, descent) for sorting, pairings and fallback overrides.
-- **One mark, one source.** The favicons, app icons and social images are drawn from `src/lib/logo.ts` at build time with [Satori](https://github.com/vercel/satori) and [resvg](https://github.com/yisibl/resvg-js).
-- **Set in** Hanken Grotesk and Departure Mono, self-hosted.
-
-## Develop
+You need Node 24.
 
 ```sh
 npm install
-npm run dev                   # http://localhost:4321, runs in the Workers runtime (workerd)
-npm test                      # unit tests (color and type math, URL state)
-npm run check                 # type check
-npm run build                 # static pages + the Worker for on-demand instrument pages
-npm run preview               # serve the production build locally
-npm run assets                # favicons, app icons, OG images (also run by dev and build)
-npm run db:migrate            # apply migrations/ to the local D1 database
-npm run requests -- held      # review the requests board (--remote for production)
+npx playwright-core install chromium   # draws the still pictures
+npm run look -- optics                 # one field, ready in a minute or two
+npm run preview                        # http://localhost:4400
 ```
 
-Local development uses a local D1 database and `.dev.vars` for `VOTE_SALT`; production needs `npx wrangler secret put VOTE_SALT`.
+`npm run build` makes the whole site in `site/dist`. The first time it draws several still pictures for each of the 679 drawings, so it takes a while. After that it only draws what has changed. `npm run check` tests every page: its words, its numbers, its colors and every step of its drawing.
 
-## Add an instrument
+## How a drawing is made
 
-1. Put its logic in `packages/primitives/src/<field>/<primitive>/` as an operation keyed by the instrument's slug, with tests. The tool imports it from `@duskresearch/primitives/<field>/<primitive>`.
-2. Its entry already exists in `src/data/catalogue.json` (name, number, does, pain, keywords, primary value). Keep copy there.
-3. Create `src/instruments/<primitive>/<slug>/`:
-   - `meta.ts`: `purpose` (one sentence shown above the tool), `primaryLabel` (what `C` copies), `related` slugs.
-   - `Tool.svelte`: renders `.surface` and `.panel` as top-level elements. Reads state from its `initial` prop, reports changes with `setQuery(serialize(state))`, marks copyable values with `Copy` (and the primary one with `primary`).
-   - `explain.md`: front matter `title` and `description`, then exactly four `##` sections: What it measures, How it is computed, When to use it, Related. 120 to 220 words each.
-4. Add `src/pages/<primitive>/<slug>.astro`, copying `src/pages/color/contrast.astro`.
+A drawing is one module without a framework. It says what the numbers are at each step, and what the picture looks like for any numbers. This is the [knit stitch](https://primitiv.es/textiles/knit-stitch), shortened:
 
-The instrument goes live everywhere (index, search, related lists, sitemap, llms.txt) once `meta.ts` exists. The rules coding agents follow are in [`CLAUDE.md`](CLAUDE.md), and the handover for building the remaining primitives is in [`AGENTS.md`](AGENTS.md).
-
-## Where things are
-
+```js
+export default {
+  ask: "How do two needles turn a ball of yarn into cloth?",
+  beats: [
+    { say: "In. The other needle slides into the first loop, front to back.", set: { T: 21 } },
+    { say: "Around. The blue yarn goes once around its point.", set: { T: 22 } },
+    { say: "Through. The needle slips back out of the loop and brings the yarn with it.", set: { T: 23 } },
+  ],
+  handles: [{ key: "T", min: 0, max: 40, label: "The ball of yarn" }],
+  draw(g, s, env) { paint(g, env.look, s); },
+};
 ```
-packages/primitives/          the instruments' logic, by field and primitive: JSON in, JSON out
-src/data/tokens.json          every design value; scripts/build-tokens.mjs writes src/styles/tokens.css
-src/data/catalogue.json       every primitive and instrument, shipped and planned, with copy
-src/instruments/<p>/<i>/      one folder per instrument: meta.ts, Tool.svelte, explain.md
-src/pages/<p>/<i>.astro       the instrument's route: parses URL state, renders the harness
-src/layouts/Instrument.astro  the harness: breadcrumb, stateful address, tool, explanation, related
-src/lib/logo.ts               the Primitives mark, the one source for header, icons and OG images
-src/lib/moderation/           the checks every suggestion passes before it reaches the board
-migrations/                   the D1 schema: suggestions, votes, the email list, rate limits
-```
+
+Scrolling moves `T` from one step to the next, and `draw` runs for every moment in between. The handle gives `T` to the reader.
+
+| Where | What |
+|---|---|
+| [`site/plan.mjs`](site/plan.mjs) | Every field and drawing, with its name, address and one-line idea |
+| [`site/fields/`](site/fields) | One folder for each field: its colors, its shared parts, its own long drawing, and one module for each drawing |
+| [`site/engine/`](site/engine) | The stage and its camera, the drawing kit, solids, the page reader, search, fonts |
+| [`site/pages/`](site/pages), [`site/landing/`](site/landing) | The front page, the index and the page templates |
+| [`site/build.mjs`](site/build.mjs) | Turns all of it into static files |
+| [`site/share.mjs`](site/share.mjs) | Draws the picture and the video you see when somebody shares a page |
+| [`site/spacefast/sp/`](site/spacefast/sp) | The [Requests](https://primitiv.es/requests) board, a small SpacePress app |
+
+## Something wrong, or missing?
+
+If a drawing or a line is wrong, [open an issue](https://github.com/duskresearch/primitives/issues) and please add where you read it. If there is a field you would like to see drawn, [ask for it](https://primitiv.es/requests).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Hanken Grotesk and Departure Mono are under the SIL Open Font License 1.1.
+[MIT](LICENSE). The fonts, EB Garamond and Libre Franklin, are under the [SIL Open Font License](site/engine/fonts/OFL.txt).
 
----
-
-<div align="center"><sub>One question, one instrument. Built by <a href="https://duskresearch.com">Dusk Research</a>.</sub></div>
+Primitives is published by [Dusk Research](https://duskresearch.com) on [Spacefast](https://spacefast.com/?ref=primitiv.es).

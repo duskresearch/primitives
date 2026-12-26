@@ -1,0 +1,31 @@
+import { TURN, crank, hub, paint, pinAt } from "./_knit-stitch.mjs";
+export default {
+  ask: "How do two needles turn a ball of yarn into cloth?",
+  opening: { T: 20, undo: 0, side: 0 },
+  frame: [-232, -78, 262, 164], tall: [-130, -110, 200, 260], room: [0, 0, 1, 1],
+  title: { at: "tl", frame: [-366, -292, 720, 450], room: [0, 0, 1, 1], tall: [-140, -346, 290, 486], tallRoom: [0, 0.23, 1, 1] },
+  beats: [
+    { say: "Cream loops hang side by side on a wooden needle. Each one has come up through the loop below it.", set: { side: 1 }, frame: [-250, -80, 268, 168], tall: [-152, -84, 170, 280], room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], at: "tl" },
+    { say: "In. The other needle slides into the first loop, front to back.", set: { T: 21, side: 1 }, frame: [-176, -92, 288, 180], tall: [-104, -84, 170, 280], room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], at: "tl" },
+    { say: "Around. The blue yarn goes once around its point.", set: { T: 22, side: 1 }, frame: [-150, -104, 220, 138], tall: [-122, -110, 150, 250], room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], at: "bl" },
+    { say: "Through. The needle slips back out of the loop and brings the yarn with it.", set: { T: 23, side: 1 }, frame: [-170, -96, 260, 163], tall: [-90, -100, 160, 260], room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], at: "tl" },
+    { say: "Off. The cream loop is let go, but it can’t drop. A new blue loop is standing in it.", set: { T: 24, side: 1 }, frame: [-150, -92, 288, 180], tall: [-70, -90, 160, 260], room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], at: "tl" },
+    { say: "In, around, through, off. One by one the loops cross from one needle to the other, and a blue row grows.", set: { T: 32 }, frame: [-512, -272, 1060, 662], tall: [-196, -340, 400, 720], room: [0, 0, 1, 1], tallRoom: [0, 0.18, 1, 1], at: "tl" },
+    { say: "Slide the needles out and the blue loops stand open. Below them only the two sides of each loop show, like a V.", set: { T: 44, side: 1 }, frame: [72, -62, 300, 188], tall: [60, -90, 170, 300], room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], at: "bl" },
+    { say: "Pull the yarn,\nand the blue loops\nslip right out.", size: "l", set: { T: 44, undo: 5 }, frame: [98, -272, 660, 412], tall: [2, -340, 366, 600], room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], at: "tr" },
+    { say: "The blue loops had nothing standing in them. Each loop below is held by the one pulled through it, so a needle only has to hold the last row, until the next row comes through.", set: { T: 40, undo: 5, side: 1 }, frame: [-206, -140, 400, 250], tall: [-122, -70, 236, 330], room: [0, 0, 1, 1], tallRoom: [0, 0.24, 1, 1], at: "tl" },
+  ],
+  play: { say: "Turn the ball and knit the row to its very end. Then turn it back and undo every stitch.", at: "tl", set: { T: 20, undo: 0, side: 0 }, frame: [-290, -286, 650, 406], tall: [-130, -346, 310, 486], room: [0, 0, 1, 1], tallRoom: [0, 0.16, 1, 1] },
+  handles: [{ key: "T", min: 0, max: 40, label: "The ball of yarn", from: 10, value: (s) => { const n = Math.floor(s.T / 4 + 1e-6), m = Math.round(s.T - n * 4); return `${n} of 10 stitches are on the right needle${n > 9 || !m ? "" : ["", ", and it is in the next loop", ", and the yarn is around its point", ", and the yarn is through the loop"][m] ?? ""}`; }, at: (s, env) => crank(s, env.tall), drag: (p, s, env) => { const c = hub(s, env.tall), a = Math.atan2(p[1] - c[1], p[0] - c[0]) - pinAt(s); return s.T - Math.atan2(Math.sin(a), Math.cos(a)) / TURN; } }],
+  draw(g, s, env) { paint(g, env.look, s); },
+  notes: {
+    answer: "A knit stitch pulls a new loop of yarn through an old one, from the back to the front. One needle holds the old loops, and the other catches the yarn and draws it through. Every new loop then keeps the old one from slipping out, so one long yarn holds together as cloth.",
+    meet: [["A T-shirt", "Look closely at the front and you will find columns of tiny Vs. A machine made them, with one hooked needle for every column, but each V is this same stitch."],
+      ["Tinking", "Knitters who spot a mistake a few stitches back undo the stitches one at a time. They call it tinking, which is the word knit spelled backward."],
+      ["Old sweaters", "When clothes were rationed in 1940s Britain, people unraveled old sweaters to knit the yarn again. No scissors needed. Free the last row, pull, and the loops run out one by one."]],
+    number: ["1 km", "About the length of yarn in a hand-knitted sweater for an adult. At roughly 2 cm of yarn to a stitch, that is some 50,000 loops, each one pulled through another."],
+    wrong: ["Knitting is weaving done with needles.", "Weaving crosses two sets of threads. Knitting loops one yarn through itself, row after row. That is why a knitted sweater stretches over your head and a woven shirt needs buttons."],
+    about: { name: "Knit stitch", wiki: "https://en.wikipedia.org/wiki/Knit_stitch" },
+    see: ["textiles/purl-stitch", "textiles/ladder", "computing/stack", "mechanics/spring"],
+  },
+};

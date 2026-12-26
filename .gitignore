@@ -1,23 +1,6 @@
 node_modules/
-dist/
-dist-spacefast/
-.spacefast/
-.astro/
-.wrangler/
-.dev.vars*
-.env*
 .DS_Store
-
-# Generated from src/data/tokens.json by npm run tokens
-src/styles/tokens.css
-
-# Generated from the mark and the catalogue by npm run assets
-public/favicon.svg
-public/favicon.ico
-public/apple-touch-icon.png
-public/icon-*.png
-public/og/
-src/generated/
-
-# wrangler types output declares Workers globals that clash with DOM types; see src/env.d.ts
-worker-configuration.d.ts
+site/dist/
+site/.stills/
+site/.shots/
+site/gen/

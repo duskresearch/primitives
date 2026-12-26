@@ -1,47 +1,25 @@
 {
   "name": "primitives",
-  "type": "module",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "description": "How things work, one drawing at a time.",
+  "homepage": "https://primitiv.es",
+  "repository": "github:duskresearch/primitives",
   "license": "MIT",
-  "scripts": {
-    "tokens": "node scripts/build-tokens.mjs",
-    "assets": "node scripts/build-assets.mjs",
-    "dev": "npm run tokens && npm run assets && node scripts/live-instruments.mjs && astro dev",
-    "build": "npm run tokens && npm run assets && node scripts/live-instruments.mjs && astro build",
-    "build:spacefast": "npm run tokens && npm run assets && node scripts/live-instruments.mjs && PRIMITIVES_TARGET=spacefast astro build",
-    "check:spacefast": "node scripts/check-spacefast.mjs",
-    "preview:spacefast": "node scripts/preview-spacefast.mjs",
-    "preview:hybrid": "node scripts/preview-spacefast-hybrid.mjs",
-    "preview": "astro preview",
-    "check": "npm run tokens && npm run assets && node scripts/live-instruments.mjs && astro check",
-    "test": "node scripts/live-instruments.mjs && vitest run",
-    "requests": "node scripts/requests.mjs",
-    "db:migrate": "wrangler d1 migrations apply primitives --local",
-    "fonts": "node scripts/build-fonts.mjs"
+  "engines": {
+    "node": ">=24"
   },
-  "dependencies": {
-    "@astrojs/cloudflare": "^14.3.2",
-    "@astrojs/svelte": "^9.0.1",
-    "@duskresearch/primitives": "*",
-    "@spacefast/astro": "0.4.1",
-    "astro": "^7.3.3",
-    "culori": "^4.0.2",
-    "obscenity": "^0.4.6",
-    "svelte": "^5.57.0"
+  "scripts": {
+    "build": "node site/build.mjs",
+    "check": "node site/check.mjs",
+    "look": "node site/build.mjs --only",
+    "preview": "node site/serve.mjs --preview 4400",
+    "serve": "node site/serve.mjs 4400"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@capsizecss/metrics": "^4.3.0",
-    "@fontsource/hanken-grotesk": "^5.3.0",
-    "@resvg/resvg-js": "^2.6.2",
-    "@types/culori": "^4.0.1",
-    "satori": "^0.33.4",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.11",
-    "wrangler": "^4.134.0"
-  },
-  "workspaces": [
-    "packages/*"
-  ]
+    "esbuild": "0.28.2",
+    "playwright-core": "1.56.1",
+    "sharp": "0.35.4"
+  }
 }
