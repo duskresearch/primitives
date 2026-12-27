@@ -18,7 +18,7 @@ export default async (data, { esc, curl }) => {
   const front = (l, is) => [...l.filter(is), ...l.filter((x) => !is(x))], lead = front(data.parts, (p) => p.fields.includes(FIRST)), mate = lead[0].fields.length === 4 ? lead.slice(1).find((p) => p.fields.length === 4) : null, parts = front(lead, (p) => p === lead[0] || p === mate).map((p) => ({ ...p, fields: front(p.fields, (s) => s === FIRST) }));
   // a shelf of four shares its row with the other shelf of four
   const shelves = parts.map((p) => `<section class="part" style="--n:${p.fields.length}"><h3>${esc(p.name)}</h3><ul class="shelf${p.fields.length % 2 ? " odd" : ""}">${p.fields.map(book).join("")}</ul></section>`).join("\n");
-  return { title: "Primitives: how things work, one drawing at a time", theme: "#efe5cd",
+  return { title: "Primitives: How things work, one drawing at a time", theme: "#efe5cd",
     // the page takes its shape before anything is painted, so nothing jumps when the drawing arrives. If the script never comes, the pictures for readers without JavaScript come back
     early: `document.documentElement.classList.add("js");setTimeout(()=>{if(!globalThis.begun){document.documentElement.classList.remove("js");for(const n of document.querySelectorAll(".stop noscript"))n.outerHTML=n.textContent}},9000)`,
     description: `A primitive is a simple thing that other things are made of. ${N} drawings in ${F} fields show how things work, one idea at a time.`,

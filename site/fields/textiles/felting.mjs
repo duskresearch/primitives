@@ -17,7 +17,7 @@ export default {
     { say: "Go closer, to one hair of that yarn. It is covered in scales, like a pine cone, and they all point to the tip.", at: "tl", set: { mat: 0, tilt: -0.42 }, frame: [-104, -62, 208, 130], tall: [-62, -84, 124, 190] },
     { say: "Here the blue hair is squeezed between other hairs, cut across. Push it root first and it slips through, because they ride up each scale and drop off its edge.", at: "bl", set: { crept: 2.6 * P, push: 1 }, frame: [-170, -104, 340, 208], tall: [-84, -130, 168, 260] },
     { say: "Push it tip first and every edge catches. So it creeps one way, and hardly ever back.", at: "bl", set: { crept: 2 * P, push: -1, hook: 1 }, frame: [-110, -70, 220, 140], tall: [-62, -100, 124, 200] },
-    { say: "Washing rubs the wool back and forth, and soapy water helps the hairs slide. With every rub, each hair creeps a little deeper.", at: "tl", set: { crept: 2 * P, strokes: 3, soap: 1, roof: 0 }, frame: [-170, -128, 340, 214], tall: [-84, -110, 168, 260] },
+    { say: "Washing rubs the wool back and forth, and soapy water helps the hairs slide. With every rub, each hair creeps a little deeper.", at: "tl", set: { crept: 2 * P, strokes: 1.5, soap: 1, roof: 0 }, frame: [-170, -128, 340, 214], tall: [-84, -110, 168, 260] },
     { say: "Each hair drags its yarn along. The loops are pulled tight and much of the air is squeezed out.", at: "l", set: { zoom: 1, shut: 1, soap: 1 }, frame: [-182, -150, 372, 300], room: [0.36, 0, 1, 1], tall: [-120, -165, 240, 330] },
     { say: "The sweater kept its wool\nand lost much of its air.", at: "tl", size: "l", set: { zoom: 0, shut: 1, soap: 1 }, frame: [-196, -152, 392, 330], room: [0.4, 0, 1, 1], tall: [-190, -180, 380, 400] },
   ],
