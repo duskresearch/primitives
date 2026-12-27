@@ -75,10 +75,10 @@ export default {
     }));
   },
   notes: {
-    answer: "Because nothing with weight can do it. A real thing needs a push to get up to speed and another to stop, and both take time. Motion that starts at full speed and stops dead skips the pushes. Easing puts them back, with small steps at the ends and large ones in the middle.",
+    answer: "Because nothing with weight starts and stops like that. A real thing needs a push to get up to speed and another to stop, and both take time. Motion that starts at full speed and stops dead skips the pushes. Easing puts them back, with small steps at the ends and large ones in the middle.",
     meet: [["Your own hand", "Reach for a cup. Your hand gathers speed until about half way, then slows down until it touches."], ["Disney's animators", "They called it slow in and slow out, and made it one of their twelve basic principles. Assistants added the crowded drawings from a small chart of ticks."], ["Web pages", "Browsers describe easing with two handles on a curve. The four numbers in cubic-bezier(.45, 0, .55, 1) are the places of the two knobs on this page."], ["Elevators", "The motor eases the car in and out. Without that your knees would buckle at every floor."]],
     number: ["2×", "How fast the middle has to be. Speed up evenly to half way, slow down evenly after it, and the top speed is exactly twice the average."],
-    wrong: ["Smooth motion means the same step in every drawing.", "Equal steps are steady, and steady looks like a machine. Motion looks smooth and natural when the steps grow and then shrink."],
+    wrong: ["Smooth motion means the same step in every drawing.", "Equal steps are steady, and steady looks like a machine. Motion looks smooth and natural when the steps grow as a thing speeds up and shrink as it slows down."],
     about: { name: "Easing function", wiki: "https://en.wikipedia.org/wiki/Easing_function" }, see: ["mathematics/bezier-curve", "motion/inertia", "design/pen-tool"],
   },
 };

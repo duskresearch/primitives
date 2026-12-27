@@ -129,7 +129,7 @@ export default {
       ["Fast motion", "It works backward too. Take one picture a minute, play 24 a second, and a whole day of clouds goes by in one minute."],
     ],
     number: ["10×", "How much slower life looks when a camera takes 240 pictures a second and the projector shows 24."],
-    wrong: ["Slow motion is a film played slowly.", "The film plays at its normal speed. The camera was the one that ran fast."],
+    wrong: ["Slow motion is a film played slowly.", "The film usually plays at its normal speed. The camera was the one that ran fast."],
     about: { name: "Slow motion", wiki: "https://en.wikipedia.org/wiki/Slow_motion" }, see: ["photography/motion-blur", "perception/apparent-motion", "motion/free-fall", "sports/projectile-arc"],
   },
 };

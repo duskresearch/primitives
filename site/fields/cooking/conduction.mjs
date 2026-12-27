@@ -140,7 +140,7 @@ export default {
   beats: [
     { say: "Set five pats of butter along the handle of an iron pan, and light the gas. The flame only touches the bottom of the pan.", at: "tr", set: {}, frame: round(D.p(340, 0, ZT), 440, 270, -24, 26), tall: round(V.p(330, 0, ZT), 260, 330, -10, 10) },
     { say: "The butter melts one pat at a time. Heat is walking along the handle.", size: "l", at: "tr", set: { min: 1.9 } },
-    { say: "Inside the iron, atoms sit in rows. Near the flame they shake hard, and that shaking is what heat is. (Hot is drawn in red.)", at: "bl", set: { min: 1.9, dive: 1 }, flood: "iron", frame: box(at, 0, 0, 640, 470), tall: box(atT, 0, 0, 400, 520) },
+    { say: "Inside the iron, atoms sit in rows. The hotter the iron, the harder they shake. (Hot is drawn in red.)", at: "bl", set: { min: 1.9, dive: 1 }, flood: "iron", frame: box(at, 0, 0, 640, 470), tall: box(atT, 0, 0, 400, 520) },
     { say: "Each atom knocks its neighbors and sets them shaking too. The shaking travels from row to row, but every atom stays in its own place. This is conduction.", at: "bl", set: { min: 1.9, dive: 1, reach: 330 }, flood: "iron" },
     { say: "Iron also has loose electrons, far smaller than its atoms. They dart between the rows and carry the shaking ahead. That is why metals pass heat on so well.", at: "bl", set: { min: 4, dive: 1, reach: 170, loose: 1, pitch: 0, cut: 1 }, flood: "iron", frame: box(UNDER, 0, 0, 400, 270), tall: box(UNDER, 0, 0, 250, 330) },
     { say: "Heat passes into the egg too, but an egg has no loose electrons. In the four minutes heat takes to reach the end of the handle, it sets about 5 millimeters (a fifth of an inch) of egg.", at: "tl", set: { min: 4, pitch: 0, cut: 1, reach: 6000, loose: 1 }, frame: [-86, -59, 196, 98], tall: [-50, -54, 124, 214] },
@@ -179,7 +179,7 @@ export default {
     inside([lerp(v[0], v[2], 0.5), lerp(v[1], v[3], 0.44)], smooth(part(W, 40, 24)), [1e5, -1e5, 1e5]);
   },
   notes: {
-    answer: "The handle and the pan are joined, and metal passes heat along. Heat is the shaking of atoms. Over the flame, the iron's atoms shake hard. They set their neighbors shaking, and loose electrons carry the shaking ahead, until it reaches the end of the handle. The atoms stay where they are. This is conduction.",
+    answer: "Over the flame, the iron's atoms shake hard. They set their neighbors shaking, and loose electrons carry the shaking ahead, until it reaches the end of the handle. The atoms stay where they are. Energy that passes from a hotter place to a cooler one is called heat, and this way of passing it on is conduction.",
     meet: [
       ["A spoon in soup", "Leave a silver or aluminum spoon and a wooden one in a hot pot. In a few minutes the metal handle is too hot to hold, and the wooden one is still cool. Stainless steel carries heat badly for a metal, so its handle warms slowly."],
       ["Copper pans", "Copper passes heat along about eight times better than cast iron, so the whole base heats evenly, even over a small flame."],

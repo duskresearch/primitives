@@ -83,7 +83,7 @@ const MILK = [-122, 50]; // the milk sugar's way in ends where its first ring me
 const milk = (s) => { const k = phase(Math.min(s.m, 1 - 0.6 * s.solo * phase(s.q - 7, 0.16, 0.34)), 0, 1), d = drift(3, 0, 1 - k), p = curve([[MILK[0] + d[0], MILK[1] + d[1]], [-96, 40], [-60, 3], [-13.5, 0]], k); return { at: p, rot: lerp(-0.7, 0, phase(k, 0.1, 0.85)), bend: 0, mate: "odd" }; };
 
 export default {
-  ask: "Sugar can sit in water for centuries without coming apart. How does an enzyme split it in less than a thousandth of a second?",
+  ask: "Sugar in water takes centuries to come apart by itself. How does an enzyme split it in less than a thousandth of a second?",
   live: true, still: 0.8,
   opening: { q: 0.25, wet: 0, hit: 0, crowd: 0, m: 0, milk: 0, solo: 0, dl: 0, dr: 0 },
   frame: [-100, -84, 236, 168], tall: [-84, -100, 168, 236],
@@ -125,11 +125,11 @@ export default {
     });
   },
   notes: {
-    answer: "An enzyme is a protein with a pocket that fits one kind of molecule. When sugar lands in it, two parts of the pocket go to work. One hands the bond between the rings a hydrogen atom, the other pulls on a ring, and the bond lets go. The enzyme comes out unchanged and takes the next one.",
+    answer: "An enzyme is a protein with a pocket that fits one or a few kinds of molecule. When sugar lands in it, two parts of the pocket go to work. One hands the bond between the rings a hydrogen atom, the other pulls on a ring, and the bond lets go. The enzyme comes out unchanged and takes the next one.",
     meet: [
       ["Chocolates with a runny middle", "The filling goes in as a firm paste with a little of this enzyme mixed in. Over a week or two it splits the sugar, and the middle turns to syrup inside the shell."],
       ["Honey", "Nectar is mostly water, with ordinary sugar in it. Bees add an enzyme that splits the sugar into its two halves, so honey can hold more sugar in less water and keep for years."],
-      ["Milk that tastes sweeter", "Lactose-free milk is milk with the enzyme for milk sugar added. The two halves taste sweeter than the whole, so it seems sugared when nothing was put in."],
+      ["Milk that tastes sweeter", "Lactose-free milk is milk with the enzyme for milk sugar added. The two halves taste sweeter than the whole, so it seems sugared when no sugar was put in."],
       ["Washing powder", "The enzymes in it cut up egg, starch and grease. They work in cool water, so the wash needs less heat."],
     ],
     number: ["440 years", "for half of some sugar to come apart by itself in water at 25 °C."],

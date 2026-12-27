@@ -57,7 +57,7 @@ export default {
       ["Crème brûlée", "A torch melts and browns a thin layer of sugar in about a minute, so fast that the custard under it stays cold."],
       ["Honey cake", "The sugars in honey brown at a lower heat than white sugar does. They also react quickly with the protein in flour and egg, which is the Maillard reaction. So a cake made with honey browns early."],
       ["Cola", "The brown in most colas is caramel color: sugar cooked until it is dark, with a little ammonia and sulfite to help. A cola without it can be as clear as water."],
-      ["Stopping in time", "Caramel goes on cooking off the flame, because the pan is still hot. Cooks add cream or set the pan in cold water to stop it."],
+      ["Stopping in time", "Caramel goes on cooking off the flame, because the pan is still hot. To stop it, cooks add warm cream, a little at a time. It boils up hard and spits, so they use a deep pan and wear oven mitts."],
     ],
     number: ["4,000", "At least this many different substances turned up when chemists took caramel apart. White sugar is only one."],
     wrong: ["All browned food is caramelized.", "Toast and steak turn brown when sugar reacts with protein. That is the Maillard reaction, a different change with different flavors. Caramel needs sugar and heat, and nothing else."],

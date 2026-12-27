@@ -18,7 +18,7 @@ export default {
   title: { set: { plain: 1, laid: 1 }, frame: [HUNG[0] - 318, HUNG[1] - 254, 460, 288], tall: [HUNG[0] - 106, HUNG[1] - 286, 212, 306], room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 0.74] },
   beats: [
     { say: "Each thread in this cloth goes over one and under one, with a lot of air between.", at: "l", set: { plain: 1, laid: 1 }, frame: [-186, MID - 150, 317, 300], tall: [-120, MID - 200, 240, 400], room: [0.34, 0, 1, 1] },
-    { say: "Let an onion lean on one thread. Nothing holds the thread, so it slides, the next ones pile up, and a gap opens.", at: "l", set: { plain: 1, laid: 1, onion: 1 }, room: [0.34, 0, 1, 1] },
+    { say: "Let an onion lean on one thread. In so open a cloth little holds it, so it slides, the next ones pile up, and a gap opens.", at: "l", set: { plain: 1, laid: 1, onion: 1 }, room: [0.34, 0, 1, 1] },
     { say: "Pull those threads out and start again. The upright ones stand in pairs, and blue lies in front of the first thread laid across.", at: "br", set: { laid: 1, tight: 0, onion: 2 }, frame: [-116, -88, 200, 125], tall: [-52, -112, 104, 160], room: [0, 0, 1, 1] },
     { say: "Before the next thread goes in, blue ducks behind its partner and comes up on the other side.", at: "br", set: { laid: 2, tight: 0, onion: 2 }, room: [0, 0, 1, 1] },
     { say: "Next time, it ducks back. Every thread laid across is caught in a twist.", at: "l", set: { laid: 5, tight: 0, onion: 2 }, frame: [-186, -262, 317, 300], tall: [-86, -262, 172, 290], room: [0.34, 0, 1, 1] },
@@ -35,7 +35,7 @@ export default {
     if (v[1] < HUNG[1] + 50) g.with({ at: HUNG }, () => sack(g, look, net(0, ROWS, 1, 0, 1), dye, [v[0] - HUNG[0], v[1] - HUNG[1], v[2] - HUNG[0], v[3] - HUNG[1]], { k: 1, heap: 1 }));
   },
   notes: {
-    answer: "In leno, the upright threads come in pairs, and one of each pair twists around its partner between one row and the next. Every thread laid across is caught in a twist and gripped there. Nothing can slide, so the threads can stand far apart and the holes stay open.",
+    answer: "In leno, the upright threads come in pairs, and one of each pair twists around its partner between one row and the next. Every thread laid across is caught in a twist and gripped there. The threads hardly slide, so they can stand far apart and the holes stay open.",
     meet: [
       ["Onion sacks", "The net has to be open so the onions stay dry, and strong enough to hold their weight. Oranges, shellfish and firewood often travel in the same weave, though some net bags are knitted."],
       ["Mosquito nets", "The holes must let air in and stay smaller than a mosquito. In a woven net, a twist at every crossing keeps them from opening."],

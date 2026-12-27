@@ -35,7 +35,7 @@ export default {
     { say: "White still gets one move, and a king in check has to be saved first. He steps aside.", at: "l", set: { k: 1, pk: 0, yaw: 226, pitch: 40, lean: 6, ...lamp(["f3", "d2", "g1"], 290) }, frame: [-150, -140, 290, 230], tall: [-120, -170, 240, 320] },
     { say: "The queen never got her move.", size: "l", at: "br", set: { k: 1, n: 1.74, pk: 0, pq: 0, yaw: 150, pitch: 16, lean: 8, ...mid(["d2"]), ...lamp(["d2"], 250) }, frame: [-110, -126, 210, 150], tall: [-70, -152, 140, 205] },
     { say: "Go back to before the fork. On a red square a knight would attack the king, and on a gold square the queen. Only one square does both.", at: "l", set: { n: 0, k: 0, pk: 0, pq: 0, rings: 1, yaw: 184, pitch: 58, lean: 10, ...mid(["e3"]), ...lamp(["e2"], 268) }, frame: [-262, -222, 496, 386], tall: [-195, -268, 390, 480] },
-    { say: "Any piece can do it, even a pawn. You get one move, and one move saves one piece. The other is lost.", at: "br", set: { pk: 0, pq: 0, duel: 1, yaw: 187, pitch: 20, lean: 10, ...mid(["d5", "c4", "e4"]), ...lamp(["d5", "c4", "e4"], 250) }, frame: [-120, -96, 240, 138], tall: [-88, -120, 176, 220] },
+    { say: "Any piece can do it, even a pawn. You get one move, and one move saves one piece. The other is usually lost.", at: "br", set: { pk: 0, pq: 0, duel: 1, yaw: 187, pitch: 20, lean: 10, ...mid(["d5", "c4", "e4"]), ...lamp(["d5", "c4", "e4"], 250) }, frame: [-120, -96, 240, 138], tall: [-88, -120, 176, 220] },
   ],
   play: { say: "Drag the white queen. A knight lands on every square that would fork her. Where is she safe?", at: "l", set: { n: 0, k: 0, pk: 0, pq: 0, rings: 0, reach: 0, duel: 0, aim: 0, own: 1, yaw: 192, swing: -10, pitch: 54, lean: 16, fx: 0, fy: 0, lx: 0, ly: 0, lr: 900, lk: 0, qf: 6, qr: 4 }, frame: [-316, -290, 632, 552], tall: [-248, -395, 496, 600] },
   handles: [{
@@ -75,11 +75,11 @@ export default {
     w.done();
   },
   notes: {
-    answer: "You get one move a turn. One attack can be answered with one move: step away, block it, or take the attacker. A fork is two attacks at once, so one move answers one of them and the other piece is lost. When the king is one of the two, you don't even get to choose.",
+    answer: "You get one move a turn. One attack can be answered with one move: step away, block it, or take the attacker. A fork is two attacks at once, so one move answers one of them and the other piece is usually lost. When the king is one of the two, you don't even get to choose.",
     meet: [
       ["The same color", "A knight always hops to the other color. So it can only fork two pieces that stand on the same color as each other. Keep them on different colors and no knight can."],
       ["Royal forks", "A knight that attacks the king and the queen together is called a royal fork. With a rook as well, it is sometimes called a family fork."],
-      ["Getting out", "A fork fails if the attacker can be taken, or if one of the two pieces can step away and give check. The check has to be answered first, and that buys a move."],
+      ["Getting out", "A fork may fail if the attacker can be taken, or if one of the two pieces can step away and give check. The check has to be answered first, and that buys a move."],
       ["Tic-tac-toe", "Make two lines that each need one more mark. The other player can block only one. That is a fork too."],
     ],
     number: ["1", "Moves you get in a turn. Every fork works because of this number."],

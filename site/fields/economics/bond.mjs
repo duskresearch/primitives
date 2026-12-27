@@ -93,10 +93,10 @@ export default {
     w.done();
   },
   notes: {
-    answer: "A bond pays the same printed amount every year. When interest rates go up, new bonds pay more for the same money, so nobody will give full price for an old one. Its price falls until the discount makes up for the smaller payments. The more years are left, the bigger the discount.",
-    meet: [["Cutting coupons", "Paper bonds had a coupon for every payment, and owners cut them off with scissors. The yearly payment is still called the coupon."], ["Silicon Valley Bank", "In March 2023 it sold 21 billion dollars of bonds bought when rates were low. It lost 1.8 billion, and two days later the bank was closed."], ["Pension funds", "They hold bonds that run for 30 years, the kind whose price moves the most."], ["The news", "When a report says bond yields rose today, it means bond prices fell. It is one fact told two ways."]],
+    answer: "Most bonds pay the same printed amount every year. When interest rates go up, new bonds pay more for the same money, so nobody will give full price for an old one. Its price falls until the discount makes up for the smaller payments. The more years are left, the bigger the discount.",
+    meet: [["Cutting coupons", "Paper bonds had a coupon for every payment, and owners cut them off with scissors. The yearly payment is still called the coupon."], ["Silicon Valley Bank", "In March 2023 it sold 21 billion dollars of bonds bought when rates were low. It lost 1.8 billion, and two days later the bank was closed."], ["Pension funds", "They hold bonds that run for 30 years or more, and the longer a bond runs, the more its price usually moves."], ["The news", "When a report says bond yields rose today, it means bond prices fell. It is one fact told two ways."]],
     number: ["−15%", "What a bond that pays 3 percent and has ten years left loses in price when new ones pay 5 percent."],
-    wrong: ["When its price falls, a bond pays its owner less.", "It still pays every coin printed on it, and the 100 at the end. Only the price you would get by selling it early has changed."],
+    wrong: ["When interest rates rise, an old bond pays its owner less.", "It still pays every coin printed on it, and the 100 at the end, unless the borrower runs out of money. Only the price you would get by selling it early has changed."],
     about: { name: "Bond", wiki: "https://en.wikipedia.org/wiki/Bond_(finance)" }, see: ["economics/compound-interest", "economics/bank-loan", "economics/inflation"],
   },
 };

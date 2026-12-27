@@ -138,10 +138,10 @@ export default {
     }
   },
   notes: {
-    answer: "Inside the back of the watch is a heavy half circle called the rotor, free to spin. Gravity keeps this weight hanging low, so when your arm turns the watch, the watch goes around the weight. A gear under the weight picks up that turning, in either direction, and slowly winds the spring.",
+    answer: "Inside the back of the watch is a heavy half circle called the rotor, free to spin. Gravity keeps this weight hanging low, so when your arm turns the watch, the watch goes around the weight. A gear under the weight picks up that turning, here in either direction, and slowly winds the spring.",
     meet: [
       ["On your wrist", "Hold a self-winding watch to your ear and tip it. The soft whir is the weight running around."],
-      ["Watch winders", "Collectors keep these watches in boxes that slowly turn them, because one left lying still runs down in a day or two."],
+      ["Watch winders", "Collectors keep these watches in boxes that slowly turn them, because one left lying still often runs down in a day or two."],
       ["Early ones", "In John Harwood's wristwatches of the 1920s the weight swung only part of the way and bumped against springs. Wearers could feel it knock."],
       ["Both ways", "In 1942 the Swiss maker Felsa brought out the Bidynator, the works for a watch, with a weight that wound the spring in both directions."],
     ],

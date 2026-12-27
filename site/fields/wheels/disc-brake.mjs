@@ -17,18 +17,18 @@ const WINDOW = { yaw: -90, pitch: DOWN, fx: 105 * Math.sin(A0), fy: B.y, fz: 105
 const NIGHT = { night: 1, spin: 1 }, count = (kmh) => Math.round(mugsFor(kmh));
 
 export default {
-  ask: "How can two small pads stop a whole car?",
+  ask: "How can a few small pads stop a whole car?",
   live: true, still: 1.9,
   opening: { yaw: -38, pitch: 20, fx: 0, fy: B.y, fz: 0, roll: 0.9, spin: 1, wheel: 0, apart: 0, squeeze: 0, heat: 0, night: 0, cut: 0, oil: 0, caps: 1, open: 0, mugs: 0, speed: 100, arrow: 0 },
   title: { set: { ...NIGHT, heat: 1, squeeze: 1, yaw: -46, pitch: 14 }, frame: [-215, -138, 350, 285], tall: [-125, -170, 250, 320], room: [0.2, 0.02, 1.02, 1.02], flood: "night", at: "bl" },
   beats: [
     { say: "Inside the wheel sits an iron disc. The two are bolted together, so they turn as one.", set: { wheel: 1, caps: 0.5, fy: 0 }, frame: [-300, -318, 690, 640], tall: [-300, -350, 610, 720], at: "l" },
-    { say: "Slide the wheel off. A clamp called the caliper straddles the disc, with a pad on each side. It is bolted to the car, so it never turns.", set: { apart: 62, yaw: -52, pitch: 24 }, frame: [-150, -190, 360, 330], tall: [-145, -205, 300, 380], at: "r" },
+    { say: "Slide the wheel off. A clamp called the caliper straddles the disc, with a pad on each side. It is bolted to the car, so it never turns. Every wheel has a brake of its own.", set: { apart: 62, yaw: -52, pitch: 24 }, frame: [-150, -190, 360, 330], tall: [-145, -205, 300, 380], at: "r" },
     { say: "Look straight down on it, cut open. Press the pedal, and brake fluid pushes a piston behind each pad. These pistons are wider than the one at the pedal, so each pushes over four times as hard.", set: { ...WINDOW, cut: 1, oil: 1, squeeze: 1 }, frame: [-212, -98, 352, 350], tall: [-184, -136, 318, 420], at: "r", room: [0, 0, 0.645, 1] },
-    { say: "Up close, pad and iron are both rough. As the disc drags past, their bumps catch, bend and shake. Shaking too small to see is what heat is.", set: { ...WINDOW, cut: 1, oil: 1, squeeze: 1 }, frame: [3.7, -3, 9.6, 6], tall: [5.4, -5, 7, 10], at: "l", room: [0, 0, 1, 1] },
-    { say: "Every bit of speed the car loses turns into heat.", size: "l", set: { ...NIGHT, open: 0.002, heat: 1, squeeze: 1, yaw: -70, pitch: 12 }, frame: [-72, -148, 226, 190], tall: [-60, -165, 190, 260], at: "r", flood: "night" },
+    { say: "Up close, pad and iron are both rough. As the disc drags past, their bumps catch, bend and shake. The harder they shake, too small to see, the hotter they are.", set: { ...WINDOW, cut: 1, oil: 1, squeeze: 1 }, frame: [3.7, -3, 9.6, 6], tall: [5.4, -5, 7, 10], at: "l", room: [0, 0, 1, 1] },
+    { say: "The motion the car loses turns into heat.", size: "l", set: { ...NIGHT, open: 0.002, heat: 1, squeeze: 1, yaw: -70, pitch: 12 }, frame: [-72, -148, 226, 190], tall: [-60, -165, 190, 260], at: "r", flood: "night" },
     { say: "On a race track the disc gets so hot that it glows. So it is made as two rings with a gap between them. Vanes in the gap throw air outward as they turn, and the air carries the heat away.", set: { ...NIGHT, heat: 0.75, open: 1, apart: 900, yaw: -52, pitch: 12 }, frame: [-215, -175, 390, 350], tall: [-200, -220, 370, 420], at: "l", flood: "night" },
-    { say: "The pads go on rubbing until all of the motion has turned into heat, and then there is nothing left to stop. From 100 kilometers an hour, that heat boils six mugs of water.", set: { night: 1, spin: 0, roll: 7.6, squeeze: 1, mugs: 1, yaw: -38, pitch: 27 }, frame: [-315, -150, 640, 520], tall: [-320, -165, 540, 590], at: "bl", room: [0.05, 0.02, 1, 0.85], flood: "night" },
+    { say: "The pads go on rubbing until all of the motion has turned into heat, and then there is nothing left to stop. From 100 kilometers an hour, the heat of all four brakes boils six mugs of water.", set: { night: 1, spin: 0, roll: 7.6, squeeze: 1, mugs: 1, yaw: -38, pitch: 27 }, frame: [-315, -150, 640, 520], tall: [-320, -165, 540, 590], at: "bl", room: [0.05, 0.02, 1, 0.85], flood: "night" },
   ],
   play: { say: "Pull the arrow until one stop boils all 24 mugs, then brake. Four times the heat takes less speed than you may expect.", set: { night: 1, spin: 0, roll: 7.6, squeeze: 1, mugs: 1, arrow: 1, yaw: -38, pitch: 27, speed: 100 }, frame: [-465, -150, 760, 600], tall: [-325, -165, 640, 700], at: "r", flood: "night" },
   handles: [{ key: "speed", min: 50, max: 200, label: "Speed of the car, in kilometers an hour", from: 8, value: (s) => `${Math.round(s.speed)} kilometers an hour. The heat of one stop boils ${count(s.speed)} of the ${ALL} mugs`, at: (s, env) => make(null, s, env).p([s.speed * ARROW, REACH, 0]) }],
@@ -59,7 +59,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "A foot on the pedal pushes brake fluid through a pipe. The fluid drives wide pistons that press two pads against an iron disc turning with the wheel. The pads rub, and rubbing turns the car's motion into heat. When all of the motion has become heat, the car has stopped.",
+    answer: "A foot on the pedal pushes brake fluid through a pipe. At each wheel the fluid drives wide pistons that press two pads against an iron disc turning with it. The pads rub, and rubbing turns the car's motion into heat. When all of the motion has become heat, the car has stopped.",
     meet: [
       ["Le Mans, 1953", "A Jaguar with disc brakes won the 24-hour race. Its rivals had drum brakes, which keep the heat shut in and fade as they get hot."],
       ["Bicycles", "A bicycle's disc is as thin as a coin. It is out in the open air, so it cools quickly, but it can still burn a finger after a long hill."],

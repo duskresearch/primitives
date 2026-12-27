@@ -84,7 +84,7 @@ export default {
     if (s.tag > 0.01) { const t = round(s.h); g.label(`${(Math.round(s.h / 100) * 100).toLocaleString("en-US")} km up\n${speed(s.h).toFixed(1)} km a second\n${t}`, [-345, env.tall ? 388 : 302], { size: 16, anchor: "start", alpha: s.tag }); }
   },
   notes: {
-    answer: "Nothing holds it up. Gravity at 400 kilometers is nearly as strong as on the ground, and the ship is falling the whole time. It is also moving sideways at almost 8 kilometers a second, so the ground curves away as fast as the ship drops. It keeps falling around the Earth and never lands, and that is an orbit.",
+    answer: "Nothing holds it up. Gravity at 400 kilometers is nearly as strong as on the ground, and the ship is falling the whole time. It is also moving sideways at almost 8 kilometers a second, so the ground curves away as fast as the ship drops. It keeps falling around the Earth and keeps missing it, and that is an orbit.",
     meet: [
       ["A bright dot at dusk", "The International Space Station crosses the whole sky in about six minutes. You see it because it is still in sunlight after the ground below has gone dark."],
       ["Satellite dishes", "A TV satellite sits 35,786 kilometers above the equator, where one lap takes as long as one turn of the Earth. That is why the dish on a wall never has to move."],

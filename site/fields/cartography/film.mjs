@@ -35,7 +35,7 @@ export default {
     { say: "Stretch the strips until they touch. The line is whole again but bent, and Greenland looks as big as Africa. Africa is 14 times bigger.", set: { u: 7 }, frame: [GX - 15720, GY - 14780, 27900, 24400], room: [0.36, 0.1, 1, 1], tall: [GX - 8900, GY - 17000, 16300, 29000], at: "l" },
     { stop: "Finding your place", say: "Two angles name any place. This one is 123 degrees west of Greenwich and 49 degrees north of the equator.", go: 3, set: { u: 8 }, frame: [GX - 5300, GY - 5300, 10600, 10600], tall: [GX - 5200, GY - 5800, 10400, 11600], at: "l" },
     { say: "A satellite calls out the time, and how late the call arrives tells you how far away it is. Everywhere on Earth at that distance makes a ring.", set: { u: 9 }, frame: [GX - 2.45 * R, GY - 1.75 * R, 4.6 * R, 3.6 * R], tall: [GX - 1.2 * R, GY - 1.12 * R, 2.4 * R, 2.95 * R], at: "l" },
-    { say: "Three rings cross at one point, and that is where you are.", set: { u: 10 }, frame: [GX - 0.9 * R, GY - 0.97 * R, 1.86 * R, 1.8 * R], tall: [GX - 0.95 * R, GY - 1.15 * R, 1.9 * R, 2.2 * R], at: "r" },
+    { say: "Three rings cross at one point, and that is where you are. (Here we know the height and the exact time. Your phone listens to at least four satellites to work out both.)", set: { u: 10 }, frame: [GX - 0.9 * R, GY - 0.97 * R, 1.86 * R, 1.8 * R], tall: [GX - 0.95 * R, GY - 1.15 * R, 1.9 * R, 2.2 * R], at: "r" },
   ],
   draw(g, s, env) {
     const { look } = env, u = s.u, fine = Math.max(5.5, 6 * g.px);

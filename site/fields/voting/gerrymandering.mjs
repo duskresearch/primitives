@@ -36,7 +36,7 @@ export default {
     { say: "Cut it the other way, and every district has three votes for Fish and two for Sun. Fish wins all five seats.", ...LEFT, set: { plan: 2, ...B }, ...both(all, B) },
     { say: "Bend the lines, and Sun's ten votes win three seats of five.", size: "l", ...LEFT, set: { plan: 3, ...B }, ...both(all, B) },
     { say: "This is called gerrymandering, and its first trick is to pack. Five Fish voters share one district. Three would have won it, so two votes are wasted.", at: "r", set: { plan: 3, pack: 1, fall: 1, ...D }, ...both([...own(3), 4, 14], D, UP * 0.6, [0, 20, 20, 0]) },
-    { say: "The second trick is to crack. The other Fish voters are scattered thin. Yellow has a single friend in here, and Sun wins three to two.", at: "l", set: { plan: 3, crack: 1, fall: 2, ...C }, ...both([...own(2), 0, 15], C, UP * 0.5, [10, 20, 0, 0]) },
+    { say: "The second trick is to crack. Most of the other Fish voters are scattered thin. Yellow has a single friend in here, and Sun wins three to two.", at: "l", set: { plan: 3, crack: 1, fall: 2, ...C }, ...both([...own(2), 0, 15], C, UP * 0.5, [10, 20, 0, 0]) },
     { say: "Every seat takes three votes. The cards lying flat won nothing: nine for Fish, one for Sun. The cards still standing give Fish two seats and Sun three.", at: "r", room: [0.01, 0.06, 0.635, 0.98], set: { plan: 3, fall: 2, idle: 1, burst: 1, ...E }, ...both(all, E, 0, [30, 30, 30, 30], apart) },
   ],
   play: { say: "These are the straight cuts again. Slide the end of either line, and every district keeps five voters. Find a cut that gives Sun three seats, then one that leaves it a single seat.", ...RIGHT, set: { plan: 4, burst: 0, ...D }, ...both(all, D) },

@@ -37,7 +37,7 @@ export default {
     { say: "Wound up again, the trumpet has three loops. The short middle one lowers the note by one piano key, the first by two, the last by three.", at: "bl", set: { open: 1, cut: 1, middle: 1, tape: 1 }, room: ROOM, frame: REST, tall: REST_TALL },
     { say: "Press two at once and their loops add up. Each push has farther to go before its echo comes back, so the air swings more slowly and the note is lower still.", at: "bl", room: ROOM, set: { open: 1, cut: 1, middle: 1, last: 1, tape: 1 } },
   ],
-  play: { say: "Two ways of pressing these buttons land on the same note. Find both.", at: "bl", room: ROOM, set: { first: 1, middle: 0, last: 0 } },
+  play: { say: "Two ways of pressing these buttons land on nearly the same note. Find both.", at: "bl", room: ROOM, set: { first: 1, middle: 0, last: 0 } },
   handles: [pearl("first", 0), pearl("middle", 1), pearl("last", 2)],
   // the lowest note but one that the open tube plays, and lower by as much as the tube is longer
   audioLabel: "Hear the trumpet",
@@ -67,11 +67,11 @@ export default {
     answer: "Pressing a valve slides a metal plug that sends the air around an extra loop of tube. The tube is now longer, so each push of air from the lips takes more time to run to the open end and back. The air swings more slowly, and a slower swing is a lower note.",
     meet: [
       ["The ring on the last loop", "Three loops together come out a little too short, so the lowest notes are too high. Players put a finger in the ring and slide that loop out to add the missing bit."],
-      ["The trombone", "It has no need of valves. The player pulls the slide out to make the tube longer, and can stop at any length in between."],
-      ["A trumpeter's C", "With no valve down, this trumpet plays the note a piano calls B flat. Trumpet players write that note as C, so every name in their music sits two piano keys higher."],
+      ["The trombone", "It can do without valves. The player pulls the slide out to make the tube longer, and can stop at any length in between."],
+      ["A trumpeter's C", "With no valve down, the note on the wooden rule here is the one a piano calls B flat. Players of a trumpet like this one write that note as C, so every name in their music sits two piano keys higher."],
       ["The bugle", "One fixed length of tube, no valves. Buglers change notes with their lips alone, which is why every bugle call uses the same few notes."],
     ],
-    number: ["28 cm", "The tube that the third valve adds to a trumpet about 148 centimeters long. It lowers the note by three piano keys."],
+    number: ["28 cm", "The tube that the third valve adds to a trumpet with about 148 centimeters of tube. It lowers the note by three piano keys."],
     wrong: ["Each valve plays its own note.", "A valve only changes the length of the tube. Every length can sound several notes, and the player picks one by how fast the lips buzz."],
     about: { name: "Brass instrument valve", wiki: "https://en.wikipedia.org/wiki/Brass_instrument_valve" }, see: ["music/standing-wave", "music/reed", "music/fret"],
   },

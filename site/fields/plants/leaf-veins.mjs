@@ -43,7 +43,7 @@ export default {
     { say: "The finest veins meet and close into loops smaller than a grain of sand. From there water soaks from cell to cell, and no cell is more than a few cells away.", at: "l", set: { water: 1, soak: 1 }, frame: closeUp(false, 11, 8, 4.4), tall: closeUp(true, 7.5, 9, 1.7), on: "water" },
     { say: "Now suppose the veins only forked, like the branches of a tree. Every patch of leaf would hang on one single pipe.", at: "r", set: { water: 1, loops: 0 }, frame: [640, -1370, 1400, 1300], tall: [-420, -1750, 1250, 1500] },
     { say: "One bite through the middle vein, and everything past it goes dry.", size: "l", at: "l", set: { water: 1, loops: 0, bite: 1, crawl: 1, dry: 1 }, frame: [-430, -1330, 2480, 1900], tall: [-720, -2100, 2000, 2450] },
-    { say: "Real veins close their loops. Where one is cut, water turns aside, goes around the hole, and comes back in on the other side.", at: "r", set: { water: 1, bite: 1, crawl: 1, beads: 1, dry: 1 }, frame: [580, -960, 1190, 960], tall: [150, -1270, 760, 900] },
+    { say: "In most real leaves the veins close into loops. Where one is cut, water turns aside, goes around the hole, and comes back in on the other side.", at: "r", set: { water: 1, bite: 1, crawl: 1, beads: 1, dry: 1 }, frame: [580, -960, 1190, 960], tall: [150, -1270, 760, 900] },
     { say: "Each loop has two ways in. Cut one, and the water takes the other, so the cells stay wet even around a hole.", at: "l", set: { water: 1, bite: 1, crawl: 1, beads: 1, more: 1, dry: 1 }, frame: [-430, -1330, 2480, 1900], tall: [-720, -2100, 2000, 2450] },
   ],
   play: { say: "Drag the caterpillar. Water finds a way around almost any bite. Find the one place where a single bite dries out the whole leaf.", at: "l", set: { water: 1, bite: 1, crawl: 1, beads: 1, dry: 1, more: 0, u: 0.33, v: -0.1 } },
@@ -94,8 +94,8 @@ export default {
     }
   },
   notes: {
-    answer: "Through its veins. One thick vein brings water in from the stalk and divides into finer and finer ones. The finest join up into closed loops, so no cell is more than a few cells from water. The loops also give water a second way in when an insect chews through a vein.",
-    meet: [["A lemon leaf", "In 2010 physicists punched a hole through the middle vein of one and fed it glowing dye. The dye went around the hole and filled the far side."], ["A ginkgo leaf", "Its veins fork again and again and hardly ever join. In the same test, the part behind the hole stayed dark."], ["Street maps", "A neighborhood of dead ends is cut off by one closed road. A grid gives you a way around, and leaves work like the grid."]],
+    answer: "Through its veins. One thick vein brings water in from the stalk and divides into finer and finer ones. In most leaves the finest join up into closed loops, so no cell is more than a few cells from water. The loops also give water a second way in when an insect chews through a vein.",
+    meet: [["A lemon leaf", "In 2010 physicists punched a hole through the middle vein of one and fed it glowing dye. The dye went around the hole and filled the far side."], ["A ginkgo leaf", "Its veins fork again and again and hardly ever join. In the same kind of test, water did not get around the damage as well as it did in the lemon leaf."], ["Street maps", "A neighborhood of dead ends is cut off by one closed road. A grid gives you a way around, and leaves work like the grid."]],
     number: ["2 ways in", "The least a loop gives to every spot on it. Close one side, and water still comes from the other."],
     wrong: ["Leaf veins branch like a tree.", "Only the big ones do. In most broad leaves the small veins join up again into a net with thousands of loops."],
     about: { name: "Leaf veins", wiki: "https://en.wikipedia.org/wiki/Leaf" }, see: ["plants/transpiration", "internet/rerouting", "body/lungs", "architecture/truss"],

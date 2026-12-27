@@ -22,7 +22,7 @@ export default {
   title: { set: { l1: 0, lit: 1 }, at: "tl", frame: [-440, -470, 880, 860], tall: [-388, -524, 776, 980], room: [0.1, 0.05, 1, 1], tallRoom: [0, 0.29, 1, 1] },
   beats: [
     { say: "Set a word on the wheels and the machine raises some of its 256 pins. The pattern is the word's hash, a kind of fingerprint, and the front shows it as a short code. The same word always gives the same one.", at: "r" },
-    { say: "Turn one letter, and half of the pins move.", size: "l", at: "r", set: { l1: 0, lit: 1 }, frame: [-440, -260, 860, 600], tall: [-388, -532, 776, 1000] },
+    { say: "Turn one letter, and about half of the pins move.", size: "l", at: "r", set: { l1: 0, lit: 1 }, frame: [-440, -260, 860, 600], tall: [-388, -532, 776, 1000] },
     { say: "Run it again slowly. The machine works in rounds. In the first round the new letter moves 2 pins.", at: "l", set: { l1: 0, lit: 1, slow: 1, r: 0.86 }, frame: [-250, -440, 560, 560], tall: [-222, -500, 530, 680] },
     { say: "Every round mixes the pins together, so a pin that has moved makes several others move. After the second round 16 have moved.", at: "l", set: { l1: 0, lit: 1, slow: 1, r: 1.86 }, frame: [-415, -160, 700, 510], tall: [-346, -345, 704, 830] },
     { say: "Those 16 do the same, and after the third round 48 have moved.", at: "r", set: { l1: 0, lit: 1, slow: 1, r: 2.86 }, frame: [-460, -260, 860, 640], tall: [-388, -532, 776, 1000] },

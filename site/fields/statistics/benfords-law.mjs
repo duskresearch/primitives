@@ -70,7 +70,7 @@ export default {
     });
   },
   notes: {
-    answer: "To go from 1,000 to 2,000, a number has to double. To go from 9,000 to 10,000, it needs only a ninth more. So a town that grows by the same share each year has a size starting with 1 for longer than with any other digit. In lists of many sizes, about 30 percent start with 1 and fewer than 5 percent with 9.",
+    answer: "To go from 1,000 to 2,000, a number has to double. To go from 9,000 to 10,000, it needs only a ninth more. So a town that grows by the same share each year has a size starting with 1 for longer than with any other digit. In many lists that run from small to huge, about 30 percent start with 1 and fewer than 5 percent with 9.",
     meet: [
       ["Dirty pages, 1881", "Astronomer Simon Newcomb noticed that in books of number tables, the first pages were the most worn. People were looking up numbers that start with 1 more than any others."],
       ["Frank Benford, 1938", "The physicist gathered 20,229 numbers, from river areas to street addresses, and found the same pattern. The law took his name."],

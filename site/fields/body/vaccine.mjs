@@ -104,7 +104,7 @@ export default {
   title: { set: {}, frame: [-400, -462, 940, 640], tall: [-112, -604, 392, 820], at: "tl", room: [0, 0.03, 1, 1], tallRoom: [0, 0.19, 1, 1] },
   beats: [
     { say: "A germ grips your cells with the points on its coat. Each kind of germ has points of its own shape.", at: "l", set: { syr: 0, loose: 0, push: 0 }, frame: [-2262, -1204, 560, 540], tall: [-2220, -1240, 440, 600] },
-    { say: "This vaccine carries the points, drawn far too large here, and leaves the germ out. Loose points can't multiply, so they can't make you ill.", at: "tl", room: [0.2, 0.04, 1, 1], set: { push: 0.94 }, frame: [-200, -200, 430, 340], tall: [-200, -260, 400, 520] },
+    { say: "This vaccine carries the points, drawn far too large here, and leaves the germ out. Loose points can't multiply, so they can't give you the infection.", at: "tl", room: [0.2, 0.04, 1, 1], set: { push: 0.94 }, frame: [-200, -200, 430, 340], tall: [-200, -260, 400, 520] },
     { say: "They drift into a lymph node, a small gland packed with white cells. Each cell wears grips of a different shape, and chance picked every one.", at: "l", set: { push: 1, drift: 1 }, frame: [-880, 2260, 760, 680], tall: [-560, 2000, 760, 1040] },
     { say: "Almost none of them fit.\nThis one does.", size: "l", at: "l", room: [0.36, 0, 1, 1], set: { push: 1, drift: 1, fit: 1 }, frame: [-104, 2496, 212, 208], tall: [-96, 2446, 192, 280] },
     { say: "The point locks in. The cell wakes and splits in two, and the two split again. In a week or two there are thousands, all wearing the grip that fits.", at: "bl", set: { push: 1, drift: 1, fit: 1, gen: 5 }, frame: [-720, 2060, 1440, 1010], tall: [-500, 2000, 1000, 1200] },
@@ -156,7 +156,7 @@ export default {
       if (u > 0 && fade > 0.003 && seen(p, 20)) { if (k && g.px > 0.5) g.glow(p, 30, look.germ, 0.75 * fade); point(g, look, p, dir, lerp(3.4, 6.4, k ? clamp((g.px - 0.3) / 0.4) : 0), fade); } }
   },
   notes: {
-    answer: "A vaccine shows your body a harmless part of a germ. Among billions of white cells, the few whose grips fit that part wake up and make copies of themselves. Some of the copies stay for years. When the real germ arrives, a crowd that fits it is already waiting, so antibodies come sooner.",
+    answer: "This kind of vaccine shows your body a harmless part of a germ. Among billions of white cells, the few whose grips fit that part wake up and make copies of themselves. Some of the copies stay for years. When the real germ arrives, a crowd that fits it is already waiting, so antibodies come sooner.",
     meet: [["A sore arm", "The ache after a shot comes from white cells gathering where the needle went in. It usually passes in a day or two."], ["The flu shot", "Flu viruses keep changing the shape of their coats, and protection fades. The vaccine is checked and given again every year."], ["The word itself", "Vacca is Latin for cow. In 1796 Edward Jenner used cowpox, a mild disease of cows, to protect a boy from smallpox."], ["mRNA vaccines", "These carry written instructions. Your own cells read them and make the germ's points themselves."]],
     number: ["1980", "The year the world was declared free of smallpox. A vaccine wiped it out, and it is still the only human disease ever ended that way."],
     wrong: ["A vaccine is a medicine that kills the germ.", "It kills nothing. It gives your own white cells an early look at the germ, and they do the rest when the real one comes."],

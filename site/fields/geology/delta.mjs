@@ -28,7 +28,7 @@ const KINDS = [["sand", 13, 10, 2.6], ["sand", 18, 9, 3.1], ["sand", 9, 9, 2.1],
 
 const sea = "sea";
 export default {
-  ask: "Rivers wear the land away. So why do they build new land where they meet the sea?",
+  ask: "Rivers wear the land away. So why do so many build new land where they meet the sea?",
   live: true, still: 3.4,
   opening: { T: 7, pitch: 90, cut: 0, grains: 0, pace: 0, mud: 0, aim: 19, reach: 378, sink: 0 },
   frame: [-150, -330, 900, 660], tall: [-30, -350, 470, 720],
@@ -55,12 +55,12 @@ export default {
     if (s.cut < 0.999) g.with({ at: [0, drop] }, () => g.with({ clip: [[x0 - 9, 0], [x1 + 9, 0], [x1 + 9, y1 + 9], [x0 - 9, y1 + 9]] }, () => { g.rect(x0 - 9, 0, x1 - x0 + 18, y1 + 9, { fill: look.sea }); g.with({ scale: [1, sn] }, () => map(g, look, env, s, M)); g.line([[x0 - 9, 0], [x1 + 9, 0]], { stroke: look.edge, width: 1.6 }); }));
   },
   notes: {
-    answer: "A river can carry sand and mud only while it moves. At the sea its water fans out and slows, so the load sinks. Layer by layer the pile reaches the surface and becomes land. The river then clogs its own path, breaks out a shorter way and starts again. The strips of land add up to a fan, called a delta.",
+    answer: "A river can carry sand and mud only while it moves. At the sea its water fans out and slows, so the load sinks. If waves and tides leave it there, the pile reaches the surface and becomes land. The river then clogs its own path, breaks out a shorter way and starts again. The strips of land add up to a fan, called a delta.",
     meet: [
       ["The Greek letter", "The Nile's delta is a triangle, like the capital letter delta, Δ. The ancient Greeks named it after the letter, and every other delta after it."],
       ["New Orleans", "The city stands on land the Mississippi built within the last few thousand years. The river has changed its main path to the sea several times since then."],
       ["Mars", "In 2021 the rover Perseverance landed beside a dried-up delta. It shows that a river once ran into a lake there."],
-      ["Behind a dam", "Sand and mud settle in the still water behind a dam and never reach the coast. Dams on the Nile set waves wearing back the edge of its delta about a century ago, and the Aswan High Dam, finished in 1970, made it much worse."],
+      ["Behind a dam", "Much of a river's sand and mud settles in the still water behind a dam and never reaches the coast. Dams on the Nile set waves wearing back the edge of its delta about a century ago, and the Aswan High Dam, finished in 1970, made it much worse."],
     ],
     number: ["7,000", "Years, roughly the age of most of the big deltas we see today. Rivers could start building them once the sea stopped rising fast after the last ice age."],
     wrong: ["Once a delta is built, it stays.", "Its mud packs down and sinks a little every year. Without fresh mud from the river, the sea comes back over it."],

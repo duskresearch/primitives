@@ -119,7 +119,7 @@ export default {
       ["Fusion machines", "A tokamak holds hot gas in a magnetic ring. In a straight tube the gas would leak out of the ends, and a torus has no ends."],
       ["Ring buoys", "A life ring floats a swimmer from every side at once, because the hole puts the person in the middle."],
     ],
-    number: ["7", "Colors you may need for a map drawn on a torus, if no two neighbors can match. On a flat page or a ball, four are always enough."],
+    number: ["7", "Colors you may need for a map drawn on a torus, if no two neighbors can match. On a flat page or a ball, four are always enough, as long as every country is in one piece."],
     wrong: ["Flying off the right and coming back on the left means the world is a ball.", "On a ball that works for left and right. But fly over the top of a ball and you come down the far side, still at the top. On a ring, the top leads to the bottom as well."],
     about: { name: "Torus", wiki: "https://en.wikipedia.org/wiki/Torus" }, see: ["mathematics/mobius-strip", "mathematics/sphere", "cartography/mercator-projection"],
   },

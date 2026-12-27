@@ -38,7 +38,7 @@ export default {
   frame: [-300, -230, 600, 440], tall: [-215, -260, 430, 520],
   title: { set: { pitch: 34, up: 24 }, room: [0.35, 0.06, 1, 0.9], tallRoom: [0.02, 0.08, 0.98, 0.66], frame: [-224, -200, 448, 350], tall: [-205, -270, 410, 470] },
   beats: [
-    { say: "A pawn that reaches the last row turns into a queen. This red one is four steps away, and nothing stands in front of it.", at: "l", set: { yaw: 13, pitch: 30, up: 0, turn: 17, fx: -200, fy: -90, open: 0, road: 1 }, frame: [-84, -178, 330, 262], tall: [-92, -170, 184, 292] },
+    { say: "A pawn that reaches the last row can become a queen. This red one will. It is four steps away, and nothing stands in front of it.", at: "l", set: { yaw: 13, pitch: 30, up: 0, turn: 17, fx: -200, fy: -90, open: 0, road: 1 }, frame: [-84, -178, 330, 262], tall: [-92, -170, 184, 292] },
     { say: "The white king has to reach that corner in time, and each number is how many steps he needs from that square. A slanting step takes him over a column and down a row at once.", at: "r", set: { yaw: 10, pitch: 62, up: 10, turn: -10, fx: 0, fy: 0, light: 0, open: 0, nums: 1 }, frame: [-275, -270, 550, 530], tall: [-226, -413, 452, 660] },
     { say: "Light up every number up to four, and they make a square.", size: "l", at: "l", set: { yaw: 10, pitch: 62, up: 14, fx: -80, fy: -80, nums: 1 }, frame: [-205, -205, 400, 400], tall: [-190, -385, 380, 600] },
     { say: "The square is as wide and as tall as the pawn's road, so each step of the pawn cuts off a row and a column. The king answers with a slanting step, over one and down one, and stays in the light.", at: "l", set: { ply: 4, nest: 1, yaw: 28, pitch: 46, up: 14 }, frame: [-196, -196, 400, 390], tall: [-186, -375, 372, 600] },
@@ -76,7 +76,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Draw a square whose side is the pawn's road to the last row. If the king stands inside it when the pawn sets off, he catches the pawn. A king's slanting step covers a row and a column at once, so inside the square he never needs more steps than the pawn does.",
+    answer: "Draw a square whose side is the pawn's road to the last row. If the king stands inside it when the pawn sets off, and his way is clear, he catches the pawn. A king's slanting step covers a row and a column at once, so inside the square he never needs more steps than the pawn does.",
     meet: [["At the board", "To find the far corner of the square, players run a slanting line in their head from the pawn to the last row. No counting is needed, even with seconds on the clock."], ["A famous puzzle", "In 1921 Richard Réti composed an ending where the white king stands two steps too far away and still saves the game, because his path also threatens something else."], ["Warehouse cranes", "An overhead crane can roll along and across at the same time. If it is equally fast both ways, its travel time follows the king's rule: the longer of the two distances decides."]],
     number: ["5 × 5", "The size of the square when the pawn has four steps to go. The side is one more than the steps, because the pawn's own square counts too."],
     wrong: ["The square settles every race.", "It needs an open road. A piece in the king's way or a second king helping the pawn changes the result. And a pawn that has not moved yet may jump two rows, so its square is drawn one row smaller."],

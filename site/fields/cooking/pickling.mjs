@@ -136,10 +136,10 @@ export default {
     if (env.hands) { const y = OUT[1] - s.r - 12; g.dim([OUT[0] - s.r, y], [OUT[0] + s.r, y], `${Math.round((s.r * 2) / 4.5)} mm across`, { size: 17, above: true, bold: true }); }
   },
   notes: {
-    answer: "Vinegar soaks into a cucumber until even the middle is sour. Its acid slips through the skin of any microbe there and breaks in two inside. One part, the sour one, cannot get back out by itself. The microbe spends its energy pumping it out and has none left to grow, so the cucumber keeps.",
+    answer: "Vinegar soaks into a cucumber until even the middle is sour. Its acid slips through the skin of any microbe there and breaks in two inside. One part, the sour one, cannot get back out by itself. The microbe spends its energy pumping it out and has none left to grow, so the cucumber keeps in the refrigerator.",
     meet: [["Barrel pickles", "Many of them never meet vinegar. They sit in salt water, and microbes on the cucumbers make the acid."], ["Ketchup", "It keeps well after opening because it is full of vinegar, sugar and salt."], ["Pickled eggs", "They are dense and thick, so the acid takes its time to reach the yolk. They belong in the refrigerator while it does, and after."], ["Thin slices", "Half as thick takes about a quarter of the time. Sliced onions turn sour while you cook the rest of dinner."]],
     number: ["pH 4.6", "The line food makers use. In food more sour than this, the microbe that causes botulism cannot grow. Cucumbers start above it and pickles end below it."],
-    wrong: ["A coat of vinegar is enough.", "A sour outside protects only the outside. The acid has to reach the middle. Even then the jar belongs in the refrigerator, unless it was sealed and heated."],
+    wrong: ["A coat of vinegar is enough.", "A sour outside protects only the outside. The acid has to reach the middle. Even then the jar belongs in the refrigerator. To keep one on a shelf, follow a tested canning recipe."],
     about: { name: "Pickling", wiki: "https://en.wikipedia.org/wiki/Pickling" }, see: ["cooking/fermentation", "chemistry/ph", "cells/cell-membrane", "cooking/salting"],
   },
 };

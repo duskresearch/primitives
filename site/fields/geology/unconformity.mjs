@@ -38,7 +38,7 @@ export default {
     { say: "Now no new rock forms here. Rain and rivers carry the mountains away, a grain at a time, until only the stumps are left.", at: "tl", set: { age: 2 }, frame: [-460, -500, 920, 620], tall: [-230, -500, 560, 860] },
     { say: "Then rivers cover the stumps with red sand and mud. New layers build up, flat, on top of the upright ones.", at: "tr", set: { age: 3 }, frame: [-190, -205, 480, 300], tall: [-150, -204, 300, 480] },
     { say: "All of this rock is missing.", size: "l", at: "tl", room: [0, 0.27, 1, 1], set: { age: 3, lift: 1, gap: 1, mark: 1 }, frame: [-400, -384, 800, 440], tall: [-170, -388, 340, 520] },
-    { say: "A gap like this is called an unconformity. Rock records time only while layers are being laid down, and all that while this place was being worn away.", at: "l", set: { age: 4, mark: 1 }, frame: [-300, -130, 330, 240], tall: [-305, -225, 270, 370] },
+    { say: "A gap like this is called an unconformity. Layers record time only while they are being laid down, and all that while this place was being worn away.", at: "l", set: { age: 4, mark: 1 }, frame: [-300, -130, 330, 240], tall: [-305, -225, 270, 370] },
   ],
   play: { say: "Swing the gray layers flat. Then close the gap, and try to tell that 65 million years are missing.", at: "tl", set: { age: 3, lift: 0.7, gap: 1, mark: 1, turn: 52 }, frame: [-330, -392, 660, 570], tall: [-180, -330, 360, 590] },
   handles: [
@@ -111,8 +111,8 @@ export default {
     if (s.gap > 0.01 && lift > 1) { const a = s.gap * phase(lift, 60, 110); g.label("about 65 million years", [0, -lift / 2 + 6], { size: tall ? 21 : 36, serif: true, italic: true, alpha: a, halo: look.ground }); }
   },
   notes: {
-    answer: "Rock records time only while layers are being laid down. If land is lifted up, wind and water wear layers away instead. When new layers finally settle on the worn surface, old and young rock touch with a gap in time between them. At Siccar Point in Scotland that gap is about 65 million years.",
-    meet: [["Siccar Point", "James Hutton came here by boat in 1788. His friend John Playfair wrote that the mind seemed to grow giddy by looking so far into the abyss of time."], ["The Grand Canyon", "Near the bottom, sandstone about 500 million years old lies on rock 1.7 billion years old. More than a billion years are missing in one line."], ["An old house", "Scrape off three coats of paint, then add a new one. The wall no longer shows that the three were ever there."]],
+    answer: "Layers of rock record time only while they are being laid down. If land is lifted up, wind and water wear layers away instead. When new layers finally settle on the worn surface, old and young rock touch with a gap in time between them. At Siccar Point in Scotland that gap is about 65 million years.",
+    meet: [["Siccar Point", "James Hutton came here by boat in 1788. His friend John Playfair wrote that the mind seemed to grow giddy by looking so far into the abyss of time."], ["The Grand Canyon", "Near the bottom, sandstone about 500 million years old lies on rock 1.7 billion years old. More than a billion years are missing in one line."], ["An old house", "Somebody scraped off three coats of paint and added a new one. The wall no longer shows that the three were ever there."]],
     number: ["14", "At least this many gaps are known in the layers of the Grand Canyon, one of the most complete stacks of rock on Earth."],
     wrong: ["A stack of rock layers is a complete record.", "Almost every stack has gaps. When the layers on both sides are flat, a gap of millions of years can look like any other join."],
     about: { name: "Unconformity", wiki: "https://en.wikipedia.org/wiki/Unconformity" }, see: ["geology/strata", "geology/fold", "geology/sedimentary-rock"],

@@ -6,7 +6,7 @@ import { EYE, LEAN, MOST, RIM, blade, fray, grip, head, hook, laddered, leg, lou
 // A reading glass lies on a stocking. The story is told inside the glass, and what happens there runs on down the leg.
 const SNIP = [-9.5, -29], AIM = rad(28); // where the scissors cut, and the way they point
 export default {
-  ask: "Why does one small snag in a stocking run the whole length of the leg?",
+  ask: "Why can one small snag in a stocking run the whole length of the leg?",
   opening: { run: 0, cut: 0, shears: 0, hook: 0, glass: 1 },
   frame: [-310, -920, 960, 1500], tall: [-330, -900, 680, 1350],
   title: { set: { run: 8.4, cut: 1 }, frame: [-800, -330, 1200, 750], tall: [-292, -420, 584, 900], room: [0, 0, 1, 1] },
@@ -16,7 +16,7 @@ export default {
     { say: "Cut one loop, and it lets go of the loop below.", at: "br", set: { cut: 0.36, shears: 1 }, frame: [-150, -110, 260, 170], tall: [-86, -92, 138, 205], room: [0, 0, 1, 1] },
     { say: "With nothing through it, that loop slips out too. It pulls straight into a bar of yarn.", at: "bl", set: { cut: 1, run: 2 }, frame: [-110, -14, 230, 150], tall: [-69, -42, 138, 205], room: [0, 0, 1, 1] },
     { say: "That frees the next loop, and the next. The bars they leave are the rungs of the ladder.", at: "bl", set: { cut: 1, run: 6 }, frame: [-120, -10, 250, 205], tall: [-69, -26, 138, 215], room: [0, 0, 1, 1] },
-    { say: "Each loop held the one below. Once one goes, the run takes the whole leg.", size: "l", at: "l", set: { cut: 1, run: 40 }, frame: [-310, -330, 960, 1880], tall: [-340, -300, 720, 1840] },
+    { say: "Each loop held the one below. Once one goes, the run can take the whole leg.", size: "l", at: "l", set: { cut: 1, run: 40 }, frame: [-310, -330, 960, 1880], tall: [-340, -300, 720, 1840] },
     { say: "A loop stays only while another loop runs through it. So a hook can close the ladder, by pulling each rung back through the loop below.", at: "bl", set: { cut: 1, run: 2.45, hook: 1 }, frame: [-116, -28, 250, 165], tall: [-60, -28, 138, 215], room: [0, 0, 1, 1] },
   ],
   play: { say: "Climb the ladder with the hook and close it, rung by rung. Then pull the hook down and lose them all.", at: "l", set: { cut: 1, run: 8, hook: 1, glass: 0 }, frame: [-270, -100, 560, 660], tall: [-170, -90, 340, 580] },

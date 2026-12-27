@@ -86,7 +86,7 @@ export default {
     { say: "Let go, and the jaw drops for the last vowel. It drops three times in banana, and the voice swells three times.", set: { q: 1.87, b1: 1 }, frame: [-965, -378, 1330, 830], tall: [-800, -965, 875, 1700], at: "l", room: [0, 0, 1, 1] },
     { say: "Now say plant. Five sounds, but the jaw drops only once.", size: "l", set: { q: 3.02, b2: 1 }, at: "bl", room: [0, 0, 1, 1] },
     { say: "Quiet sounds climb to the a and fall away from it, so all five share one hill. One hill is one beat.", set: { q: 3.3, b2: 1 }, frame: [-1215, -325, 780, 350], tall: [-1180, -560, 740, 820], at: "tl" },
-    { say: "Put the l in front of the p, and the mouth has to open twice. The hill breaks in two, and so does the beat.", set: { q: 3.3, b2: 1, l: 0 }, frame: [-1215, -310, 640, 330], tall: [-1185, -540, 530, 800], at: "br" },
+    { say: "Put the l in front of the p, and an English speaker opens the mouth twice. The hill breaks in two, and so does the beat.", set: { q: 3.3, b2: 1, l: 0 }, frame: [-1215, -310, 640, 330], tall: [-1185, -540, 530, 800], at: "br" },
     { say: "Banana has three loud vowels, so the voice climbs three hills. In plant, one vowel carries the other four sounds. That makes one hill, and one beat.", set: { q: 3.3, b2: 1, two: 1 }, frame: [-1205, -690, 850, 715], tall: [-1200, -1100, 805, 1250], at: "l", room: [0.33, 0.03, 1, 1] },
   ],
   play: { say: "Slide the l through plant. In only two places does it leave you with a single bird. Find them.", set: { q: 3.3, b2: 1, l: 4, two: 0 }, frame: [-1225, -345, 800, 390], tall: [-1185, -620, 750, 900], at: "bl" },
@@ -117,10 +117,10 @@ export default {
     }
   },
   notes: {
-    answer: "A syllable is one opening of the mouth: a loud vowel sound with quieter sounds gathered around it. Banana opens the mouth three times, so it has three syllables. Plant has five sounds but only one vowel. The others climb up to it and fall away from it, so they all fit into a single beat.",
+    answer: "A syllable is usually one opening of the mouth: a loud vowel sound with quieter sounds gathered around it. Banana opens the mouth three times, so it has three syllables. Plant has five sounds but only one vowel. The others climb up to it and fall away from it, so they all fit into a single beat.",
     meet: [["A baby at seven months", "“Ba-ba-ba” is a jaw going up and down while the voice stays on. Babies babble in syllables before they have a single word."], ["Strengths", "One beat, with one vowel in the middle of eight consonant letters. Few English syllables carry more."], ["Button", "Many people say the second half with no vowel at all. The n is the loudest sound left, so it makes the beat by itself."], ["Russian", "The word for forehead has a form, {ru:lba}, that begins with an l before a b and still counts as one beat. Each language sets its own limits."]],
     number: ["6", "Syllables an English speaker reads out in a second. In the same study, Japanese speakers managed nearly eight."],
-    wrong: ["Longer words have more syllables.", "Letters don’t count. “Strengths” has nine letters and one syllable. “Area” has four letters and three."],
+    wrong: ["Longer words always have more syllables.", "Letters don’t count. “Strengths” has nine letters and one syllable. “Area” has four letters and three."],
     about: { name: "Syllable", wiki: "https://en.wikipedia.org/wiki/Syllable" }, see: ["language/vowel", "language/stress", "music/pulse", "language/syllabary"],
   },
 };

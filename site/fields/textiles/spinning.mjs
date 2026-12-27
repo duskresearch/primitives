@@ -160,7 +160,7 @@ export default {
     }
   },
   notes: {
-    answer: "Twist does it. In a twisted thread every hair winds around its neighbors in a spiral. When you pull the thread, each spiral tries to straighten and squeezes the hairs inside it. Squeezed hairs can't slide past each other, so a harder pull only makes them grip harder. Each hair holds the next, however long the thread is.",
+    answer: "Twist does it. In a twisted thread every hair winds around its neighbors in a spiral. When you pull the thread, each spiral tries to straighten and squeezes the hairs inside it. Squeezed hairs can't slide past each other, so a harder pull makes them grip harder, until the hairs themselves break. Each hair holds the next, however long the thread is.",
     meet: [
       ["A cotton ball", "Pull a wisp from it and it comes away with no effort. Roll the wisp between your finger and thumb, then pull again. You have spun a thread."],
       ["The hem of your jeans", "Pick out a loose thread and untwist it between your fingers. It turns back into fluff and pulls apart. The cotton hairs in it are only about 3 cm long."],
@@ -168,7 +168,7 @@ export default {
       ["A drop spindle", "People made thread with a stick and a round weight for thousands of years before anyone built a spinning wheel."],
     ],
     number: ["40 hairs", "side by side is about as thin as wool thread can be spun. With fewer, there are not enough neighbors to hold on to."],
-    wrong: ["The hairs run the whole length of the thread.", "Each one is about as long as your finger. Hundreds of them take turns, and nothing is glued or tied."],
+    wrong: ["The hairs in wool run the whole length of the thread.", "Each one is about as long as your finger. Hundreds of them take turns, and nothing is glued or tied. (Silk and nylon are different. Their hairs can be as long as the thread.)"],
     about: { name: "Spinning (textiles)", wiki: "https://en.wikipedia.org/wiki/Spinning_(textiles)" }, see: ["mechanics/static-friction", "mechanics/capstan"],
   },
 };

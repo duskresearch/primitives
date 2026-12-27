@@ -49,7 +49,7 @@ export default {
     { say: "Tree is crossed off, so the yellow ballot now counts for Fish. It moved. It was never counted twice.", at: "br", set: { half: 1, u: 1, spin: 174, pitch: 50 }, frame: [-230, -40, 400, 372], tall: [-150, 10, 220, 380] },
     { say: "Still nobody has more than half, and now Fish is last. Its four ballots lift off, and yellow goes to its third choice.", at: "r", set: { half: 1, u: 1.45, spin: 222, pitch: 44 }, frame: [-405, -330, 810, 735], tall: [-226, -360, 628, 870] },
     { say: "Tulip wins, though Sun led every round before this one.", size: "l", at: "l", set: { half: 1, u: 2, spin: 72, pitch: 52 }, frame: [-405, -440, 810, 790], tall: [-402, -505, 804, 890] },
-    { say: "With two names left, every ballot counts for the one its voter likes better. The yellow ballot lost its first two choices, and it still put Tulip ahead, eight to seven.", at: "bl", set: { half: 1, u: 2, spin: 91, pitch: 34, away: 1 }, frame: [-250, -200, 500, 452], tall: [-210, -260, 420, 580] },
+    { say: "With two names left, every ballot here counts for the one its voter likes better. The yellow ballot lost its first two choices, and it still put Tulip ahead, eight to seven.", at: "bl", set: { half: 1, u: 2, spin: 91, pitch: 34, away: 1 }, frame: [-250, -200, 500, 452], tall: [-210, -260, 420, 580] },
   ],
   play: { say: "Drag the yellow ballot to a new first choice, then count. Only one of the four choices changes the winner.", at: "r", set: { half: 1, u: 0, spin: 226, pitch: 50, away: 0 }, frame: [-405, -340, 810, 785], tall: [-402, -365, 804, 890] },
   handles: [{

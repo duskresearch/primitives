@@ -42,7 +42,7 @@ export default {
   beats: [
     { say: "This pen ends in a flat edge, shown in red. Pull it down the paper and it leaves a stroke nearly as wide as the edge.", at: "l", set: { where: 1, turn: 0.85, pull: 1 }, frame: [FIRST[0] - 210, -340, 460, 610], tall: [FIRST[0] - 210, -330, 440, 690] },
     { say: "Without turning it, slide it up along its own edge. It leaves a thin line. Each red mark is a place the edge has been.", at: "l", set: { where: 1, turn: 0.85, pull: 2 }, frame: [FIRST[0] - 150, -350, 700, 640], tall: [FIRST[0] - 170, -340, 620, 700] },
-    { say: "Only the direction of the pen makes a stroke thick or thin.", size: "l", at: "r", set: { where: 2, pull: 2, star: 1 }, frame: [STAR[0] - 430, STAR[1] - 430, 870, 880], tall: [STAR[0] - 410, STAR[1] + LOWER - 430, 830, 1200], room: [0.02, 0.08, 0.64, 1] },
+    { say: "With this pen, only the direction makes a stroke thick or thin.", size: "l", at: "r", set: { where: 2, pull: 2, star: 1 }, frame: [STAR[0] - 430, STAR[1] - 430, 870, 880], tall: [STAR[0] - 410, STAR[1] + LOWER - 430, 830, 1200], room: [0.02, 0.08, 0.64, 1] },
     { say: "An o goes through every direction, so it swells and thins on its own. The pen makes it in two pulls, each from one thin place to the other.", at: "l", set: { where: 3, pull: 2, star: 1, turn: 0.46 }, frame: [-330, -270, 700, 590], tall: [-290, -300, 590, 760] },
     { say: "At the thin place the pen moves along its own edge, so the red marks lie end to end. The edge is held at a slope, which puts that place a little to one side of the top.", at: "l", set: { where: 3, pull: 2, star: 1, turn: 1, lean: 1, off: 1 }, frame: [-262, -262, 330, 250], tall: [-250, -290, 290, 370], room: [0.3, 0, 1, 1] },
     { say: "The first printers in Europe copied letters made with a pen like this. The o is from the pen. The n is from metal type that no pen ever touched, and it kept the thick and thin.", at: "bl", set: { where: 3, pull: 2, star: 1, turn: 1, marks: 0, word: 1, off: 1 }, frame: [-260, -235, 1060, 465], tall: [-270, -250, 540, 1010], room: [0.03, 0.09, 0.97, 0.79] },
@@ -63,7 +63,7 @@ export default {
     if (s.off < 0.999) pen(g, look, [x + b[0] * go, y + b[1] * go], { width: W + NIB, angle: a, long: 1500 });
   },
   notes: {
-    answer: "Letters got their thick and thin parts from a pen with a flat edge. Pulled across its edge, the pen leaves a wide stroke. Moved along its edge, it leaves a thin one. The writer holds it at about one angle and need not press harder. The first type copied that writing. Many fonts still have this stroke contrast.",
+    answer: "Most book letters got their thick and thin parts from a pen with a flat edge. Pulled across its edge, the pen leaves a wide stroke. Moved along its edge, it leaves a thin one. The writer holds it at about one angle and need not press harder. Europe's first type copied that writing. Many fonts still have this stroke contrast.",
     meet: [
       ["A highlighter", "Most have a slanted flat tip. Draw a circle without turning your hand and it comes out thick on two sides and thin on the other two."],
       ["Fashion magazines", "The title of Vogue has heavy uprights and hairlines, with the thin places at the very top and bottom. That look comes from a later pen, with a pointed tip that opens when the writer presses."],

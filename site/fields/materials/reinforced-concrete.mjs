@@ -76,14 +76,14 @@ export default {
       if (s.both > 0) for (const e of [-1, 1]) force(g, look, { at: [e * 60, barY(s.up) + dy], dir: [e, 0], size: [262, 214].reduce((n, y) => n + 1.25 * k * ((2 * y) / H - 1), 0) * s.both, kind: "pull", wide: 24 }); }
   },
   notes: {
-    answer: "A loaded beam is squeezed along its top and pulled along its bottom. Concrete bears a squeeze about ten times better than a pull, so it cracks at the bottom. A steel bar laid there takes over the pull and holds each crack to the width of a hair. The two together are reinforced concrete.",
+    answer: "When a beam sags between two supports, its top is squeezed and its bottom is pulled. Concrete bears a squeeze about ten times better than a pull, so it cracks at the bottom. A steel bar laid there takes over the pull and holds each crack to the width of a hair. The two together are reinforced concrete.",
     meet: [
       ["Flower tubs", "Joseph Monier, a French gardener, was tired of tubs that broke. He put iron mesh in the concrete and patented it in 1867."],
-      ["A balcony", "It hangs from one side, so its top is stretched and the steel lies near the top. Laid at the bottom, it would do nothing."],
+      ["A balcony", "It hangs from one side, so its top is stretched and the steel lies near the top. Laid at the bottom, it would hardly help."],
       ["Summer and winter", "Steel and concrete grow by nearly the same amount in the heat, so they don't tear loose from each other."],
     ],
     number: ["10×", "Concrete bears about ten times as much squeeze as pull."],
-    wrong: ["A crack in a concrete beam means it is failing.", "Hair cracks are normal. The steel only starts to pull hard once the concrete around it has cracked."],
+    wrong: ["Any crack in a concrete beam means it is failing.", "Hair cracks are normal. The steel only starts to pull hard once the concrete around it has cracked."],
     about: { name: "Reinforced concrete", wiki: "https://en.wikipedia.org/wiki/Reinforced_concrete" }, see: ["materials/concrete", "architecture/post-and-lintel", "materials/rust", "architecture/i-beam"],
   },
 };

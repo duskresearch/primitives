@@ -73,7 +73,7 @@ export default {
   ],
   play: { say: "Try to pull the rows apart. Then drag the slider down and try again.", at: "l", set: { S: 20, splay: 0.4, slice: 1, lid: 0, wall: 1, wedge: 1 }, frame: [-230, -290, 470, 690], tall: [-190, -300, 380, 710] },
   handles: [{ key: "S", min: -238, max: 90, label: "Position of the slider", value: (s) => `${Math.max(1, Math.round((s.S + 283) / PITCH))} pairs of teeth are closed below the slider`, from: 8, at: (s) => [0, -s.S - 124] }],
-  buttons: [{ name: "part", label: "Pull the rows apart", from: 8, lasts: 2.4, says: "The rows spread wide above the slider. Below it, every tooth holds" }],
+  buttons: [{ name: "part", label: "Pull the rows apart", from: 8, lasts: 2.4, calm: 1.2, says: "The rows spread wide above the slider. Below it, every tooth holds" }],
   thumb: 0, strip: [2, 3, 4, 5],
   draw(g, s, { look, view, tall, since }) {
     const u = since?.part ?? 9, haul = smooth(part(u, 0, 0.45)) * (1 - smooth(part(u, 1.7, 2.4))), a = turns({ ...s, splay: s.splay + 0.26 * haul }), S = s.S, [x0, y0, x1, y1] = view, sides = [1, -1], END = 396, tug = Math.max(s.pull, haul) * 1.1;

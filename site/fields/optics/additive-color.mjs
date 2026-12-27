@@ -79,7 +79,7 @@ export default {
     answer: "Your eye has three kinds of color cell. Red light sets off mostly one kind, and blue light mostly another. Green light sets off the third most, though the red kind answers too. When all three land on one spot, all three kinds answer equally. Sunlight does the same, so your eye calls both white.",
     meet: [["Theater stages", "Lamps with colored filters cross on the actors. With all of them on, the light on a face looks white, and the shadows behind it are colored."], ["Color television", "Older sets drew each picture three times at once, in glowing red, green and blue dots."], ["An early color photograph, 1861", "James Clerk Maxwell had a tartan ribbon photographed three times, through red, green and blue filters, and threw the three pictures onto one screen."]],
     number: ["3", "Kinds of cone cell in most human eyes. That is why three lamps are enough. Many birds have four kinds."],
-    wrong: ["Mixing more colors always makes them darker.", "That is paint. Paint takes light away, so each one you add leaves less. A lamp brings light, so each one you add leaves more."],
+    wrong: ["Mixing more colors always makes them darker.", "That is colored paint. Each color takes some light away, so a mix of many looks dark. A lamp brings light, so each one you add leaves more."],
     about: { name: "Additive color", wiki: "https://en.wikipedia.org/wiki/Additive_color" }, see: ["optics/cone-cells", "color/additive-color", "color/subtractive-color", "optics/dispersion"],
   },
 };

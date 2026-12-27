@@ -104,7 +104,7 @@ export default {
     { ...FREE, at: "bl", say: "Where the wire meets the rim, a small brass nut grips its thread. A key turns the nut and pulls the wire tight, like a guitar string.", set: { ...BARE, yaw: -18, pitch: 17, turn: T, nut: 1, key: 1, lift: 1, fx: 2, fz: 624 }, frame: see(100, 0.6, 0.52), tall: hold(54, 0.5, 0.5) },
     { ...FREE, at: "r", say: "A wheel has 32 of these wires, called spokes, all tight before anyone gets on. The blue shows how hard each one pulls. They pull evenly from every side, so the hub stays in the middle.", set: { yaw: -10, pitch: 5, load: 0, lift: 1, turn: T + 0.9, fz: 340 }, frame: see(1160, 0.33, 0.52), tall: hold(740, 0.5, 0.5) },
     { ...FREE, at: "l", say: "Look from the front. Half the spokes run to one end of the hub and half to the other, like the ropes on both sides of a tent. They keep the rim from leaning over.", set: { yaw: -66, pitch: 12, load: 0, lift: 1, turn: T + 1.2, sides: 1, fz: 340 }, frame: see(500, 0.68, 0.5), tall: hold(330, 0.5, 0.5) },
-    { ...FREE, at: "r", say: "Stack 120 kilos on the fork, and only the lowest spokes change.", set: { yaw: -20, pitch: 9, turn: T + 2.1, fz: 470 }, frame: see(1700, 0.32, 0.56), tall: hold(700, 0.5, 0.54) },
+    { ...FREE, at: "r", say: "Stack 120 kilos on the fork, and only the lowest spokes change much.", set: { yaw: -20, pitch: 9, turn: T + 2.1, fz: 470 }, frame: see(1700, 0.32, 0.56), tall: hold(700, 0.5, 0.54) },
     { ...FREE, at: "l", size: "l", say: "They do not push. They pull less.", set: { yaw: -14, pitch: 6, turn: T + 2.1, ghost: 1, fz: 132 }, frame: see(500, 0.84, 0.5), tall: hold(330, 0.5, 0.5) },
     { ...FREE, at: "l", say: "The spokes above pull the hub up about as hard as before. The ones below pull it down less, by the white part. The pull that is left over, upward, holds the weight.", set: { yaw: -10, pitch: 5, turn: T + 2.1, ghost: 1, fz: 175 }, frame: see(800, 0.82, 0.54), tall: hold(520, 0.5, 0.56) },
     { ...FREE, at: "r", say: "As the wheel rolls, every spoke takes its turn at the bottom, loosens a little and tightens again. It never has to push. It only has to pull, and for that a thin wire is strong enough.", set: { yaw: -30, pitch: 14, turn: T * 2 + 1.7, fz: 345 }, frame: see(1080, 0.33, 0.5), tall: hold(630, 0.5, 0.65) },
@@ -124,7 +124,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Every spoke is wound tight, so it pulls the rim toward the hub before anyone sits on the bike. A rider's weight makes the few spokes under the hub pull less, while the ones above pull as hard as ever. What is left over holds the rider up. No spoke ever has to push, so none of them bends.",
+    answer: "Every spoke is wound tight, so it pulls the rim toward the hub before anyone sits on the bike. A rider's weight makes the few spokes under the hub pull less, while the ones above pull about as hard as ever. What is left over holds the rider up. No spoke ever has to push, so none of them bends.",
     meet: [
       ["Bicycle repair", "A mechanic straightens a wobbly rim by turning the nuts a quarter turn at a time. Tighten a wire on the left and the rim moves left. This is called truing."],
       ["By ear", "Pluck two spokes on the same side of a good wheel and they give nearly the same note. A dull one is loose."],
@@ -132,7 +132,7 @@ export default {
       ["Big wheels", "The London Eye is built the same way. Its rim is held by steel cables that all pull toward the hub."],
     ],
     number: ["32", "The usual number of spokes in a bicycle wheel. Together they pull on the hub from all sides with around three metric tons."],
-    wrong: ["The hub stands on the bottom spokes, like legs, or hangs from the top one.", "All the spokes pull all the time. The weight only makes the bottom ones pull less."],
+    wrong: ["The hub stands on the bottom spokes, like legs, or hangs from the top one.", "In a tight wheel all the spokes pull all the time. The weight only makes the bottom ones pull less."],
     about: { name: "Bicycle wheel", wiki: "https://en.wikipedia.org/wiki/Bicycle_wheel" }, see: ["architecture/suspension-bridge", "architecture/tension-roof", "motion/moment-of-inertia", "wheels/contact-patch"],
   },
 };

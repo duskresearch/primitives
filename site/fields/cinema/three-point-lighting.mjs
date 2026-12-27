@@ -82,10 +82,10 @@ export default {
       ["The Moon", "At full Moon the Sun shines from behind you and the craters almost vanish. At half Moon the light comes from the side and they stand out."],
       ["Phone flash", "The flash sits right next to the lens, so faces come out flat and pale. A window to one side does a better job."],
       ["Campfire stories", "A flashlight under the chin looks scary because daylight comes from above. All the usual shadows turn upside down."],
-      ["Interviews", "Look for a thin bright line on someone's hair or shoulder. There is a lamp behind them, out of the picture."],
+      ["Interviews", "Look for a thin bright line on someone's hair or shoulder. There is a lamp behind them, out of the picture. Outdoors it is often the Sun."],
     ],
     number: ["1/2", "The fill is often no more than half as bright as the key. Make them equal and the face goes flat again."],
-    wrong: ["More light makes a face easier to see.", "Light from everywhere makes a face flat. The shadows are what show its shape."],
+    wrong: ["The more light on a face, the better you see its shape.", "Light from everywhere makes a face flat. The shadows are what show its shape."],
     about: { name: "Three-point lighting", wiki: "https://en.wikipedia.org/wiki/Three-point_lighting" }, see: ["photography/dynamic-range", "perception/checker-shadow", "optics/reflection"],
   },
 };

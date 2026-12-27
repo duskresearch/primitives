@@ -79,7 +79,7 @@ export default {
     { say: "Go into its wall. The plastic is a tangle of molecules, like cold spaghetti. Each is a chain more than a thousand atoms long. (They are drawn millions of times too big.)", set: { deep: 1 }, frame: near(-470, -260, 600, 520), tall: near(-430, -330, 440, 640), at: "r" },
     { say: "Follow one chain. It winds over and under the others, but it isn't tied to any of them.", set: { deep: 1, lone: 1 }, frame: near(-330, -285, 380, 320), tall: near(-290, -230, 330, 470), at: "r" },
     { say: "Pull on it while it is cold, and the others hold it fast.", set: { deep: 1, lone: 1, pull: 1, slide: 4 }, frame: near(-400, -330, 810, 506), tall: near(-230, -260, 480, 560), room: [0, 0, 1, 1], at: "br" },
-    { say: "Heat makes every\nchain jiggle.\nPast about 70 °C,\nthey slide.", size: "l", set: { deep: 1, lone: 1, pull: 1, slide: 170, T: 84 }, frame: near(-400, -330, 810, 506), tall: near(-170, -260, 550, 600), room: [0, 0, 1, 1], at: "tr" },
+    { say: "Heat makes every\nchain jiggle harder.\nPast about 70 °C,\nthey slide.", size: "l", set: { deep: 1, lone: 1, pull: 1, slide: 170, T: 84 }, frame: near(-400, -330, 810, 506), tall: near(-170, -260, 550, 600), room: [0, 0, 1, 1], at: "tr" },
     { say: "Now the chains can slide, and the wall goes soft. They were stretched when the bottle was blown, so they also pull back, and the bottle bends and shrinks.", set: { T: 84, sag: 1 }, frame: [-690, -400, 1130, 900], tall: [-600, -440, 1020, 960], at: "l" },
     { say: "Cool the water, and the chains stop where they are. They were only tangled, never tied, so heat lets them slide and cold holds them in a new shape.", set: { T: 20, sag: 1 }, frame: [-800, -545, 1130, 706], tall: [-680, -400, 860, 860], room: [0, 0, 1, 1], at: "tl" },
   ],
@@ -101,14 +101,14 @@ export default {
       g.circle(q, r + 5, { stroke: look.edge, thick: 21 }).circle(q, r + 5, { stroke: look.copper, thick: 16 }).arc(q, r + 7, Math.PI * 1.05, Math.PI * 1.6, { stroke: shade(look.copper, 0.65), thick: 4 }); }
   },
   notes: {
-    answer: "Plastic is made of long chains, each a molecule of a thousand atoms or more, tangled together but not tied. Heat makes them jiggle, and past about 70 °C the ones in a drink bottle can slide past each other, so the wall gives way. Cooled, they stick in whatever shape they have. A plastic that does this is called a thermoplastic.",
+    answer: "Most plastic is made of long chains, each a molecule of a thousand atoms or more, tangled together but not tied. Heat makes them jiggle harder, and past about 70 °C the ones in a drink bottle can slide past each other, so the wall gives way. Cooled, they stick in whatever shape they have. A plastic that does this is called a thermoplastic.",
     meet: [
       ["Fleece jackets", "Old drink bottles are melted, pressed through tiny holes and spun into thread. The chains are the same, in a new shape."],
       ["Pan handles", "In some plastics the chains are tied to each other. They can't slide however hot it gets, so they char and never melt."],
       ["The first one", "Nathaniel Wyeth worked out how to make a bottle of this plastic, called PET, and got the patent in 1973. Look for a 1 inside a triangle on the base."],
     ],
     number: ["70 °C", "About where the plastic in a drink bottle starts to soften. Tea fresh from the pot is hotter."],
-    wrong: ["Hot water melts the bottle.", "It softens it. This plastic melts only above 250 °C, far hotter than boiling water."],
+    wrong: ["Hot water melts the bottle.", "It softens it. This plastic melts only at around 250 °C, far hotter than boiling water."],
     about: { name: "Thermoplastic", wiki: "https://en.wikipedia.org/wiki/Thermoplastic" }, see: ["materials/rubber", "chemistry/melting", "materials/glass", "cooking/starch-swelling"],
   },
 };

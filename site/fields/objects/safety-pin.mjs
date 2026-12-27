@@ -111,10 +111,10 @@ export default {
     });
   },
   notes: {
-    answer: "The loop is the spring. When you shut the pin, the whole loop shares the bending, so every bit of wire bends only a little and can spring back. That push holds the point inside the cap. A plain bend would take all the strain in one short corner, and the wire would stay bent.",
+    answer: "The loop is the spring. When you shut the pin, the whole loop shares the bending, so every bit of wire bends only a little and can spring back. That push holds the point inside the cap. A sharp bend would take all the strain in one short corner, and the wire would stay bent.",
     meet: [["Clothespins and mousetraps", "Both use the same trick. A coil of wire is twisted a little tighter, and pushes back until you let it."], ["Bronze Age cloaks", "More than three thousand years ago, Greeks closed their clothes with a brooch called a fibula. It was a pin that bent around and caught its own point."], ["Punk", "In the 1970s, British punks wore safety pins as decoration. Johnny Rotten said the first ones were there to hold his torn clothes together."], ["Diapers", "Pins made for babies have an extra cover that locks over the cap, so that a small hand cannot press the arm free."]],
     number: ["$400", "What Walter Hunt was paid for his patent on the safety pin in 1849. He had bent it from a single piece of wire, to pay back a debt of 15 dollars."],
-    wrong: ["The cap holds the pin shut.", "The cap only stands in the way. The loop does the holding, by pushing the point into it."],
+    wrong: ["The cap holds the pin shut by itself.", "It needs the loop. The loop keeps pushing the point into the side of the cap. Without that push, the point would slip out."],
     about: { name: "Safety pin", wiki: "https://en.wikipedia.org/wiki/Safety_pin" }, see: ["mechanics/spring", "objects/click-pen"],
   },
 };

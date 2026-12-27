@@ -71,7 +71,7 @@ export default {
       ["Three inventors", "The Swedish artist Oscar Reutersvärd drew one in 1934. Lionel Penrose and his son Roger found it again and published it in 1958."],
     ],
     number: ["270°", "What three right angles add up to. The corners of a flat triangle always add up to 180 degrees."],
-    wrong: ["An impossible triangle can only be drawn.", "It can be built and photographed. The object has a gap, and the camera stands where the gap can't be seen."],
+    wrong: ["An impossible triangle can only be drawn.", "You can build an object that looks like one, and photograph it. It has a gap, and the camera stands where the gap can't be seen."],
     about: { name: "Penrose triangle", wiki: "https://en.wikipedia.org/wiki/Penrose_triangle" }, see: ["cinema/forced-perspective", "astronomy/parallax", "design/vanishing-point", "perception/necker-cube"],
   },
 };

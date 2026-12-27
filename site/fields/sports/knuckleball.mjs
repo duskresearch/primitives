@@ -101,7 +101,7 @@ const NOTES = {
       ["Volleyball and soccer", "A float serve and some free kicks are struck with almost no spin. They drift, and the player at the other end has to guess."],
     ],
     number: ["1/2 turn", "About the most a good knuckleball turns on its whole trip to the batter. A fastball turns about 16 times."],
-    wrong: ["A knuckleball has no spin at all.", "It turns very slowly, up to half a turn on the way. With no turn at all the push would never change, and the ball would follow one smooth curve."],
+    wrong: ["A knuckleball has no spin at all.", "It turns very slowly, up to half a turn on the way. With no turn at all the push would hardly change, and the ball would follow nearly one smooth curve."],
     about: { name: "Knuckleball", wiki: "https://en.wikipedia.org/wiki/Knuckleball" }, see: ["sports/magnus-effect", "sports/dimples"],
 };
 

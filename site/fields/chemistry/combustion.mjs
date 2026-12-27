@@ -19,10 +19,10 @@ export default {
     { say: "Here is one molecule of that gas, inside the flame. Wax is a long chain of carbon atoms, charcoal here, with ivory hydrogen all along it.", at: "bl", flood: "wax", set: { h: SHORT, gas: 1, lay: 1, hot: 1 }, frame: [-15, -318, 30, 17], tall: [-5.8, -319, 11.6, 20] },
     { say: "In here it is so hot that the chain shakes itself to pieces. Then oxygen flies in from the air, two red atoms at a time, and meets the bits.", at: "bl", flood: "wax", set: { h: SHORT, gas: 1, lay: 1, hot: 1, oxy: 1, brk: 1 }, frame: [-14, -320.5, 28, 20], tall: [-11.7, -324, 17.4, 30] },
     { say: "The atoms swap partners, and none is lost.", size: "l", at: "bl", flood: "wax", set: { h: SHORT, gas: 1, lay: 1, hot: 1, oxy: 1, brk: 1, swap: 1, names: 1 }, frame: [-14, -318.2, 28, 18.4], tall: [-10, -323.5, 20, 29], room: [0, 0.05, 1, 0.62] },
-    { say: "Two oxygen atoms hold each other loosely. They grip carbon and hydrogen far harder, and snap on with such force that the new molecules shoot off. Fast molecules are what heat is.", at: "bl", flood: "wax", set: { h: SHORT, gas: 1, lay: 1, hot: 1, oxy: 1, brk: 1, swap: 1, fly: 1 }, frame: [-31, -338, 62, 50], tall: [-22, -341, 44, 62] },
-    { say: "That heat melts the next bit of wax, and the flame feeds itself. Atom by atom, the wax joins with oxygen and drifts off as water vapor and carbon dioxide, two gases nobody can see.", at: "r", flood: "night", set: { h: SHORT, gas: 1, lay: 1, hot: 1, oxy: 1, brk: 1, swap: 1, fly: 1, plume: 1, ghost: 1 }, frame: [-280, -690, 560, 730], tall: [-210, -720, 420, 760] },
+    { say: "Breaking the old grips takes energy. When oxygen grips carbon and hydrogen, more comes back. So the new molecules shoot off fast, and the gas is very hot.", at: "bl", flood: "wax", set: { h: SHORT, gas: 1, lay: 1, hot: 1, oxy: 1, brk: 1, swap: 1, fly: 1 }, frame: [-31, -338, 62, 50], tall: [-22, -341, 44, 62] },
+    { say: "The hot gas melts the next bit of wax, and the flame feeds itself. Atom by atom, the wax joins with oxygen and drifts off as water vapor and carbon dioxide, two gases nobody can see.", at: "r", flood: "night", set: { h: SHORT, gas: 1, lay: 1, hot: 1, oxy: 1, brk: 1, swap: 1, fly: 1, plume: 1, ghost: 1 }, frame: [-280, -690, 560, 730], tall: [-210, -720, 420, 760] },
   ],
-  play: { say: "The candle is out, and the white smoke is wax. Raise the match and light the smoke. Find the highest place where it still lights the candle.", at: "l", flood: "night", set: { h: SHORT, lit: 0, gas: 0, plume: 0, ghost: 0, match: 1 }, frame: [-140, -478, 340, 350], tall: [-115, -490, 260, 410] },
+  play: { say: "The candle is out, and the white smoke is wax. Raise the match and light the smoke. Find the highest place where it still lights the candle. (With a real candle, have an adult beside you.)", at: "l", flood: "night", set: { h: SHORT, lit: 0, gas: 0, plume: 0, ghost: 0, match: 1 }, frame: [-140, -478, 340, 350], tall: [-115, -490, 260, 410] },
   handles: [{ key: "high", min: 34, max: 215, from: 8, label: "Height of the match above the wick", value: (s) => (s.high / (2 * W)).toFixed(1) + " candle widths up", at: (s, env) => { const T = env?.since?.light ?? 0; return [104 + (T < 99 && s.high <= REACH ? 84 * phase(T, 1.7, 3) : 0), -s.h - 20 - s.high]; } }],
   buttons: [{ name: "light", label: "Light the smoke", from: 8, lasts: 3.4, says: (s) => (s.high <= REACH ? "A flame runs down the smoke and lights the candle" : "Up here the smoke is too thin to catch, and the candle stays out") }],
   thumb: 0, strip: [1, 3, 5, 7],
@@ -50,10 +50,10 @@ export default {
     if (s.match > 0.001) match(g, look, mt, t);
   },
   notes: {
-    answer: "A candle goes into the air. The flame melts its wax and boils it into a gas. There oxygen takes the carbon and hydrogen out of the wax, and they leave as carbon dioxide and water vapor. Two oxygen atoms hold each other loosely. They grip carbon and hydrogen far harder, and that sets free the heat. Chemists call burning combustion.",
+    answer: "A candle goes into the air. The flame melts its wax and boils it into a gas. There oxygen takes the carbon and hydrogen out of the wax, and they leave as carbon dioxide and water vapor. Breaking the old grips takes energy, and the new ones give back more. The rest is the heat and light of the flame. Chemists call burning combustion.",
     meet: [
       ["A cold spoon", "Hold one high above a candle for a second or two. It mists over with water that was made in the flame."],
-      ["Gas stoves", "Natural gas is mostly methane, one carbon with four hydrogens. It goes through the same swap and gives the same two gases."],
+      ["Gas stoves", "Natural gas is mostly methane, one carbon with four hydrogens. With plenty of air it goes through the same swap and gives the same two gases. With too little air it also gives carbon monoxide, a poison you can't smell."],
       ["Car engines", "Gasoline is made of shorter chains, about 4 to 12 carbons long. A liter of it leaves the tailpipe as about 2.3 kilograms of carbon dioxide."],
       ["Your own body", "Your cells join food with oxygen and end up with the same water and carbon dioxide. They do it in many small steps, with no flame."],
     ],

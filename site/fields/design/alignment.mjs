@@ -52,7 +52,7 @@ export default {
     answer: "When the ends of several things fall on one straight line, your eye joins them and sees an edge that nobody drew. Such a line hardly ever happens by chance, so your brain takes it as a sign that the things were put there together. Lining up edges on purpose is called alignment.",
     meet: [
       ["Calipers", "The sliding scale on a pair of calipers uses this skill. You read a tenth of a millimeter or less by looking for the one pair of marks that lines up."],
-      ["Poems", "Each new line of a poem goes back to the same left edge. That edge is how your eye finds the next line without searching."],
+      ["Poems", "In most poems, each new line goes back to the same left edge. That edge is how your eye finds the next line without searching."],
       ["Paper forms", "Boxes that start on one line are filled in from top to bottom without a thought. A box set to one side is easy to miss."],
       ["Pictures on a wall", "Frames of many sizes look like one group when their top edges, their bottom edges or their middles share a line."],
     ],

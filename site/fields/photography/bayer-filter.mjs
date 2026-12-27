@@ -32,7 +32,7 @@ export default {
   title: { set: {}, frame: [200, -802, 735, 742], tall: [320, -850, 560, 838], room: [0.45, 0, 1, 1], at: "bl" },
   beats: [
     { say: "Light falls into the cells of the sensor, and each one counts what it catches. Red or blue, every bit adds the same to the pile. The count says how much, never which color.", set: { pitch: 27, yaw: -14, up: 16, lens: 0, pure: 1, rain: 1 }, frame: close(196, -112, 170, 190), tall: close(192, -100, 130, 185), at: "l" },
-    { say: "So every cell gets a tiny pane of colored plastic. A red pane lets red light through and soaks up the green and the blue. Its cell counts only red.", set: { pitch: 27, yaw: -14, up: 1.9, lens: 0, pure: 1, rain: 1, level: 0.24 }, frame: close(196, -84, 132, 148), tall: close(193, -84, 100, 150), at: "l" },
+    { say: "So every cell gets a tiny pane of colored plastic. A red pane lets red light through and soaks up most of the green and the blue. Its cell counts mostly red.", set: { pitch: 27, yaw: -14, up: 1.9, lens: 0, pure: 1, rain: 1, level: 0.24 }, frame: close(196, -84, 132, 148), tall: close(193, -84, 100, 150), at: "l" },
     { say: "The panes repeat in squares of four: one red, one blue, two green. Green gets two because our eyes find most of their fine detail in green light.", set: { pitch: 58, yaw: -24, lens: 0, pure: 1, quad: 1 }, frame: close(196, -150, 215, 200), tall: close(194, -150, 160, 215), at: "l" },
     { say: "This is all the sensor knows about a lighthouse. Under a white stripe every pane is bright. Under the red stripe only the red ones are.", set: {}, frame: [390, -412, 420, 262], tall: [480, -420, 230, 330], at: "bl" },
     { say: "Each cell still lacks two colors. This one counted red. The camera borrows its green and its blue from the cells around it, by taking their average.", set: { spread: 1 }, frame: [HC[0] - 36, HC[1] - 36.5, 72, 73], tall: [HC[0] - 35.5, HC[1] - 40, 71, 80], at: "l" },
@@ -58,7 +58,7 @@ export default {
     if (s.loupe > 0.002) loupe(g, look, S, [s.lx + (1 - s.loupe) * 3400, s.ly + (1 - s.loupe) * 900]);
   },
   notes: {
-    answer: "From tiny colored filters. A Bayer filter puts a red, green or blue pane over each cell of the sensor, so every cell counts one color only. The camera then fills in the two colors each cell is missing by averaging the neighbors that did count them. Two thirds of the color in the picture is worked out this way.",
+    answer: "From tiny colored filters. A Bayer filter puts a red, green or blue pane over each cell of the sensor, so every cell counts mostly one color. The camera then fills in the two colors each cell is missing from the neighbors that did count them. Two thirds of the color in the picture is worked out this way.",
     meet: [
       ["Your phone", "Nearly every phone camera uses this pattern or a close cousin of it. Many newer ones put four neighboring cells under each pane."],
       ["Striped shirts", "When stripes are as fine as the cells, the borrowing goes wrong and rainbow ripples crawl over the cloth. It is one reason people are told to avoid thin stripes on television."],

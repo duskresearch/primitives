@@ -11,7 +11,7 @@ export default {
   frame: [-262, -290, 524, 580], tall: [-150, -285, 300, 560],
   title: { set: { skew: -16 }, frame: [-262, -262, 524, 480], tall: [-150, -285, 300, 540], room: [0.42, 0, 1, 1] },
   beats: [
-    { say: "This paper is the pattern for one leg of a pair of pants. The red arrow says which way to lay it on the cloth.", at: "l", room: [0.36, 0, 1, 1], set: {} },
+    { say: "This paper is the pattern for the front of one pants leg. The red arrow says which way to lay it on the cloth.", at: "l", room: [0.36, 0, 1, 1], set: {} },
     { say: "Cloth is two sets of threads that cross. The blue ones belong to the set that runs the whole length of the roll, and the arrow lies along them.", at: "bl", room: [0, 0, 1, 1], set: {}, frame: [-106, 170, 212, 132], tall: [-36, 200, 72, 110] },
     { say: "Cut that way, the legs hang with every blue thread straight down, like a string with a weight on it. Cloth barely stretches along a thread, so the legs keep their shape.", at: "r", set: {}, frame: [D - 180, -305, 400, 600], tall: [T - 142, -330, 325, 610] },
     { say: "Now lay the pattern on crooked. The same threads cross it at a slant.", at: "l", room: [0.36, 0, 1, 1], set: { ...crooked, load: 0 }, frame: [-262, -290, 524, 580], tall: [-150, -285, 300, 560] },
@@ -35,7 +35,7 @@ export default {
     }
   },
   notes: {
-    answer: "The arrow marks the grain, the direction of the long threads in the cloth. Cloth barely stretches along a thread, so threads that hang straight down carry the weight and keep their place. Cut the piece at a slant and its threads swing toward straight down, pulling the seams around with them.",
+    answer: "The arrow marks the grain, the direction of the long threads in the cloth. Cloth barely stretches along a thread, so threads that hang straight down carry the weight and keep their place. Cut the piece a little crooked and its threads swing toward straight down, pulling the seams around with them.",
     meet: [
       ["Jeans", "The weave of denim leans to one side, so a leg can twist as it shrinks in the wash. Mills pull the cloth crooked that same way first, so it has no turning left to do."],
       ["Chanel jackets", "A fine metal chain is sewn inside the hem. Its weight keeps the jacket hanging straight."],

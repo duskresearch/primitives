@@ -74,7 +74,7 @@ export default {
   beats: [
     { say: "“Over the sea rose a silver ...” A model shares out its guess for the next word. The wider the disc, the likelier the word.", at: "tl", set: { open: 0, away: 0, fall: 0, bar: 0, tags: 0 }, frame: [-350, -222, 700, 350], tall: [-262, -190, 524, 780] },
     { say: "The real next word was moon. The other discs are moved aside, and moon drops into a horn.", at: "r", set: { away: 0, bar: 0, tags: 0 }, frame: [-480, -220, 960, 620], tall: [-330, -260, 660, 760] },
-    { say: "The horn narrows, so the disc stops where it no longer fits. How far it fell is the miss. This number is called the loss.", at: "r", set: {}, frame: [-330, -80, 560, 330], tall: [-262, -110, 524, 420] },
+    { say: "The horn narrows, so the disc stops where it no longer fits. How far it fell is one number, and it is called the loss.", at: "r", set: {}, frame: [-330, -80, 560, 330], tall: [-262, -110, 524, 420] },
     { say: "A disc half as wide as the mouth stops at the first line. Halve it, and it sinks to the next. Halve it again, and it sinks by the same step.", at: "l", set: { deep: HALF * 3 }, frame: [-330, -80, 640, 560], tall: [-290, -110, 580, 640] },
     { say: "Here the model put most of its guess on coin. Moon was left with a sliver, and falls a long way.", at: "l", set: { sure: 1, away: 0.08, deep: miss(ALONE[MOON]) }, frame: [-552, -230, 1112, 800], tall: [-420, -260, 840, 1000] },
     { say: "Below it the horn keeps narrowing and never closes. A word given no chance at all would fall forever.", at: "r", set: { sure: 1, deep: miss(ALONE[MOON]), tags: 1 }, frame: [-50, 418, 100, 128], tall: [-34, 420, 68, 120] },

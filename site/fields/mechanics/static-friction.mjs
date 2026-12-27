@@ -62,7 +62,7 @@ export default {
   notes: {
     answer: "At rest, the weight of the chest squashes the rough tips where it meets the floor. They widen and take hold, and to start you must tear them all loose. A sliding tip touches for only a moment and has no time to widen, so it takes less push to keep going. The grip before the chest moves is called static friction.",
     meet: [
-      ["Car brakes", "A rolling tire grips the road better than one that skids. Antilock brakes keep letting go for a moment, so the wheels never stop turning."],
+      ["Car brakes", "On a paved road, a rolling tire grips better than one that skids. Antilock brakes keep letting go for a moment, so the wheels keep turning."],
       ["Violins", "The bow drags the string aside until it slips, then catches it again, hundreds of times a second."],
       ["Earthquakes", "Two sides of a fault can stay stuck for centuries while they are pushed. Then they break loose and slide."],
       ["Squeaky hinges", "Dry metal sticks and slips over and over. Oil keeps the two sides apart."],

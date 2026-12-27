@@ -79,7 +79,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Whoever adds a sheep to a shared meadow keeps all of its wool, but the grass it eats is lost to everyone. One more sheep pays its owner, even when it costs the group more than it brings in. Everyone reasons the same way, so the grass wears thin and all earn less. This is the tragedy of the commons.",
+    answer: "Whoever adds a sheep to a shared meadow keeps all of its wool, but the grass it eats is lost to everyone. One more sheep pays its owner, even when it costs the group more than it brings in. With no limit agreed, everyone reasons the same way, so the grass wears thin and all earn less. This is the tragedy of the commons.",
     meet: [["The sea off Newfoundland", "Every boat gained by catching more cod, and the limits on the catch were set too high. In 1992 so few were left that Canada closed the fishery, and about 30,000 people lost their work."], ["A Swiss village", "Törbel wrote down its rule in 1517: nobody may send more cows to the shared mountain pasture than they can feed through the winter."], ["A busy road", "One more car gets its own driver there sooner than walking would. It also slows down every car behind it."], ["The Nobel Prize of 2009", "Elinor Ostrom showed that people often do look after what they share, with rules they make and watch over themselves."]],
     number: ["9", "Coins for each herder with three sheep apiece. With two sheep apiece they had 12, so half as many sheep again brought in a quarter less."],
     wrong: ["Anything people share is bound to be ruined.", "That happens when anyone may take more without asking the rest. Villages have shared pastures, forests and water for centuries by agreeing on a limit and keeping to it."],

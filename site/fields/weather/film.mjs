@@ -49,7 +49,7 @@ export default {
   frame: [-60, -88, 120, 92], tall: [-31, -86, 62, 96],
   title: { at: "tl", room: [0.31, 0.03, 0.97, 1.0], tallRoom: [0.05, 0.235, 0.95, 0.9] },
   stops: [
-    { stop: "Air", say: "Follow one parcel of air, marked here by a red skin. Air moves from where it is crowded to where there is more room. That is wind. (The crowding is drawn far stronger than it is.)", go: 0, set: { d: 1 }, frame: [178, -180, 262, 178], tall: [226, -196, 160, 204], at: "r" },
+    { stop: "Air", say: "Follow one parcel of air, marked here by a red skin. The air behind it presses harder than the air ahead, and that sets it moving. That is wind. (The difference is drawn far too big.)", go: 0, set: { d: 1 }, frame: [178, -180, 262, 178], tall: [226, -196, 160, 204], at: "r" },
     { say: "Cold air is packed tighter than warm air, so it is heavier. Where the two meet, the cold slides underneath and lifts the warm. That meeting line is called a front.", set: { d: 2 }, frame: [520, -196, 400, 200], tall: [628, -236, 180, 280], at: "tl", tallRoom: [0.05, 0.27, 0.95, 0.96] },
     { stop: "Water", say: "Higher up, less air presses on the parcel, so it swells, and swelling cools it. Now it is too cold to keep all its water hidden. Tiny drops form on specks of dust.", go: 1, set: { d: 3 }, frame: [889, -241, 84, 84], tall: [900, -243, 60, 88], at: "r" },
     { say: "A cloud is a crowd of those drops. It takes about a million of them, joined together, to make one drop of rain.", set: { d: 4 }, frame: [862, -384, 500, 380], tall: [960, -480, 320, 494], at: "l", tallRoom: [0.05, 0.08, 0.95, 0.8] },

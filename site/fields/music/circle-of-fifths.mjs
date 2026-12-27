@@ -21,7 +21,7 @@ export default {
     { say: "Now jump by seven. No number bigger than one divides both seven and twelve, so each jump lands on a new note until all twelve are used. Then the string is home.", at: "r", set: { laid: 12, pitch: 82, song: 4 } },
     { say: "Pull the tangle open, and each jump of seven is one step.", size: "l", at: "r", set: { laid: 12, fold: 1, pitch: 74, song: 4 } },
     { say: "This is the circle of fifths. All seven white keys now stand side by side.", at: "r", set: { laid: 12, fold: 1, pitch: 50, song: 5 }, frame: [-90, -176, 376, 330], tall: [-95, -200, 285, 380] },
-    { say: "Put a frame around them. That is the key of C, the seven notes a song in C is made from.", at: "r", set: { laid: 12, fold: 1, frame: 1, pitch: 56, song: 5 }, frame: [-262, -250, 524, 500], tall: [-198, -282, 396, 500] },
+    { say: "Put a frame around them. That is the key of C, the seven notes a song in C is mostly made from.", at: "r", set: { laid: 12, fold: 1, frame: 1, pitch: 56, song: 5 }, frame: [-262, -250, 524, 500], tall: [-198, -282, 396, 500] },
     { say: "Turn the frame by one place. A black note, F sharp, comes in at one end. A white note, F, drops out at the other. The other six stay. This is the key of G.", at: "l", set: { laid: 12, fold: 1, frame: 1, turn: 1, pitch: 48, song: 5 }, frame: [-262, -180, 300, 306], tall: [-256, -196, 300, 340] },
     { say: "A scale puts notes in order of pitch. This ring puts each key beside its closest relatives, so a song can step next door and change only one note.", at: "r", set: { laid: 12, fold: 1, frame: 1, turn: 1, pitch: 66, song: 5 }, frame: [-262, -250, 524, 500], tall: [-198, -282, 396, 500] },
   ],

@@ -55,11 +55,11 @@ export default {
     drag: (p, s, env) => { const v = turned(p, s, env, key); return key === "tail" ? clamp(v, s.head, s.head + N - 1) : clamp(v, Math.max(0, s.tail - N + 1), s.tail); } })),
   draw(g, s, env) { g.with({ at: clear(env) }, () => scene(g, s, env)); },
   notes: {
-    answer: "They wait in a queue, a row in which the first letter in is the first one out. The computer marks the front of the row and the next free place, and moves only those two marks. The row is joined into a ring, so it never runs out of places as long as letters are taken out.",
+    answer: "They wait in a queue, a row in which the first letter in is the first one out. The computer marks the front of the row and the next free place, and moves only those two marks. The row is joined into a ring, so a place is used again as soon as its letter has been taken out. It fills up only if you get too far ahead.",
     meet: [
       ["Typing ahead", "When a slow program finally wakes up, everything you typed appears at once and in order. It was waiting in a queue."],
       ["Music and video", "A player fills a ring with the next few seconds of sound while it plays the oldest ones. If the filling falls behind, the sound stops."],
-      ["The printer", "Ten pages sent by three people come out in the order they were sent, because the jobs stand in a queue."],
+      ["The printer", "Ten pages sent by three people usually come out in the order they were sent, because the jobs stand in a queue."],
       ["A stack instead", "Take the newest letter first and HURRY comes out as YRRUH. That order is good for undo and useless for typing."],
     ],
     number: ["15", "keystrokes could wait in the first IBM PC. Its ring had 16 places, and one always stayed free. If the two marks were allowed to meet when the ring was full, full would look the same as empty."],

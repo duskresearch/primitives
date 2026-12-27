@@ -88,14 +88,14 @@ export default {
     w.done();
   },
   notes: {
-    answer: "They start from something public, and each adds a secret of their own. They swap the results, and each adds the same secret again. Both now hold the same three ingredients, so both have the same secret. A listener sees only the mixes, and nobody knows a quick way to take a mix apart.",
+    answer: "They start from something public, and each adds a secret of their own. They swap the results, and each adds the same secret again. Both now hold the same three ingredients, so both have the same secret. A listener sees only the mixes, and no computer built so far can take a mix apart quickly.",
     meet: [
-      ["The padlock in your browser", "Your phone and the site do this every time you open a secure page. It costs one trip there and back."],
+      ["The padlock in your browser", "Your phone and the site do this when they open a secure connection. It costs one trip there and back."],
       ["Messaging apps", "Signal and WhatsApp repeat the exchange as a chat goes on, so a key stolen today does not open tomorrow's messages."],
       ["Quantum computers", "A big enough one could take today's mixes apart. Many browsers and sites already add a second kind of mix that should hold up against it."],
     ],
     number: ["1976", "The year Whitfield Diffie and Martin Hellman published the idea. British code makers had found it a little earlier and kept it quiet until 1997."],
-    wrong: ["To share a secret, you first need a secret way to send it.", "That was true for thousands of years. With a mix that is easy to make and hard to undo, two strangers can do it in full view."],
+    wrong: ["To share a secret, you first need a secret way to send it.", "That was true for thousands of years. With a mix that is easy to make and hard to undo, two strangers can do it in front of anyone who only watches."],
     about: { name: "Key exchange", wiki: "https://en.wikipedia.org/wiki/Key_exchange" }, see: ["internet/encryption", "internet/certificate", "computing/public-key"],
   },
 };

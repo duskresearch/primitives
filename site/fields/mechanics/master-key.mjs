@@ -25,7 +25,7 @@ export default {
     { say: "Now each pin has a thin brass slice in it. Seen from the end, the room key holds this pin's upper split at the edge of the plug, and the slice turns with the plug.", at: "r", room: [0, 0, 0.62, 1], set: { own: 0, ends: 1 }, frame: [PIN - 128, -106, 256, 252], tallRoom: [0, 0.07, 1, 0.8], tall: [PIN - 92, -152, 190, 292] },
     { say: "The master key lifts this pin higher. That puts the lower split at the edge, and the slice stays behind.", at: "bl", room: [0, 0, 1, 0.8], set: { own: 0, ends: 1, twin: 1 }, frame: [PIN - 235, -112, 470, 252], tallRoom: [0, 0.05, 1, 0.84], tall: [PIN - 112, -236, 224, 480] },
     { say: "All five pins have two splits now. The room key brings one split in every pin to the line, and the plug turns.", at: "l", set: { own: 0, line: 1, turn: 34 }, frame: [-152, -120, 412, 250], tall: SIDE.tall },
-    { say: "The master key brings up the other split in every pin, and the plug turns again.", at: "l", set: { km: 0, line: 1, turn: 34 } },
+    { say: "The master key brings the other split in every pin to the line, and the plug turns again.", at: "l", set: { km: 0, line: 1, turn: 34 } },
     { say: "Each door has one set of splits that fits only its own key.", at: "r", set: { own: 0, doors: 2 }, frame: [-150, -350, 530, 710], tall: [-158, -350, 546, 710] },
     { say: "The other set is the same in every door. One key, cut to fit that set, turns in them all.", at: "r", set: { km: 0, doors: 2, turn: 40 } },
   ],

@@ -85,7 +85,7 @@ export default {
     }
   },
   notes: {
-    answer: "A string tied at both ends can swing as a whole, in halves, in thirds, in quarters and so on. A plucked string does all of these at once. Each smaller part swings faster, so it makes a higher note. These notes are called harmonics, and the ear blends them into one sound.",
+    answer: "A string tied at both ends can swing as a whole, in halves, in thirds, in quarters and so on. A plucked string does many of these at once. Each smaller part swings faster, so it makes a higher note. These notes are called harmonics, and the ear blends them into one sound.",
     meet: [
       ["The musical bow", "The instrument drawn here is about as simple as one can be, a stick and a string. Some players in southern Africa hold it to the mouth, and the shape of the mouth brings out one harmonic after another as a tune."],
       ["Guitars", "Rest a finger lightly over the twelfth fret, pluck, and lift the finger away. The halves go on ringing, one octave up."],

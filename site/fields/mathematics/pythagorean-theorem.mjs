@@ -66,7 +66,7 @@ export default {
     meet: [
       ["Square corners", "Builders mark 3 feet along one wall and 4 along the next. If the straight line between the marks is 5 feet, the corner is square."],
       ["Television screens", "A screen is sold by its length from corner to corner. One sold as 55 inches is about 48 inches wide and 27 inches tall."],
-      ["Baseball", "The bases are the corners of a square, 90 feet on a side. A throw from home base to second base covers a little over 127 feet."],
+      ["Baseball", "In the major leagues the bases are the corners of a square, 90 feet on a side. A throw from home base to second base covers a little over 127 feet."],
       ["A clay tablet", "Plimpton 322, written in what is now Iraq around 1800 BC, lists numbers that fit together like 3, 4 and 5, more than a thousand years before Pythagoras."],
     ],
     number: ["3, 4, 5", "The smallest whole steps that make a square corner. 5, 12, 13 and 8, 15, 17 work too."],

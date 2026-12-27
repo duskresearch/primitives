@@ -107,10 +107,10 @@ export default {
   beats: [
     { ...FREE, at: "l", say: "First lock the spring with two steel bars. Now the wheel is fixed to the car, and every bump throws the whole car into the air.", set: { lock: 1, yaw: -24, pitch: 11, go: JUMP - 0.25 }, frame: see(1900, 0.64, 0.56), tall: hold(1200, 0.47, 0.58) },
     { ...FREE, at: "l", say: "Take the bars away. The wheel shoots up and the spring squeezes. By the time it has begun to lift the heavy car, the bump is gone.", set: { knob: 0, yaw: -34, pitch: 12, go: 0.012 + LAP, fx: -20, fy: 540, fz: 610 }, frame: see(1130, 0.77, 0.5), tall: hold(520, 0.5, 0.5) },
-    { ...FREE, at: "bl", say: "But a spring gives back what it takes. The brown line shows the wheel: one short bump. The blue line is drawn by a pen on the car, which bobs up and down long after.", set: { ...WIDE, knob: 0, paper: 1, go: 1.15 + LAP }, frame: see(2560, 0.62, 0.43), tall: hold(1290, 0.69, 0.55) },
+    { ...FREE, at: "bl", say: "But a spring gives back what it takes. The brown line shows the wheel: a short bump and a few quick hops. The blue line is drawn by a pen on the car, which bobs up and down long after.", set: { ...WIDE, knob: 0, paper: 1, go: 1.15 + LAP }, frame: see(2560, 0.62, 0.43), tall: hold(1290, 0.69, 0.55) },
     { ...FREE, at: "r", say: "Inside the spring is the damper, a tube of oil. To move, its piston has to force the oil through two small holes. That is hard work, and it turns the bouncing into heat.", set: { yaw: 0, pitch: 0, knob: 2, out: 1, open: 1, go: 1.3 + LAP, fx: -1330, fy: 552, fz: 550 }, frame: see(560, 0.36, 0.5), tall: hold(300, 0.5, 0.5) },
     { ...FREE, at: "bl", size: "l", say: "With the damper, the car rises once and is still.", set: { ...WIDE, knob: 3, paper: 1, alone: 1, go: 1.15 + LAP * 2 }, frame: see(2560, 0.62, 0.43), tall: hold(1290, 0.69, 0.55) },
-    { ...FREE, at: "l", say: "The spring also pushes the light wheel back down behind the bump, so the tire stays on the road. The car above it is eight times as heavy. Before it can follow, the bump is over.", set: { yaw: -22, pitch: 7, go: 0.105 + LAP * 3, fz: 130 }, frame: see(980, 0.7, 0.52), tall: hold(560, 0.5, 0.5) },
+    { ...FREE, at: "l", say: "The spring also pushes the light wheel back down behind the bump, so the tire stays on the road. The part of the car above it is eight times as heavy. Before it can follow, the bump is over.", set: { yaw: -22, pitch: 7, go: 0.105 + LAP * 3, fz: 130 }, frame: see(980, 0.7, 0.52), tall: hold(560, 0.5, 0.5) },
   ],
   play: { ...FREE, at: "bl", say: "The knob opens and closes the holes in the damper. Too open and the car bobs. Too tight and it feels every bump. Find the setting that keeps the blue line flattest.", set: { ...WIDE, pitch: 17, fz: 600, knob: 1, paper: 1, dial: 1, go: 1.1 + LAP * 3 }, frame: see(2400, 0.6, 0.45), tall: hold(1290, 0.69, 0.55) },
   handles: [{ key: "knob", min: 0, max: 5, step: 1, glide: true, label: "How tight the damper is", value: (s) => { const l = LAPS[Math.round(clamp(s.knob, 0, 5))].map((q) => q[1]), top = Math.max(...l), low = Math.min(...l); return `Setting ${Math.round(s.knob) + 1} of 6, from open to tight. The car moves ${Math.round(top - low)} millimeters up and down at every bump`; }, from: 7, at: (s, env) => { const [, zb] = stateAt(now(s, env), s.knob, s.lock), a = knobAngle(s.knob); return view({ look: { ink: "#000", edge: "#000" } }, s).p([KNOB[0] + 52 * Math.sin(a), KNOB[1] + 52 * Math.cos(a), DECK + 74 + zb]); } }],
@@ -140,7 +140,7 @@ export default {
       ["The wrong name", "Many people call the damper a shock absorber. The spring takes the shock. The damper takes the bounce."],
     ],
     number: ["8×", "How much heavier this corner of the car is than the wheel under it: 290 kilos against 36. The light wheel can jump out of the way of a bump. The car cannot."],
-    wrong: ["Suspension is there for comfort.", "It also keeps the tires pressed to the road. Without it a car would lose its grip after every bump."],
+    wrong: ["Suspension is there for comfort.", "It also keeps the tires pressed to the road. Without it a car would lose its grip after many bumps."],
     about: { name: "Car suspension", wiki: "https://en.wikipedia.org/wiki/Car_suspension" }, see: ["mechanics/spring", "motion/inertia", "music/resonance", "wheels/contact-patch"],
   },
 };

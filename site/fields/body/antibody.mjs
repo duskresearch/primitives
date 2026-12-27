@@ -82,11 +82,11 @@ export default {
     if (come > 0.001) eater(g, look, view, t, come, wrap);
   },
   notes: {
-    answer: "It holds on. The two tips of an antibody are notched to fit knobs of one shape, found on one kind of germ. Once the tips have gripped, the stem of the Y points outward. White blood cells have cups that fit those stems, so they can take hold of the germ, wrap around it and break it down.",
+    answer: "It holds on. The two tips of an antibody are notched to fit knobs of one shape, found on one kind of germ and sometimes on its close relatives. Once the tips have gripped, the stem of the Y points outward. White blood cells have cups that fit those stems, so they can take hold of the germ, wrap around it and break it down.",
     meet: [
       ["Snakebite medicine", "Antivenom is made of antibodies. An animal such as a horse is given small, safe amounts of venom, and the antibodies are collected from its blood."],
       ["Pregnancy tests", "The line in the window appears where antibodies, fixed to the strip, catch a hormone and the colored beads stuck to it."],
-      ["Newborn babies", "A mother's antibodies pass into her baby before birth. They guard it for the first months, while it learns to make its own."],
+      ["Newborn babies", "A mother's antibodies pass into her baby before birth. They help guard it for the first months, while it learns to make its own."],
       ["Blood types", "Your antibodies grip the knobs on blood cells of the wrong type and clump them together. That is why a donor has to match."],
     ],
     number: ["10 nm", "About the size of an antibody. A hundred in a row would reach across a common germ."],

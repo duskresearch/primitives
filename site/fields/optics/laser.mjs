@@ -137,7 +137,7 @@ export default {
     });
   },
   notes: {
-    answer: "A laser stays thin because all of its light goes the same way. Inside, light runs back and forth between two mirrors. The atoms it passes add copies of it that travel in the same direction, in step. Light on a slant leaves through the side before it can grow, so only the straight light gets bright.",
+    answer: "The beam of a laser like this one stays thin because all of its light goes the same way. Inside, light runs back and forth between two mirrors. The atoms it passes add copies of it that travel in the same direction, in step. Light on a slant leaves through the side before it can grow, so only the straight light gets bright.",
     meet: [
       ["The first one", "Theodore Maiman ran the first laser on 16 May 1960, in California. He used a ruby rod 1 centimeter thick, with a mirror coated on each end, inside a coiled flash lamp. Each flash gave a burst of red light about a thousandth of a second long."],
       ["Checkouts", "A supermarket scanner sweeps a thin red laser beam across the bars of a barcode and reads how much light comes back from the dark and light ones."],

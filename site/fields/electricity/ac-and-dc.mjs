@@ -27,7 +27,7 @@ export default {
     { say: "In the generator a coil turns between two magnets. Each side of it sweeps up past the N, then down past the S. So its push on the charge flips every half turn.", at: "r", set: { trail: 0, past: 1 }, frame: [578, -270, 440, 420], tall: [62, 480, 378, 430] },
     { say: "This charge swings in place and never gets around the loop.", size: "l", at: "bl", set: { past: 1 }, frame: [268, -240, 330, 254], tall: [-248, 430, 270, 330] },
     { say: "That is alternating current, or AC. The lamp glows all the same, because the charge heats its thin wire on the way there and on the way back.", at: "l", set: { trail: 0, past: 1 }, frame: [99, -291, 72, 62], tall: [-407, 472, 66, 76] },
-    { say: "Most power stations spin, so the current in your wall swings too, a hundred times faster than here. A battery pushes only one way, so its current never turns back.", at: "tl", set: { trail: 0.66, out: 1, past: 1 }, frame: [-898, -480, 1938, 640], tall: [-502, -470, 1004, 1370] },
+    { say: "Most power stations spin, so the current in your wall swings too, about a hundred times faster than here. A battery pushes only one way, so its current never turns back.", at: "tl", set: { trail: 0.66, out: 1, past: 1 }, frame: [-898, -480, 1938, 640], tall: [-502, -470, 1004, 1370] },
   ],
   play: { say: "Turn the crank and try to send the charge all the way around the loop. Then spin it, and light the lamp.", at: "bl", set: { own: 1, turn: 505, trail: 0.8, out: 1, past: 1 }, frame: [6, -420, 1060, 570], tall: [-502, -470, 1004, 1370] },
   buttons: [{ name: "spin", label: "Spin it", from: 8, lasts: 6, says: "The charge swings back and forth and never gets around the loop, and the lamp lights" }],

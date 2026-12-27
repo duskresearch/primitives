@@ -45,19 +45,19 @@ function now(u, t) {
 
 export default {
   flow: true, live: true, still: 0.2,
-  ask: "Every one of these fools you even after you know how. Each mistake shows a rule the brain relies on.",
+  ask: "Most of these fool you even after you know how. Each mistake shows a rule the brain relies on.",
   opening: { u: 0 },
   frame: [-148, -122, 260, 172], tall: [-84, -190, 168, 250],
   cover: 0, thumb: 0,
   stops: [
-    { stop: "Size", say: "These two eyes are the same size on the page. The far one looks like a giant, because the track makes it seem far away and the brain allows for the distance.", go: 0, set: { u: 1 }, frame: [-210, -125, 420, 585], tall: [-190, -130, 380, 590], at: "l" },
+    { stop: "Size", say: "These two eyes are the same size on the page. The far one looks like a giant, probably because the track makes it seem far away and the brain allows for the distance.", go: 0, set: { u: 1 }, frame: [-210, -125, 420, 585], tall: [-190, -130, 380, 590], at: "l" },
     { say: "Take the track away and hang two plumb lines. Both eyes fit exactly between them.", set: { u: 2 }, frame: [-210, -145, 420, 660], tall: [-175, -130, 350, 650], tallRoom: [0, 0.07, 1, 0.87], at: "r" },
     { stop: "Light and dark", say: "Squares A and B are the same gray. B looks lighter because the brain takes the shadow out before you see the shade.", go: 1, set: { u: 3 }, frame: [-350, 1012, 672, 504], tall: [-90, 960, 370, 500], tallRoom: [0, 0.07, 1, 0.69], at: "bl" },
     { say: "Lay one strip of flat gray across the picture. It matches both squares.", set: { u: 4 }, frame: [-60, 1070, 330, 190], tall: [-68, 930, 312, 560], tallRoom: [0, 0.07, 1, 0.9], at: "br" },
     { stop: "Shape", say: "Each corner of this triangle looks right, and the whole thing is impossible. Where two ends meet in a picture, the brain takes them to meet in the world.", go: 2, set: { u: 5 }, frame: [-330, 1560, 470, 520], tall: [-318, 1540, 460, 540], tallRoom: [0, 0.07, 1, 0.62], at: "l" },
     { say: "Turn it, and the top corner comes apart. Its two ends only lined up from where you stood.", set: { u: 6 }, frame: [-560, 1400, 760, 560], tall: [-502, 1440, 684, 440], tallRoom: [0, 0.28, 1, 0.84], at: "br" },
     { stop: "Motion", say: "Nothing here moves. One eye lights up after another, and the brain fills in the movement between them.", go: 3, set: { u: 7 }, frame: [HX - 140, FLOOR - 540, 1340, 690], tall: [HX - 66, FLOOR - 560, 690, 760], room: [0.02, 0.14, 0.98, 1], tallRoom: [0, 0.33, 1, 1], at: "tr", flood: "night" },
-    { say: "Now you know how each one works. Scroll back up and they will all fool you again.", set: { u: 8 }, frame: [HERE[0] - 62, HERE[1] - 62, 124, 100], tall: [HERE[0] - 52, HERE[1] - 62, 104, 130], room: [0.3, 0.2, 1.06, 1.25], at: "tl", flood: "night" },
+    { say: "Now you have seen how each one is made. Scroll back up and they will fool you again.", set: { u: 8 }, frame: [HERE[0] - 62, HERE[1] - 62, 124, 100], tall: [HERE[0] - 52, HERE[1] - 62, 104, 130], room: [0.3, 0.2, 1.06, 1.25], at: "tl", flood: "night" },
   ],
   draw(g, s, env) {
     const { look, view, t } = env, u = s.u, near = (y0, y1) => view[1] < y1 && view[3] > y0, me = u < 5.12 ? now(u, t) : null;

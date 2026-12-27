@@ -3,7 +3,7 @@ import { alpha, mix, shade } from "../../engine/color.mjs";
 import { HEART, beat, cell, heart, track, wax } from "./parts.mjs";
 
 // One lap of the ring is one beat, and w is the place in it: 0 is the spark. At rest a lap takes 0.9 seconds.
-// w 0 to 0.12 the spark crosses the upper chambers, to 0.2 it waits at the knot, by 0.3 it has run to the tip and up the outside.
+// w 0 to 0.09 the spark crosses the upper chambers (a tenth of a second at the knot follows), to 0.2 it waits at the knot, by 0.3 it has run to the tip and up the outside.
 const PERIOD = [0.9, 0.4], BUSY = 0.6, C = [10, 55], RING = [246, 292];
 const busyPart = (rate) => lerp(BUSY, 0.75, rate); // running shortens the rest far more than the work
 const toW = (x, rate) => { const b = busyPart(rate); return x < b ? (x * BUSY) / b : BUSY + ((x - b) * (1 - BUSY)) / (1 - b); };
@@ -13,7 +13,7 @@ const face = (lap) => lap * TAU - Math.PI / 2;
 // the wiring, in the heart's own coordinates
 const NODE = [-150, -80], KNOT = [-61, 21];
 const WIRES = [
-  { pts: [NODE, [-126, -58], [-104, -26], [-84, 2], KNOT], a: 0, b: 0.12 }, { pts: [NODE, [-160, -40], [-170, 16], [-168, 70]], a: 0.01, b: 0.11 },
+  { pts: [NODE, [-126, -58], [-104, -26], [-84, 2], KNOT], a: 0, b: 0.09 }, { pts: [NODE, [-160, -40], [-170, 16], [-168, 70]], a: 0.01, b: 0.11 },
   { pts: [NODE, [-122, -101], [-90, -98], [-66, -70], [-22, -63], [22, -78], [58, -103], [108, -119], [152, -108], [172, -72]], a: 0, b: 0.125 },
   { pts: [KNOT, [-36, 8], [-12, 10], [4, 26]], a: 0.185, b: 0.2 },
   { pts: [[4, 26], [20, 70], [38, 112], [56, 154], [64, 196], [56, 216], [10, 200], [-50, 167], [-104, 136], [-142, 108]], a: 0.2, b: 0.3 },
@@ -53,7 +53,7 @@ export default {
     { say: "The spark crosses the upper chambers first, waits at the knot, then runs to the tip and up the outside. Muscle squeezes when the spark arrives, so its path sets the order.", set: { lap: 1.262, ring: 1 }, frame: [-292, -250, 604, 610], tall: [-292, -330, 604, 790], room: [0, 0.075, 0.67, 0.99], at: "r" },
   ],
   play: { say: "Drag the spark around the ring to play a beat slowly. Then press Running, and find out which part of the beat the heart gives up.", set: { lap: 2.36, ring: 1 }, frame: [-292, -250, 604, 610], tall: [-292, -330, 604, 790], room: [0, 0.075, 0.67, 0.99], at: "r" },
-  handles: [{ key: "lap", min: 1, max: 4, label: "Place in the beat", from: 9, value: (s) => { const lap = mod(s.lap, 1), w = toW(lap, s.rate); return `${(lap * lerp(...PERIOD, s.rate)).toFixed(2)} seconds into the beat. ${w < 0.12 ? "The spark crosses the upper chambers" : w < 0.2 ? "The spark waits at the knot" : w < 0.3 ? "The spark races to the tip" : w < BUSY ? "The lower chambers squeeze" : "The whole heart rests"}`; }, at: (s, env) => polar(RING[1] + 4, face(s.lap + laps(env?.since)), C), drag: (p, s) => { const a = mod((Math.atan2(p[1] - C[1], p[0] - C[0]) + Math.PI / 2) / TAU, 1); return a + Math.round(s.lap - a); } }],
+  handles: [{ key: "lap", min: 1, max: 4, label: "Place in the beat", from: 9, value: (s) => { const lap = mod(s.lap, 1), w = toW(lap, s.rate); return `${(lap * lerp(...PERIOD, s.rate)).toFixed(2)} seconds into the beat. ${w < 0.09 ? "The spark crosses the upper chambers" : w < 0.2 ? "The spark waits at the knot" : w < 0.3 ? "The spark races to the tip" : w < BUSY ? "The lower chambers squeeze" : "The whole heart rests"}`; }, at: (s, env) => polar(RING[1] + 4, face(s.lap + laps(env?.since)), C), drag: (p, s) => { const a = mod((Math.atan2(p[1] - C[1], p[0] - C[0]) + Math.PI / 2) / TAU, 1); return a + Math.round(s.lap - a); } }],
   buttons: [{ name: "rest", label: "At rest", from: 9, lasts: 3.6, set: { rate: 0 } }, { name: "running", label: "Running", from: 9, lasts: 3.6, set: { rate: 1 } }],
   thumb: 0, strip: [1, 3, 5, 8],
   draw(g, s, { look, t, since, px, thumb }) {
@@ -91,7 +91,7 @@ export default {
     answer: "The heart carries its own wiring. A spot at the top fires a spark that crosses the two upper chambers, and they squeeze first. A knot in the middle holds the spark for about a tenth of a second. Then it races to the tip, and the lower chambers squeeze from the bottom up. One round of this is a heartbeat.",
     meet: [["A doctor's trace", "The bumps on an ECG are this spark. The small bump is the upper chambers, the flat bit is the wait, and the tall spike is the lower chambers."], ["A pacemaker", "When the spot at the top grows slow or the wiring breaks, a device the size of a matchbox or smaller fires the spark instead."], ["Transplants", "A transplanted heart beats with its nerves cut, because the spark comes from the heart itself. At rest it even beats faster than yours, since no nerve is slowing it down."], ["Running", "At 150 beats a minute, one beat lasts 0.4 seconds. Most of the time saved comes out of the rest."]],
     number: ["0.1 s", "How long the knot in the middle holds the spark. The upper chambers use that time to finish emptying."],
-    wrong: ["The brain tells the heart to beat.", "The heart fires its own spark. Nerves only set the pace. While you rest, they slow it to about 70 beats a minute."],
+    wrong: ["The brain tells the heart to beat.", "The heart fires its own spark. Nerves change how fast and how hard it beats. While you rest, they slow it to about 70 beats a minute."],
     about: { name: "Heartbeat", wiki: "https://en.wikipedia.org/wiki/Cardiac_cycle" }, see: ["body/heart-valves", "body/nerve-impulse", "wheels/firing-order", "watches/escapement"],
   },
 };

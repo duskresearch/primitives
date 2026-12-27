@@ -105,7 +105,7 @@ export default {
     { say: "Open the plug, and every pin turns out to be two, a steel one on top of a pale one, with a gap between. With no key in, the steel one hangs across the edge of the plug.", at: "l", ...cam(20, 14, [122, 0, -8], [250, 230], [5, -105, 170, 230], { shut: 0, line: 1 }) },
     { say: "The key slides in below, and its bumpy edge lifts them. Some rise too far, so the pale one crosses the edge. Others don't rise enough.", at: "br", ...cam(16, 12, [106, 0, -25], [410, 240], [-24, -204, 258, 306], { shut: 0, k: near(44), line: 1 }, [34, 20]) },
     { say: "Push it all the way in. The right key lifts every pair by the right amount, and all five gaps sit level with the edge.", at: "br", ...cam(16, 12, [106, 0, -25], [410, 240], [-24, -204, 258, 306], { shut: 0, k: 0.7, line: 1 }, [34, 20]) },
-    { say: "The pale pins have five lengths, and each notch is as deep as its pin is long. Stand them in the key, and their tops make one straight line.", at: "br", ...cam(8, 8, [98, 0, -44], [370, 170], [-26, -95, 246, 220], { shut: 0, k: 0.7, plug: 0, hang: 0, line: 1 }, [38, 24]) },
+    { say: "The pale pins have five lengths, and the longer the pin, the deeper its notch. Stand them in the key, and their tops make one straight line.", at: "br", ...cam(8, 8, [98, 0, -44], [370, 170], [-26, -95, 246, 220], { shut: 0, k: 0.7, plug: 0, hang: 0, line: 1 }, [38, 24]) },
     { say: "Nothing crosses the edge now, and the plug turns.", size: "l", at: "l", ...cam(46, 32, [44, 0, 50], [370, 340], [-118, -262, 304, 400], { k: 1 }, [60, 36]) },
     { say: "Cut one notch a little too shallow, and its pin sticks out of the plug. One pin across the edge is enough to keep the door shut.", at: "l", ...cam(30, 24, [140, 0, 20], [220, 180], [26, -157, 190, 220], { k: 1, bad: 1 }) },
   ],
@@ -144,7 +144,7 @@ export default {
     if (q.shut > 0) { w = make(); steelKey(w, look, { cuts: q.cuts, out: q.out, turn: q.turn, upTo: q.out, layer: 6 }); w.done(); }
   },
   notes: {
-    answer: "Every pin in the lock is two pieces, and the gap between them is at a different height in each pin. The notches of the right key lift all the gaps to the edge of the plug at once, so nothing crosses it and the plug can turn. With any other key, at least one piece is left across the edge.",
+    answer: "Every pin in the lock is two pieces, and the gap between them can be at a different height in each pin. The notches of the right key lift all the gaps to the edge of the plug at once, so nothing crosses it and the plug can turn. With any other key, at least one piece is left across the edge.",
     meet: [
       ["A front door", "Most house keys with a jagged edge work a lock like this one. Five or six pins are usual."],
       ["A padlock", "Many padlocks have the same row of pins in the base. When the plug turns, it lets go of the steel loop."],

@@ -104,7 +104,7 @@ export default {
   notes: {
     answer: "A model learns from millions of pictures that were spoiled with noise on purpose, until it can point out the noise in any of them. Then it is given pure static. It points out noise, a little is taken away, and it looks again. After many passes only something that looks like a picture is left. This is called diffusion.",
     meet: [
-      ["Image makers", "Stable Diffusion, released in 2022, starts from static each time. Ask twice with the same words and you get two pictures, because the static was different."],
+      ["Image makers", "Stable Diffusion, released in 2022, starts from static each time. Ask twice with the same words and you usually get two different pictures, because the static was different."],
       ["Words as a guide", "When you type a request, the words go in with the static at every pass, and pull each guess toward pictures that fit them."],
       ["A drop of ink", "The name comes from physics. Ink in water drifts apart until the water is one even color. The 2015 paper behind this idea learned to run that backward."],
       ["New proteins", "The same steps shape more than pictures. RFdiffusion, from 2023, starts with pieces scattered at random and ends with the backbone of a new protein."],

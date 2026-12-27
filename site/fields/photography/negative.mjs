@@ -23,11 +23,11 @@ export default {
   title: { set: { lamp: 1, dev: 1 }, frame: [-50, -76, 100, 104], tall: [-45, -92, 90, 124], at: "bl", room: [0.36, 0.04, 1, 1] },
   beats: [
     { say: "The evening sky sends a lot of light into the camera. The jetty and the rocks send very little.", at: "l", set: { yaw: 0, pitch: 90, cover: 0, scene: 1, px: 190, dev: 1 }, frame: [-18.6, -12.6, 34, 25.2], tall: [-10.8, -12.6, 18.4, 25.2] },
-    { say: "Where light lands, film grows silver specks so fine that they look black. The sky comes out dark and the jetty clear, and that is a negative.", at: "bl", room: [0, 0.05, 1, 0.76], set: { yaw: 0, pitch: 90, cover: 0.7, scene: 1, px: 190, dev: 1 }, frame: [-27, -18.5, 52, 37], tall: [-12.5, -17.6, 23, 35.2] },
+    { say: "Where light fell, a bath turns the film to silver, in specks so fine that they look black. The sky comes out dark and the jetty clear, and that is a negative.", at: "bl", room: [0, 0.05, 1, 0.76], set: { yaw: 0, pitch: 90, cover: 0.7, scene: 1, px: 190, dev: 1 }, frame: [-27, -18.5, 52, 37], tall: [-12.5, -17.6, 23, 35.2] },
     { say: "Now shine a lamp through the film. The black silver holds the light back, and the clear parts let it through.", at: "r", set: { lamp: 1, pitch: 34, yaw: -30, px: 190 }, frame: [-29, -66, 58, 54], tall: [-25, -72, 50, 66] },
     { say: "Under it lies paper coated with silver salts, like the film. The most light lands below the clear parts, so the jetty shines.", at: "l", set: { lamp: 1, glow: 1, pitch: 52, yaw: -16 }, frame: [-42, -37, 80, 63], tall: [-38, -51, 68, 84] },
     { say: "A bath darkens the paper wherever light fell, and the evening returns.", size: "l", at: "r", set: { dev: 1, pitch: 52, yaw: -16 }, frame: [-48, -53, 99, 85], tall: [-38, -51, 68, 84] },
-    { say: "Light leaves black silver behind, so film turns bright things dark. The paper works the same way and turns them back, print after print.", at: "l", set: { yaw: 0, pitch: 90, dev: 1, px: 14, py: -49, copies: 1 }, frame: [-34, -19, 100, 101], tall: [-28, -20, 86, 108] },
+    { say: "Developed film is black where light fell, so it turns bright things dark. The paper works the same way and turns them back, print after print.", at: "l", set: { yaw: 0, pitch: 90, dev: 1, px: 14, py: -49, copies: 1 }, frame: [-34, -19, 100, 101], tall: [-28, -20, 86, 108] },
   ],
   play: { say: "Move the card until the person on the jetty is gone from the print. Then find the spot where the card hardly matters, because the film blocks that light already.", at: "bl", room: [0.3, 0.03, 0.99, 0.85], set: { lamp: 1, dev: 1, card: 1, px: 0, py: 0, copies: 0, pitch: 46, yaw: -20 }, frame: [-44, -84, 90, 112], tall: [-43, -90, 86, 118] },
   handles: [{ key: "cx", keys: ["cx", "cy"], ranges: [[-25, 25], [-16, 11]], min: -25, max: 25, label: ["Where the card hangs in the light, from side to side", "Where the card hangs in the light, up and down"], from: 7, value: (s, env) => { const x = (s.cx * CAST) / BIG, y = (-s.cy * CAST) / BIG; return Math.abs(x) > 18 || Math.abs(y) > 12 ? "The card shades only the white border of the print" : `The film lets ${Math.round(100 * lets(colorAt(shot(env.look, {}), x, y)))} percent of the light through here, and the card stops it`; }, at: (s) => view(s).p([...cardAt(s), CARD]),
@@ -75,9 +75,9 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Light leaves silver in film, in specks so fine that they look black. The brightest parts of a scene become its darkest parts, and that is a negative. Shine a lamp through it onto paper that works the same way. Little light gets through the black parts, so the paper stays pale there, and the scene is right again.",
+    answer: "Where light falls on film, a bath of developer leaves silver, in specks so fine that they look black. The brightest parts of a scene become its darkest parts, and that is a negative. Shine a lamp through it onto paper that works the same way. Little light gets through the black parts, so the paper stays pale there, and the scene is right again.",
     meet: [
-      ["X-ray pictures", "Bones look white because they stop the rays. The film behind them gets little light and stays clear, and nobody bothers to print it."],
+      ["X-ray pictures", "Bones look white because they stop more of the rays than flesh does. The film behind them gets little light and stays clear, and nobody bothers to print it."],
       ["Movies", "For most of cinema's history the film in the camera was a negative. Theaters showed prints made from copies of it."],
       ["Dodging", "Printers hold a small card on a wire in the light to keep part of a picture from going too dark. Photo editing programs still use a card on a stick as the sign for it."],
       ["The first one", "The oldest negative known to survive shows a window at Lacock Abbey in England. William Henry Fox Talbot made it in August 1835."],

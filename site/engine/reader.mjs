@@ -13,11 +13,11 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   // Magnified four times, a window is too small for words beside a drawing: the styles then set the page as it is without scripts
   const small = matchMedia("(max-width: 480px) and (min-aspect-ratio: 86/100)"); small.addEventListener?.("change", () => location.reload()); if (small.matches) return null;
   const run = $(".run"), stage = $(".stage", run), canvas = $("canvas", stage), says = $$(".say", stage), ticks = $$(".ticks a", stage), count = $(".count b", stage);
-  const st = new Stage(canvas, study, look), n = st.poses.length, last = n - 1, calm = matchMedia("(prefers-reduced-motion: reduce)"), upright = matchMedia("(max-aspect-ratio: 86/100)"); // the same line the styles switch at
+  const st = new Stage(canvas, study, look), n = st.poses.length, last = n - 1, calm = matchMedia("(prefers-reduced-motion: reduce)");
   const pace = study.pace ?? (study.flow ? 1.05 : 0.86), hasPlay = st.poses[last].kind === "play";
   const forced = new URLSearchParams(location.search).get("shoot") != null;
   st.lenient = !forced; let idle = false, skip = false, cost = 0;
-  let cur = 0, pos = 0, lean = 0, asked = 0, top = 0, step = 1, seen = true, dirty = true, raf = 0, then = 0, clock = study.still ?? 0, time = 0, arrived = -1, shown = -1, audio = null, active = null, eyed = false;
+  let cur = 0, pos = 0, lean = 0, asked = 0, top = 0, step = 1, seen = true, dirty = true, raf = 0, then = 0, clock = study.still ?? 0, time = 0, arrived = -1, shown = -1, audio = null, active = null, eyed = false, drawn = null, heavy = 0, weak = false;
 
   // On a phone the words have a strip of their own at the foot of the page, or at the head. It keeps its color while one line leaves
   // and the next arrives, so no word ever lies on the drawing. A field page is different: there the words travel, and carry their own.
@@ -27,7 +27,8 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     if (!st.tall) return;
     const i = clamp(Math.floor(c), 0, last), j = Math.min(i + 1, last), f = c - i, a = st.poses[i], b = st.poses[j], same = still || under(a) === under(b), leaves = 1 - smooth(part(f, 0.24, 0.5)), comes = smooth(part(f, 0.5, 0.76)); // when the page changes color the strip lets go of it halfway, and a strip that only one of the two lines needs shows in that line's color alone
     // the strip is there before the words come, and stays until they are gone
-    for (const v of veils) { const need = (q, p) => (side(p) === v.side ? st.reach[q] + 3.4 * em : 0), h = Math.max(need(i, a) * (1 - smooth(part(f, 0.46, 0.84))), need(j, b) * smooth(part(f, 0.16, 0.54))); v.el.style.transform = `translateY(${(v.side === "b" ? -h : h).toFixed(1)}px)`; v.el.style.opacity = (same ? 1 : Math.max(side(a) === v.side ? leaves : 0, side(b) === v.side ? comes : 0)).toFixed(3); }
+    for (const v of veils) { const mine = (p) => side(p) === v.side, need = (q, p) => (mine(p) ? st.reach[q] + 3.4 * em : 0), out = 1 - smooth(part(f, 0.46, 0.84)), into = smooth(part(f, 0.16, 0.54)), h = Math.max(need(i, a) * out, need(j, b) * into), there = Math.max(mine(a) ? out : 0, mine(b) ? into : 0); v.el.style.transform = `translateY(${(v.side === "b" ? (st.h - st.safeH) * (1 - there) - h : h).toFixed(1)}px)`; // when it is not needed it waits below everything that shows, also behind the bar of the browser
+      v.el.style.opacity = (same ? 1 : Math.max(side(a) === v.side ? leaves : 0, side(b) === v.side ? comes : 0)).toFixed(3); }
   }
   // Words at the sides and at the top stand straight on the page, and a page is composed for the usual shapes of a screen. In any other window something beside
   // the drawing can come to lie under a line. So every step is drawn once more, small, while nothing else is going on, and a line with something behind it gets a patch of paper.
@@ -49,17 +50,20 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     next(0);
   }
   function measure() {
-    const box = stage.getBoundingClientRect(), safe = $(".words", stage).getBoundingClientRect().height, was = st.fits && !forced && { at: pos, step, past: scrollY - top - step * last };
-    step = safe * pace; run.style.height = step * last + box.height + "px"; top = run.getBoundingClientRect().top + scrollY;
+    const box = stage.getBoundingClientRect(), safe = $(".words", stage).getBoundingClientRect().height, was = st.fits && !forced && { at: pos, step, past };
+    step = safe * pace; wide = innerWidth; run.style.height = step * last + box.height + "px"; top = run.getBoundingClientRect().top + scrollY;
     if (was && Math.abs(was.step - step) > 0.5 && scrollY > 0) { scrollTo({ top: was.past > 0 ? top + step * last + was.past : top + was.at * step, behavior: "instant" }); where(); cur = pos; } // a phone that is turned stays at the same line
     // how far the words reach in from their edge of a phone, buttons included: the drawing and the fade both keep to it
     st.reach = study.flow ? null : says.map((el, i) => (side(st.poses[i]) === "t" ? el.offsetTop + el.offsetHeight : safe - el.offsetTop + (st.poses[i].kind === "play" && st.poses[i].push ? 62 : 0)));
-    st.resize(box.width, box.height, safe, undefined, upright.matches); em = clamp(st.w * 0.0435, 16.5, 21); shown = -1; dirty = true; where(); wake();
+    st.resize(box.width, box.height, safe, undefined, matchMedia("(max-aspect-ratio: 86/100)").matches, $(".words", stage).getBoundingClientRect().left - box.left); // the same line the styles switch at. Asked afresh each time: in WebKit a saved query still gives the old answer while a turned phone reports its new size
+    em = clamp(st.w * 0.0435, 16.5, 21); shown = -1; dirty = true; where(); wake();
     // a box of words is often wider than the words in it, and the patch behind them keeps to the words
     for (const el of says) { const box = el.getBoundingClientRect(), end = Math.max(box.left, ...lines(el).map((q) => q.right)); el.style.setProperty("--cut", Math.max(0, box.right - end).toFixed(1) + "px"); }
     clearTimeout(soon); forced ? guard() : (soon = setTimeout(guard, 700));
   }
-  const where = () => { if (!forced) pos = clamp((scrollY - top) / step, 0, last); };
+  let past = 0, wide = 0; // how far the page has gone on after the last step, and the width it was measured at
+  // A browser may move the page by itself at the moment a phone is turned. So the place is noted while the reader scrolls, and not taken from the page once it has turned
+  const where = () => { if (!forced) pos = clamp((past = scrollY - top - step * last) / step + last, 0, last); };
 
   // Grips
   const span = (h) => [h.from ?? 1, h.to ?? (hasPlay ? last : last)];
@@ -116,10 +120,10 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   }
 
   // Buttons: things that happen once, such as letting go of a ball
-  const pushes = (study.buttons ?? []).map((b) => { const el = document.createElement("button"); el.type = "button"; el.className = "push"; el.textContent = curl(b.label); el.addEventListener("click", () => { before = { b, was: new Set(sentences().map(([, t]) => t)) }; news.textContent = ""; if (b.lasts > 12 && typeof b.says === "string") { before = null; setTimeout(() => aloud([b.says]), 500); } // a movement too long to wait for is told at its start
+  const pushes = (study.buttons ?? []).map((b) => { const el = document.createElement("button"); el.type = "button"; el.className = "push"; el.textContent = curl(b.label); el.addEventListener("click", () => { if (calm.matches && b.calm != null && fired[b.name] != null) { reset(); dirty = true; return wake(); } before = { b, was: new Set(sentences().map(([, t]) => t)) }; news.textContent = ""; if (b.lasts > 12 && typeof b.says === "string") { before = null; setTimeout(() => aloud([b.says]), 500); } // a movement too long to wait for is told at its start
     for (const k in b.set ?? {}) hold(k, b.set[k], true); fire(b.name); if ("on" in b || "flood" in b) paper(b); }); $(".pushes", stage)?.append(el); return { b, el, from: b.from ?? 1, to: b.to ?? last }; });
   if (pushes.length) $(".pushes", stage)?.after(news);
-  const fired = {}, lasts = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, b.lasts ?? 6]));
+  const fired = {}, lasts = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, b.lasts ?? 6])), calmAt = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, b.calm])); // calm: the second to show to somebody who asked for less motion, where the end looks like the start
   const reset = () => { for (const k in lasts) { delete fired[k]; delete st.since[k]; } };
   const fire = (name) => { reset(); fired[name] = time; stage.classList.add("touched"); dirty = true; wake(); };
 
@@ -145,14 +149,18 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     if (!still && !forced) { time += dt; if (!pause.on) clock += dt; }
     if (near !== arrived) { arrived = near; st.since.beat = 0; fired.beat = time; }
     let busy = false;
-    for (const k in fired) { st.since[k] = forced ? Infinity : still ? lasts[k] ?? Infinity : time - fired[k]; if (time - fired[k] < (lasts[k] ?? 0)) busy = true; }
+    for (const k in fired) { st.since[k] = forced ? Infinity : still ? calmAt[k] ?? lasts[k] ?? Infinity : time - fired[k]; if (time - fired[k] < (lasts[k] ?? 0)) busy = true; }
     if (forced && st.force) Object.assign(st.since, st.force);
     // let go of whatever was moved by hand once the reader scrolls on
     let easing = false;
     for (const k in st.over) { const o = st.over[k]; if (o.goal != null && o.v !== o.goal) { o.v = still || Math.abs(o.v - o.goal) < 1e-3 * Math.abs(o.goal || 1) ? o.goal : lerp(o.v, o.goal, 1 - Math.exp(-dt * o.rate)); easing = true; } const stay = near === o.at || (near === last && hasPlay && o.at === last); const w = stay ? 1 : o.w - dt * 3.2; if (w !== o.w) easing = true; o.w = Math.max(0, w); if (!o.w) delete st.over[k]; }
     // Nobody has scrolled yet: the drawing leans toward its first move and comes back, once
     if (asked) { const t = (now - asked) / 1000, far = Math.min(0.07, 0.042 / st.trip); lean = pos > 0.004 ? lean * Math.exp(-dt / 0.09) : far * smooth(part(t, 0, 1)) * (1 - smooth(part(t, 1.15, 2.35))); if (t > 2.4 || (pos > 0.004 && lean < 0.002)) asked = lean = 0; }
-    const t0 = performance.now(); st.render(cur, clock, { hands: hasPlay && near === last, still, lean }); cost += (performance.now() - t0 - cost) * 0.2;
+    // between two moves the page scrolls on and the picture stands still: then the one that is there will do
+    const key = `${cur}|${still}`, same = drawn === key && !dirty && !easing && !asked && !lean && !busy && !audio && !active && !forced && (!study.live || still || pause.on);
+    // a machine that needs more than 38 ms for picture after picture (a phone that saves its battery takes 33, and is not slow) is told to a heavy drawing (env.weak), which may then leave out its finest marks while it moves (env.moving)
+    if (moving && gap < 400) { heavy += ((gap > 38 ? 1 : 0) - heavy) * 0.2; weak ||= heavy > 0.6; }
+    if (!same) { const t0 = performance.now(); st.render(cur, clock, { hands: hasPlay && near === last, still, lean, moving, weak }); cost += (performance.now() - t0 - cost) * 0.2; drawn = key; }
     words(cur, still); veil(cur, still); if (!eyed && !forced) { eyed = true; setTimeout(corner, 300); }
     for (const g of grips) {
       const [a, b] = span(g.h), on = near >= a && near <= b && Math.abs(cur - near) < 0.2;
@@ -174,10 +182,16 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
       el._o = o; el.style.opacity = o.toFixed(3); el.style.transform = still || !o ? "" : `translateY(${(-d * (study.flow ? 46 : 5)).toFixed(2)}svh)`; el.classList.toggle("on", o > 0.5);
     });
     const k = Math.round(c);
-    if (k !== shown) { shown = k; ticks.forEach((t, i) => (i === k ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current"))); if (count) count.textContent = String(k).padStart(2, "0"); stage.dataset.pose = st.poses[k].kind; stage.dataset.at = st.poses[k].at; stage.dataset.buttons = st.poses[k].buttons ?? ""; paper(st.poses[k]); const box = $(".pushes", stage); if (box) box.style.bottom = st.tall ? says[k].offsetHeight + st.m + 24 + "px" : ""; }
+    if (k !== shown) { shown = k; ticks.forEach((t, i) => (i === k ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current"))); if (count) count.textContent = String(k).padStart(2, "0"); stage.dataset.pose = st.poses[k].kind; stage.dataset.at = st.poses[k].at; stage.dataset.buttons = st.poses[k].buttons ?? ""; paper(st.poses[k]); const box = $(".pushes", stage); if (box) box.style.bottom = st.tall ? stage.offsetHeight - $(".words", stage).offsetHeight + says[k].offsetHeight + st.m + 24 + "px" : ""; }
   }
+  // Safari paints the bar at the top of a phone in the color of the page itself. So while the drawing is on the screen the page takes the color that the drawing has there. Below, the drawing runs on under the bar (.under in page.css)
+  const bare = [document.documentElement, document.body], theme = $('meta[name="theme-color"]'), own = theme?.content, strip = document.createElement("i"); let rim, tone = "", fade = 0; strip.className = "under"; document.body.append(strip);
+  const paint = (g) => { tone = g; for (const el of bare) el.style.backgroundColor = g; theme?.setAttribute("content", g || own); };
+  function edge(key = rim) { rim = key; const g = seen ? look[key] ?? key ?? look.ground : ""; strip.hidden = !seen; cancelAnimationFrame(fade); if (g === tone) return; if (!g || !tone || calm.matches || forced) return paint(g);
+    const from = tone, t0 = performance.now(), go = (now) => { const t = clamp((now - t0) / 400); paint(t < 1 ? mix(from, g, smooth(t)) : g); if (t < 1) fade = requestAnimationFrame(go); }; fade = requestAnimationFrame(go); } // by hand and not in the styles: Safari can miss the end of a fade there, and then keeps the old color
   // When a drawing fills the page with another color: flood = "night" recolors everything, on = "wood" only the words, the buttons and the header
-  function paper({ on, flood }) {
+  function paper({ on, flood, at }) {
+    edge(st.tall && at[0] === "t" ? on ?? flood : flood);
     const dress = (el, key) => {
       if (!el) return; const set = (k, v) => (v ? el.style.setProperty(k, v) : el.style.removeProperty(k));
       if (!key) return ["--ground", "--ink", "--soft"].forEach((k) => set(k));
@@ -189,12 +203,12 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   const wake = () => { if (!raf && !forced && st.fits && seen) raf = requestAnimationFrame(frame); }; // a reader can scroll before the fonts arrive: draw nothing until the page is measured
   const go = (i, smoothly = true) => scrollTo({ top: top + clamp(i, 0, last) * step, behavior: smoothly && !calm.matches ? "smooth" : "auto" });
 
-  addEventListener("scroll", () => { where(); wake(); }, { passive: true });
+  addEventListener("scroll", () => { if (innerWidth !== wide) return; where(); wake(); }, { passive: true });
   addEventListener("resize", measure);
   calm.addEventListener?.("change", wake);
   // out of sight is out of hearing
   const hush = () => { if (audio) seen && !document.hidden ? audio.ac.resume() : audio.ac.suspend(); };
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; hush(); if (seen) wake(); }).observe(stage); document.addEventListener("visibilitychange", hush);
+  new IntersectionObserver(([e]) => { if (seen !== (seen = e.isIntersecting)) edge(); hush(); if (seen) wake(); }).observe(stage); document.addEventListener("visibilitychange", hush);
   ticks.forEach((t, i) => t.addEventListener("click", (e) => { e.preventDefault(); go(i); }));
   let aim = null, pressed = 0; // three quick presses are three steps, wherever the page has got to
   addEventListener("keydown", (e) => { if (e.altKey || e.metaKey || e.ctrlKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { if (scrollY > top + step * last + 40) return; e.preventDefault(); aim = clamp((aim ?? Math.round(pos)) + (e.key === "ArrowRight" ? 1 : -1), 0, last); go(aim); clearTimeout(pressed); pressed = setTimeout(() => (aim = null), 700); } });

@@ -56,8 +56,8 @@ export default {
     g.with(clip, () => { g.flood(K.edge); g.with({ at: [-SHIFT * Q, 0], scale: Q, alpha: show }, () => works(g, K, s, W, view(tall), tall)); });
   },
   notes: {
-    answer: "Your voice pushes on a skin thinner than a hair, hung very close to a hard metal back. The skin is kept full of extra electrons. When it swings toward the back, they shove other electrons out and along a wire. When it swings away, those run back. The charge in a microphone's wire copies your voice.",
-    meet: [["The end of your phone", "Beside the charging socket is a hole no wider than a pinhead. A microphone sits behind it."], ["Bell Labs, 1962", "Gerhard Sessler and James West published a microphone with a plastic film that keeps its electrons for good. Microphones could then be tiny and cheap."], ["On a stage", "A singer's microphone often works another way. Its skin carries a coil that swings beside a magnet, like a loudspeaker running backward."]],
+    answer: "In a phone's microphone, your voice pushes on a skin thinner than a hair, hung very close to a hard metal back. The skin is kept full of extra electrons. When it swings toward the back, they shove other electrons out and along a wire. When it swings away, those run back. The charge in a microphone's wire copies your voice.",
+    meet: [["The end of your phone", "Beside the charging socket is a hole no wider than a pinhead. A microphone sits behind it."], ["Bell Labs, 1962", "Gerhard Sessler and James West published a microphone with a plastic film that keeps its electrons for many years. Microphones could then be tiny and cheap."], ["On a stage", "A singer's microphone often works another way. Its skin carries a coil that swings beside a magnet, like a loudspeaker running backward."]],
     number: ["0.002 mm", "About how thick the skin is in a microphone chip. The gap behind it is a few times wider. A hair is about thirty times thicker than the skin."],
     about: { name: "Microphone", wiki: "https://en.wikipedia.org/wiki/Microphone" }, see: ["music/sound-wave", "electricity/capacitor", "devices/loudspeaker", "body/hearing"],
   },

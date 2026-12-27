@@ -70,15 +70,15 @@ export default {
   frame: [-440, -1120, 900, 560], tall: [-190, -1130, 420, 640],
   title: { set: {}, frame: [-631, -1191, 900, 562.5], tall: [-150, -1152, 300, 450], at: "tl", room: [0, 0, 1, 1], tallRoom: [0, 0.3, 1, 1] },
   beats: [
-    { say: "At the beach, water boils at 100 degrees. That is hot enough to make strong tea.", at: "l", set: { air: 1 }, frame: [BEACH - 128, -196, 262, 216], tall: [BEACH - 118, -230, 242, 260] },
+    { say: "At the beach, water boils at 100 °C, or 212 °F. That is hot enough to make strong black tea.", at: "l", set: { air: 1 }, frame: [BEACH - 128, -196, 262, 216], tall: [BEACH - 118, -230, 242, 260] },
     { say: "To boil, water has to blow bubbles of steam. The air above presses on the water and squeezes each one (blue). At 70 degrees steam (red) pushes back only a third as hard, and the bubble is crushed.", at: "l", set: { hot: 70, show: 1, air: 1 }, frame: [BEACH - 47, -172, 118, 127], tall: [BEACH - 60, -160, 120, 134] },
     { say: "At 100 degrees steam pushes exactly as hard as the air. Now the bubble can hold itself open and rise. The water boils.", at: "l", set: { show: 1, air: 1 }, frame: [BEACH - 116, -190, 178, 160], tall: [BEACH - 72, -190, 134, 176] },
     { say: "The push comes from the weight of the air overhead. On the beach that is all of it. On the summit most of the air is below you, and only a third still presses down.", hint: "Heights are true. Distances are squeezed.", at: "r", set: { up: 1, air: 1 }, frame: [-1060, -1960, 1300, 2020], tall: [-1010, -1900, 1140, 1960] },
     { say: "On the summit the air pushes a third as hard, so weaker steam is enough. The water boils at 70 degrees.", at: "l", set: { show: 1 }, frame: [-47, -1058, 118, 127], tall: [-60, -1050, 120, 138] },
     { say: "And there it stays.", size: "l", at: "r", set: { fire: 1.8 }, frame: [-80, -1115, 160, 232], tall: [-76, -1125, 152, 245] },
-    { say: "A bigger flame makes more steam, but none of the water gets hotter. At 70 degrees it is too cool to pull much out of the tea leaves.", at: "r", set: { fire: 1.8 }, frame: [12, -1042, 112, 156], tall: [4, -1044, 122, 172] },
+    { say: "A bigger flame makes more steam, but none of the water gets hotter. At 70 degrees it pulls much less out of black tea in the same time.", at: "r", set: { fire: 1.8 }, frame: [12, -1042, 112, 156], tall: [4, -1044, 122, 172] },
   ],
-  play: { say: "Carry the pot up by balloon. Find the height where water boils at the heat of your own body, 37 degrees.", at: "tl", on: "night", room: [0, 0, 1, 1], set: { h: START, T: boilsAt(START), k: 3.6, lift: 1, beach: 0, fire: 1 }, frame: [-3472, -3500, 5600, 3560], tall: [-1290, -3460, 1990, 3520] },
+  play: { say: "Carry the pot up by balloon. Find the height where water boils at the temperature of your own body, 37 °C.", at: "tl", on: "night", room: [0, 0, 1, 1], set: { h: START, T: boilsAt(START), k: 3.6, lift: 1, beach: 0, fire: 1 }, frame: [-3472, -3500, 5600, 3560], tall: [-1290, -3460, 1990, 3520] },
   handles: [{ key: "h", min: 0, max: HIGH, label: "Height above the sea, in meters", from: 8, value: (s) => `${(s.h / 1000).toFixed(1)} kilometers up, water boils at ${Math.round(boilsAt(s.h))} degrees`, at: (s) => [wayX(s.h) - 14 * s.k, -s.h / 10 - 92 * s.k - 20 * s.lift] }],
   draw(g, s, env) {
     const { look, t } = env, [x0, y0, x1, y1] = env.view, up = s.lift, h = up > 0 && up < 1 ? TOP + ((s.h - TOP) / up) * phase(up, 0.3, 1) : s.h, T = up > 0 ? boilsAt(h) : s.T, wide = y1 - y0 > 420;
@@ -135,15 +135,15 @@ export default {
     if (s.lift > 0.5 && wide) g.label(h < 1000 ? Math.round(h) + " m" : (h / 1000).toFixed(1) + " km", [at[0] - 72 * n, at[1] - 60 * n], { size: 17, bold: true, anchor: "end", color: contrast(look.cream, sky(h + 600)) > contrast(look.ink, sky(h + 600)) ? look.cream : look.ink, alpha: phase(s.lift, 0.6, 1) });
   },
   notes: {
-    answer: "Because the water is not hot enough. Air presses on water and squeezes shut any bubble of steam that is weaker. At the summit there is only a third as much air pressing, so steam wins at about 70 degrees. The water boils there and gets no hotter, which is too cool for tea.",
+    answer: "Because the water is not hot enough. Air presses on water and squeezes shut any bubble of steam that is weaker. At the summit there is only a third as much air pressing, so steam wins at about 70 °C. The water boils there and gets no hotter, so in the same time the tea comes out weaker.",
     meet: [
       ["Cake mix", "Some boxes carry extra directions for kitchens high in the mountains. In Denver water boils at about 95 degrees, and pasta takes longer."],
       ["A pressure cooker", "Its sealed lid traps steam until it presses about twice as hard as ordinary air. The water then boils at about 120 degrees, and beans cook much faster."],
       ["A warm bottle of soda", "The same squeeze keeps the fizz in. Open the cap, the push drops, and bubbles can form."],
-      ["Pilots", "Above about 19 kilometers, water boils at body heat. Crews who fly that high wear pressure suits."],
+      ["Pilots", "Above about 19 kilometers, water boils at body temperature. Crews who fly that high wear pressure suits."],
     ],
-    number: ["70°", "Where water boils on the summit of Mount Everest, 30 degrees cooler than at the beach."],
-    wrong: ["Boiling water is always 100 degrees.", "Only where the air presses as it does near the sea. Water boils at any heat where its steam can push as hard as whatever presses on it."],
+    number: ["70 °C", "Where water boils on the summit of Mount Everest, 30 degrees cooler than at the beach."],
+    wrong: ["Boiling water is always 100 °C.", "Only where the air presses as it does near the sea. Water boils at any temperature where its steam can push as hard as whatever presses on it."],
     about: { name: "Boiling point", wiki: "https://en.wikipedia.org/wiki/Boiling_point" }, see: ["weather/pressure", "chemistry/boiling", "chemistry/refrigerator", "weather/cloud"],
   },
 };

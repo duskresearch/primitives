@@ -16,7 +16,7 @@ const hits = (a, lean) => RINGS.reduce((t, [r, n]) => t + ((rise(r, a) + a) * Ma
 const told = (s) => { const n = hits(s.a, s.lean); return n === BEADS ? `all ${n} beads hit the pin` : n ? `${n} of ${BEADS} beads hit the pin` : "every bead misses the pin"; };
 
 export default {
-  ask: "Why does a dish send everything it catches to one spot?",
+  ask: "Why does a dish send all the light that falls straight in to one spot?",
   live: true, still: 2.45,
   // many: the other wheels. small: the smallest wheel of all, under the pin. skip: how much of the line is missing at its start. crowd: how much of them shows. rims, legs: parts of a wheel. run: the line. spin: how far the curve has turned into a dish. fall: spokes for every path, and where light would be with no curve in its way. lean: degrees the light leans
   opening: { yaw: -7, pitch: 9, a: A, x: 104, main: 1, many: 0, crowd: 0, rims: 1, legs: 1, run: 0, skip: 0, small: 0, reach: 215, slant: 0, strip: 0, rain: 0, shelf: 1, spin: 0, glow: 0, fall: 0, lean: 0 },
@@ -31,7 +31,7 @@ export default {
     { say: "Each bead is light falling straight down, heading along the lower spoke. The curve lies halfway between the spokes, so it bounces the light onto the other one, which ends at the pin.", at: "l", set: { x: 98, rims: 0, run: 1, reach: RIM, strip: 1, rain: 1, glow: 1, pitch: 6 }, frame: [-165, -215, 330, 305], tallRoom: ABOVE, tall: [-156, -350, 312, 460] },
     { say: "A pale bead shows where light would be with no curve in its way. The two spokes are equally long, so as the pale beads reach the shelf, the brass ones all reach the pin.", at: "l", room: [0.33, 0, 1, 1], set: { x: 98, rims: 0, run: 1, reach: RIM, strip: 1, rain: 1, glow: 1, pitch: 6, fall: 1 }, frame: [-168, -200, 336, 290], tallRoom: ABOVE, tall: [-156, -350, 312, 460] },
     { say: "Spin the curve into a dish, and every bead hits the pin.", size: "l", at: "l", set: { yaw: 24, pitch: 40, main: 0, rims: 0, shelf: 0, run: 1, reach: RIM, strip: 1, rain: 1, glow: 1, spin: 0.62 }, room: [0.32, 0, 1, 0.97], frame: [-180, -238, 420, 372], tallRoom: ABOVE, tall: [-158, -380, 322, 490] },
-    { say: "Every part of the dish leans halfway between straight down and the pin. Wherever light lands it bounces to the pin, and light that comes in together gets there together.", at: "r", set: { yaw: 8, pitch: 30, main: 0, rims: 0, shelf: 0, run: 1, reach: RIM, strip: 1, rain: 1, spin: 1, glow: 1 }, frame: [-172, -196, 344, 262], tallRoom: ABOVE, tall: [-158, -370, 322, 480] },
+    { say: "Every part of the dish leans halfway between straight down and the pin. Wherever light from straight above lands, it bounces to the pin, and light that comes in together gets there together.", at: "r", set: { yaw: 8, pitch: 30, main: 0, rims: 0, shelf: 0, run: 1, reach: RIM, strip: 1, rain: 1, spin: 1, glow: 1 }, frame: [-172, -196, 344, 262], tallRoom: ABOVE, tall: [-158, -370, 322, 480] },
   ],
   play: { say: "Try to make every bead miss. Drag the pin, and the dish changes shape to suit it. Lean the light, then send a flash.", at: "r", set: { yaw: 14, pitch: 34, main: 0, rims: 0, shelf: 0, run: 1, reach: RIM, strip: 1, rain: 1, spin: 1, glow: 1 }, frame: [-172, -204, 344, 300], tallRoom: [0, 0.06, 1, 0.72], tall: [-168, -330, 336, 440] },
   handles: [
@@ -138,10 +138,10 @@ export default {
     for (const q of [ang(on(0, s.a)), ang(on(s.x, -s.a))]) { const d = f(q), e = 0.045 * Math.sign(d); g.wedge(c, 48 * s.slant, t + e, t + d - e, { fill: mix(look.ground, look.pine, 0.62), stroke: look.edge, width: 1.1 }); }
   },
   notes: {
-    answer: "Every point on a parabola is as far from a pin as from a flat shelf below it. That makes the curve lean halfway between straight down and the pin, all the way along. So whatever falls straight into a dish of that shape bounces to the pin, and all of it arrives at the same moment.",
+    answer: "Every point on a parabola is as far from a pin as from a flat shelf below it. That makes the curve lean halfway between straight down and the pin, all the way along. So light that falls straight into a dish of that shape bounces to the pin, and light that comes in together gets there together.",
     meet: [
       ["Satellite dishes", "The little arm holds a receiver where the pin is. The dish catches a wide patch of weak signal and brings it all to that one spot, as long as it is aimed at the satellite."],
-      ["Flashlights", "Run it backward. A bulb where the pin is sends light out to the curve, and every bit that hits the curve leaves straight ahead."],
+      ["Flashlights", "Run it backward. A bulb where the pin is sends light out to the curve, and every bit that hits the curve leaves nearly straight ahead."],
       ["The Olympic flame", "In Olympia, Greece, the torch is lit by holding it at the bright spot of a curved mirror turned to the Sun."],
       ["A spinning bucket", "Water in a turning bucket climbs the sides until its surface is this curve. Some telescope mirrors are cast in a spinning oven for that reason."],
     ],

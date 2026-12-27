@@ -22,7 +22,7 @@ export default {
   title: { set: { d: 36, ...BLEED }, frame: [-190, -302, 440, 302], tall: [-112, -286, 232, 320], at: "bl", room: [0, 0, 1, 0.75] },
   beats: [
     { say: "She rides past at 18 kilometers an hour. The camera's shutter is open for 1/1000 of a second, and in that time she covers 5 millimeters. She looks frozen.", set: {}, ...AT, at: "l" },
-    { say: "Now it stays open for 1/15 of a second. Her lamp travels 33 centimeters while the light comes in, and it draws a line exactly that long.", set: { d: V / 15, ...BLEED, dims: 1 }, frame: [-84, -196, 262, 206], tall: [-42, -196, 156, 206], at: "bl" },
+    { say: "Now it stays open for 1/15 of a second. Her lamp travels 33 centimeters while the light comes in, and it draws a line that long.", set: { d: V / 15, ...BLEED, dims: 1 }, frame: [-84, -196, 262, 206], tall: [-42, -196, 156, 206], at: "bl" },
     { say: "Leave it open for a quarter of a second and cut that time into three moments. Each one lays down its own thin copy of her, with a third of the light.", set: { d: V / 4, cut: 1, ...BLEED, R: 158 }, frame: [-178, -272, 343, 345], tall: [-158, -350, 306, 400], room: [0, 0, 0.62, 1], at: "r" },
     { say: "Time has no steps, so the copies melt into a smear. You see the chain through her, because the chain sent its light there too, before and after she passed.", set: { d: V / 4 }, ...AT, at: "r" },
     { say: "One wheel at 1/60 of a second. Where the tire touches the road it stands still for an instant, so the spokes there are sharp. The top moves twice as fast as she does, and it is gone.", set: { d: V / 60, ...BLEED, wheel: 1 }, frame: [2, -84, 100, 99], tall: [8, -84, 88, 96], at: "bl" },
@@ -49,9 +49,9 @@ export default {
     if (s.tag > 0) g.label(`${secs(d)}, ${cms(d)}`, [box[0] + 12, box[1] + 24], { size: 18, anchor: "start", color: look.paper, bold: true, alpha: s.tag });
   },
   notes: {
-    answer: "A photograph adds up all the light that lands while the shutter is open. A still thing keeps sending its light to one spot, so it comes out sharp. A moving thing sends a little to every spot it passes, so it comes out as a smear as long as the distance it moved. Photographers call the smear motion blur.",
+    answer: "A photograph adds up all the light that lands while the shutter is open. A still thing keeps sending its light to one spot, so it comes out sharp. A moving thing sends a little to every spot it passes, so it comes out as a smear as long as the distance it moved across the view. Photographers call the smear motion blur.",
     meet: [
-      ["An empty street", "In 1838 Louis Daguerre photographed a busy street in Paris. The picture took minutes, so the traffic vanished, and the one person you can make out is a man who stood still to have his boots shined."],
+      ["An empty street", "In 1838 Louis Daguerre photographed a busy street in Paris. The picture took minutes, so the traffic vanished, and the only people you can make out are a man who stood still to have his boots shined and the one shining them."],
       ["Silky waterfalls", "Keep the shutter open for a second and the water turns to mist while the rocks stay sharp. A dark glass over the lens holds back the extra light."],
       ["Star trails", "Leave the shutter open for an hour and the turning Earth draws every star into an arc of 15 degrees."],
       ["Shaky hands", "If the camera moves, everything smears the same way. In a dim room the shutter stays open longer, so a shaky hand has more time to spoil the picture."],

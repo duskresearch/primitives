@@ -9,9 +9,9 @@ const curve = (a, b, c, d, t) => b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 *
 const SP = R * 3, HALF = R * 4.5; // one ply along the yarn, half a turn
 /** list: [{ pts: [[x, y, z], ...], color, tone(i) -> -1 to 1 (light at point i of pts, optional), start (length of yarn before it), over (0 or 1, breaks ties) }].
  *  o: { r, step (depth of a layer), shadow (height above the page), eye: [x, y, distance] (looks from that far above the point [x, y]: far things get smaller),
- *  view (what can be seen, when it is drawn turned), turn (how far it is turned, so the light stays put) } */
+ *  view (what can be seen, when it is drawn turned), turn (how far it is turned, so the light stays put), quick (on the move: 1 longer pieces, 2 for slow machines also flat, without the shine and the shade along each yarn) } */
 export function strands(g, look, list, o = {}) {
-  const round = o.plain ? 0 : smooth((R / g.px - 12) / 2.4);
+  const round = o.plain || o.quick > 1 ? 0 : smooth((R / g.px - 12) / 2.4);
   if (round > 0) { // the nearest rows are drawn round, and those far down a tube the fast way. On the way in, one look fades into the other
     if (round < 1) strands(g, look, list, { ...o, plain: true });
     return g.with({ alpha: round }, () => {
@@ -20,7 +20,7 @@ export function strands(g, look, list, o = {}) {
     });
   }
   const E = o.eye, near = E ? (z) => E[2] / (E[2] - z) : () => 1;
-  const r = o.r ?? R, deep = o.step ?? 5, px = g.px, q = r / px, v = o.view ?? g.env.view, LA = -2.094 - (o.turn ?? 0), LX = Math.cos(LA), LY = Math.sin(LA), h = q > 16 ? 3 : q > 9 ? 4.5 : 6, m = r * 5, STEPS = q > 12 ? 40 : 7, ext = q > 12 ? 0.3 : 0.35, out = (p) => p[0] < v[0] - m || p[0] > v[2] + m || p[1] < v[1] - m || p[1] > v[3] + m, bits = [], yarns = [];
+  const r = o.r ?? R, deep = o.step ?? 5, px = g.px, q = r / px, v = o.view ?? g.env.view, LA = -2.094 - (o.turn ?? 0), LX = Math.cos(LA), LY = Math.sin(LA), h = (q > 16 ? 3 : q > 9 ? 4.5 : 6) * (o.quick ? 1.7 : 1), m = r * 5, rough = o.quick > 1, STEPS = rough ? 4 : q > 12 ? 40 : 7, ext = q > 12 ? 0.3 : 0.35, out = (p) => p[0] < v[0] - m || p[0] > v[2] + m || p[1] < v[1] - m || p[1] > v[3] + m, bits = [], yarns = [];
   for (const y of list) {
     const P = E ? y.pts.map((p) => { const k = near(p[2]); return [E[0] + (p[0] - E[0]) * k, E[1] + (p[1] - E[1]) * k, p[2]]; }) : y.pts, n = P.length, base = y.start ?? 0; if (P.every(out)) continue;
     const run = [0]; for (let i = 1; i < n; i++) run.push(run[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const L = run[n - 1]; if (L < 0.01) continue;
@@ -46,15 +46,15 @@ export function strands(g, look, list, o = {}) {
     Y.at[i] = Y.at[i + 1] = l; const fl = Math.hypot(S[e][0] - S[i][0], S[e][1] - S[i][1]); if (Math.abs(S[e][2] - S[i][2]) > fl * 2 || fl < r * 0.4) { const d = [S[c], [S[c][0] + 0.01, S[c][1]]]; l.dots.push(d); put(l.disc, tone, d); cur = null; flush(); continue; } // seen end on
     const more = cur === l && to === i, end = off(e0, 0); if (more) { all[all.length - 1] = S[i]; all.push(S[c], end); } else { all = [off(i0, 0), S[c], end]; l.all.push(all); }
     if (more && was === tone) { body[body.length - 1] = S[i]; body.push(S[c], end); } else { body = [off(i0, 0), S[c], end]; put(l.body, tone, body); } cur = l; was = tone; to = e;
-    if (q > 1.6) { const sd = f > 0 ? -1 : 1, edge = (j) => Math.max(0, -sd * (nx[j] * LX + ny[j] * LY)), go = more && side === sd; if (!go) flush(); if (!run) { run = { Y, l, sd, at: [[i0, edge(i)]] }; } run.at.push([c, edge(c)], [e, edge(e)]); side = sd; run.end = e0; }
+    if (q > 1.6 && !rough) { const sd = f > 0 ? -1 : 1, edge = (j) => Math.max(0, -sd * (nx[j] * LX + ny[j] * LY)), go = more && side === sd; if (!go) flush(); if (!run) { run = { Y, l, sd, at: [[i0, edge(i)]] }; } run.at.push([c, edge(c)], [e, edge(e)]); side = sd; run.end = e0; }
   } flush(); }
   if (q > 1.3) for (const Y of yarns) for (let { S, T, nx, ny, N, L, base, hh, off } = Y, k = Math.ceil((base - HALF) / SP); k * SP < base + L; k++) { // the plies
     const s0 = k * SP - base, at = (f) => clamp(Math.round((s0 + HALF * f) / hh), 0, N), i = at(0.5); if (!Y.shown[i]) continue;
     const mark = (kind, d, a, b, n, w = 0.95) => { // each bit of a mark goes into the layer of the yarn under it
-      let cur = null, was = null, last = null; for (let j = 0; j <= n; j++) { const ph = lerp(a, b, j / n), s = s0 + d + (HALF * ph) / Math.PI; if (s < -0.01 || s > L + 0.01) { cur = last = null; continue; } const f = s / hh, p = off(f, -r * w * Math.cos(ph)), k = clamp(Math.round(f), 0, N); if (last) { const l = Y.at[Math.min(N - 1, Math.floor(f - 1e-6))]; if (!l) { cur = null; } else { if (l !== was || !cur) { cur = [last]; put(l[kind], Y.color + "|" + (q > 12 ? T[k] : T[k] < -0.3 ? -0.45 : 0), cur); was = l; } cur.push(p); } } last = p; } };
-    mark("seam", 0, 0.14, Math.PI - 0.14, q > 13 ? 10 : 5);
-    if (q > 3) { const f = nx[i] * LX + ny[i] * LY, c0 = Math.acos(clamp(-f * 0.42, -1, 1)); mark("shine", SP / 2, c0 - 0.6, c0 + 0.6, q > 13 ? 6 : 3); }
-    if (q > 17) for (const f of [0.18, 0.34, 0.66, 0.82]) { const j = hash(k * 7 + f * 100, 3); mark("hair", f * SP, 0.25 + j * 0.5, 2.5 + j * 0.5, 10, 0.97); }
+      let cur = null, was = null, last = null; for (let j = 0; j <= n; j++) { const ph = lerp(a, b, j / n), s = s0 + d + (HALF * ph) / Math.PI; if (s < -0.01 || s > L + 0.01) { cur = last = null; continue; } const f = s / hh, p = off(f, -r * w * Math.cos(ph)), k = clamp(Math.round(f), 0, N); if (last) { const l = Y.at[Math.min(N - 1, Math.floor(f - 1e-6))]; if (!l) { cur = null; } else { if (l !== was || !cur) { cur = [last]; put(l[kind], Y.color + "|" + (q > 12 && !rough ? T[k] : T[k] < -0.3 ? -0.45 : 0), cur); was = l; } cur.push(p); } } last = p; } };
+    mark("seam", 0, 0.14, Math.PI - 0.14, rough ? 3 : q > 13 ? 10 : 5);
+    if (q > 3 && !rough) { const f = nx[i] * LX + ny[i] * LY, c0 = Math.acos(clamp(-f * 0.42, -1, 1)); mark("shine", SP / 2, c0 - 0.6, c0 + 0.6, q > 13 ? 6 : 3); }
+    if (q > 17 && !rough) for (const f of [0.18, 0.34, 0.66, 0.82]) { const j = hash(k * 7 + f * 100, 3); mark("hair", f * SP, 0.25 + j * 0.5, 2.5 + j * 0.5, 10, 0.97); }
   }
   const color = (key, k = 0) => { const [c, t] = key.split("|"), b = +t < 0 ? dusk(look, c, -t) : shade(c, +t); return k < 0 ? dusk(look, b, -k) : k > 0 ? shade(b, k) : b; };
   const sorted = [...layers.values()].sort((a, b) => a.k - b.k), rim = clamp(q * 0.22, 1, 2.6);

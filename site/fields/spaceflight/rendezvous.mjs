@@ -64,7 +64,7 @@ export default {
     craft(g, o, (w) => ship(w, look, { at: [0, 0, -36], burn }));
   },
   notes: {
-    answer: "It slows down. Braking drops the ship onto a lower path, where gravity speeds it up and the way around is shorter, so it finishes a lap sooner than the ship ahead. Speeding up does the opposite. It lifts the ship onto a longer, slower path, and the gap grows. Meeting another ship this way is called a rendezvous.",
+    answer: "It slows down. Braking drops the ship onto a lower path, where gravity speeds it up and the way around is shorter, so it finishes a lap sooner than the ship ahead. Speeding up does the opposite. It lifts the ship onto a longer, slower path, and the gap grows. Meeting another ship in space is called a rendezvous.",
     meet: [
       ["Gemini 4, 1965", "James McDivitt pointed his ship at a spent rocket stage and fired toward it. It kept getting farther away. The method was not yet worked out."],
       ["Gemini 6A and 7, 1965", "Six months later two crews met in orbit for the first time, and flew within a meter (3 feet) of each other."],

@@ -96,7 +96,7 @@ export default {
       ["Stepping on a tack", "One leg pulls up, and the spine tells the other leg to stiffen. Without that second order you would fall over."],
       ["A baby's fist", "Touch a newborn's palm and the fingers close around yours. This grasp reflex fades over the first half year."],
     ],
-    number: ["0.08 s", "About how long after a painful touch the arm muscles get their order. The brain's own strong answer comes at about 0.2 s."],
+    number: ["0.08 s", "About how long after a painful touch the arm muscles get their order. You feel the burn at about 0.2 s."],
     wrong: ["You pull your hand away because it hurts.", "The order to pull comes from the spine. The hurt arrives while the hand is already moving."],
     about: { name: "Reflex", wiki: "https://en.wikipedia.org/wiki/Reflex" }, see: ["electricity/relay", "objects/smoke-alarm", "mechanics/leverage"],
   },

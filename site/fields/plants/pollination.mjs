@@ -85,8 +85,8 @@ export default {
   notes: {
     answer: "The grain never reaches the egg itself. It lands on the flower and grows a tube down through it, and two sperm cells travel inside the tube. One joins the egg, which becomes a new plant. The other joins a second cell, which becomes its food. Getting the grain to the flower is called pollination.",
     meet: [
-      ["Dinner", "A gap in an ear of corn is a silk that never got its pollen. Drought is a common cause, because it dries out the silks or keeps them from coming out in time."],
-      ["Bees", "Corn leaves the carrying to the wind. Many other flowers pay a bee for it with nectar, and she goes home and dances to tell the rest where she found them."],
+      ["Dinner", "A gap in an ear of corn often means that a silk never got its pollen. Drought is a common cause, because it dries out the silks or keeps them from coming out in time."],
+      ["Bees", "Corn leaves the carrying to the wind. Many other flowers pay a bee for it with nectar. A honeybee may then go home and dance to tell the rest where the flowers are."],
       ["Bread, rice and popcorn", "The second sperm cell started most of what is in them. White flour, white rice and the fluff of popcorn are the food that a seed had stored for its plant."],
       ["Strawberries", "Each dot on a strawberry needs its own pollen. Where some of them got none, the berry around them stays small, so it grows lopsided."],
     ],

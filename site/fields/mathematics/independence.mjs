@@ -21,7 +21,7 @@ export default {
   frame: [-200, -112, 410, 206],
   title: { set: { yaw: -24, pitch: 26, up: 1, arch: 1 }, room: [0.22, 0.12, 1, 0.77], tallRoom: [0, 0.09, 1, 0.83], frame: [-198, -178, 420, 232], tall: [-128, -248, 256, 376] },
   beats: [
-    { say: "Ten flips, ten heads. That happens about once in a thousand tries, and it feels as if tails must come next.", at: "bl", set: { yaw: -30, pitch: 52, up: 1 }, tall: [-116, -160, 232, 334] },
+    { say: "Ten flips of a fair coin, ten heads. That happens about once in a thousand tries, and it feels as if tails must come next.", at: "bl", set: { yaw: -30, pitch: 52, up: 1 }, tall: [-116, -160, 232, 334] },
     { say: "The coin doesn't know it landed heads ten times.", size: "l", at: "l", flood: "edge", set: { yaw: -18, pitch: 30, up: 0.6, night: 1, fx: NEXT, fz: 40 }, frame: [-22, -20, 44, 42], tall: [-23, -28, 46, 60] },
     { say: "It is the same piece of metal as before the first flip. So the next flip is like every other: half the time heads, half the time tails.", at: "tl", set: { pitch: 64, up: 0.5, fork: 1, fx: NEXT }, frame: [-136, -70, 200, 140], tall: [-82, -108, 176, 236] },
     { say: "Test it. Keep going until there are 2,400 flips: gold for heads, blue for tails. The first ten are now pink.", at: "l", room: [0.35, 0.115, 1, 1.02], tallRoom: [0.05, 0.115, 0.95, 0.74], set: { laid: N, wide: 1 }, frame: [-1000, -970, 1980, 1740], tall: [-800, -1200, 1600, 2400] },

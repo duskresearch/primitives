@@ -59,7 +59,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "In a skewer, one line of attack passes through two pieces, with the more valuable one in front. When the front piece is a king, it is in check and has to be saved first. That uses up the whole move, so whatever stood behind it is left on the open line and gets taken.",
+    answer: "In a skewer, one line of attack passes through two pieces, with the more valuable one in front. When the front piece is a king, it is in check and has to be saved first. That uses up the whole move, so whatever stood behind it is left on the open line and usually gets taken.",
     meet: [
       ["Rook endgames", "The trap on this page is a standard one. It works because the king has wandered into the open, in the same row as the pawn."],
       ["[Queens](/chess/queen)", "The front piece doesn't have to be a king. If a bishop lines up a queen with a rook behind her, the queen usually runs and the rook is lost."],

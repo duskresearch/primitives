@@ -101,7 +101,7 @@ export default {
   notes: {
     answer: "Very little. Each tire flattens until the air inside can hold up its share of the car. That makes a contact patch about as big as your hand. The four of them cover about one sheet of paper. Every push, turn and stop goes through them. While the wheel rolls, the rubber there stands almost still, holding on.",
     meet: [
-      ["Driving on sand", "Drivers let air out of their tires before a beach. The patches grow, each bit of sand carries less, and the car stops sinking in."],
+      ["Driving on sand", "Drivers let air out of their tires before a beach, and pump them up again before the road. The patches grow, each bit of sand carries less, and the car stops sinking in."],
       ["Racing bicycles", "A narrow tire is pumped to 6 or 7 bar, so the bike and its rider stand on two spots, each about as big as your thumb."],
       ["Rain", "The grooves give water somewhere to go. If they fill faster than they empty, the patch lifts onto the water and the steering goes light."],
       ["Trains", "Steel barely flattens. A train wheel stands on a spot about as big as a small coin."],

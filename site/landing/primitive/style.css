@@ -1,14 +1,14 @@
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;background:#11100d}
-:root{--m:clamp(20px,3.6vw,64px);--paper:#efe5cd;--black:#11100d;--cream:#efe6d2;--now:#1d1a17;--serif:"EB Garamond",Garamond,Georgia,serif}
+:root{--m:max(clamp(20px,3.6vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--paper:#efe5cd;--black:#11100d;--cream:#efe6d2;--now:#1d1a17;--serif:"EB Garamond",Garamond,Georgia,serif}
 body{background:var(--black);color:var(--cream);font:16px/1.5 "Libre Franklin","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}button{all:unset;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:2px}
 .skip{position:absolute;z-index:9;left:var(--m);top:-60px;padding:10px 16px;background:#1d1a17;color:var(--cream)}.skip:focus{top:12px}
 /* the menu stays with the reader and takes the ink of what is behind it. The small name comes when the large one has gone */
-.head{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:76px;margin-bottom:-76px;padding:0 var(--m);color:var(--now);pointer-events:none}.head>*{pointer-events:auto}
+.head{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;--h:76px;height:var(--h);margin-bottom:calc(-1*var(--h));padding:0 var(--m);color:var(--now);pointer-events:none}.head>*{pointer-events:auto}
 .home{font:500 30px/1 var(--serif);letter-spacing:-.012em;padding:10px 0;transition:opacity .3s}.head:not(.away) .home{opacity:0;visibility:hidden}
 .js .head{position:sticky}
-.head.shelved{height:62px;margin-bottom:-62px;background:var(--black);color:var(--cream)}
+.head.shelved{--h:62px;background:var(--black);color:var(--cream)}
 .head nav{display:flex;gap:28px;font-size:15px;margin-left:auto}.head nav>*{padding:8px 0}.halt{opacity:.72;min-width:2.9em;-webkit-user-select:none;user-select:none}.halt[hidden],.shelved .halt{display:none}
 .head nav a:hover,.halt:hover,.foot a:hover,.about:hover,.what a:hover,.tag a:hover{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
 /* the film: one drawing, and one line at each stop */
@@ -29,16 +29,18 @@ h1{font:500 clamp(58px,7.6vw,134px)/.9 var(--serif);letter-spacing:-.028em;margi
 .js .head.slid{background:linear-gradient(var(--behind) 66%,transparent)}
 .js .film{height:calc(var(--long,11)*100vh);height:calc(var(--long,11)*100lvh);margin-bottom:-84vh;margin-bottom:-84lvh;background:none;z-index:1;pointer-events:none}
 .js .hold{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;pointer-events:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+/* both a little higher than the screen, so that Safari paints its bars in the color of the page (see page.css). The extra height is a border: nothing inside moves */
+@media (hover:none) and (pointer:coarse){.js .head{height:calc(var(--h) + 100vh);height:calc(var(--h) + 100lvh);border-bottom:100vh solid transparent;border-bottom-width:100lvh;margin-bottom:calc(-1*var(--h) - 100vh);margin-bottom:calc(-1*var(--h) - 100lvh);background-clip:padding-box!important}.js .hold{height:calc(100vh + 48px);height:calc(100lvh + 48px);border-bottom:48px solid transparent;margin-bottom:-48px}}
 .js .stage{display:block;position:absolute;inset:0;background:var(--paper)}.js .stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 .js.past .hold{pointer-events:none}.js .stop{position:absolute;inset:0;min-height:0;opacity:0;pointer-events:none}.js .first{opacity:1}.js .words{translate:0 var(--rise,0);-webkit-user-select:text;user-select:text}.js .on .words :is(a,p,h1){pointer-events:auto}
 /* a phone's browser bar comes and goes: the drawing is as high as the page can get, and the words stay where they can always be seen */
 .js .words{bottom:calc(100lvh - 100svh + clamp(28px,5.4vh,60px))}.js .say .words{bottom:auto;top:50svh;translate:0 calc(-50% + var(--rise,0px))}
 .flying{position:absolute;left:0;top:0;z-index:3;transform-origin:50% 50%;will-change:transform;transition:none!important}.held,.held *{cursor:grabbing!important}
-@media (max-aspect-ratio:86/100){h1{font-size:19vw}.what{font-size:clamp(23px,6.6vw,36px)}.head{height:62px;margin-bottom:-62px}.head nav{gap:18px;font-size:14px}.home{font-size:25px}.halt{min-width:0}
+@media (max-aspect-ratio:86/100){h1{font-size:19vw}.what{font-size:clamp(23px,6.6vw,36px)}.head{--h:62px}.head nav{gap:18px;font-size:14px}.home{font-size:25px}.halt{min-width:0}
 .say .words{top:auto;bottom:clamp(34px,7vh,70px);translate:none;width:auto;right:var(--m)}.js .say .words{top:auto;bottom:calc(100lvh - 100svh + clamp(34px,7vh,70px));translate:0 var(--rise,0)}.say p{font-size:clamp(28px,8vw,46px)}.ask,.tag{--k:min(100cqw / 390,100cqh / 730)}.tag{left:calc(50cqw - 177*var(--k));bottom:calc(5.5cqh);flex-wrap:wrap;column-gap:14px;row-gap:2px;font-size:max(15px,calc(15.5*var(--k)))}.tag .of{flex-basis:100%;font-size:calc(36*var(--k))}}
-@media (max-height:520px) and (min-aspect-ratio:86/100){.head{height:48px;margin-bottom:-48px}h1{font-size:15vh}.what{font-size:20px;margin-top:8px}.line{display:none}.words{bottom:18px}.say p{font-size:24px}.tag{font-size:12.5px}.tag .of{font-size:22px}}
+@media (max-height:520px) and (min-aspect-ratio:86/100){.head{--h:48px}h1{font-size:15vh}.what{font-size:20px;margin-top:8px}.line{display:none}.words{bottom:18px}.say p{font-size:24px}.tag{font-size:12.5px}.tag .of{font-size:22px}}
 /* the shelves: eight parts, each on one shelf, every book as high as the next */
-.shelves{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);padding:0 var(--m);outline:0}
+.shelves,.foot{background:var(--black)}.shelves{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);padding:0 var(--m);outline:0}
 .part{grid-column:1/-1;padding-top:clamp(56px,5.6vw,92px)}.part[style*="--n:4"]{grid-column:span 1}
 .part h3{font:500 clamp(34px,3.7vw,62px)/1 var(--serif);letter-spacing:-.022em;margin-bottom:clamp(16px,1.6vw,26px)}
 .shelf{--gap:clamp(10px,1.25vw,20px);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gap)}
@@ -51,7 +53,7 @@ h1{font:500 clamp(58px,7.6vw,134px)/.9 var(--serif);letter-spacing:-.028em;margi
 @media (hover:hover){.book:hover{transform:translateY(-5px);box-shadow:1px 1px 0 color-mix(in srgb,var(--ground) 62%,#000),0 18px 24px -10px rgb(0 0 0 / .8)}}
 .about{display:block;margin-top:11px;padding-right:6px;font:400 clamp(13.5px,.95vw,15.5px)/1.42 "Libre Franklin","Helvetica Neue",Arial,sans-serif;color:#b5ad99;text-wrap:balance}
 .every{grid-column:1/-1;font:500 clamp(26px,2.9vw,46px)/1.15 var(--serif);letter-spacing:-.016em;padding-top:clamp(44px,4.4vw,72px)}.every a{border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent)}.every a:hover{border-color:currentColor}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding:clamp(48px,5vw,80px) var(--m) 34px;font-size:15.5px}.foot nav{display:flex;gap:28px}.foot a{padding:6px 0}
+.foot .mark{font:500 20px/1 var(--serif)}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 40px;padding:clamp(48px,5vw,80px) var(--m) 34px;font-size:15.5px}.foot nav{display:flex;gap:28px}.foot a{padding:6px 0}
 @media (max-width:700px){.shelves{column-gap:0}.part,.part[style*="--n:4"]{grid-column:1/-1;padding-top:40px}.part h3{font-size:38px;margin-bottom:13px}
 .shelf,.part[style*="--n:2"] .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.odd .place:first-child{grid-column:1/-1}.book{height:172px}.book strong{font-size:25px;left:13px;bottom:10px}.about{font-size:13.5px;line-height:1.38;margin-top:9px}.odd .place:first-child .book{height:160px}.every{font-size:27px;padding-top:34px}.foot{padding-top:40px}}
 /* long names keep the same distance to the edge of their cover as short ones */

@@ -102,7 +102,7 @@ export default {
   },
   notes: {
     answer: "Behind the cone sits a coil of wire in the slot of a ring magnet. Current in one direction makes the magnet push the coil out, and current in the other direction pulls it in. The coil is glued to the cone, so the cone copies the wave in the wire and pushes the air the same way.",
-    meet: [["Large and small cones", "A large cone moves enough air for low notes. A small, light one can turn around fast enough for high ones, so many boxes hold both."], ["Earphones", "Most hold the same parts, a coil, a ring magnet and a cone, in a space the size of a fingertip."], ["A loudspeaker as a microphone", "Shout at the cone and the coil moves in the magnet, which pushes current along the wire. Some door intercoms work both ways."], ["The first one", "Chester Rice and Edward Kellogg showed a cone loudspeaker of this kind in 1925."]],
+    meet: [["Large and small cones", "A large cone moves enough air for low notes. A small, light one can turn around fast enough for high ones, so many boxes hold both."], ["Earphones", "Most hold the same parts, a coil, a magnet and a flatter cone, in a space the size of a fingertip."], ["A loudspeaker as a microphone", "Shout at the cone and the coil moves in the magnet, which pushes current along the wire. Some door intercoms work both ways."], ["The first one", "Chester Rice and Edward Kellogg showed a cone loudspeaker of this kind in 1925."]],
     number: ["343 m", "How far sound gets in one second. A voice from a loudspeaker across the room reaches you after about a hundredth of a second."],
     about: { name: "Loudspeaker", wiki: "https://en.wikipedia.org/wiki/Loudspeaker" }, see: ["electricity/electromagnet", "devices/microphone", "devices/noise-canceling"],
   },

@@ -156,10 +156,10 @@ export default {
     }
   },
   notes: {
-    answer: "Blood itself works the valves. Each one is a ring of thin flaps with no muscle of its own. When the heart squeezes, blood pushes the flaps aside and rushes out. When the squeeze ends, blood starts to fall back, fills the pockets behind the flaps, and presses their edges together. The way back is shut.",
+    answer: "Blood itself works the valves. Each one is a ring of thin flaps with no muscle of its own. The two on the way out open when the heart squeezes and blood pushes the flaps aside. When the squeeze ends, blood starts to fall back, fills the pockets behind the flaps, and presses their edges together. The way back is shut.",
     meet: [["A doctor's stethoscope", "The lub-dub of a heartbeat comes from valves shutting. Lub is the two between the upper and lower chambers. Dub is the two on the way out."], ["Your forearm", "Long veins have valves too, with two small flaps. When your arm muscles squeeze, blood moves on, and the flaps keep it from sinking back toward your hand."], ["Leonardo da Vinci", "Around 1513 he drew the swirls that form in the bulges behind the flaps, and planned a glass model to watch them."], ["The other two doors", "The valves between upper and lower chambers have strings on their edges, tied to small muscles, so they cannot turn inside out like an umbrella."]],
     number: ["100,000", "Times each valve in your heart opens and shuts in a day, at 70 beats a minute."],
-    wrong: ["The heart opens and shuts its valves with muscles.", "The flaps are thin sheets that swing whichever way blood pushes them. The heart's muscle moves only the blood."],
+    wrong: ["The heart opens and shuts its valves with muscles.", "The flaps are thin sheets that swing whichever way blood pushes them. The heart's muscle pushes the blood, and the blood moves the flaps."],
     about: { name: "Heart valve", wiki: "https://en.wikipedia.org/wiki/Heart_valve" }, see: ["water/check-valve", "body/heartbeat", "music/brass-valve", "body/blood-pressure"],
   },
 };

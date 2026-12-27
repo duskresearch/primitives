@@ -105,7 +105,7 @@ export default {
     answer: "Gas makes bread rise. Kneading folds tiny air bubbles into dough. Yeast eats sugar and gives off carbon dioxide, which seeps into the bubbles and blows them up. Stretchy gluten walls hold it in. In the oven hot gas and steam swell the bubbles once more, then heat sets the walls. Filling dough with gas is called leavening.",
     meet: [["Pancakes and cakes", "Baking powder does the job of yeast in minutes. It is a dry acid and a dry base that make carbon dioxide once they get wet and warm."], ["Puff pastry", "It has no yeast and no baking powder. Water in the thin layers of dough turns to steam and pushes them apart."], ["Flatbread", "Pita is rolled so thin that it sets top and bottom almost at once. Steam caught between the two sides blows the whole bread up like one big bubble."], ["Knocking back", "Bakers press risen dough down and let it rise again. Folding splits large bubbles into many small ones, which gives a finer crumb."]],
     number: ["3/4", "About how much of a sandwich loaf is empty space. Squeeze a slice in your fist and you hold the bread that was there."],
-    wrong: ["Yeast fills dough with new bubbles.", "Yeast only makes gas. The gas needs a bubble to go into, and those were folded in when the dough was mixed and kneaded."],
+    wrong: ["Yeast fills dough with new bubbles.", "Yeast makes the gas, not the bubbles. The gas needs a bubble to go into, and those were folded in when the dough was mixed and kneaded."],
     about: { name: "Leavening agent", wiki: "https://en.wikipedia.org/wiki/Leavening_agent" }, see: ["cooking/gluten", "cooking/foam", "cooking/fermentation", "cooking/starch-swelling"],
   },
 };

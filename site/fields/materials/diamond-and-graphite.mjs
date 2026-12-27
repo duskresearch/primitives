@@ -54,7 +54,7 @@ export default {
     });
   },
   notes: {
-    answer: "Yes. Both are carbon and nothing else. In graphite, the gray stuff in a pencil, each atom is tied to three others in a flat sheet, and the sheets slide off onto paper. In diamond each atom is tied to four others in every direction, so nothing can slide. Only the pattern differs.",
+    answer: "Yes. Diamond and graphite are both carbon and nothing else. In graphite, the gray stuff in a pencil, each atom is tied to three others in a flat sheet, and the sheets slide off onto paper. In diamond each atom is tied to four others in every direction, so nothing can slide. Only the pattern differs.",
     meet: [["Pencils", "There is no lead in them. The core is graphite baked with clay, and more clay makes a harder pencil."], ["Dry locks", "Locksmiths puff powdered graphite into a lock. Its sheets slide, and dust doesn't stick to it the way it sticks to oil."], ["Saw blades", "Nearly all the diamond in tools was never dug up. Factories press it out of graphite, and it cuts stone, glass and concrete."], ["Tape and a pencil", "In 2004, two physicists in Manchester pulled single sheets off graphite with sticky tape. It won them a Nobel Prize."]],
     number: ["4, not 3", "The neighbors each carbon atom is tied to in diamond, and in graphite. That is the whole difference."],
     wrong: ["Diamond has the strongest bonds of all.", "The bonds inside a sheet of graphite are stronger. Diamond is hard because it is held in every direction."],

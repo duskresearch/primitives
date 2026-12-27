@@ -48,7 +48,7 @@ export default {
   beats: [
     { say: "Pull a rubber band, and it pulls back. Let go, and it is as short as before.", set: {}, frame: [-470, -290, 940, 560], tall: [-300, -330, 600, 640], at: "bc" },
     { say: "Inside are long molecules, all crumpled up. They never stop jiggling, and here and there two of them are tied together. (They are drawn millions of times too big.)", set: {}, frame: [-29, -62.5, 58, 36.2], tall: [-15, -66, 30, 44], room: [0, 0, 1, 1], at: "bl" },
-    { say: "Tied like this, a whole rubber band is one molecule.", size: "l", set: {}, frame: [-62, -103, 124, 77.5], tall: [-30, -80, 60, 58], room: [0, 0, 1, 1], tallRoom: [0, 0.16, 1, 1], at: "tc" },
+    { say: "Tied like this, nearly all of a rubber band is one molecule.", size: "l", set: {}, frame: [-62, -103, 124, 77.5], tall: [-30, -80, 60, 58], room: [0, 0, 1, 1], tallRoom: [0, 0.16, 1, 1], at: "tc" },
     { say: "Pull the band longer, and every chain in it is pulled straighter.", set: { s: 2.9 }, frame: [-36, -42, 72, 45], tall: [-22, -42, 44, 52], room: [0, 0, 1, 1], tallRoom: [0, 0.12, 1, 1], at: "tl" },
     { say: "Look at one chain. There is only one way for it to be straight.", set: { s: 3.2, one: 1 }, frame: [-26, -33.5, 52, 32.5], tall: [-22, -38, 44, 50], room: [0, 0, 1, 1], tallRoom: [0, 0.12, 1, 1], at: "tc" },
     { say: "There are thousands of ways to be crumpled. Every jiggle tries another one, so the chain folds up again and drags its ends together.", set: { s: 1.15, one: 1, ways: 1 }, frame: [-17, -47, 38, 24], tall: [-12, -56, 24, 36], at: "bl" },
@@ -76,9 +76,9 @@ export default {
   notes: {
     answer: "Rubber is made of long, crumpled molecules tied together here and there. They jiggle all the time. Stretching pulls them straight, but there is only one way to be straight and thousands of ways to be crumpled, so the jiggling soon folds them up again. That pull is called rubber elasticity.",
     meet: [
-      ["Your lips", "Hold a wide rubber band to your lips and stretch it fast. It gets warm. Let it shrink, and it cools."],
+      ["Your lips", "Stretch a wide rubber band fast, then touch it to your lips. It is warm. Let it shrink and touch it again. It is cool."],
       ["Tires", "Raw rubber turns sticky in summer. Charles Goodyear found around 1839 that sulfur and heat tie its chains together and cure that."],
-      ["The name", "People first used it to rub out pencil marks, so they called it rubber."],
+      ["The name", "In England around 1770, people used it to rub out pencil marks, so they called it rubber."],
     ],
     number: ["1", "That is about how many molecules there are in a rubber band. Nearly all of its chains are tied together into one."],
     wrong: ["Stretching pulls the atoms in rubber apart.", "The links in a chain hardly stretch at all. The chains only unfold, which is why rubber can grow several times longer."],

@@ -77,9 +77,9 @@ export default {
   },
   notes: {
     answer: "There is a bud above every leaf stalk, and the growing tip holds them all back. It sends a signal down the stem and takes sugar they could use. Far below the tip its hold is weak, and buds grow into branches. Cut the tip off and the rest wake too. This is called apical dominance.",
-    meet: [["A clipped hedge", "Shears take hundreds of tips at once, and buds under every cut wake up. That is what makes a hedge dense."], ["A fir tree", "Its lowest branches started first and have grown the longest. The top shoot keeps outgrowing them all, and that draws a cone."], ["Basil on a windowsill", "Pinch off the top right above a pair of leaves. The two buds in their corners grow, and one stem becomes two."], ["Brussels sprouts", "Every sprout is one of these buds, swollen in the corner above a leaf. Some growers cut off the tip so that all of them fill out."]],
+    meet: [["A clipped hedge", "Shears take hundreds of tips at once, and buds under most of the cuts wake up. That is what makes a hedge dense."], ["A fir tree", "Its lowest branches started first and have grown the longest. The top shoot keeps outgrowing them all, and that draws a cone."], ["Basil on a windowsill", "Pinch off the top right above a pair of leaves. The two buds in their corners grow, and one stem becomes two."], ["Brussels sprouts", "Every sprout is one of these buds, swollen in the corner above a leaf. Some growers cut off the tip so that all of them fill out."]],
     number: ["2.5 hours", "How soon after its tip was cut off a pea plant had buds growing, 40 cm further down the stem."],
-    wrong: ["Cutting the top stops a plant from growing.", "It takes away what held the buds back. The stem stops there, and new ones start below it."],
+    wrong: ["Cutting the top stops a plant from growing.", "In most plants it takes away what held the buds back. The stem stops there, and new ones start below it. A palm trunk is different. It has one growing tip, and cutting that off kills it."],
     about: { name: "Apical dominance", wiki: "https://en.wikipedia.org/wiki/Apical_dominance" }, see: ["plants/phyllotaxis", "plants/phototropism"],
   },
 };

@@ -53,7 +53,7 @@ const T1 = 0.4, C = apexAt(T1), DEPTH = 13, bed = (n) => (n < -0.5 || n > 0.5 ? 
 const BANDS = [[14, "soil"], [22, "sandstone"], [30, "conglomerate"], [60, "shale"], [120, "limestone"]];
 
 export default {
-  ask: "Why can't a river stay straight?",
+  ask: "Why don't rivers on flat land stay straight?",
   live: true, still: 3,
   opening: { time: 0.2, flow: 0, cut: 0, now: 1 },
   frame: [-215, -330, 430, 680], tall: [-190, -330, 380, 640],
@@ -123,7 +123,7 @@ export default {
     }
   },
   notes: {
-    answer: "Any small bend makes itself bigger. Fast, deep water runs along the outside of the bend and cuts the bank away. Slow, shallow water on the inside drops sand and builds a beach. So the river moves sideways, the bend grows into a loop, called a meander, and in the end a flood cuts straight through its neck.",
+    answer: "On flat, soft land a small bend makes itself bigger. Fast, deep water runs along the outside of the bend and cuts the bank away. Slow, shallow water on the inside drops sand and builds a beach. So the river moves sideways, the bend grows into a loop, called a meander, and in the end a flood may cut straight through its neck.",
     meet: [
       ["A stirred cup of tea", "Stir it and the leaves gather in the middle. The still cup slows the water along the bottom, so that water creeps inward and sweeps them there. In 1926 Albert Einstein used that cup to explain how rivers bend."],
       ["Carter Lake, Iowa", "In 1877 a flood sent the Missouri River through a shortcut. The land inside the loop ended up on the Nebraska side of the river, but it is still part of Iowa. The town on it came later."],

@@ -33,10 +33,10 @@ export default {
   beats: [
     { say: "Someone in a red coat walks away down a jetty. Your eye goes along, all the way to the lighthouse.", at: "bl", room: full, set: { person: 36 }, frame: [-23, -15.5, 38, 23.75], tall: [-11, -14.5, 22, 27] },
     { say: "Every board is the same width. Eight meters away it looks half as wide as at four, and at sixteen it halves again. The two edges have to close in on each other.", at: "l", set: { band: 1, x0: -17, x1: 17, y0: -15.5, y1: 21, grow: 12 }, frame: [-17.5, -17, 36, 39.5], tall: [-17.6, -28.2, 35.2, 62] },
-    { say: "The edges, the rows of posts and the ropes all run toward one point. The lighthouse stands there, so that is where your eye ends up.", at: "r", room: [0, 0, 0.635, 1], set: { pull: 1, x1: 7.6 }, frame: [-7.6, -5.9, 15.2, 13.6], tall: [-4.4, -7, 8.8, 10.4] },
+    { say: "The edges, the rows of posts and the ropes all run toward one point. The lighthouse stands there, so that is where your eye tends to end up.", at: "r", room: [0, 0, 0.635, 1], set: { pull: 1, x1: 7.6 }, frame: [-7.6, -5.9, 15.2, 13.6], tall: [-4.4, -7, 8.8, 10.4] },
     { say: "Night hides the boards, but\nyou still see the path.", size: "l", at: "tl", room: full, flood: "edge", set: { night: 1, eye: 3.5 }, frame: [-34, -17.4, 54.4, 34], tall: [-16.6, -40, 34, 58] },
     { say: "Your brain joins up lights that lie in a row, because in the world such things usually belong together.", at: "bc", room: full, flood: "edge", set: { night: 1, eye: 3.5, join: 1 }, frame: [-16.2, -7.4, 33.2, 20.75], tall: [-8, -12.5, 17, 25] },
-    { say: "From a boat eight meters to the side, the same jetty lies nearly flat. It crosses the picture and hardly leads into it.", at: "br", room: full, set: { turn: 80, person: 30 }, frame: [-34, -17, 50, 31.25], tall: [-24, -20, 33, 42] },
+    { say: "From a boat eight meters to the side, the same jetty lies nearly flat. It runs across the picture more than into it.", at: "br", room: full, set: { turn: 80, person: 30 }, frame: [-34, -17, 50, 31.25], tall: [-24, -20, 33, 42] },
     { say: "Leave the lighthouse out and the path still pulls. It takes the eye to the edge and out of the picture.", at: "r", set: { turn: 58, person: 11.5, x0: -27, x1: -6.8, y0: -14, y1: 13, grow: 5 }, frame: [-34, -16, 34, 31], tall: [-27.4, -19.4, 21, 37.8] },
     { say: "Kneel where the path begins, with the thing you want seen at its far end. The eye looks in jumps, and a line tends to steer each jump to the next piece, until something holds it.", at: "bl", room: full, set: { eye: 2.02, person: 54 }, frame: [-25, -16.5, 42, 26.25], tall: [-9.5, -14.5, 19, 23] },
   ],
@@ -65,7 +65,7 @@ export default {
     meet: [
       ["Leonardo's Last Supper", "The painted ceiling beams and the tops of the wall hangings all run toward one point, at the head of Jesus."],
       ["Landing at night", "The ground is black, and all a pilot sees of the runway is rows of lights that close in toward its far end."],
-      ["Avenues of trees", "Planted in two rows up to a grand house, they make every visitor look at the front door."],
+      ["Avenues of trees", "Planted in two rows up to a grand house, they draw a visitor's eye to the front door."],
       ["Footprints in snow", "A leading line can be full of gaps. A trail of footprints leads the eye across a white field as well as a road does."],
     ],
     number: ["1/2", "How wide a path looks each time you double the distance to it."],

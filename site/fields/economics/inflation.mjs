@@ -29,12 +29,12 @@ const TITLE = cam(33, 25, 50, 34), WIDEC = cam(27, 33, 73, 46), MACRO = cam(40, 
 const told = (s) => { const n = Math.round(s.n / PILES), k = slice(s) / (LOAF / PILES); return `${n} ${n > 1 ? "coins" : "coin"} each for a loaf ${Math.round((100 * s.bread) / LOAF)}% as long as the first. One coin buys a slice ${Math.abs(k - 1) < 0.01 ? "as thick as the first" : `${Math.round(100 * k)}% as thick as the first`}`; };
 
 export default {
-  ask: "Why does the same coin buy less bread every year?",
+  ask: "Why does the same coin buy less bread as the years go by?",
   opening: { ...WIDEC, n: 10, bread: LOAF, row: 1, fall: 1, fan: 0, year: 0, split: 0, price: 0 },
   ...see(WIDEC, [...LAID(40), ...BODY(0, 400), ...COINS(0, 400)]),
   title: { at: "tl", set: { ...TITLE, row: 0, fall: 0, fan: 1 }, ...see(TITLE, [...BODY(0, END), ...COINS(0, 40)], [0, 0, 0, 0], [...BODY(0, 210), ...COINS(0, 40)]), room: [0.03, 0.1, 1.08, 0.96], tallRoom: [0.02, 0.27, 1, 0.98] },
   beats: [
-    { say: "Ten people bring a baker one coin each. There is one loaf, so it is cut into ten slices, and every coin buys one.", at: "br", set: { fall: 0 }, ...see(WIDEC, [...BODY(0, 400), ...COINS(0, 400)]), room: [0.04, 0.1, 0.97, 0.77] },
+    { say: "Ten people bring a baker one coin each. His one loaf stands for everything there is to buy. It is cut into ten slices, and every coin buys one.", at: "br", set: { fall: 0 }, ...see(WIDEC, [...BODY(0, 400), ...COINS(0, 400)]), room: [0.04, 0.1, 0.97, 0.77] },
     { say: "The gold coin buys the slice it lies on. The slice is as thick as the coin is wide.", at: "l", set: { ...MACRO }, ...see(MACRO, LAID(40), [0, 0, 0, 0], LAID(40), [0, -8, 4, -8]), room: [0.37, 0.1, 1.02, 0.96], tallRoom: [0, 0.2, 1, 1] },
     { say: "Now everyone is paid twice as much and brings two coins. There is still one loaf, so it is cut into twenty thinner slices.", at: "tl", set: { ...ABOVE, n: 20 }, ...see(ABOVE, [...LAID(20), ...BODY(0, 400), ...COINS(0, 400)]), room: [0.02, 0.26, 0.98, 0.99] },
     { say: "Bread that cost one coin now costs two. Nothing happened to the bread. Each coin buys less of it, so the price goes up. This is inflation.", at: "tl", set: { ...PRICE, n: 20, split: 1, price: 1 }, ...see(PRICE, [...BODY(126, 234), ...COINS(140, 220)], [0, 0, 26, 0], undefined, [0, 54, 6, 0]), room: [0.18, 0.15, 0.98, 0.99], tallRoom: [0, 0.2, 1, 1] },

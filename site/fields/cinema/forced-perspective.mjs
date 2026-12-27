@@ -112,7 +112,7 @@ export default {
     }
   },
   notes: {
-    answer: "One stands much farther from the camera. A lens records how wide an angle each person fills, and someone three times as far away fills a third of the angle. If the lens sits low and nothing shows the gap between them, your eye reads the far person as small and the near one as huge. The trick is called forced perspective.",
+    answer: "One stands much farther from the camera. A lens records how wide an angle each person fills, and someone three times as far away fills about a third of the angle. If the lens sits low and nothing shows the gap between them, your eye reads the far person as small and the near one as huge. The trick is called forced perspective.",
     meet: [
       ["The Lord of the Rings", "The hobbits often sat farther from the camera than Gandalf. For moving shots, parts of the set rolled along with the camera to keep the trick lined up."],
       ["Casablanca", "The airplane in the last scene is a small stand-in on a studio stage, half hidden by fog. Short actors played the ground crew so that it would look full size."],

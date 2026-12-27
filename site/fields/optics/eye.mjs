@@ -34,9 +34,9 @@ export default {
     if (k > 0) g.with({ at: [-76 * k, -9 * k], scale: 1 + 0.36 * k }, () => scene(g, s, env)); else scene(g, s, env);
   },
   notes: {
-    answer: "The clear front of the eye bends light by a fixed amount, enough for far things. Behind the iris hangs a soft lens that can change. To see something close, a ring of muscle squeezes, the threads holding the lens go slack, and it springs rounder. A rounder lens bends light harder, so near things come into focus.",
+    answer: "The clear front of the eye does most of the bending, always by the same amount. Behind the iris hangs a soft lens that can change. At rest, the two together bring far things into focus. To see something close, a ring of muscle squeezes, the threads holding the lens go slack, and it springs rounder. A rounder lens bends light harder, so near things come into focus.",
     meet: [
-      ["Reading glasses", "The lens stiffens with age. By about 45 it no longer springs round enough for small print, and glasses have to add the missing bend."],
+      ["Reading glasses", "The lens stiffens with age. By about 45 it often can't spring round enough for small print, and many people need glasses to add the missing bend."],
       ["Tired eyes", "Looking far away lets the ring of muscle rest. Looking at a phone keeps it squeezed for as long as you read."],
       ["Under water", "Open your eyes in a pool and all is a blur. Water bends light almost as much as the cornea does, so the cornea loses nearly all its power there."],
       ["Fish and cameras", "Most fish focus by moving a hard round lens back and forth. A camera does the same with glass."],

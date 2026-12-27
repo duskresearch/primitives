@@ -38,7 +38,7 @@ export default {
     { say: "The first swings once for each tooth. The next swings twice, then three times, and so on. These waves are its harmonics.", at: "bl", set: { ...TURNED, yaw: -20, pitch: 30, step: 96, size: 62 }, frame: [-300, -20, 600, 372], tall: [-190, -250, 380, 640] },
     { say: "Walk around to the end, and the ribbons run toward you through brass gates. The taller the gate, the stronger the harmonic.", ...GATES, set: { ...END, fy: 0, fx: -1800 } },
     { say: "Now send the flute through the same gates. It fills the first and overflows the next two. From the fifth on, its waves are less than half as tall as those of the violin string.", ...GATES, set: { ...END, rx: -1800, fy: 0 } },
-    { say: "That mix is called timbre, said TAM-ber. Your ear blends the harmonics into one sound. Each instrument has its own mix, and that is how you tell them apart.", at: "bl", set: STILL, frame: [-700, -420, 1640, 860], tall: [-190, -480, 620, 960] },
+    { say: "That mix is called timbre, said TAM-ber. Your ear blends the harmonics into one sound. Each instrument has its own mix, and that helps you tell them apart.", at: "bl", set: STILL, frame: [-700, -420, 1640, 860], tall: [-190, -480, 620, 960] },
   ],
   play: { say: "Pull the six ribbons up or down to mix a sound of your own. The front one is all of them together. Try to give it teeth.", at: "tl", set: { ...OPEN, yaw: -42, pitch: 30, sum: 1, bar: 0, ry: -1800, fy: -1800, size: 92, wide: 44, step: 94, mine: 1 }, frame: [-500, -575, 1010, 955], room: [0, 0, 1, 1], tall: [-432, -600, 934, 1150], tallRoom: [0, 0.15, 1, 0.86] },
   audioLabel: "Hear violin and flute",
@@ -64,7 +64,7 @@ export default {
       ["An electric organ", "On a Hammond organ the player slides small bars in and out. Each one adds more or less of a single smooth wave, much like the ribbons on the last screen here."],
       ["The first moment", "The scrape of the bow and the puff of breath count too. When researchers cut the start off recorded notes, listeners found it harder to name the instrument. The ribbons here show only the steady part that follows."],
     ],
-    number: ["1/5", "The strength of a bowed string's fifth harmonic next to its first. The eighth is 1/8. On a real flute playing the same A, the fifth was measured at about 1/11. A violin's wooden body then makes some harmonics stronger and others weaker."],
+    number: ["1/5", "The strength of a bowed string's fifth harmonic next to its first. The eighth is 1/8. On a flute playing the same A, the fifth is weaker still. A violin's wooden body then makes some harmonics stronger and others weaker."],
     about: { name: "Timbre", wiki: "https://en.wikipedia.org/wiki/Timbre" }, see: ["music/harmonics", "music/bow", "music/sound-wave"],
   },
 };

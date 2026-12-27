@@ -72,7 +72,7 @@ export default {
   title: { set: { stain: 1, burst: 0.86, rain: 1 }, frame: [-870, -640, 1490, 931], tall: [-400, -740, 800, 1000], room: [0, 0, 1, 1], tallRoom: [0, 0.05, 1, 0.8], at: "bl" },
   beats: [
     { say: "Oranges go home in a paper bag. The bag is wood, pulled apart into fibers and pressed flat.", set: {}, frame: [-450, -850, 900, 930], tall: [-400, -870, 800, 1000], at: "l" },
-    { say: "Cut across the bottom of the bag, and there they are: flattened fibers, each thinner than a hair. There is no glue between them.", set: {}, frame: near(-330, -40, 660, 372), tall: near(-142, -40, 284, 372), at: "tc" },
+    { say: "Cut across the bottom of the bag, and there they are: flattened fibers, each thinner than a hair. No glue is needed to hold them.", set: {}, frame: near(-330, -40, 660, 372), tall: near(-142, -40, 284, 372), at: "tc" },
     { say: "Where two fibers touch, their surfaces hold on to each other at thousands of tiny points. (They are drawn far too large and too few.)", set: {}, frame: near(-118, 52, 236, 148), tall: near(-80, -16, 160, 208), room: [0, 0, 1, 1], at: "bl", on: "tin" },
     { say: "Water holds on to paper harder than paper holds on to itself.", size: "l", set: { soak: 0.4, bead: 1 }, frame: near(-420, 60, 900, 562), tall: near(-440, 40, 350, 440), room: [0, 0, 1, 1], tallRoom: [0, 0.06, 1, 0.84], at: "br" },
     { say: "It slips in between the fibers and takes the holds, one after another. The paper lets go of itself and holds the water.", set: { soak: 1, wet: 0.72 }, frame: near(-150, 20, 300, 178), tall: near(-84, 30, 168, 220), at: "br" },
@@ -80,9 +80,9 @@ export default {
     { say: "The wet bottom of the bag can't carry anything now, and the oranges go through it.", set: { stain: 1, burst: 1, rain: 1, soak: 1, wet: 1, apart: 0.8 }, frame: [-470, -520, 940, 1120], tall: [-400, -560, 800, 1160], at: "r" },
     { say: "Water took the holds and left the fibers whole. Press them flat and dry them, and they take hold of each other again, as a new sheet.", set: { stain: 1, burst: 1, soak: 0.25, wet: 0, apart: 0, press: 1 }, frame: near(-420, -240, 840, 770), tall: near(-250, -240, 500, 770), at: "bl" },
   ],
-  play: { say: "Pull the upper fiber while it is dry. Then let in water, and find how little it takes to make the fiber slip.", set: { press: 0, soak: 0, wet: 0, pull: 0.25, play: 1 }, frame: near(-130, -8, 320, 210), tall: near(-122, 0, 312, 290), at: "tc" },
+  play: { say: "Pull the fiber with the blue arrow while it is dry. Then let in water, and find how little it takes to make the fiber slip.", set: { press: 0, soak: 0, wet: 0, pull: 0.25, play: 1 }, frame: near(-130, -8, 320, 210), tall: near(-122, 0, 312, 290), at: "tc" },
   handles: [
-    { key: "pull", min: 0, max: 1, label: "How hard the upper fiber is pulled", value: (s) => (s.pull > hold(s.wet) ? "The upper fiber slides off" : `The holds take the whole pull. They could take ${Math.round((hold(s.wet) / Math.max(0.01, s.pull)) * 10) / 10} times as much`), from: 9, at: (s) => [(150 + 3 * s.pull + Math.max(0, s.pull - hold(s.wet)) * 120) * K, ROW(1) * K] },
+    { key: "pull", min: 0, max: 1, label: "How hard the fiber with the blue arrow is pulled", value: (s) => (s.pull > hold(s.wet) ? "The fiber slides off" : `The holds take the whole pull. They could take ${Math.round((hold(s.wet) / Math.max(0.01, s.pull)) * 10) / 10} times as much`), from: 9, at: (s) => [(150 + 3 * s.pull + Math.max(0, s.pull - hold(s.wet)) * 120) * K, ROW(1) * K] },
     { key: "wet", min: 0, max: 1, label: "How far the water has come in", value: (s) => (taken(s.wet) <= 0 ? "The contact is dry and all of its holds are whole" : `Water has taken ${Math.round(taken(s.wet) * 100)} percent of the holds`), from: 9, at: (s) => [edgeAt(s.wet) * K, (ROW(2) - FH / 2 - 6) * K] },
   ],
   draw(g, s, env) {
@@ -104,7 +104,7 @@ export default {
     }
   },
   notes: {
-    answer: "Paper is wood fibers pressed flat with no glue. Where two fibers touch, their surfaces hold on to each other through weak pulls between molecules. Hydrogen bonds are the best known. Water makes the same links with the fibers, and more readily, so it slips in between, takes the holds over, and the fibers come apart.",
+    answer: "Paper is wood fibers pressed flat, and they hold without glue. Where two fibers touch, their surfaces hold on to each other through weak pulls between molecules. Hydrogen bonds are the best known. Water makes the same links with the fibers, and more readily, so it slips in between, takes the holds over, and the fibers come apart.",
     meet: [
       ["Recycling", "Old paper is stirred in water until its fibers float free. Drained, pressed and dried, they are paper again."],
       ["Paper towels", "They are treated so that some holds last in water. Plain wet paper can keep less than a tenth of its strength, treated paper up to about a third."],

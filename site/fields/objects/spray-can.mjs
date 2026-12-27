@@ -71,9 +71,9 @@ export default {
     hand({ cast: undefined });
   },
   notes: {
-    answer: "A spray can holds paint, gas and a liquid that boils at room temperature. The gas pushes the paint up a tube and out when you open the valve. As the can empties, more of that liquid boils and makes new gas, so the push stays the same until the liquid is gone.",
+    answer: "A can of spray paint holds paint, gas and a liquid that boils at room temperature. The gas pushes the paint up a tube and out when you open the valve. As the can empties, more of that liquid boils and makes new gas, so the push stays nearly the same until the liquid is gone.",
     meet: [
-      ["A cold can", "Spray for a while and the can turns cold in your hand. Boiling takes heat, and the liquid takes it from the metal."],
+      ["A cold can", "When a painter sprays for a while, the can turns cold in the hand. Boiling takes heat, and the liquid takes it from the metal."],
       ["The rattle", "The noise when you shake a can of paint is a small ball. It stirs up the color that has sunk to the bottom."],
       ["A clean nozzle", "Painters finish by turning the can upside down for a moment. Only gas comes out, and it blows the leftover paint from the opening."],
       ["Whipped cream", "A can of cream uses laughing gas, which dissolves in the fat. When the cream comes out, the gas swells and turns it to foam."],

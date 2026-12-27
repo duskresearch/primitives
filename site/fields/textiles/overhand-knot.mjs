@@ -42,7 +42,7 @@ const pose = (s, tall) => { const K = knot(step(clamp(s.end - 1), 300), tall), e
 
 export default {
   thumb: 0, strip: [1, 3, 5, 6],
-  ask: "Why does pulling on a knot only make it tighter?",
+  ask: "Why does pulling on this knot only make it tighter?",
   opening: { pull: 0, end: -1, red: 0, sew: 0 },
   frame: [-190, -170, 380, 230], tall: [-90, -190, 230, 400],
   title: { set: { end: 1.5 }, frame: [-142, -92, 208, 112], tall: [-40, -140, 116, 178], room: [0, 0.08, 1, 0.74] },

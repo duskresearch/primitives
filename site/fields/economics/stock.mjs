@@ -40,7 +40,7 @@ export default {
     { say: "The prices still say 10. Then one worried owner wants out today. She walks down to the best offer and sells for 8.", at: "br", set: { ...SOLD, bid: 8, ask: 8, deal: 0.795, yaw: 16, pitch: 25 }, frame: fit(16, 25, crowd(5.9, 10.4, false, 164)), tall: high(16, 25, crowd(6, 10.2, true), [0, 0, 0, 12]) },
     { say: "One share sells for 8,\nand the other\n999 follow.", size: "l", at: "l", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], set: { ...FELL, wave: 0.57, yaw: -13, pitch: 11 }, frame: [-210, -327, 262, 164], tall: [-124, -291, 228, 330] },
     { say: `The bakery is worth ${worth(8)} now. Eight coins changed hands and ${(worth(10).replace(",", "") - worth(8).replace(",", "")).toLocaleString("en-US")} are gone, though nobody took them.`, at: "br", set: { ...FELL, wave: 1, yaw: -7, pitch: 20 }, frame: fit(-7, 20, [...crowd(6.6, 10.6, false), [120, 0, 176], [-120, 0, 176]], [0, 0, 14, 14]), tall: high(-7, 20, crowd(6.2, 11.8, true), [0, 0, 0, 14]) },
-    { say: "All shares are alike, so each is worth what the last one sold for. A giant has billions of them. One sale at two coins less, and billions are gone.", at: "bl", set: { ...FELL, wave: 1, city: 1, yaw: -27, pitch: 33 }, frame: [-820, -692, 1700, 1010], room: [0, 0, 1, 1], tall: [-370, -1110, 780, 1290] },
+    { say: "All shares of this bakery are alike, so each is worth what the last one sold for. A giant has billions of them. One sale at two coins less, and billions are gone.", at: "bl", set: { ...FELL, wave: 1, city: 1, yaw: -27, pitch: 33 }, frame: [-820, -692, 1700, 1010], room: [0, 0, 1, 1], tall: [-370, -1110, 780, 1290] },
   ],
   play: { say: "Walk the two people in front.\nWith a single sale, cut what\nthe bakery is worth in half.", at: "tl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], set: { ...SOLD, bid: 10, ask: 11, auto: 1, deal: 0, wave: 0, city: 0, news: 0, yaw: -8, pitch: 27 }, frame: fit(-8, 27, [...crowd(4.4, 14.6, false), [0, 240, 288]], [0, 24, 0, 20]), tall: high(-8, 27, crowd(4.25, 12.95, true), [0, 0, 0, 20], 1.6) },
   handles: [
@@ -80,7 +80,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "A company's stock is the company cut into equal shares. What it is worth is the last price paid for one share, times all the shares there are. When bad news makes buyers offer less, the next sale changes the price of every share, even those nobody sold. With billions of shares, that can be billions in a day.",
+    answer: "A company's stock is the company cut into shares. When they are all alike, the company is worth the last price paid for one share, times all the shares there are. When bad news makes buyers offer less, the next sale changes the price of every share, even those nobody sold. With billions of shares, that can be billions in a day.",
     meet: [
       ["The evening news", "On 27 January 2025 the chip maker Nvidia lost nearly 600 billion dollars of its worth. News of a cheap Chinese AI made buyers think fewer of its chips would be needed, and each share sold for about 17 percent less."],
       ["Your street", "When one house sells for less than expected, every house like it is said to be worth less, though nobody else has moved."],

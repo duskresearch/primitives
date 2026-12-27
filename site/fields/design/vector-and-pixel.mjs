@@ -10,7 +10,7 @@ const even = (n) => 2 * Math.round(n / 2), corner = (s) => sized(add(PULL, [-W /
 const thousands = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ",");
 
 export default {
-  ask: "Why does a photo turn into squares when you zoom in, and a logo never does?",
+  ask: "Why does a photo turn into squares when you zoom in, and a logo usually doesn't?",
   // k: size of the pair, n: pixels across the photograph, open and nums: its pixels apart and their numbers, gone: the photograph slid aside,
   // apart and orders: the drawing in pieces, stand, turn, way: the compass, its laps and where its pen ends, glass: the magnifying glass,
   // sheet: the pair printed again and again on a sheet of wrapping paper

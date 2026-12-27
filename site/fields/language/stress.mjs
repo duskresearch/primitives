@@ -92,7 +92,7 @@ export default {
     { say: "The strong half is louder, so the breath swells wide. It lasts longer, and the voice often climbs.", set: { k: 0 }, frame: [-505, 672, 630, 394], tall: [-225, 670, 246, 360], at: "bl", room: [0, 0, 1, 1] },
     { say: "The weak half is hurried, and its vowel shrinks to “uh”.", set: { k: 0, how: 1 }, frame: [-2, 765, 420, 230], tall: [16, 700, 220, 330], at: "br" },
     { say: "The ribbon loops around and says preSENT: the same letters in the same order, with the push at the other end.", set: { k: 0, two: 1, how: 1 }, frame: [-640, 700, 1130, 680], tall: [-326, 690, 598, 850], at: "r" },
-    { say: "Writing leaves out the push. Your ear uses it to tell the two words apart.", size: "l", set: { k: 0, two: 1, flat: 1 }, frame: [-372, 796, 744, 322], tall: [-220, 750, 394, 500], at: "bl" },
+    { say: "English writing leaves out the push. Your ear uses it to tell the two words apart.", size: "l", set: { k: 0, two: 1, flat: 1 }, frame: [-372, 796, 744, 322], tall: [-220, 750, 394, 500], at: "bl" },
   ],
   play: { say: "Pull the loop on the right to move the push. Find where both halves are equal, and it is neither word.", set: { k: 0.8 }, frame: [-300, -360, 720, 600], tall: [-280, -385, 692, 640], at: "l" },
   handles: [{ key: "k", min: 0, max: 1, label: "How far the push has moved to the second half", from: 8, at: (s) => { const L = size(1, s.k); return polar(L * 1.0, lidTurn(s.k) - lean(L), knotAt(s.k)); },

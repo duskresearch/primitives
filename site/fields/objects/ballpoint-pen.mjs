@@ -98,7 +98,7 @@ export default {
     { say: "Drag the pen, and the paper grips the ball and rolls it like a wheel. The pale spot is dry. Once in every turn it leaves a gap in the line.", at: "bl", on: "cream", set: { x: ONCE, turnk: 1 }, frame: [-11, -29, 76, 38], tall: [-5, -86, 62, 100] },
     { say: "Behind the ball, ink sticks to it. The ball carries a thin coat around and rolls it onto the paper.", at: "l", on: "cream", set: { x: REST }, frame: [REST - 9.5, -14.4, 20, 17.4], tall: [REST - 4, -15, 12.5, 18] },
     { say: "Lift the pen, and the ink stops with the ball.", size: "l", at: "r", on: "cream", set: { x: REST, lift: UP, lean: 0, cut: 620, pin: 1 }, frame: [REST - 15, -26, 30, 31], tall: [REST - 12, -40, 24, 46] },
-    { say: "The gap around the ball is thinner than a hair, and the ink is as thick as honey. It cannot run out.", at: "l", set: { x: REST, lift: UP, lean: 0, cut: 620, hair: 1 }, frame: [REST - 13, CY - 6, 13.5, 13.2], tall: [REST - 11.6, CY - 9.5, 11.6, 19] },
+    { say: "The gap around the ball is thinner than a hair, and the ink is as thick as honey. It can hardly run out.", at: "l", set: { x: REST, lift: UP, lean: 0, cut: 620, hair: 1 }, frame: [REST - 13, CY - 6, 13.5, 13.2], tall: [REST - 11.6, CY - 9.5, 11.6, 19] },
     { say: "The ball sits in the tip like a cork. Rolling, it carries ink out on its skin. Standing still, it keeps the rest in.", at: "l", on: "cream", set: { pitch: 16, lean: 24, x: REST, cut: 620, off: 1, pin: 1 }, frame: [REST - 480, -640, 960, 1280], tall: [REST - 290, -700, 800, 1400] },
   ],
   play: { say: "Drag the pen, and stop it with the dry spot on the paper. Each time the spot lands there, it leaves a gap in the line.", at: "bl", on: "cream", set: { x: REST, pitch: 0, lean: 18, cut: 620, off: 0, pin: 0, follow: 1 }, frame: [-13, -31, 86, 43], tall: [-9, -84, 58, 100] },
@@ -128,7 +128,7 @@ export default {
     meet: [
       ["The number on the pen", "A pen marked 1.0 has a ball one millimeter wide. Its line is narrower than that, about 0.4 millimeters, because only the bottom of the ball touches the paper."],
       ["A pen that skips", "A dry spot on the ball leaves a gap at every turn. Scribble for a while, and the ball picks up a fresh coat of ink."],
-      ["Writing on a wall", "Hold the page overhead and the line soon fades. Gravity has to keep the ink resting on the back of the ball."],
+      ["Writing on a wall", "Hold the page overhead and the line soon fades. The ink sinks back from the ball, and the ball runs dry."],
       ["The hole in the side", "Many clear pens have a tiny hole in the barrel. It lets air in, so the ink can move down as it is used."],
     ],
     number: ["318", "Turns the one-millimeter ball makes to draw one meter of line. Its edge measures 3.14 millimeters around."],

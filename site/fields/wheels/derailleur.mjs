@@ -90,7 +90,7 @@ export default {
   frame: [-105, -85, 210, 250], tall: [-100, -90, 190, 260],
   title: { set: {}, frame: [-140, -66, 232, 186], tall: [-92, -76, 172, 236] },
   beats: [
-    { say: "Seven cogs turn as one block with the back wheel, and the chain pulls one of them. Small cogs are for speed, big ones for hills.", at: "r", set: { side: 1, yaw: 60, pitch: 24, hold: 1 }, frame: [-80, -66, 120, 118], tall: [-72, -72, 112, 124] },
+    { say: "Seven cogs turn as one block and drive the back wheel. The chain pulls one of them. Small cogs are for speed, big ones for hills.", at: "r", set: { side: 1, yaw: 60, pitch: 24, hold: 1 }, frame: [-80, -66, 120, 118], tall: [-72, -72, 112, 124] },
     { say: "Coming back from the pedals, the chain winds past two little wheels in a cage. The cage hangs from an arm under the cogs.", at: "l", set: { side: -1, yaw: 14, pitch: 6 }, frame: [-78, 24, 160, 156], tall: [-76, -20, 150, 190] },
     { say: "Change gear, and a cable swings the arm. The cage moves 5 millimeters toward the wheel, and now the chain leans against the side of the next cog.", at: "r", set: { side: 1, g: 2.34, yaw: 74, pitch: 5, hold: 1 }, frame: [-72, -40, 116, 160], tall: [-70, -48, 112, 180] },
     { say: "A tooth of that cog comes around and catches a link.", at: "bl", set: { g: 2.5, yaw: 62, pitch: 10, hold: 1 }, frame: [-62, 8, 76, 46], tall: [-54, -6, 58, 72] },

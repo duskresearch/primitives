@@ -63,7 +63,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "In a Borda count every place on a ballot but the last earns points. With three names, first place earns two, second place one and last place nothing. The most points win. A name that few people put first can win if most people put it second, because all those second places add up.",
+    answer: "In a Borda count, a higher place on a ballot earns more points. With three names, first place can earn two, second place one and last place nothing. The most points win. A name that few people put first can win if most people put it second, because all those second places add up.",
     meet: [
       ["Eurovision", "Each jury ranks the songs and gives 12, 10, 8 and then 7 down to 1. A song can win without being the favorite of most countries."],
       ["Sports awards", "Voters for college football's Heisman Trophy name three players. First is worth three points, second two and third one."],

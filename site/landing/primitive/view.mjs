@@ -1,14 +1,14 @@
 // The page the drawings are drawn on. It always has every pixel the screen has. World units: a wide page is 1440 by 900, centered; a tall one is 390 wide and as high as the phone, measured from its top.
 import { G } from "@engine/draw.mjs";
 /** The styles ask the same question, so words and drawings always agree. */
-export const TALL = matchMedia("(max-aspect-ratio: 86/100)");
+export const isTall = () => matchMedia("(max-aspect-ratio: 86/100)").matches; // asked afresh each time: in WebKit a saved query can still give the old answer while a phone is being turned
 /** A G that leaves the page alone: the site's drawings paint their own ground first, and here the ground is already there. */
 class Bare extends G { flood() { return this; } }
 export class View {
   constructor(canvas) { this.canvas = canvas; this.ctx = canvas.getContext("2d"); this.t = 0; }
   size(w, h, dpr) {
     this.w = w; this.h = h; this.dpr = dpr; const W = Math.round(w * dpr), H = Math.round(h * dpr); if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
-    this.tall = TALL.matches; const [bw, bh] = this.tall ? [390, 844] : [1440, 900]; this.k = this.tall ? Math.min(w / bw, h / 730) : Math.min(w / bw, h / bh); this.px = 1 / this.k;
+    this.tall = isTall(); const [bw, bh] = this.tall ? [390, 844] : [1440, 900]; this.k = this.tall ? Math.min(w / bw, h / 730) : Math.min(w / bw, h / bh); this.px = 1 / this.k;
     this.x0 = bw / 2 - (w / 2) * this.px; this.x1 = bw / 2 + (w / 2) * this.px; this.y0 = this.tall ? 0 : bh / 2 - (h / 2) * this.px; this.y1 = this.y0 + h * this.px; this.box = [this.x0, this.y0, this.x1, this.y1]; this.high = this.y1 - this.y0;
   }
   /** One value for a wide page, another for a tall one. */

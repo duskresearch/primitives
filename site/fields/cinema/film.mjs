@@ -50,7 +50,7 @@ export default {
     { say: "A pin drops into a slotted wheel, gives it a quarter turn and leaves. The film jumps one frame, then stands still until the pin comes round again.", set: { k: 2 }, frame: [-215, -190, 400, 380], tall: [-200, -200, 360, 400], at: "r" },
     { stop: "The moving camera", say: "Roll the camera toward her and she grows in every frame. Far away she is small and alone. Up close, you are with her.", go: 1, set: { k: 3 }, frame: [-330, -330, 760, 700], tall: [-260, -330, 540, 700], at: "l" },
     { stop: "The cut", say: "She waits. A train leaves. Neither shot says she missed it. The cut does.", go: 2, set: { k: 4 }, frame: [-190, -210, 380, 420], tall: [-170, -220, 340, 440], at: "l" },
-    { stop: "Light and tricks", say: "Everything in the frame was put there. The moon is a lamp, the town is painted on board, the train is a toy and the rain comes from a pipe.", go: 3, set: { k: 5 }, frame: [-460, -455, 1040, 800], tall: [-315, -470, 680, 900], at: "r" },
+    { stop: "Light and tricks", say: "Everything in this frame was put there. The moon is a lamp, the town is painted on board, the train is a toy and the rain comes from a pipe.", go: 3, set: { k: 5 }, frame: [-460, -455, 1040, 800], tall: [-315, -470, 680, 900], at: "r" },
     { say: "Now put a lamp behind the film. The pictures run through upside down, and the lens turns them over onto the screen.", set: { k: 6 }, frame: [-560, -480, 1200, 960], tall: [-520, -460, 910, 960], at: "r" },
     { say: "Not one of these pictures moves. Your brain joins them into one walk.", size: "l", set: { k: 7 }, frame: [-490, -400, 980, 780], tall: [-400, -440, 800, 1000], at: "bl" },
   ],

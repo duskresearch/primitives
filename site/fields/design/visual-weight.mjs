@@ -62,7 +62,7 @@ export default {
       ["The first word on a sign", "A road sign keeps wide empty space around its words. Fill that space with small print and the name of the town takes longer to find."],
     ],
     number: ["2°", "How much of your view is really sharp. That is about the width of your thumb held out at arm's length."],
-    wrong: ["You look at a page from the top left corner.", "That is where you start to read. Before that, your eye has already gone to whatever stands out most, wherever it is."],
+    wrong: ["You look at a page from the top left corner.", "That is where you start to read. Before that, your eye has usually gone to whatever stands out most, wherever it is."],
     about: { name: "Visual hierarchy", wiki: "https://en.wikipedia.org/wiki/Visual_hierarchy" }, see: ["optics/eye", "photography/negative-space", "optics/simultaneous-contrast", "perception/figure-and-ground"],
   },
 };

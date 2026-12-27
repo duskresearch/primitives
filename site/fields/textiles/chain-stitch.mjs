@@ -35,7 +35,7 @@ export default {
       ["Embroidered silk", "Chinese embroiderers were drawing lines in chain stitch about three thousand years ago."],
     ],
     number: ["1830", "The year Barthélemy Thimonnier, a French tailor, got a patent for the first sewing machine to be put to real work. Its barbed needle went down through the cloth, caught the thread and pulled up a loop."],
-    wrong: ["A seam that opens with one pull must be weak.", "It holds firm against anything that tugs on the cloth, and pulling its first loop only makes it tighter. It opens from one place: the last loop."],
+    wrong: ["A seam that opens with one pull must be weak.", "It holds firm when something tugs on the cloth, and pulling its first loop only makes it tighter. It opens only from the last loop, or from a loop where the thread is cut."],
     about: { name: "Chain stitch", wiki: "https://en.wikipedia.org/wiki/Chain_stitch" }, see: ["textiles/ladder", "textiles/lockstitch", "objects/zipper"],
   },
 };

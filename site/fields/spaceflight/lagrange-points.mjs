@@ -24,8 +24,8 @@ export default {
     { say: "Beyond the Earth both pull the same way. The extra pull swings a craft around faster than it could go alone, and it keeps up from the outside.", at: "br", set: { pull2: 1, webb: 0.5 }, frame: [900, -108, 430, 226], tall: [-95, -1262, 190, 330] },
     { say: "The Webb telescope works there. The Sun and the Earth are always on the same side of it, so one shield keeps it in the shade.", at: "r", set: { webb: 1, shade: 1 }, frame: [1040, -112, 252, 220], tall: [-92, -1284, 184, 224] },
     { say: "There is a third place on that line, on the far side of the Sun. The last two make triangles with equal sides. (The Sun, the Earth and the gaps beside it are drawn far too big.)", at: "l", set: { tri: 1, marks: 1, craft: 1.05, webb: 0.62 }, frame: [-1150, -1060, 2480, 2120], tall: [-990, -1330, 1980, 2440] },
-    { say: "The places on the line are hard to keep. A craft that slips toward the Sun or away from it keeps going, so it needs a small push every few weeks.", at: "l", set: { map: 1, marks: 1, lost: 1, veil: -1 }, frame: [560, -290, 700, 560], tall: [-330, -1250, 640, 960] },
-    { say: "Around the two corners, whatever slides off is bent around and comes back. Jupiter has two corners as well, and rocks have stayed there for billions of years.", at: "r", set: { map: 1, marks: 1, lost: 1, corner: 1, veil: 1 }, frame: [90, 540, 760, 580], tall: [540, -830, 620, 760] },
+    { say: "The two places beside the Earth are hard to keep. A craft that slips toward the Sun or away from it keeps going, so it needs a small push every few weeks or months.", at: "l", set: { map: 1, marks: 1, lost: 1, veil: -1 }, frame: [560, -290, 700, 560], tall: [-330, -1250, 640, 960] },
+    { say: "Around the two corners, whatever slides off a little is bent around and comes back. Jupiter has two corners as well, and rocks have stayed there for billions of years.", at: "r", set: { map: 1, marks: 1, lost: 1, corner: 1, veil: 1 }, frame: [90, 540, 760, 580], tall: [540, -830, 620, 760] },
     { say: "The needles show which way a craft would start to drift, from light ground to dark. In five places they shrink to nothing. There the two pulls add up to exactly what one lap a year takes.", at: "l", set: { map: 1, marks: 1, field: 1, craft: 1.05, webb: 0.62 }, frame: [-1330, -1270, 2660, 2540], tall: [-1010, -1290, 2020, 2580] },
   ],
   play: { say: "Drag the craft anywhere. The line shows where it drifts in the next four years. Find a place where it stays.", at: "l", tall: [-1120, -1300, 2240, 2600], set: { mine: 1, x: 0.4, y: 0.92 } },
@@ -99,6 +99,6 @@ export default {
 };
 /** What becomes of a craft, for somebody who can't see the line. */
 function fate({ hit, far, t, pts }) {
-  if (hit) return `It falls into the ${hit} after ${Math.max(1, Math.round((t / TAU) * 12))} months`;
+  if (hit) return `It falls into the ${hit} after ${Math.max(1, Math.round((t / TAU) * 12))} ${(t / TAU) * 12 < 1.5 ? "month" : "months"}`;
   if (far < 0.25) return "It stays close by for all four years"; return Math.hypot(...pts.at(-1)) > 1.6 ? "It is thrown out, far beyond the Earth" : "It wanders far from where it was left";
 }

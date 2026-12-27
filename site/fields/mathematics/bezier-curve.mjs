@@ -28,7 +28,7 @@ export default {
     { say: "Do the same on the new rods, then once more on the last one. That leaves a single point, and it lies right on the edge.", at: "tr", room: [0, 0.05, 0.94, 1], set: { squares: 2, cut: 0, bed: 1, rods: 1, one: 1, two: 1, last: 1, t: 1 / 3, pitch: 74, yaw: -12, lean: -50, aside: 1 }, frame: [-209, 70, 185, 115], tall: [-268, -62, 182, 200] },
     { say: "Slide all the rings along, and straight rods draw a curve.", size: "l", at: "bl", set: { squares: 2, cut: 0, bed: 1, rods: 1, one: 1, two: 1, last: 1, t: 0.8, run: 0.8, pitch: 66, yaw: -4, lean: -70 }, room: HIGH, tallRoom: LOW, frame: [-215, 0, 345, 215], tall: [-262, -160, 275, 380] },
     { say: "Every rod is straight, but the last one turns as its ends slide. The point always moves the way that rod is lying, so its path bends.", at: "l", set: { squares: 2, rods: 1, one: 1, two: 1, last: 1, t: 0.6, run: 1, web: 1, pitch: 72, yaw: 0, lean: -50 }, tallRoom: LOW, frame: [-200, 14, 272, 190], tall: [-250, -120, 300, 350] },
-    { say: "The two middle pins never touch the edge. But every rod hangs from the four pins, so when one moves, the whole sweep leans after it.", at: "r", set: { squares: 2, rods: 1, one: 1, two: 1, run: 1, last: 1, t: 0.5, pitch: 66, bx: -46, by: -40, lean: 18 }, room: [0.03, 0.12, 0.64, 0.97], tallRoom: LOW, frame: [-250, -172, 440, 408], tall: [-200, -200, 385, 460] },
+    { say: "The two middle pins stand clear of this edge. But every rod hangs from the four pins, so when one moves, the whole sweep leans after it.", at: "r", set: { squares: 2, rods: 1, one: 1, two: 1, run: 1, last: 1, t: 0.5, pitch: 66, bx: -46, by: -40, lean: 18 }, room: [0.03, 0.12, 0.64, 0.97], tallRoom: LOW, frame: [-250, -172, 440, 408], tall: [-200, -200, 385, 460] },
   ],
   play: { say: "Drag the two middle pins and try to make the edge touch one. Slide the red point to see which rods carry it.", at: "l", set: { squares: 2, rods: 1, one: 1, two: 1, last: 1, run: 1, t: 0.4, pitch: 66, bx: 0, by: 0, lean: 18 }, room: [0.36, 0.115, 0.97, 0.98], tallRoom: LOW, frame: [-222, -172, 430, 400], tall: [-190, -200, 394, 460] },
   handles: [
@@ -97,10 +97,10 @@ export default {
       ["Fonts", "A letter is stored as a list of pins and drawn afresh for every size, so it is as sharp on a billboard as on a phone."],
       ["Car bodies", "Paul de Casteljau at Citroën and Pierre Bézier at Renault each worked these curves out for shaping cars. Citroën kept its method secret, so the curve has the name of the Renault man."],
       ["Animation", "When a menu glides open and slows to a stop, its movement usually follows a curve that a designer set by moving two pins."],
-      ["Maps and logos", "Any drawing that stays sharp however far you zoom in is made of lines and curves like these."],
+      ["Maps and logos", "Most drawings that stay sharp however far you zoom in are made of lines and curves like these."],
     ],
     number: ["4", "The pins needed for one curve. Two say where it starts and ends, and two say which way it leaves and arrives. Some fonts use three, with a single pin in the middle."],
-    wrong: ["The curve passes through all four pins.", "It touches the first and the last. The two in the middle pull it toward them, and it bends their way without getting there."],
+    wrong: ["The curve passes through all four pins.", "It touches the first and the last. The two in the middle pull it toward them, and it usually bends their way without getting there."],
     about: { name: "Bézier curve", wiki: "https://en.wikipedia.org/wiki/B%C3%A9zier_curve" }, see: ["design/pen-tool", "typography/serif", "design/easing"],
   },
 };

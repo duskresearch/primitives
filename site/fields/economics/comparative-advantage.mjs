@@ -83,7 +83,7 @@ export default {
     answer: "Because what matters is what each of you gives up. If a jug costs you two loaves of bread and costs someone else only one, let them make the jugs and pay them in bread. More bread gets baked in the same time, so both of you can end up with more, even if you are faster at everything. Whoever gives up less has the comparative advantage.",
     meet: [["Wine and cloth", "In David Ricardo's example, Portugal needs fewer workers than England for wine and for cloth. Both countries still gain if Portugal makes the wine and England makes the cloth."], ["Baseball", "Babe Ruth was one of the best pitchers of his time. He was an even better hitter, and every day spent pitching or resting his arm cost his team that bat. After 1919 he pitched in only five more games."], ["The best typist in the law office", "A lawyer may type faster than anyone she could hire. She still hires a typist, because every hour of typing costs her an hour of law."]],
     number: ["1817", "The year David Ricardo published the idea, with England and Portugal trading cloth and wine."],
-    wrong: ["Someone who is worse at everything has nothing to offer.", "They can offer whatever they give up the least to make. There is nothing to gain only when both sides give up exactly the same amount."],
+    wrong: ["Someone who is worse at everything has nothing to offer.", "They can offer whatever they give up the least to make. If both sides give up exactly the same amount, this kind of gain is gone. They may still gain by each getting quicker at one job."],
     about: { name: "Comparative advantage", wiki: "https://en.wikipedia.org/wiki/Comparative_advantage" }, see: ["economics/division-of-labor", "economics/supply-and-demand"],
   },
 };

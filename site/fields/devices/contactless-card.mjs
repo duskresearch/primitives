@@ -33,7 +33,7 @@ export default {
     { say: "Lower the card into the dome. Every swing of the field pushes charge around the coil, one way and then back, and that wakes the chip.", at: "l", set: { clear: 1, h: 34, pitch: 30 }, frame: [-196, -130, 326, 190], tall: [-112, -200, 224, 290] },
     { say: "The card can't call out.\nIt can only tug.", size: "l", at: "r", set: { clear: 1, h: 34, say: 1, pitch: 17, yaw: -34 }, frame: [-176, -140, 400, 210], tall: [-120, -210, 240, 300] },
     { say: "The chip switches a load onto its coil, off and on. Each time, more charge runs in the card, and that weakens the field that drives it.", at: "l", set: { clear: 1, h: 34, say: 1, near: 1, pitch: 52, yaw: -20, field: 0.4 }, frame: [-100, -84, 136, 108], tall: [-92, -92, 92, 116] },
-    { say: "The reader feels its own field sag and swell, and that pattern is the reply. (The sag is drawn far too strong and slowed down a million times. A real card flicks eight times to say one bit.)", at: "tr", room: [0, 0, 1, 1], set: { clear: 1, h: 34, say: 1, tape: 1, pitch: 26, yaw: -30 }, frame: [-150, -170, 620, 330], tall: [-112, -178, 344, 480] },
+    { say: "The reader feels its own field sag and swell, and that pattern is the reply. (The sag is drawn far too strong and slowed down a million times. In a real card, one bit lasts as long as eight flicks.)", at: "tr", room: [0, 0, 1, 1], set: { clear: 1, h: 34, say: 1, tape: 1, pitch: 26, yaw: -30 }, frame: [-150, -170, 620, 330], tall: [-112, -178, 344, 480] },
   ],
   play: { say: "Lower the card until the chip wakes. Then turn it on edge inside the dome and put it back to sleep.", at: "l", set: { clear: 1, h: 128, say: 1, pitch: 22, yaw: -30, tilt: 0, tape: 0, near: 0 }, frame: [-206, -216, 352, 270], tall: [-124, -270, 248, 350] },
   handles: [
@@ -103,7 +103,7 @@ export default {
   notes: {
     answer: "The reader surrounds itself with a magnetic field that swings back and forth millions of times a second. The field pushes charge around a coil hidden in the card, and that wakes the chip. To answer, the chip switches an extra load on and off. Each time, the reader feels its own field sag, and it reads the pattern.",
     meet: [["Paying with a phone", "A phone plays the part of a card. It uses the same field, which reaches about 4 centimeters."], ["Passports", "A passport with a small gold symbol on the cover has such a chip and coil inside. The border desk wakes it."], ["Two cards in one wallet", "Both chips wake in the same field. Readers have a way to make them take turns, but many ask you to show one card."], ["Library books and ski passes", "Many carry the same kind of coil, with a chip that can do little more than say its number."]],
-    number: ["13.56 MHz", "How often the reader's field swings one way and back: 13,560,000 times a second. The card flicks its load at one sixteenth of that speed, and eight flicks say one bit."],
+    number: ["13.56 MHz", "How often the reader's field swings one way and back: 13,560,000 times a second. The card flicks its load at one sixteenth of that speed, and one bit lasts as long as eight flicks."],
     wrong: ["There must be a tiny battery in the card.", "There is none. The card gets all its power from the reader, and only while it lies in the field."],
     about: { name: "Contactless smart card", wiki: "https://en.wikipedia.org/wiki/Contactless_smart_card" }, see: ["electricity/transformer", "devices/wireless-charging", "devices/antenna"],
   },

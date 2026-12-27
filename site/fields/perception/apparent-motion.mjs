@@ -27,7 +27,7 @@ export default {
     { say: "One lamp goes dark, and the other lights up. Rest your eyes on the gap between them, and one light seems to hop across it.", at: "bl", set: {}, frame: [-270, -255, 540, 310], tall: [-146, -470, 292, 474], flood: "night" },
     { say: "Cover one lamp, and the hopping stops. Nothing ever crossed the gap.", size: "l", at: "r", set: { cover: 1, hop: 0 }, frame: [-252, -250, 546, 330], tall: [-126, -400, 252, 394], flood: "night" },
     { say: "Now slow the lamps down. A cell in your brain listens to two places at once. The signal from the left takes more time, drawn here as a longer way around.", at: "l", set: { slow: 1, nerve: 1, when: 1.45, hop: 0, near: 0 }, frame: [-262, -186, 524, 630], tall: [-222, -190, 444, 640], flood: "night" },
-    { say: "Light on the left, then light on the right, and both signals arrive together. Only then does the cell fire. That is how you see movement to the right.", at: "r", set: { slow: 1, nerve: 1, when: MEET + 0.2, hop: 0, near: 0 }, frame: [-76, 232, 220, 170], tall: [-76, 200, 210, 250], flood: "night" },
+    { say: "Light on the left, then light on the right, and both signals arrive together. That is when the cell fires hardest. That is how you see movement to the right.", at: "r", set: { slow: 1, nerve: 1, when: MEET + 0.2, hop: 0, near: 0 }, frame: [-76, 232, 220, 170], tall: [-76, 200, 210, 250], flood: "night" },
     { say: "Carry one lit lamp across, and the cell gets the same signals.", at: "l", set: { slow: 1, nerve: 1, carry: 1, when: MEET + 0.2, hop: 0, near: 0 }, frame: [-262, -186, 524, 630], tall: [-222, -190, 444, 640], flood: "night" },
     { say: "Give each lamp its own color, and many people see the light change color halfway. The second lamp isn't lit yet at that point, so the brain seems to settle on the trip only afterward.", at: "bl", set: { tint: 1, when: MEET + 0.2 }, frame: [-124, -152, 248, 178], tall: [-122, -340, 244, 348], flood: "night" },
     { say: "Light four lamps two at a time, corner to corner. Your brain joins each light that goes out to the nearest one that comes on. One moving lamp would send it the same signals, so you see a hop.", at: "l", set: { H: 230, X: 168, when: MEET + 0.2, near: 0 }, frame: [-286, -410, 560, 464], tall: [-226, -600, 452, 498], flood: "night" },
@@ -66,7 +66,7 @@ export default {
     if (s.nerve > 0.001) g.with({ at: [0, 760 * (1 - smooth(s.nerve))] }, () => nerves(g, look, k, part(s.nerve, 0.6, 0.97)));
   },
   notes: {
-    answer: "Cells in your brain compare what happens at two neighboring places. They fire when light at one place is followed a moment later by light at the next. A moving lamp does that, and so do two lamps blinking in turn. The brain gets the same signals, so it shows you one light that travels. Seeing movement where nothing moves is called apparent motion.",
+    answer: "Cells in your brain compare what happens at two neighboring places. They fire hardest when light at one place is followed a moment later by light at the next. A moving lamp does that, and so do two lamps blinking in turn. The brain gets the same signals, so it shows you one light that travels. Seeing movement where nothing moves is called apparent motion.",
     meet: [
       ["Theater signs", "The lights that race around an old theater sign never leave their sockets. Each bulb goes dark as its neighbor lights up."],
       ["Railroad crossings", "The two red lamps at a crossing flash in turn. Early crossing signals called wigwags had one red lamp on a real swinging arm."],

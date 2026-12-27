@@ -73,7 +73,7 @@ export default {
       ["Voyager 2, 1977 to 1989", "Jupiter, Saturn, Uranus and Neptune were lined up in a way that happens about every 175 years. The probe swung from each one to the next."],
       ["Mercury, 1974", "Mariner 10 used the pull of Venus to slow down and drop toward Mercury. It was the first probe to use one planet to reach another."],
       ["Parker Solar Probe", "It passed Venus seven times, losing speed each time, so that it could fall closer to the Sun than anything before it."],
-      ["A ball and a train", "Throw a tennis ball at the front of an oncoming train. It bounces off with your speed and about twice the train's speed added."],
+      ["A ball and a train", "In your head, never for real, throw a tennis ball at the front of an oncoming train. It bounces off with your speed and about twice the train's speed added."],
     ],
     number: ["0", "The fuel it takes to gain the speed. A little is burned beforehand, to aim."],
     wrong: ["Falling toward the planet gives the probe its extra speed.", "It loses all of that climbing away again. What it keeps comes from the planet's own motion."],

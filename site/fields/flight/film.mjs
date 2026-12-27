@@ -59,7 +59,7 @@ export default {
       set: { yaw: -26, tip: 24, roll: 0, cutTail: 0.5, tail: 1, elev: -24, aoa: 9, down: 1 }, frame: [66, -8, 168, 106], tall: [102, -31, 92, 132], at: "br", room: [0.03, 0.06, 0.97, 0.65], tallRoom: [0, 0.08, 1, 0.73] },
     { stop: "Thrust", go: 2, say: "A propeller is a wing that spins. It throws the stream backward, and the air pushes the airplane forward.",
       set: { yaw: 36, tip: 26, roll: 0, tube: 1, aoa: 1, blur: 0.15, drive: 1 }, frame: [-196, -60, 220, 134], tall: [-158, -71, 127, 156], at: "br", room: [0.03, 0.08, 0.97, 0.74], tallRoom: [0, 0.08, 1, 0.75] },
-    { stop: "Gliding", go: 3, say: "When the stream meets a hill, it has to climb up and over. It speeds up on the way, so it runs thin across the top.",
+    { stop: "Gliding", go: 3, say: "When the stream meets a long hill, it has to climb up and over. It speeds up on the way, so it runs thin across the top.",
       set: { climb: 0 }, frame: [1060, 250, 1350, 600], tall: [655, 945, 840, 900], at: "tr", room: [0, 0.3, 1, 1] },
     { say: "A glider has no engine, so it is always sinking through the air around it. Here the air rises faster than the glider sinks, and it climbs.",
       set: { climb: 1 }, frame: [1190, 260, 640, 300], tall: [800, 935, 420, 500], at: "tl" },

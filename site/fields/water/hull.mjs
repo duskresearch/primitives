@@ -55,7 +55,7 @@ export default {
   notes: {
     answer: "A block of steel pushes aside only its own size in water, about an eighth of its weight, so it sinks. Shaped into a hull, the same steel makes a far bigger hole in the water, filled mostly with air. The hull settles until the water it pushes aside weighs as much as the ship. Then it floats.",
     meet: [
-      ["The mark on the side", "Cargo ships carry a painted circle with a line through it. The ship may be loaded until the sea reaches the line, and no deeper."],
+      ["The mark on the side", "Cargo ships carry a painted circle with a line through it. In summer seas, the ship may be loaded until the water reaches the line, and no deeper. Other lines beside it show the limits for winter and for fresh water."],
       ["Concrete canoes", "Engineering students race canoes made of concrete. A thin shell around enough air floats, whatever the shell is made of."],
       ["Submarines", "A submarine sinks by letting sea water into its tanks. To come up, it blows the water out again with air."],
       ["The kitchen sink", "Set a steel bowl on the water and it floats. Press its edge under, and it fills and goes straight to the bottom."],

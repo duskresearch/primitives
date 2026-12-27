@@ -21,7 +21,7 @@ export default {
   frame: RINGS.frame, tall: RINGS.tall,
   title: { set: set([...U, parity(U)], { yaw: -31, ty: -31, chk: 1, thread: 1 }), frame: [-196, -246, 430, 508], tall: [-190, -250, 400, 500], room: [0.31, 0.07, 1.02, 1.01], tallRoom: [0.05, 0.09, 1.06, 0.68] },
   beats: [
-    { say: "A letter travels as eight bits, bright for one and dark for zero. Read clockwise from the top, this pattern stands for C.", at: "l", ...RINGS, set: {} },
+    { say: "Here a letter travels as eight bits, bright for one and dark for zero. Read clockwise from the top, this pattern stands for C.", at: "l", ...RINGS, set: {} },
     { say: "A crackle on the line turns one bit over. Now the pattern stands for G, and nothing about it looks wrong.", at: "l", set: set(flip(5), { harm: 1, ty: 0 }), frame: [-232, -78, 330, 322], tall: [-240, -100, 330, 370] },
     { say: "The sender counts the ones first. Three is odd, so one more bit goes in, turned on, to make four. This parity bit keeps the count even in every letter.", at: "l", set: { chk: 1, tally: 1 }, frame: [-285, -270, 570, 540], tall: [-252, -270, 474, 540], tallRoom: [0, 0.07, 1, 0.8] },
     { say: "A thread can do the counting. It starts on the outside. At a one it crosses to the other side, and at a zero it goes straight on.", at: "r", set: { chk: 1, thread: 0.36, ty: 0 }, frame: [-92, -236, 322, 330], tall: [-20, -245, 262, 330] },

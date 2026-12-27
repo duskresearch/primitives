@@ -42,7 +42,7 @@ export default {
   notes: {
     answer: "Smooth fifths and smooth octaves never line up. Twelve fifths end a little above seven octaves, by about a quarter of a piano step. So a tuner takes the same tiny sliver from every fifth. Each one is very slightly off, and in return every key on the piano works equally well.",
     meet: [["A piano tuner at work", "A tuner makes each fifth a hair too small on purpose. In the middle of the piano, the two notes then throb about once every one or two seconds, and the tuner counts the throbs."], ["Guitar frets", "Every fret shortens the string by the same share, about one eighteenth of what is left. That is why the frets crowd together toward the body."], ["Tuning apps", "An app splits each piano step into 100 parts called cents. A smooth fifth is 702 cents. A piano fifth is 700."], ["Singers with no piano", "A choir singing alone has no keys to obey. It can bend each chord to its smooth version, then slide back."]],
-    number: ["1.0595", "How many times faster each piano key swings than the key before it. Do that twelve times in a row and the speed has doubled exactly."],
+    number: ["1.0595", "About how many times faster each piano key swings than the key before it. Twelve of those steps in a row double the speed."],
     wrong: ["Bach wrote The Well-Tempered Clavier to show off equal temperament.", "Well tempered meant that every key could be used. It did not have to mean that all the steps were equal. Many historians think Bach tuned so that each key kept a slightly different color."],
     about: { name: "Equal temperament", wiki: "https://en.wikipedia.org/wiki/Equal_temperament" }, see: ["music/circle-of-fifths", "music/beats", "music/octave", "music/consonance"],
   },

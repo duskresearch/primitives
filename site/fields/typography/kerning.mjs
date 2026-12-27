@@ -31,11 +31,11 @@ export default {
     { say: "Every letter comes in a box of its own. Set the boxes side by side and the word should look even.", at: "bl", set: { boxes: 1 }, frame: [-18, -86, 290, 130], tall: [-8, -110, 270, 190] },
     { say: "V and A lean apart, so a hole opens between them. Fill each gap with blue ink, and you can see how much white it holds.", at: "tr", set: { boxes: 1, fill: 1 }, frame: [14, -84, 112, 100], tall: [10, -98, 124, 150] },
     { say: "V and A hold almost twice as much as I and N.", size: "l", at: "l", set: { boxes: 1, fill: 1, pour: 1, tubes: 1 }, frame: [-10, -84, 276, 322], tall: [-8, -84, 270, 326] },
-    { say: "Slide A to the left until its tube comes down to meet the others. The boxes overlap, but the letters never touch. This is kerning.", at: "r", set: { ...all, boxes: 1, fill: 1, pour: 1, tubes: 1 }, frame: [-10, -84, 262, 322], tall: [-8, -84, 262, 326] },
+    { say: "Slide A to the left until its tube comes down among the others. The boxes overlap, but the letters never touch. This is kerning.", at: "r", set: { ...all, boxes: 1, fill: 1, pour: 1, tubes: 1 }, frame: [-10, -84, 262, 322], tall: [-8, -84, 262, 326] },
     { say: "A typeface arrives with a long list of such pairs. The blue numbers say how far each one moves, in thousandths of the type size.", at: "bl", set: { ...all, pour: 1, spec: 1 }, frame: [-715, -590, 1670, 1010], tall: [-385, -760, 1010, 1420] },
     { say: "Your eye never sees the boxes. It sees dark letters with white between them, and it notices when one gap holds more white than the rest. Kerning evens out the white.", at: "r", set: { ...all, fill: 1, twin: 1 }, frame: [-8, -204, 270, 222], tall: [-8, -214, 270, 250] },
   ],
-  play: { say: "Drag the letters until the three tubes stand level. Then see how the type designer spaced them.", at: "l", set: { k1: 0.16, k2: 0.05, k3: 0.24, fill: 1, pour: 1, tubes: 1, twin: 0 }, frame: [-12, -84, 322, 322], tall: [-10, -84, 322, 326] },
+  play: { say: "Drag the letters until the three tubes stand level. Then see what the type designer did, by eye. The tubes come close, but they don't match.", at: "l", set: { k1: 0.16, k2: 0.05, k3: 0.24, fill: 1, pour: 1, tubes: 1, twin: 0 }, frame: [-12, -84, 322, 322], tall: [-10, -84, 322, 326] },
   handles: [1, 2, 3].map((i) => ({ key: `k${i}`, min: [-0.32, -0.04, -0.06][i - 1], max: 0.25, label: `Distance from ${WORD[i - 1]} to ${WORD[i]}`, value: full, from: 7, at: (s) => [places(s)[i] + W[i] / 2, 12] })),
   buttons: [{ name: "designer", label: "Show the designer's spacing", from: 7, lasts: 1.2, set: all, says: `The letters slide together. ${full(all)}` }],
   strip: [2, 3, 4, 6],
@@ -94,10 +94,10 @@ export default {
     });
   },
   notes: {
-    answer: "Every letter sits in its own box, and boxes set side by side are evenly spaced. But the eye never sees the boxes. It sees the white between the letters. V and A lean apart and leave a large white gap, so the pair looks loose. Kerning slides such a pair together until its white matches the rest.",
+    answer: "Every letter sits in its own box, and boxes set side by side are evenly spaced. But the eye never sees the boxes. It sees the white between the letters. V and A lean apart and leave a large white gap, so the pair looks loose. Kerning slides such a pair together until its white comes close to the rest.",
     meet: [["Your screen", "Type AV in a book font and the two letters overlap each other's space. The font file holds a table of pairs, and software looks up each one."], ["A pope's grave", "The tomb of Pope Francis in Rome carries one word, FRANCISCVS. In 2025 its wide gaps around the A set designers talking all over the world."], ["Typewriters", "On most of them every key takes up the same width, i as much as m, so nothing can be kerned. AV leaves a hole."], ["Metal type", "The word comes from the part of a letter that hung over the edge of its metal block, as the top of an italic f did. It broke easily."]],
     number: ["13%", "How far this typeface pulls A toward V, as a share of the type size. In a headline with capitals 2 centimeters tall, that is 4 millimeters."],
-    wrong: ["Letters look even when the distance between them is the same.", "The distance between I and N is far smaller than between V and A even after kerning. What matches is the amount of white."],
+    wrong: ["Letters look even when the distance between them is the same.", "The distance between I and N is far smaller than between V and A even after kerning. What comes close is the amount of white."],
     about: { name: "Kerning", wiki: "https://en.wikipedia.org/wiki/Kerning" }, see: ["typography/tracking", "photography/negative-space", "perception/figure-and-ground"],
   },
 };

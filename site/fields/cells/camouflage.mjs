@@ -36,7 +36,7 @@ export default {
   beats: [
     { say: "Say ten peppered moths rest on this tree for the day. You see the black ones first.", at: "r", set: {}, frame: [-205, -272, 400, 462], tall: [-160, -440, 320, 560] },
     { say: "Here is a pale one. Its wings are flecked like the bark, dark dashes break up their edges, and it lies so flat that it hardly casts a shadow.", at: "r", set: {}, frame: [-22, -92, 184, 128], tall: [-14, -141, 160, 170] },
-    { say: "A bird hunts by eye. It takes the moth it notices and misses the ones beside it. Those live to lay eggs, and their young get the same coats.", at: "r", set: { bird: 1, take: 1 }, frame: [-415, -225, 606, 330], tall: [-275, -360, 400, 420] },
+    { say: "A bird hunts by eye. It takes the moth it notices and misses the ones beside it. Those live to lay eggs, and their young mostly get the same coats.", at: "r", set: { bird: 1, take: 1 }, frame: [-415, -225, 606, 330], tall: [-275, -360, 400, 420] },
     { say: "This tree stood near Liverpool, England, in 1959. Coal smoke had turned the bark black. Now the pale moth is the one you see, and 93 of every 100 were black.", at: "l", set: { wood: 1, take: 1, bird: 1, fly: 1 }, frame: [-910, -92, 340, 440], tall: [-900, -690, 320, 700] },
     { say: "Then the air got cleaner and the bark grew pale. Year after year, birds picked off the black moths. In 1978 they were 83 of every 100, in 1991 they were 26, and in 1998 only about 12.", at: "bl", set: { wood: 1, take: 1 }, frame: [-925, -300, 1480, 772], tall: [-501, -1240, 1060, 1715] },
     { say: "There are ten moths on this tree.", at: "r", size: "l", room: [0, 0, 0.5, 1], set: { wood: 1, alone: 1, take: 1 }, frame: [205, -268, 330, 456], tall: [210, -505, 320, 860] },
@@ -78,7 +78,7 @@ export default {
     }
   },
   notes: {
-    answer: "Moths in one place are never all alike. Birds hunt by eye and eat the ones that stand out against the bark. The ones they miss lay eggs, and the young have their parents' coats. Year after year the easy ones are removed, until most of the moths left look like the tree. Colors that hide an animal are called camouflage.",
+    answer: "Moths in one place are never all alike. Birds hunt by eye and eat the ones that stand out against the bark. The ones they miss lay eggs, and the young mostly have their parents' coats. Year after year the easy ones are removed, until most of the moths left look like the tree. Colors that hide an animal are called camouflage.",
     meet: [["Snowshoe hares", "They turn white for winter. With snow arriving later, white hares now sit on brown ground, and more of them get caught."], ["Soldiers", "Early in the First World War, French soldiers wore bright red trousers. Soon they had dull blue ones, and painters were hired to break up the outlines of the guns."], ["Cuttlefish", "A cuttlefish does change to match, in under a second, by stretching bags of color in its skin. A moth can't. It wears one coat for life."], ["Your own eyes", "They find things by their edges. That is why a jigsaw of sky is so slow, and why a moth's broken outline works."]],
     number: ["4,864", "Moths that Michael Majerus set out over six years near Cambridge, England, to see which ones birds ate. They took 29 of every 100 black ones and 21 of every 100 pale ones."],
     wrong: ["The moths changed color to hide.", "No moth changed. Each keeps the coat it hatched with. The mix changed, because the ones that were easy to see were eaten."],

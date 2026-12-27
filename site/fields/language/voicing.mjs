@@ -23,12 +23,12 @@ export default {
   title: { set: { voice: 1, sOut: 1, zOut: 1, fan: 1 }, at: "br", frame: [-330, -330, 640, 560], tall: [-250, -300, 420, 540], room: [-0.03, 0.06, 0.8, 1.02] },
   beats: [
     { say: "Say sss. The tip of the tongue leaves a thin gap behind the teeth, and the breath hisses through it.", at: "r", set: { sOut: 1 }, frame: [-92, -18, 160, 112], tall: [-104, -80, 160, 190] },
-    { say: "Say zzz, and nothing in your mouth has moved.", size: "l", at: "r", set: { voice: 1, sOut: 2, zOut: 1, trace: 1 }, frame: [-205, -60, 300, 262], tall: [-190, -120, 270, 300] },
+    { say: "Say zzz, and you feel nothing in your mouth move.", size: "l", at: "r", set: { voice: 1, sOut: 2, zOut: 1, trace: 1 }, frame: [-205, -60, 300, 262], tall: [-190, -120, 270, 300] },
     { say: "Rest two fingers on your throat and go from sss to zzz. It lies still for sss and trembles for zzz.", at: "r", set: { voice: 1, sOut: 2, zOut: 1, hand: 1 }, frame: [-160, 70, 330, 190], tall: [-205, 66, 236, 270], room: [0, 0.14, 0.98, 1] },
     { say: "Take one slice of the throat and look down on it. For sss its two soft folds stand apart, and the breath slips between them without a sound.", at: "r", set: { voice: 0, sOut: 2, zOut: 2, rest: 0.5, cut: 1 }, frame: [-172, 104, 520, 384], tall: [-152, 124, 388, 470] },
     { say: "For zzz they are drawn together. Breath pushes them open, they snap shut, and it pushes again, more than a hundred times a second.", at: "r", set: { voice: 1, sOut: 2, zOut: 2, rest: 0.11, cut: 1 }, frame: [96, 186, 262, 222], tall: [-38, 276, 232, 290] },
     { say: "Each time they open, one puff gets through. Puffs this fast blur into a hum, and the hum rides out on the hiss.", at: "tl", set: { voice: 1, sOut: 2, zOut: 2, rest: 0.11, stream: 1, cut: 1 }, frame: [35, 130, 860, 360], tall: [-82, 220, 320, 560], room: [0, 0.2, 1, 1] },
-    { say: "Folds apart give sip, fan and seal. Folds together give zip, van and zeal. The mouth never changes, but the breath now carries a hum, and your ear hears a new word.", at: "l", set: { voice: 1, sOut: 2, zOut: 2, rest: 0.11, stream: 2, swap: 1, cut: 1 }, frame: [275, 544, 400, 450], tall: [-69, 820, 350, 450] },
+    { say: "Folds apart give sip, fan and seal. Folds together give zip, van and zeal. The mouth hardly changes, but the breath now carries a hum, and your ear hears a new word.", at: "l", set: { voice: 1, sOut: 2, zOut: 2, rest: 0.11, stream: 2, swap: 1, cut: 1 }, frame: [275, 544, 400, 450], tall: [-69, 820, 350, 450] },
   ],
   play: { say: "Draw the folds together until the hiss turns into a hum. Then press them all the way shut. That silence is the catch in the middle of uh-oh.", at: "tl", set: { voice: 1, sOut: 2, zOut: 2, rest: 0.42, stream: 1, cut: 1 }, frame: [35, 130, 860, 360], tall: [-82, 220, 320, 560], room: [0, 0.2, 1, 1] },
   handles: [{ key: "rest", min: 0, max: 0.75, label: "How far apart the folds are", from: 8, value: (s) => (s.rest < 0.035 ? "Pressed shut: silence" : clap(s.rest) > 0.5 ? "Drawn together: they clap, and the breath hums" : s.rest < 0.6 ? "Apart: they are still, and the breath hisses" : "Wide apart, as they are when you breathe in"), at: (s, env) => add(FOLDS(env.tall), [(apart(s.rest) + 13) * (R / 100), 56 * (R / 100)]) }],
@@ -62,7 +62,7 @@ export default {
     const W = WORDS(env.tall); if (near(W[1] - 260, W[1] + 260)) pairs(g, look, s.swap, W);
   },
   notes: {
-    answer: "Voicing is the buzz of two folds in the throat. In sip the folds stand apart, so the breath reaches the mouth quietly and only hisses. In zip they are drawn together and clap open and shut more than a hundred times a second. The tongue, teeth and lips do the same thing for both words.",
+    answer: "Voicing is the buzz of two folds in the throat. In sip the folds stand apart, so the breath reaches the mouth quietly and only hisses. In zip they are drawn together and clap open and shut more than a hundred times a second. The tongue, teeth and lips do nearly the same thing for both words.",
     meet: [
       ["Cats and dogs", "The s at the end of cats is a hiss. The s at the end of dogs is a buzz. English speakers switch without knowing it, because g has the folds buzzing already."],
       ["Under your breath", "Speak without your voice and the folds never clap, so sip and zip come out almost the same. The rest of the sentence tells you which was meant."],
@@ -70,7 +70,7 @@ export default {
       ["Pack and back", "Here the switch is about timing. In English the voice starts almost at once after the lips open for b, and waits a moment longer after p."],
     ],
     number: ["120", "Claps a second in a typical man's voice. A typical woman's voice has about 210, and a young child's about 300."],
-    wrong: ["S and z are made in different parts of the mouth.", "They are made in the same place, with the same tongue. The only thing that changes is in the throat."],
+    wrong: ["S and z are made in different parts of the mouth.", "They are made in the same place, with the same tongue. What changes is in the throat."],
     about: { name: "Voice (phonetics)", wiki: "https://en.wikipedia.org/wiki/Voice_(phonetics)" }, see: ["music/sound-wave", "body/heart-valves", "body/lungs", "music/harmonics"],
   },
 };

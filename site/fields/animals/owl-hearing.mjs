@@ -204,7 +204,7 @@ export default {
     meet: [
       ["In a dark room", "In the 1950s Roger Payne let a barn owl hunt in a room with no light at all. It still caught mice, and it also struck a wad of paper pulled through dry leaves."],
       ["Your own ears", "You use the same time gap to tell left from right. Up and down is harder for you, and you do it by how the folds of your ears change a sound."],
-      ["Quiet wings", "The front edge of an owl's wing has a comb and the back edge has a fringe. They hush the air, so she can listen while she flies."],
+      ["Quiet wings", "The front edge of a barn owl's wing has a comb and the back edge has a fringe. They hush the air, so she can listen while she flies."],
       ["The skull", "In a few other owls, such as the boreal owl, the skull itself is lopsided. In a barn owl the skull is even, and only the soft parts are uneven."],
     ],
     number: ["0.0001 s", "How much sooner a sound from 40 degrees to one side reaches a barn owl's nearer ear."],

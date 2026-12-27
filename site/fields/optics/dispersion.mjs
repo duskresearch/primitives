@@ -68,7 +68,7 @@ export default {
     if (s.race > 0 && (tall ? v[2] > at[0] - 200 : v[1] < at[1] + 162)) g.with({ at }, () => race(g, s, env, at));
   },
   notes: {
-    answer: "From the white light itself. White light is every color at once. Glass slows each color by its own amount, red least and violet most, and light that slows at a slant turns. So each color leaves the prism in its own direction. The prism adds nothing. It sorts what was already there.",
+    answer: "From the white light itself. White light like the Sun's holds every color at once. Glass slows each color by its own amount, red least and violet most, and light that slows at a slant turns. So each color leaves the prism in its own direction. The prism adds nothing. It sorts what was already there.",
     meet: [["Cut diamonds", "Diamond parts colors more strongly than glass does. Jewelers call the flashes of red and blue from a cut stone its fire."], ["Camera lenses", "A single lens focuses blue closer than red, so edges get colored fringes. Makers pair two kinds of glass so that the fringes cancel."], ["Starlight", "Spread a star's light into colors and thin dark lines appear in it. Each set of lines is the mark of one element, which is how we know what stars are made of."]],
     number: ["1.4°", "How far apart red and violet leave a real glass prism with a 60 degree tip. On a wall 4 meters away, the band is about 10 centimeters wide."],
     wrong: ["The prism turns white light into colors.", "It separates them. Send one color through a second prism and it stays that color. Bring all of them back together and you get white."],

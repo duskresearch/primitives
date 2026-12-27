@@ -28,7 +28,7 @@ function row(s, env) {
 }
 
 export default {
-  ask: "How can a wide swing take no longer than a narrow one?",
+  ask: "How can a wide swing take hardly any longer than a narrow one?",
   live: true, still: STILL, thumb: 0, strip: [1, 3, 4, 5],
   opening: { yaw: -38, pitch: -34, fresh: 0, same: 0, pair: 0, Le: L0, Ae: WIDE, board: 0, hold: 0, red: 0, mine: 0, wait: 0, ahead: 0 },
   frame: [-560, -480, 760, 800], tall: [-300, -620, 420, 860],
@@ -36,10 +36,10 @@ export default {
   beats: [
     { say: "Twelve balls hang from one beam, each on a longer string than the one before. They are let go in a straight line. A longer string swings slower, so the line bends into a wave.", at: "l", room: [0.3, 0.08, 1, 1], set: { yaw: -14, pitch: -46, fresh: 1 }, frame: [-346, -560, 500, 876], tallRoom: [0, 0.06, 1, 0.82], tall: [-272, -560, 428, 866] },
     { say: "Now every string has the same length, and each ball starts farther out than the one before.", at: "r", room: [0, 0.07, 0.68, 1], set: { yaw: 14, pitch: -52, same: 1, wait: 1 }, frame: [-215, -430, 480, 720], tallRoom: [0, 0.05, 1, 0.82], tall: [-210, -450, 420, 740] },
-    { say: "Wide or narrow, they all cross the middle together.", size: "l", at: "l", room: [0.36, 0, 1, 1], set: { yaw: -8, pitch: -62, same: 1, ahead: 1 }, frame: [-260, -350, 520, 610], tallRoom: [0, 0, 1, 0.84], tall: [-215, -430, 430, 690] },
-    { say: "Take the last two. The dark ball starts twice as far out as the pale one. Dots mark equal moments, and in each one the dark ball moves twice as far.", at: "l", room: [0.34, 0, 1, 1], set: { yaw: -7, pitch: 9, same: 1, pair: 1, board: 1 }, frame: [-225, 125, 450, 400], tallRoom: [0, 0, 1, 0.8], tall: [-208, 40, 416, 600] },
+    { say: "Wide or narrow, they all cross the middle almost together.", size: "l", at: "l", room: [0.36, 0, 1, 1], set: { yaw: -8, pitch: -62, same: 1, ahead: 1 }, frame: [-260, -350, 520, 610], tallRoom: [0, 0, 1, 0.84], tall: [-215, -430, 430, 690] },
+    { say: "Take the last two, and start the dark ball twice as far out as the pale one. Dots mark equal moments, and in each one the dark ball moves about twice as far.", at: "l", room: [0.34, 0, 1, 1], set: { yaw: -7, pitch: 9, same: 1, pair: 1, board: 1 }, frame: [-225, 125, 450, 400], tallRoom: [0, 0, 1, 0.8], tall: [-208, 40, 416, 600] },
     { say: "What speeds a ball up is its own weight. Hold it far out, where the path is steep, and it tugs hard. Near the middle the path is almost flat, and the tug is almost gone.", at: "l", room: [0.3, 0, 1, 1], set: { yaw: -7, pitch: 9, same: 1, pair: 1, board: 1, hold: 1, red: 1 }, frame: [-40, 190, 300, 240], tallRoom: [0, 0, 1, 0.8], tall: [-45, 150, 270, 420] },
-    { say: "A ball that starts twice as far out is pulled twice as hard, and gets twice as fast. The long trip takes hardly any longer than the short one.", at: "l", room: [0.3, 0, 1, 1], set: { yaw: 38, pitch: -44, same: 1, red: 1, Ae: rad(29) }, frame: [-190, -235, 550, 612], tallRoom: [0, 0.04, 1, 0.84], tall: [-185, -330, 460, 690] },
+    { say: "A ball that starts twice as far out is pulled nearly twice as hard, and gets nearly twice as fast. The long trip takes hardly any longer than the short one.", at: "l", room: [0.3, 0, 1, 1], set: { yaw: 38, pitch: -44, same: 1, red: 1, Ae: rad(29) }, frame: [-190, -235, 550, 612], tallRoom: [0, 0.04, 1, 0.84], tall: [-185, -330, 460, 690] },
   ],
   play: { say: "Drag the last ball, then let go. There are two ways to make it fall behind. Find both.", at: "l", room: [0.28, 0, 1, 1], set: { yaw: -14, pitch: -50, same: 1, red: 1, mine: 1, Ae: rad(48) }, frame: [-330, -470, 660, 780], tallRoom: [0, 0.04, 1, 0.8], tall: [-290, -480, 660, 830] },
   handles: [{ keys: ["Le", "Ae"], ranges: [[190, 440], [rad(4), rad(58)]], label: ["Length of the last string", "How far out it starts"], from: 7, value: (s) => `The string is ${Math.round(s.Le * 0.15)} centimeters long and the ball starts ${Math.round(s.Ae / rad(1))} degrees out. One swing takes ${beat(s.Le, s.Ae).toFixed(2)} seconds`, at: (s, env) => { const b = row(s, env)[last]; return lookAt(null, s, env).p([b.L * Math.sin(b.a), 0, -b.L * Math.cos(b.a)]); },

@@ -28,7 +28,7 @@ export default {
     { say: "The key has to lift the lever. Too little, and the post runs into the wall above the gap.", at: "br", flood: DEEP, room: ALL, tallRoom: ALL, set: { ...ONE, turn: 151, one: -7, stuck: 1 }, frame: [-196, -178, 400, 250], tall: [-40, -272, 238, 514] },
     { say: "Too much, and it runs into the wall below the gap.", at: "br", flood: DEEP, room: ALL, tallRoom: ALL, set: { ...ONE, turn: 151, one: 7, stuck: 1 } },
     { say: "At the right height,\nit goes straight through.", size: "l", at: "bl", flood: DEEP, room: ALL, tallRoom: ALL, set: { ...ONE, turn: 184 } },
-    { say: "A good lock has five levers, and each has its gap at a different height.", at: "bl", tallRoom: LOW, set: { ...V(-58, 20, -38, 44), turn: 40, box: 0, air: 1 }, frame: F(-58, 20, [100, -91, 60], 650, 345), tall: F(-38, 44, [66, -64, 90], 400, 520) },
+    { say: "A good lock has five levers, and each has its gap at its own height.", at: "bl", tallRoom: LOW, set: { ...V(-58, 20, -38, 44), turn: 40, box: 0, air: 1 }, frame: F(-58, 20, [100, -91, 60], 650, 345), tall: F(-38, 44, [66, -64, 90], 400, 520) },
     { say: "The key has five steps to match, each as tall as its own lever needs. One turn lifts all five, and the gaps line up in one straight tunnel.", at: "bl", tallRoom: LOW, set: { ...V(-62, -15, -60, -20), turn: 150, box: 0, air: 1 }, frame: F(-62, -15, [130, -50, 60], 655, 345), tall: F(-60, -20, [66, -50, 66], 330, 420) },
     { say: "Now make one step a little too short. Its lever hangs low, its wall stands across the tunnel, and the post and the bolt are stuck.", at: "tl", set: { ...V(-52, -14), turn: 152, worn: -8, path: 1, box: 0, air: 1 }, frame: F(-52, -14, [52, -58, 40], 390, 220), tall: F(-52, -14, [84, -55], 150, 220) },
   ],

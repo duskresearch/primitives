@@ -77,7 +77,7 @@ export default {
   frame: [-330, -560, 760, 800], tall: [-230, -500, 440, 740],
   title: { room: [0.3, 0, 1, 1], frame: [-330, -572, 640, 780], tallRoom: [0, 0, 1, 0.76], tall: [-215, -480, 430, 712] },
   beats: [
-    { say: "The knees go up and down. The feet go around. What joins them is a crank, an arm that sticks out sideways from the hub, the middle of the wheel.", at: "l", room: [0.3, 0, 1, 1], set: { trace: 1, off: -1.69 }, frame: [-330, -490, 700, 720], tallRoom: [0, 0, 1, 0.8], tall: [-205, -480, 410, 712] },
+    { say: "The knees go up and down. The feet go around. What turns one into the other is a crank, an arm that sticks out sideways from the hub, the middle of the wheel.", at: "l", room: [0.3, 0, 1, 1], set: { trace: 1, off: -1.69 }, frame: [-330, -490, 700, 720], tallRoom: [0, 0, 1, 0.8], tall: [-205, -480, 410, 712] },
     { say: "Your weight pushes straight down on the pedal. With the arm straight out to the side, all of that push turns the wheel.", at: "l", room: [0.42, 0, 1, 1], set: { hold: 1, turn: 0, down: 1 }, frame: [-195, -205, 420, 425], tallRoom: [0, 0.06, 1, 0.82], tall: [-150, -308, 330, 540] },
     { say: "With the arm straight up, the same push only squeezes the hub.", size: "l", at: "r", room: [0, 0, 0.6, 1], set: { hold: 1, turn: -Math.PI / 2, down: 1 }, frame: [-200, -270, 400, 370], tallRoom: [0, 0.06, 1, 0.82], tall: [-180, -340, 350, 572] },
     { say: "What counts is how far out to the side the pedal is. As it swings out, more of the push turns the wheel. As it swings back in, less does.", at: "r", room: [0.02, 0, 0.62, 1], set: { legs: 0, off: 1.15, share: 1, reach: 1 }, frame: [-205, -225, 410, 460], tallRoom: [0, 0.06, 1, 0.82], tall: [-160, -292, 320, 524] },

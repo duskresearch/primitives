@@ -35,14 +35,14 @@ export default {
   opening: { yaw: 0, pitch: 18, hang: 0, pour: 0, put: 0, look: 0, many: 0, lift: 0, own: 0, clear: 1, l1: 19, l2: 1, l3: 13 },
   title: beat(undefined, "bl", [-28, 20], ALL, [[-616, 160, -26, 865]], { ...POURED, put: 7, look: 1, clear: 0 }, { room: [0.425, 0.13, 0.985, 0.95], tallRoom: [0.03, 0.095, 1, 0.64] }),
   beats: [
-    beat("Grace's card needs one of these ten shelves. Put it on any of them, and later somebody has to search the whole rack for it.", "tr", [-26, 30], [[-576, 576, -26, 226], [-160, -120, 250, 470]], [[-400, 210, -26, 470]], {}, { room: [0.02, 0.13, 0.98, 0.965], tallRoom: TOP }),
+    beat("Grace's card needs one of these ten shelves. Put it on any of them, and later somebody has to search the rack for it.", "tr", [-26, 30], [[-576, 576, -26, 226], [-160, -120, 250, 470]], [[-400, 210, -26, 470]], {}, { room: [0.02, 0.13, 0.98, 0.965], tallRoom: TOP }),
     beat("Let the name decide. A is worth 1, B is worth 2, and so on up to 26 for Z. Each letter gets that many beads.", "l", [-16, 14], [[-1492, -846, -26, 600]], [[-330, 330, 900, 1500]], { hang: 1 }, { ...PINE, room: [0.37, 0.135, 0.985, 0.95] }),
     beat("Now pour the beads into rows of ten. GRACE makes 34, which is three full rows and four more.", "tr", [-20, 18], [[-616, 616, 226, 752]], [[-616, 616, 100, 1500]], POURED, { ...PINE, room: [0.02, 0.215, 0.985, 1], tallRoom: TOP }),
     beat("The last bead hangs above shelf 4, and that is where the card goes.", "l", [-20, 18], [[-616, 330, -26, 752]], [[-616, 120, -26, 865]], { ...POURED, put: 1 }, { ...PINE, room: [0.36, 0.125, 1, 0.97] }),
     beat("Every name gets its shelf this way. It is called hashing, and the rack is a hash table.", "r", [-28, 26], ALL, [[-616, 330, -26, 865]], { ...POURED, put: 6 }, { ...PINE, room: [0.015, 0.13, 0.64, 0.965] }),
     beat("Count her letters again, and they lead straight to Grace.", "l", [-20, 22], [[-430, 380, -26, 640]], [[-616, 60, -26, 865]], { ...POURED, put: 6, look: 1 }, { ...PINE, size: "l", room: [0.41, 0.05, 1.05, 0.965] }),
     beat("Marie comes to 46, and shelf 6 already holds Ada. They share it. To find Marie you check two cards, still not the whole rack.", "tr", [-28, 28], [[-190, 330, -26, 226]], [[-140, 260, -26, 226]], { ...POURED, put: 7, lift: 1 }, { room: [0.02, 0.26, 0.98, 1.03], tallRoom: TOP }),
-    beat("More names get more shelves, about one for each card. The name still says where to look, so a million names take no longer than ten.", "tr", [-30, 30], [[-900, 900, -26, 226]], [[-420, 90, -26, 226]], { ...POURED, put: 7, look: 1, many: 1, lift: 1 }, { room: [0, 0.19, 1, 0.82], tallRoom: [0, 0.23, 1, 0.6] }),
+    beat("More names get more shelves, about one for each card. The name still says where to look, so a million names usually take no longer than ten.", "tr", [-30, 30], [[-900, 900, -26, 226]], [[-420, 90, -26, 226]], { ...POURED, put: 7, look: 1, many: 1, lift: 1 }, { room: [0, 0.19, 1, 0.82], tallRoom: [0, 0.23, 1, 0.6] }),
   ].map((b) => ({ tallRoom: LOW, ...b })),
   play: beat("Slide the letters to spell another name. Find one that has to share a shelf with Ada and Marie.", "tr", [-18, 18], [[-1040, 616, -26, 752]], [[-616, 616, -26, 1760]], { look: 0, many: 0, lift: 0, own: 1 }, { room: [0.03, 0.245, 0.985, 0.985], tallRoom: [0.02, 0.185, 0.98, 0.985] }),
   handles: range(3, (i) => ({ key: "l" + (i + 1), min: 1, max: 26, step: 1, from: 9, label: ["First", "Second", "Third"][i] + " letter, from A to Z", value: (s) => { const v = own(s).map(Math.round), t = v.reduce((a, b) => a + b, 0); return `${spell(v)} makes ${t}, so it goes on shelf ${t % 10}`; }, at: (s, env) => space(BLANK, { yaw: s.yaw, pitch: s.pitch }).p(grip(s, env, i)) })),
@@ -73,7 +73,7 @@ export default {
     for (let r = 1; r < 5 && s.many > 0.3; r++) rack(g, look, view, s, env, { a: -31, b: 68, r, at: space(g, view).p([0, -r * 470 - 1900 * (1 - phase(s.many, 0.3 + r * 0.05, 0.68 + r * 0.05)), 0]), left: 1, right: 1 }, []);
   },
   notes: {
-    answer: "It works out the place from the name itself. The letters are turned into numbers and mixed into one number, and that number says which shelf to go to. The same name always gives the same shelf, so nothing is searched. With enough shelves, each one holds about one name.",
+    answer: "It works out the place from the name itself. The letters are turned into numbers and mixed into one number, and that number says which shelf to try first. While the rack stays the same size, a name always gives the same shelf, so nearly all the other shelves are left alone. With enough shelves, a look or two finds the card.",
     meet: [
       ["Signing in", "A website can find your account among millions by working out its place from the name you typed."],
       ["Spelling checkers", "A word is looked up by hashing it. If its shelf is empty, no such word is in the list."],
@@ -81,7 +81,7 @@ export default {
       ["Programming languages", "The dictionary in Python and the Map in JavaScript are built on this idea, so a great many programs use it all day."],
     ],
     number: ["1953", "The year Hans Peter Luhn of IBM described the idea in a note to his colleagues. He suggested putting things that land on the same shelf into a short list."],
-    wrong: ["The computer looks through everything, only very fast.", "Here it never looks through anything. It works out one shelf and goes there. Real programs stir the letters more than this page does, so that ADA and DAA land on different shelves."],
+    wrong: ["The computer looks through everything, only very fast.", "Almost never. It works out one shelf and checks the cards there, usually one or two. Real programs stir the letters more than this page does, so that ADA and DAA seldom share a shelf."],
     about: { name: "Hash table", wiki: "https://en.wikipedia.org/wiki/Hash_table" }, see: ["computing/memory", "computing/binary-search", "internet/hash", "mathematics/pigeonhole-principle"],
   },
 };

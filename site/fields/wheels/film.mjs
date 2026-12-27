@@ -86,7 +86,7 @@ export default {
   stops: [
     { stop: "Holding the road", go: 0, at: "l", room: ALL, say: "Look up at a tire through a glass road. It touches the ground with a patch about as big as your hand. Four of these hold a whole car, and all its pushing, turning and stopping goes through them.",
       set: { pitch: -34, yaw: -40, fz: 0, roll: 2.54 }, frame: see(960, 0.6, 0.6), tall: hold(620, 0.44, 0.66) },
-    { at: "tl", room: ALL, say: "No road is truly flat. A spring lets the wheel climb a bump while the car above it stays level, and then it pushes the tire back down. A tire that leaves the ground can do nothing.",
+    { at: "tl", room: ALL, say: "No road is truly flat. A spring lets the wheel climb a bump while the car above it stays nearly level, and then it pushes the tire back down. A tire that leaves the ground can do nothing.",
       set: { ...CORNER, pitch: 16, yaw: -40, fy: 600, fz: 420, bump: 1, roll: 3.2 }, frame: see(1600, 0.63, 0.5), tall: hold(700, 0.48, 0.38) },
     { stop: "Passing power", go: 1, at: "l", room: ALL, say: "An engine turns fast and pushes lightly. A wheel has to turn slowly and push hard. Small gears driving big ones trade speed for force: here the engine turns more than thirteen times for one turn of the wheel.",
       set: { ...DRIVE, pitch: 20, yaw: -38, fx: 80, fy: 90, fz: 330, roll: 4.61, prints: 0 }, frame: see(960, 0.66, 0.56), tall: hold(560, 0.5, 0.64) },
@@ -94,7 +94,7 @@ export default {
       set: { ...DRIVE, pitch: 18, yaw: -28, fx: 0, fy: -40, fz: 301, share: 1, roll: 5.88, prints: 0 }, frame: see(450, 0.6, 0.5), tall: hold(280, 0.43, 0.66) },
     { at: "tl", room: ALL, say: "The clutch is where the engine can let go. Press the pedal and these faces come apart. The engine keeps running, and the wheels are free of it.",
       set: { ...DRIVE, pitch: 20, yaw: -46, fx: 188, fy: -240, fz: 378, plate: 1, part: 1, roll: 7.15, prints: 0 }, frame: see(1080, 0.4, 0.66), tall: hold(600, 0.36, 0.62) },
-    { stop: "Steering", go: 2, at: "l", room: ALL, say: "When a car turns, each wheel rolls around its own circle. The front wheels point at different angles, the inside one more sharply, so that all four circles share one center and no tire is dragged sideways.",
+    { stop: "Steering", go: 2, at: "l", room: ALL, say: "When a car turns, each wheel rolls around its own circle. The front wheels point at different angles, the inside one more sharply, so that all four circles nearly share one center and the tires are hardly dragged sideways.",
       set: { ...WHOLE, pitch: 76, yaw: -90, fx: -1000, fy: 0, fz: 0, body: 0.6, steer: 1, roll: 8.62 }, frame: see(5900, 0.708, 0.476), tall: hold(4700, 0.698, 0.49) },
     { stop: "Engines", go: 3, at: "l", room: ALL, say: "Inside the engine, burning fuel shoves a piston down, and a crank turns the shove into spin. Each piston breathes in, squeezes, burns and breathes out.",
       set: { ...MOTOR, pitch: 16, yaw: -56, fx: 188, fy: -370, fz: 520, roll: 10.09, prints: 0 }, frame: see(1420, 0.525, 0.505), tall: hold(540, 0.48, 0.58) },

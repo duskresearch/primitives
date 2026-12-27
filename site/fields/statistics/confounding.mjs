@@ -153,7 +153,7 @@ export default {
   },
   notes: {
     answer: "No. Hot weather does two things at once. It sends people to buy ice cream, and it sends them into the water, where some of them drown. The two rise together because they share a cause. Change the ice cream sales alone and the drownings stay the same.",
-    meet: [["Shoe size and reading", "Children with bigger feet read better. They are older. Age moves both."], ["Coffee and lung cancer", "Coffee drinkers once seemed to get more lung cancer. Many of them also smoked, and the smoking did the harm."], ["Medical trials", "A coin toss decides who gets the new medicine. Then no hidden cause can choose who takes it, and a difference between the groups points to the medicine."]],
+    meet: [["Shoe size and reading", "Children with bigger feet read better. They are older. Age moves both."], ["Coffee and lung cancer", "Coffee drinkers once seemed to get more lung cancer. Many of them also smoked, and the smoking did the harm."], ["Medical trials", "A coin toss decides who gets the new medicine. Then no hidden cause can choose who takes it, and a big difference between the groups points to the medicine."]],
     number: ["0", "How far the blue rod moves when you lift the red one by hand. Changing one thing alone is the surest way to see whether it causes the other."],
     wrong: ["If two things always move together, one must cause the other.", "One may cause the other, or a third thing may move both, or it may be chance. To find out, change one by hand and see if the other follows."],
     about: { name: "Confounding", wiki: "https://en.wikipedia.org/wiki/Confounding" }, see: ["statistics/correlation", "statistics/simpsons-paradox"],

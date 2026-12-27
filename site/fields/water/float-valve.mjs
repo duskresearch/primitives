@@ -72,12 +72,12 @@ export default {
     answer: "A hollow ball floats on the water at the end of an arm. When the water drops, the ball drops too, and the arm lets a small plug fall away from the supply pipe. As the trough fills, the rising ball lifts the plug back against the pipe until no more water gets through.",
     meet: [
       ["Toilets", "Lift the lid of the tank. Inside there is either a ball on an arm or a cup that slides up a post, doing the same job."],
-      ["Roof tanks", "In many cities a tank on the roof fills this way, day and night, and nobody goes up to look."],
+      ["Roof tanks", "In many cities a tank on the roof fills this way, day and night, and nobody has to go up and turn a tap."],
       ["Old cars", "A carburetor keeps a small bowl of gasoline at one level with a float and a tiny needle in place of the plug."],
       ["Mexico, 1790", "José Antonio de Alzate, a priest and scientist, described a float valve like this one in his own journal."],
     ],
     number: [`${Math.round(TIMES)}×`, "On this valve the ball sits seven times as far from the hinge as the plug, so the plug presses seven times as hard as the ball lifts."],
-    wrong: ["The water runs at full speed until the tank is full.", "It slows down little by little. The nearer the water gets to the line, the thinner the stream, so the last bit takes the longest."],
+    wrong: ["The water runs at full speed until the tank is full.", "With a valve like this it slows down little by little. The nearer the water gets to the line, the thinner the stream, so the last bit takes the longest."],
     about: { name: "Float valve", wiki: "https://en.wikipedia.org/wiki/Float_valve" }, see: ["objects/toilet", "mechanics/leverage", "water/buoyancy", "water/water-tower"],
   },
 };

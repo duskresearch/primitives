@@ -86,7 +86,7 @@ export default {
     answer: "The pole does most of the work. Each turn of rope presses on the wood, and the grip eats the pull, so after two turns hardly any is left. The strand that crosses over then pins the end against the pole. Take the pole away and nothing holds, because the rope was never knotted to itself.",
     meet: [["Rigging on old ships", "Sailors climbed the masts on rope rungs called ratlines. Clove hitches held the rungs in place, from the early 1500s at the latest."], ["Climbing", "Climbers clip one to a metal ring. They can make their rope longer or shorter without untying it."], ["Camps", "Scouts start and finish with one when they tie poles together to build a table or a tower."]],
     number: ["15%", "About how much of the pull is left after one full turn, if the rope grips with three tenths of the force that presses it to the wood. After two turns it is about 2%."],
-    wrong: ["Once it is tied, you can walk away.", "It can work loose when the pull comes and goes, when the pole turns, or on a square post. People who leave a boat for long add another hitch or two."],
+    wrong: ["Once it is tied, you can walk away.", "A hard pull can make it slip, most of all in slippery rope. It can also work loose when the pull comes and goes, when the pole turns, or on a square post. To tie up a boat, add another hitch or two."],
     about: { name: "Clove hitch", wiki: "https://en.wikipedia.org/wiki/Clove_hitch" }, see: ["mechanics/capstan", "textiles/bowline", "textiles/reef-knot"],
   },
 };

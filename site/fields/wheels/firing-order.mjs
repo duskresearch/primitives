@@ -116,7 +116,7 @@ export default {
       ["Six and eight cylinders", "With six cylinders a push starts every third of a turn, and with eight every quarter. Each begins before the last one has faded, so the push never drops to nothing."],
       ["The other choice", "The same crank also works with the order 1, 2, 4, 3. Some British engines used it."],
     ],
-    number: ["180°", "The turn of the crank from one push to the next in a four-cylinder engine. Four of them make the two turns of a full cycle."],
+    number: ["180°", "The turn of the crank from one push to the next in most four-cylinder engines. Four of them make the two turns of a full cycle."],
     wrong: ["Cylinders fire from front to back, 1, 2, 3, 4.", "On the usual four-cylinder crank, 2 and 3 reach the top together. They cannot fire one right after the other and still keep the pushes even."],
     about: { name: "Firing order", wiki: "https://en.wikipedia.org/wiki/Firing_order" }, see: ["wheels/four-stroke-cycle", "mechanics/flywheel", "mechanics/crank", "music/pulse"],
   },

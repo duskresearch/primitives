@@ -94,15 +94,15 @@ export default {
     }
   },
   notes: {
-    answer: "Each stone is a wedge, wider on top than underneath, so it can fall only by pushing its neighbors apart. They lean on the next stones, and the push travels around the ring to the feet. If the feet cannot slide outward, and the stones are thick enough to keep the push inside them, the arch stands.",
+    answer: "Each stone is a wedge, wider on the outside of the curve than on the inside, so it can fall only by pushing its neighbors apart. They lean on the next stones, and the push travels around the ring to the feet. If the feet cannot slide outward, and the stones are thick enough to keep the push inside them, the arch stands.",
     meet: [
       ["Segovia, Spain", "The Roman aqueduct crosses the city on granite arches with no mortar between the blocks. It has stood for about 1,900 years."],
       ["Your foot", "The bones in the middle of your foot form an arch. A tough band under the sole ties its two ends together, so they cannot slide apart."],
       ["Old brick windows", "The bricks above a window are often set on end in a slight fan. That is a flat arch, and it pushes on the wall at both sides."],
-      ["Bridges over a gorge", "Many arch bridges spring straight from the rock on both sides of a valley. Rock does not move when the arch leans on it."],
+      ["Bridges over a gorge", "Many arch bridges spring straight from the rock on both sides of a valley. Solid rock hardly moves when the arch leans on it."],
     ],
-    number: ["60 cm", "About how far one foot of this arch can be pulled out, by calculation, before the ring falls. Until then its joints open and it goes on standing."],
-    wrong: ["The top stone holds the arch up.", "Every stone does the same work. The top one is only the last to go in, which is when the ring closes and starts to push back."],
+    number: ["64 cm", "About how far one foot of this arch can be pulled out, by calculation, before the ring falls. Until then its joints open and it goes on standing."],
+    wrong: ["The top stone holds the arch up.", "All the stones do. Take out any one and the ring falls. The top one is only the last to go in, which is when the ring closes and starts to push back."],
     about: { name: "Arch", wiki: "https://en.wikipedia.org/wiki/Arch" }, see: ["architecture/catenary", "architecture/flying-buttress", "mechanics/wedge"],
   },
 };

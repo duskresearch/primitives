@@ -33,7 +33,7 @@ export default {
   ],
   play: { say: "Set the dial and press the button. Find how long the red curtain can wait before the mountains melt away. The real waits differ far more than these.", at: "bl", set: { first: 1, second: 1, out: 1, up: 0, all: 0, wheel: 1, hand: 1, i: 7 }, frame: [-52, -69.5, 172, 111], tall: [15, -86, 104, 124] },
   handles: [{ key: "i", min: 0, max: 10, step: 1, glide: true, from: 8, label: "Shutter time, from a whole second to a thousandth", value: (s) => { const v = SPEEDS[Math.round(s.i)]; return `${v === 1 ? "One second" : `1/${v} of a second`}. The picture is ${["almost all white", "nearly white", "burned out, and the mountains are gone", "burned out, and the mountains are hardly there", "very bright", "bright", "well lit", "a little dark", "dark", "very dark", "nearly black"][Math.round(s.i)]}`; }, at: (s, env) => { const h = hand(env.tall); return polar(9 * h.k, ((10 - s.i) / 11) * TAU - TAU / 4, h.at); } }],
-  buttons: [{ name: "press", label: "Press", from: 8, lasts: 5, says: (s) => `The silver curtain falls, the red one follows, and the sensor comes out again with a picture taken in ${s.i < 0.5 ? "a full second" : `1/${SPEEDS[Math.round(s.i)]} of a second`}` }],
+  buttons: [{ name: "press", label: "Press", from: 8, lasts: 5, calm: 4.99, says: (s) => `The silver curtain falls, the red one follows, and the sensor comes out again with a picture taken in ${s.i < 0.5 ? "a full second" : `1/${SPEEDS[Math.round(s.i)]} of a second`}` }],
   thumb: 0, strip: [0, 2, 4, 6],
   draw(g, s, env) {
     const { look } = env, S = shot(look), q = env.since?.press ?? Infinity; let { first, second, press, out } = s;
@@ -43,16 +43,19 @@ export default {
     }
     if (env.view[3] > -50) cutaway(g, look, S, { first, second, press, out, stops: stopsAt(s.i) });
     theDial(g, look, s, env.tall);
+    // the picture that was taken last, once it hangs in the open. It stays until the next one
+    const done = q < Infinity ? phase(q, 1.05 + 0.12 + 0.235 * (10 - s.i) + 1.2, 1.05 + 0.12 + 0.235 * (10 - s.i) + 1.45) : 0;
+    if (done > 0.01) g.label(Math.round(s.i) ? `Taken in 1/${SPEEDS[Math.round(s.i)]} second` : "Taken in a full second", [86, env.tall ? 33 : 29], { size: 15, anchor: "middle", alpha: done * s.hand });
   },
   notes: {
     answer: "A shutter is a timer for light. It keeps the sensor in the dark, lets light fall on it for a set time, called the shutter speed, then shuts it out again. Light piles up for as long as the shutter is open, so twice the time gives twice the light and a brighter picture.",
     meet: [
-      ["The click", "In a camera without a mirror, the sound is mostly the curtains being stopped and wound up again. In a reflex camera the loudest part is a mirror flipping out of the way."],
+      ["The click", "In a camera without a mirror, the sound is mostly the curtains being stopped and wound up again. In a reflex camera the loudest part is usually a mirror flipping out of the way."],
       ["Phones", "Most phone cameras have no moving shutter. The chip itself starts and stops counting, and the click is a recording."],
       ["Night skies", "To catch faint stars a photographer may leave the shutter open for 20 seconds or more, with the camera on a tripod."],
       ["The dial", "The numbers are fractions with the top left off. 125 means 1/125 of a second."],
     ],
-    number: ["2×", "One step on the dial doubles the time the sensor can see, and with it the light."],
+    number: ["2×", "One step toward the slow end of this dial about doubles the time the sensor can see, and with it the light."],
     wrong: ["A faster shutter speed makes the curtains move faster.", "They always fall at the same speed. A faster setting sends the red one after the silver one sooner."],
     about: { name: "Shutter (photography)", wiki: "https://en.wikipedia.org/wiki/Shutter_(photography)" }, see: ["photography/focal-plane-shutter", "photography/motion-blur", "optics/iris-diaphragm"],
   },

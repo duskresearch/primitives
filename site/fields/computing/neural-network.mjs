@@ -39,7 +39,7 @@ export default {
   opening, frame, tall,
   title: { ...title, frame, tall },
   beats: [
-    { at: "r", say: "This is a 7, drawn on a board of 80 discs. Gold means ink and green means paper. The board is all the machine gets.", ...shot({ yaw: -16, pitch: 24, up: 0, one: 0, all: 0, sum: 0, rest: 0 }, INKED, [1.42, 470, 500], [0.74, 200, 400]) },
+    { at: "r", say: "This is a 7, drawn on a board of 80 discs. Gold means ink, and so does the one red disc. Green means paper. The board is all the machine gets.", ...shot({ yaw: -16, pitch: 24, up: 0, one: 0, all: 0, sum: 0, rest: 0 }, INKED, [1.42, 470, 500], [0.74, 200, 400]) },
     { at: "l", say: "Above it sits one neuron. Its cords run down to the discs it cares about, and a cord pulls only when there is ink at the end of it.", ...shot({ yaw: -24, pitch: 18, up: 0, one: 0.86, all: 0, sum: 0, rest: 0 }, INKED, [0.98, 960, 672], [0.64, 190, 500]) },
     { at: "r", say: "This one cares most about the upper right, and the 7 has ink there. The pulls add up past a limit, and the neuron turns on.", ...shot({ yaw: -20, pitch: 18, up: 0, one: 1, all: 0, sum: 0, rest: 0 }, NEURON, [1.34, 580, 290], [0.98, 230, 250]) },
     { at: "tl", say: "Twelve neurons sit above the same ink. Each card shows where that neuron looks for a stroke. The machine found the strokes itself, by practicing on 30,000 digits.", ...shot({ yaw: -8, pitch: 18, sum: 0, up: 0 }, TWELVE, [0.92, 720, 390], [0.47, 195, 376]) },
@@ -133,7 +133,7 @@ export default {
       ["This page", "The network here is real. It practiced on 30,000 digits that a program drew and bent out of shape. Shown 10,000 new ones, it got 9,955 right."],
     ],
     number: ["1,080", "The number of weights in the machine on this page: 80 for each of 12 neurons, then 12 for each of 10. The weakest get no cord in the drawing. Large language models have billions."],
-    wrong: ["Somewhere inside, a neuron knows what a 7 looks like.", "In this network no neuron holds a 7. The 7 is a certain mix of strokes, and most of those strokes help other digits too."],
+    wrong: ["Somewhere inside, a neuron knows what a 7 looks like.", "In this network the neuron for 7 never sees the ink. All it holds is a certain mix of strokes, and most of those strokes help other digits too."],
     about: { name: "Neural network", wiki: "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)" }, see: ["computing/neuron", "computing/gradient-descent", "ai/convolution", "ai/backpropagation"],
   },
 };

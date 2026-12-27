@@ -132,7 +132,7 @@ export default {
     if (s.free < 1) show(PADS, drift, Math.max(s.free, s.trio)); if (s.free > 0) show(REST, null, 1 - s.free);
   },
   notes: {
-    answer: "A swimming fish pushes against the water itself. Muscles send a bend from head to tail. As it passes, each slanted patch of skin shoves water sideways and back. The sideways shoves take turns and undo each other, the backward ones add up, and the water shoves the fish forward by the same amount.",
+    answer: "A swimming fish pushes against the water itself. In most fish, muscles send a bend from head to tail. As it passes, each slanted patch of skin shoves water sideways and back. The sideways shoves take turns and undo each other, the backward ones add up, and the water shoves the fish forward by the same amount.",
     meet: [
       ["Dolphins and whales", "They bend up and down where fish bend side to side. Their ancestors ran on land, and running mammals bend their backs up and down."],
       ["Behind a boat or a fish", "The water that was shoved keeps going. Behind a tail it runs back as a stream between two rows of swirls, one left by each stroke."],

@@ -35,7 +35,7 @@ export default {
     { say: "A flash can be over in 1/10,000 of a second. Fired now, it lights only the rows behind the slit. She gets a bright head and shoulders, and the rest stays dark.", set: { T: 1, c: 3.2, flash: 1 }, frame: [SHEET[0] - 80, -56, 160, 112], tall: [SHEET[0] - 62, -58, 124, 116], at: "r" },
     { say: "At 1/4000 the red curtain starts even sooner, and the slit is 1.7\u00a0millimeters tall. The curtains fall no faster, but each row gets light only while the slit passes it.", set: { yaw: -20, pitch: 2, T: 0.25, c: 2.86 }, frame: [-18.4, -4.6, 32.6, 20.4], room: [0, 0, 1, 1], tall: [-3, -18.4, 16, 34.6], tallRoom: [0, 0, 1, 1], on: "silver", at: "bl" },
   ],
-  play: { say: "A flash needs the whole sensor open at once. Drag both curtains until it is, and read the time. Then let them fall, slowed down 400 times.", at: "bl", set: { yaw: -12, pitch: 8, T: 1, c: 2.7, tape: 0, tag: 1 }, frame: [-60, -39, 120, 74], tall: [-33, -40, 66, 74] },
+  play: { say: "This flash needs the whole sensor open at once. Drag both curtains until it is, and read the time. Then let them fall, slowed down 400 times.", at: "bl", set: { yaw: -12, pitch: 8, T: 1, c: 2.7, tape: 0, tag: 1 }, frame: [-60, -39, 120, 74], tall: [-33, -40, 66, 74] },
   handles: [
     { key: "T", from: 9, min: 0.25, max: 3.6, label: "Shutter time, in thousandths of a second", value: tell, at: (s, env) => view(s).p([GRIPX, -3.6, clock(s, env?.since?.fall).yr]), drag: (p, s) => s.c - ((12 - gateY(p, s)) * FALL) / 24 },
     { key: "c", from: 9, min: 0.25, max: 3.6, label: "How far the silver curtain has fallen", value: tell, at: (s, env) => view(s).p([-GRIPX, -1.6, clock(s, env?.since?.fall).ys]), drag: (p, s) => ((12 - gateY(p, s, -GRIPX, -1.6)) * FALL) / 24 },
@@ -61,7 +61,7 @@ export default {
     answer: "The curtains always take the same time to cross the sensor. For a very short exposure the second starts before the first has finished, so a narrow slit travels down the picture. It takes almost 4/1000 of a second to get from the top row to the bottom one, but each row is lit for only 1/1000. Such a pair of curtains is called a focal-plane shutter.",
     meet: [
       ["Flash photos", "The fastest speed at which the whole sensor is open at once is often marked in color or with a small lightning bolt on the dial."],
-      ["The Nikon FM2", "In 1982 its curtains, etched titanium foil in a honeycomb pattern, crossed the picture in 3.6 thousandths of a second. That made 1/4000 possible."],
+      ["The Nikon FM2", "In 1982 its curtains, etched titanium foil in a honeycomb pattern, crossed the picture in less than 4 thousandths of a second. That made 1/4000 possible."],
       ["Leaning wheels", "Photographs of early racing cars show wheels that lean like eggs. The slit crossed the picture slowly, and the car moved on meanwhile."],
       ["Older cameras", "Many 35 mm cameras used cloth curtains that ran sideways. They had 36 millimeters to cross instead of 24."],
     ],

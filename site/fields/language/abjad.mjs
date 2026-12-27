@@ -114,10 +114,10 @@ export default {
       ["Text messages", "You can read \"txt me tmrw\" for the same reason. The consonants of a word give away more than its vowels do."],
       ["Hebrew", "Hebrew writes the same three consonants for king and says melekh. Newspapers in Israel print almost no vowel marks, and children learn with them."],
       ["The name", "Abjad comes from the first letters in the old order of the Arabic alphabet: alif, ba, jim, dal. Alphabet comes from the Greek alpha and beta in the same way."],
-      ["Long vowels", "Arabic does write its long vowels, with letters that can also be consonants. Only the short ones are left to the reader."],
+      ["Long vowels", "Arabic does write nearly all its long vowels, with letters that can also be consonants. The short ones are left to the reader."],
     ],
     number: ["28", "Letters in Arabic. All of them can be consonants, and three also stand for long vowels."],
-    wrong: ["Without vowels, anyone could read the word any way they like.", "The sentence narrows it to one. The angel is an accident of spelling: malak comes from another group of words, about sending messages."],
+    wrong: ["Without vowels, anyone could read the word any way they like.", "The sentence usually narrows it to one. The angel is an accident of spelling: malak comes from another group of words, about sending messages."],
     about: { name: "Abjad", wiki: "https://en.wikipedia.org/wiki/Abjad" }, see: ["language/vowel", "language/consonant", "language/alphabet", "language/morpheme"],
   },
 };

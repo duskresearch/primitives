@@ -26,7 +26,7 @@ export default {
     { say: "At the open top the packed air bursts out into the room, and thin air is left behind. That sends a wave back down, in blue.", at: "r", set: { room: 1 }, frame: [-215, -640, 430, 250], tall: [-215, -660, 430, 420] },
     { say: "Now two waves run at once, one up and one down. The white string adds them together at every height. It no longer travels. It swings in place.", at: "l", set: { sum: 1 }, ...WHOLE },
     { say: "At the pins, red and blue cancel, and the air stays still.", size: "l", at: "r", set: { sum: 1, pins: 1, link: 1 }, frame: [-222, -400, 444, 280], tall: [-212, -460, 424, 420] },
-    { say: "Between the pins the air rushes up and down. It moves most at the two open ends, where nothing holds it back.", at: "l", set: { pins: 1, beads: 1, red: 0, blue: 0 }, frame: [-200, -585, 400, 690], tall: [-170, -610, 340, 720] },
+    { say: "Between the pins the air rushes up and down. It moves most halfway between two pins, and at the two open ends, where nothing holds it back.", at: "l", set: { pins: 1, beads: 1, red: 0, blue: 0 }, frame: [-200, -585, 400, 690], tall: [-170, -610, 340, 720] },
     { say: "Only a wave that fits the pipe comes back in step with itself, trip after trip. All others die away. The longest that fits has one still point, and it makes the pipe's own note.", at: "r", set: { n: 1, pins: 1, beads: 1 }, ...WHOLE },
     { say: "The length of the pipe sets the wave, and the wave sets the note. Half the pipe holds half the wave. It swings twice as fast, and you hear the next C.", at: "tr", set: { n: 1, pins: 1, beads: 1, red: 0, blue: 0, rank: 1, all: 1 }, frame: [-100, -545, END + 170, 775], room: [0, 0, 1, 1], tall: [-68, -640, 930, 1040], tallRoom: [0, 0.2, 1, 0.9] },
   ],
@@ -67,9 +67,9 @@ export default {
     if (s.pins > 0.01) for (let j = 0; j < 3; j++) { const go = smooth(part(s.pins, j * 0.12, 0.7 + j * 0.12)) * (j ? smooth(part(s.n, j + 0.5, j + 1)) : 1); if (go > 0.003) stop(g, look, -900 * (1 - go), Math.min(1, (j + 0.5) / s.n) * l - l, W, lerp(20, 1, smooth(s.all))); }
   },
   notes: {
-    answer: "A wave runs up the pipe, and the open end sends one back down. Where the two always cancel, the air stays still. Where they always agree, it swings the most. This is a standing wave. Only one that fits the length of the pipe can last, so the length picks the note.",
+    answer: "In a pipe like this, a wave runs up, and the open end sends one back down. Where the two always cancel, the air stays still. Where they always agree, it swings the most. This is a standing wave. Only one that fits the length of the pipe can last, so the length picks the note.",
     meet: [
-      ["Organ stops", "A stop is a row of pipes with one kind of sound. Each is named for the open pipe that would play its lowest note. For an 8 foot stop that is about 2.4 meters. A pipe with a lid on top needs only half as much."],
+      ["Organ stops", "A stop is a row of pipes with one kind of sound. Most carry a number in feet, the length of an open pipe that would play their lowest note. For an 8 foot stop that is about 2.4 meters. A pipe with a lid on top needs only half as much."],
       ["A flute", "It is a pipe open at both ends. Lifting a finger opens a hole, which acts like a new, nearer end, and the note goes up."],
       ["Microwave ovens", "Waves bounce between the metal walls and leave spots that stay cool. That is why the food turns."],
       ["Lasers", "Light runs back and forth between two mirrors, and only waves that fit the gap keep growing."],

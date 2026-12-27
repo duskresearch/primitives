@@ -57,7 +57,7 @@ export default {
     { say: "Eight snails live on a tiny island. Four are plain and four are striped. Nothing there cares about stripes, so they don't help and they don't hurt.", at: "tl", set: { sea: 1 }, frame: [-430, -105, 860, 250], tall: [-385, -120, 770, 620] },
     { say: "A year later there are eight new ones. Each line runs up to the parent a snail got its shell from. One parent has three young here, and three have none. That was luck.", at: "bl", set: { year: 1 }, frame: [-375, -72, 750, 286], tall: [-375, -75, 750, 580] },
     { say: "Every year deals out new luck. The striped snails drop to three, then climb to seven.", at: "r", set: { year: 4 }, frame: [-375, 50, 750, 420], tall: [-375, -75, 750, 900] },
-    { say: "In the ninth year all eight are striped. The last plain snail left no young, so plain is gone, and it can't come back.", at: "l", set: { year: 10 }, frame: [-375, 470, 750, 640], tall: [-375, -60, 750, 1150] },
+    { say: "In the ninth year all eight are striped. The last plain snail left no young, so plain is gone, and luck can't bring it back.", at: "l", set: { year: 10 }, frame: [-375, 470, 750, 640], tall: [-375, -60, 750, 1150] },
     { say: "All eight come from one lucky snail.", size: "l", at: "l", set: { year: 10, trace: 1 }, frame: [-400, -60, 800, 1140], tall: [-375, -60, 750, 1150], room: [0.42, 0.03, 0.97, 0.98] },
     { say: "Eight islands, all with the same start, for 16 years. Purple lines are striped snails, pale lines are plain ones. Some islands end up all striped, some all plain. Luck decides which.", at: "bl", set: { year: 16, cloth: 1, isles: 1 }, frame: [-3180, -160, 7280, 3000], tall: [-3180, -200, 7280, 9100] },
     { say: "Put all 64 on one island, and both kinds are still there. Among 64, one lucky snail hardly counts. Among eight, a few lucky years are enough to give everyone its shell.", at: "bl", set: { year: 16, cloth: 1, isles: 1, join: 1 }, frame: [-2560, -160, 6040, 3000], tall: [-2560, -200, 6040, 9100], room: [0.01, 0.08, 0.99, 0.8] },
@@ -110,9 +110,9 @@ export default {
     }
   },
   notes: {
-    answer: "By luck. Some snails leave more young than others for no reason at all, and the young get their parents' shells. In a small group a few lucky years can leave every snail descended from one. Whatever that snail had, striped or plain, they all have now. In a large group luck evens out. Change by luck alone is called genetic drift.",
+    answer: "By luck. Some snails leave more young than others for no reason at all, and the young get their parents' shells. In a small group a few lucky years can leave every snail descended from one. Whatever that snail had, striped or plain, they all have now. In a large group luck mostly evens out. Change by luck alone is called genetic drift.",
     meet: [["Pingelap", "A typhoon around 1775 left about 20 people alive on this Pacific island. One is thought to have carried a gene for seeing no color at all. Today between 1 in 20 and 1 in 10 islanders see the world in grays."], ["Last names", "In a small village, a last name ends when the last family that has it leaves no children to carry it. After enough years many neighbors share the same few names."], ["Cheetahs", "They came so close to dying out, thousands of years ago, that cheetahs today are nearly as alike as close relatives."], ["Zoos", "Keepers swap animals between zoos, because a small herd kept apart loses more of its variety every year."]],
-    number: ["1 in 8", "The chance that any one of eight snails will be the ancestor of them all. Being striped doesn't change it."],
+    number: ["1 in 8", "Pick one of the eight snails. This is the chance that it will be the ancestor of them all. Being striped doesn't change it."],
     wrong: ["If a whole kind of animal has something, it must be useful.", "Some of it is there by luck. The smaller the group, the more luck decides."],
     about: { name: "Genetic drift", wiki: "https://en.wikipedia.org/wiki/Genetic_drift" }, see: ["cells/natural-selection", "mathematics/galton-board", "mathematics/independence"],
   },

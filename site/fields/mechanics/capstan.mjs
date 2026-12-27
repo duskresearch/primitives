@@ -65,7 +65,7 @@ export default {
   notes: {
     answer: "The pull squeezes the rope against the post, and the rope grips. Each bit of the post takes the same share of whatever pull reaches it. Here one turn leaves a fifth, so three turns leave one part in 125, and a hand can hold that. A capstan is such a post, made to turn.",
     meet: [
-      ["Climbing walls", "The rope runs over a bar at the top and bends through a metal catch on the belt of the person below. That is how a light climber can hold a heavy one."],
+      ["Climbing walls", "The rope runs over a bar at the top and bends through a metal catch on the belt of the person below. That lets one person hold another. A climber who is much heavier can still pull the person below off the ground."],
       ["Sailboats", "The rope that pulls a sail in goes around a winch, often three or four turns. With too many, it can climb over itself and jam."],
       ["Broad Street, London", "The old freight station here was full of tight curves and small turntables, no place for a locomotive. About two dozen capstans pulled the cars along by rope instead."],
       ["Cassette players", "The thin steel pin that draws the tape along at a steady speed is called a capstan too."],

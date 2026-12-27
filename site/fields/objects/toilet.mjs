@@ -105,7 +105,7 @@ export default {
     if (s.pour > 0.001) jug(g, look, s.pour, drip, y, t);
   },
   notes: {
-    answer: "The water leaves through a pipe behind the bowl that climbs, goes over a hump and drops to the drain. A flush pours in water so fast that the pipe fills with no air in it. The falling water on the far side then draws the rest over the hump. That is a siphon, and it empties the bowl.",
+    answer: "In many toilets the water leaves through a pipe behind the bowl that climbs, goes over a hump and drops to the drain. A flush pours in water so fast that the pipe fills with no air in it. The falling water on the far side then draws the rest over the hump. That is a siphon, and it empties the bowl.",
     meet: [
       ["A bucket when the water is off", "Tip a full bucket into the bowl in one go and the toilet flushes as usual, with nothing in the tank. Pour it in slowly and nothing happens."],
       ["The gurgle", "The noise at the end of a flush is air getting into the pipe. It means the siphon has let go."],
@@ -113,7 +113,7 @@ export default {
       ["A bend from 1775", "Alexander Cumming, a Scottish watchmaker, patented a toilet with a bend that stays full of water. The bend still keeps out the smell of the drain."],
     ],
     number: ["3 seconds", "About as long as the tank takes to pour out its water. Speed is what fills the pipe."],
-    wrong: ["The flush pushes everything down a hole in the bowl.", "The bowl has no way out except up and over the hump. Once the pipe is full, the water falling down the far side draws the rest after it."],
+    wrong: ["The flush pushes everything down a hole in the bowl.", "In this kind, the only way out is up and over the hump. Once the pipe is full, the water falling down the far side draws the rest after it."],
     about: { name: "Flush toilet", wiki: "https://en.wikipedia.org/wiki/Flush_toilet" }, see: ["water/siphon", "water/u-bend", "water/float-valve", "weather/pressure"],
   },
 };

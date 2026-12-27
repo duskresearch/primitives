@@ -63,7 +63,7 @@ export default {
     answer: "Start with groups that are already in order. A single number is one. Two ordered groups can be zipped into a bigger one by comparing only their two fronts and taking the lower. Singles become pairs, pairs become fours, and soon everything is one ordered row. This way of sorting is called merge sort.",
     meet: [["Two piles of papers", "If two people have each sorted half a class's papers by name, you can combine the piles by looking only at the top of each."], ["Files too big for memory", "A computer sorts pieces that fit, saves them, and then zips the pieces together. It needs only the front of each piece in hand."], ["Sorting in Python", "The sort built into Python finds stretches that are already in order and merges them."], ["Matching two lists", "A database can match two long lists that are both in order by walking down them side by side, looking at one row from each."]],
     number: ["8,977", "The most comparisons merge sort needs to put 1,000 things in order. Comparing every pair would take 499,500."],
-    wrong: ["Sorting means finding the smallest, then the next smallest, and so on.", "That works, but it searches the whole mess again each time. Zipping keeps the order it has already made, so no work is thrown away."],
+    wrong: ["Sorting means finding the smallest, then the next smallest, and so on.", "That works, but it searches everything that is left again each time. Zipping keeps the order it has already made, so no work is thrown away."],
     about: { name: "Merge sort", wiki: "https://en.wikipedia.org/wiki/Merge_sort" }, see: ["computing/binary-search", "computing/growth", "computing/prefix-tree"],
   },
 };

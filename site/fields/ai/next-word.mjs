@@ -77,7 +77,7 @@ export default {
     });
   },
   notes: {
-    answer: "A language model gives every word it knows a score for how well it fits after the text so far. The scores become odds that add up to 100 percent, and one word is picked at random by those odds. The word joins the text, and the whole model runs again for the next one.",
+    answer: "A language model gives every word it knows a score for how well it fits after the text so far. The scores become odds that add up to 100 percent, and usually one word is picked at random by those odds. The word joins the text, and the whole model runs again for the next one.",
     meet: [
       ["Phone keyboards", "The three words above the keys are the top of a list like this one. Tapping the middle one again and again writes a strange sentence."],
       ["Watching an answer appear", "Chatbots type their answers bit by bit because that is how they are made. Each bit is one full run of the model."],

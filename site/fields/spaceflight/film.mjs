@@ -28,7 +28,7 @@ const home = (d, size) => { const u = part(d, OFF, LANDED), [a, h] = walk2(HOMEW
 
 export default {
   flow: true, live: true, still: 2, cover: 0, thumb: 1,
-  ask: "Space starts 100 kilometers up. To stay there you have to go sideways, at almost 8 kilometers a second.",
+  ask: "Space starts 100 kilometers up. To stay that close to the Earth you have to go sideways, at almost 8 kilometers a second.",
   opening: { d: 0.1, size: 1, smoke: 1, line: 0, rings: 0, marks: 0, back: 0, crew: 0 },
   frame: [-745, -3690, 1240, 775], tall: [-230, -3690, 460, 720],
   title: { set: {}, frame: [-745, -3690, 1240, 775], tall: [-230, -3680, 460, 717], room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], at: "tl" },
@@ -38,9 +38,9 @@ export default {
     { say: "It has been leaning over since the first seconds. Height alone would not keep it up there. Going sideways at almost 8 kilometers (5 miles) a second does.", set: { d: 0.93, smoke: 0, line: 1, size: 1.5 }, frame: [-560, -4330, 2900, 1810], tall: [500, -4250, 1700, 2100], at: "bl" },
     { stop: "Getting around", say: "One push sends the ship climbing, and a second keeps it on a wider circle, where everything moves slower. The pale ship stayed low, and it is pulling ahead.", go: 1, set: { d: 2.88, smoke: 0, line: 1, size: 2.8, rings: 1, marks: 1 }, frame: [-4900, -4850, 9700, 9600], tall: [-4780, -5400, 8500, 9000], at: "r" },
     { stop: "Living there", say: "The station, the ship and the crew all fall around the Earth together. That is why they float.", go: 2, set: { d: 3.3, smoke: 0, line: 1, size: 2.8 }, frame: [-5080, -520, 2200, 1400], tall: [-5150, -600, 1500, 1500], at: "l" },
-    { say: "Out here there is no floor to stand on and no air. Push off with a fingertip and you drift, and nothing slows you down until you grab hold.", set: { d: 3.5, smoke: 0, line: 1, size: 2.8, crew: 1 }, frame: [-4584, 262, 186, 116], tall: [-4575, 245, 135, 165], at: "bl" },
+    { say: "Out here there is no floor to stand on and almost no air. Push off with a fingertip and you drift, and you hardly slow down until you grab hold.", set: { d: 3.5, smoke: 0, line: 1, size: 2.8, crew: 1 }, frame: [-4584, 262, 186, 116], tall: [-4575, 245, 135, 165], at: "bl" },
     { stop: "Coming home", say: "To come down, the ship turns tail first and uses its engine as a brake. It slows a little, enough to fall into the air below.", go: 3, set: { d: 4.34, smoke: 0, line: 1, size: 2.8 }, frame: [BRAKE[0] - 420, BRAKE[1] - 560, 1800, 1120], tall: [BRAKE[0] - 400, BRAKE[1] - 560, 1350, 1300], at: "l" },
-    { say: "All that speed turns into heat. Air piles up in front of the ship, cannot get out of the way, and glows.", set: { d: 5.02, smoke: 0, line: 1, size: 2.6 }, frame: [-2705, -3318, 1100, 700], tall: [-2500, -3270, 800, 900], at: "r" },
+    { say: "Nearly all that speed turns into heat. Air piles up in front of the ship, cannot get out of the way in time, and glows.", set: { d: 5.02, smoke: 0, line: 1, size: 2.6 }, frame: [-2705, -3318, 1100, 700], tall: [-2500, -3270, 800, 900], at: "r" },
     { say: "The air has done most of the braking. Parachutes do the rest, and the ship meets the sea at about the speed of a fast bicycle.", set: { d: 5.72, smoke: 0, line: 1, size: 2 }, frame: [-2050, -3800, 1900, 1190], tall: [-2110, -3750, 1000, 1250], at: "l" },
     { say: "Up, around and home. The first stage landed eight minutes after it left, and has been waiting since. The ships are drawn far too big.", set: { d: 5.96, smoke: 0, line: 1, size: 2.8, rings: 0.6, back: 1 }, frame: [-4900, -4850, 9700, 9600], tall: [-4300, -6100, 8300, 9000], at: "l" },
   ],

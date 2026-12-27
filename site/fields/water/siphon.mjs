@@ -52,10 +52,10 @@ export default {
     }
   },
   notes: {
-    answer: "A siphon runs because one side of the hose holds more water than the other. The side that ends lower has a longer, heavier column of water below the pool's surface. That column falls, and air pressing on the pool pushes more water up the short side to follow it. It needs no pump, only a full hose.",
-    meet: [["An American toilet", "The bend behind the bowl fills with water and becomes a siphon. The gurgle at the end is air getting in and breaking it. Most toilets in Europe have no siphon. The water pushes everything out."], ["Cleaning an aquarium", "A hose over the rim empties the tank into a bucket and carries the dirt from the gravel with it."], ["Watering a field", "Farmers lay short curved pipes over the bank of a ditch. Each one runs all day and needs no gate in the bank."], ["The greedy cup", "A cup named after Pythagoras hides a siphon in its stem. Fill it past a line and it empties itself completely."]],
+    answer: "A siphon runs because the water in the bucket stands lower than the water in the pool. On the low side a column of water hangs below the pool's surface. That column falls, and air pressing on the pool pushes more water up the short side to follow it. It needs no pump, only a full hose.",
+    meet: [["An American toilet", "The bend behind the bowl fills with water and becomes a siphon. The gurgle at the end is air getting in and breaking it. Most toilets in Europe have no siphon. The water pushes everything out."], ["Cleaning an aquarium", "A hose over the rim empties the tank into a bucket and carries the dirt from the gravel with it. Start it with a hand pump, not your mouth, because tank water carries germs."], ["Watering a field", "Farmers lay short curved pipes over the bank of a ditch. Each one runs all day and needs no gate in the bank."], ["The greedy cup", "A cup named after Pythagoras hides a siphon in its stem. Fill it past a line and it empties itself completely."]],
     number: ["10 m", "About the highest wall a siphon can cross at sea level. Above that, the air can't push the water any higher and the column breaks."],
-    wrong: ["Air pushes harder on the high pool than on the low bucket.", "It pushes almost equally on both. The air keeps the hose full, and the heavier side decides which way the water runs."],
+    wrong: ["Air pushes harder on the high pool than on the low bucket.", "It pushes almost equally on both. The air keeps the hose full, and the water runs from the higher surface to the lower one."],
     about: { name: "Siphon", wiki: "https://en.wikipedia.org/wiki/Siphon" }, see: ["objects/toilet", "water/communicating-vessels", "water/lift-pump"],
   },
 };

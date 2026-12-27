@@ -22,7 +22,7 @@ export default {
   frame: [-420, -330, 840, 420], tall: [-330, -430, 660, 640],
   title: { set: {}, frame: [-391, -288, 626, 391], tall: [-177, -470, 260, 562], at: "tl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1] },
   beats: [
-    { say: "White light holds every color. It falls on a heap of blue powder, and mostly blue comes back.", at: "r", set: { pour: 0, ray: 1 }, frame: [-320, -400, 640, 500], tall: [-290, -910, 580, 990] },
+    { say: "This white light holds every color. It falls on a heap of blue powder, and mostly blue comes back.", at: "r", set: { pour: 0, ray: 1 }, frame: [-320, -400, 640, 500], tall: [-290, -910, 580, 990] },
     { say: "Follow it in. The powder is ultramarine, tiny broken crystals, drawn here thousands of times larger than life. Light passes right into them.", at: "l", set: { pour: 0, ray: 1, band: 0, deep: 0.45 }, frame: [G[0] - 34, G[1] - 40, 84, 76], tall: [G[0] - 34, G[1] - 48, 76, 92] },
     { say: "At every crossing, sulfur in the crystal swallows some red, orange and yellow light and turns it into a little warmth.", at: "l", set: { pour: 0, ray: 1, band: 0, deep: 0.74 }, frame: [G[0] - 22, G[1] - 21, 56, 54], tall: [G[0] - 16, G[1] - 22, 46, 60] },
     { say: "Blue light gets through, and bounces until it finds a way out.", at: "l", set: { pour: 0, ray: 1, band: 0, deep: 1 }, frame: [G[0] - 34, G[1] - 44, 90, 78], tall: [G[0] - 34, G[1] - 50, 80, 94] },
@@ -50,7 +50,7 @@ export default {
     if (enter > 0 && s.deep > 0) inside(g, look, s.deep, enter);
   },
   notes: {
-    answer: "A pigment is anything that swallows some colors of light and lets the rest go. The blue one here is a powder of tiny crystals. It swallows red, orange, yellow and most green. What is left bounces between the crystals and comes back out, mostly blue. The powder adds no light of its own, so without blue light it looks black.",
+    answer: "A pigment gives things their color by swallowing some colors of light and letting the rest go. The blue one here is a powder of tiny crystals. It swallows red, orange, yellow and most green. What is left bounces between the crystals and comes back out, mostly blue. The powder adds no light of its own, so without blue light it looks black.",
     meet: [["Blue from a stone", "The best blue in medieval Europe was ultramarine, ground from lapis lazuli mined in Afghanistan. It could cost as much as gold."], ["Coarse and fine", "Azurite ground coarse is a deep blue. Ground fine it turns pale, because light leaves small grains before much has been swallowed."], ["Leaves", "Chlorophyll swallows red and blue light best. More of the green gets away, and that is the color you see."], ["Under the sea", "Water swallows red light first. A red fish deep down looks black or gray, because no red light reaches it to send back."]],
     number: ["4%", "The share of red light that the blue powder drawn here sends back. Of blue light it returns almost half."],
     wrong: ["Blue paint is blue, whatever the light.", "The powder only chooses among the colors that reach it. Under a pure red lamp, blue paint and black paint look alike."],

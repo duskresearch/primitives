@@ -39,7 +39,7 @@ export default {
     { say: "Your eye crosses a line in hops. At each stop it sees only about eight letters sharply, then it jumps to the next few.", at: "tl", set: { n: 120, focus: 1, hop: 3 }, frame: [-90, -252, 1480, 720], tall: [500, -252, 860, 1300], room: [0, 0.2, 1, 1] },
     { say: "This line is about 120 letters long. At the end of it the eye has to fly all the way back and find where the next line starts.", at: "bl", set: { n: 120, hop: 20, fly: 1 }, frame: wide, tall: [2500, -400, 2520, 4180] },
     { say: "Its aim is a little off, and the longer the jump, the bigger the miss. From this far away, the starts of three lines lie where it may land.", at: "l", set: { n: 120, hop: 20, fly: 1, fan: 1 }, frame: [-330, -270, 1290, 960], tall: [-260, -290, 800, 1100], room: [0.33, 0, 1, 1] },
-    { say: "Halve the line, and the miss is half as big.", size: "l", at: "l", set: { fly: 1, fan: 1 }, frame: [-360, -400, 3190, 2040], tall: [-320, -400, 3080, 4180], room: [0.34, 0.08, 0.98, 0.95] },
+    { say: "Halve the line, and the miss is about half as big.", size: "l", at: "l", set: { fly: 1, fan: 1 }, frame: [-360, -400, 3190, 2040], tall: [-320, -400, 3080, 4180], room: [0.34, 0.08, 0.98, 0.95] },
     { say: "Roll it up further and the eye must turn back after every few words. It spends its time flying, and each thought comes in crumbs.", at: "r", set: { n: 22, path: 1 }, frame: [-360, -400, 1760, 2040], tall: [-360, -400, 1760, 2900] },
     { say: "Most books keep the measure, the width of a line, between 45 and 75 letters. The eye gets a good run, and the way back is short enough to hit the right line.", at: "l", set: { fly: 1, fan: 1, rule: 1 }, frame: [-360, -660, 3560, 2320], tall: [-320, -660, 3240, 4440] },
   ],

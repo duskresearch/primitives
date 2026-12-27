@@ -89,7 +89,7 @@ export default {
     answer: "Your body gives off infrared light that no eye can see. The ribbed dome on a motion sensor splits the yard into strips and sends each strip to one of two small pads. When you cross from strip to strip, first one pad warms and then the other. That swing turns on the lamp.",
     meet: [["Public restrooms", "Sit still for long enough and the light goes out. The sensor feels change, and you stopped changing."], ["Museums and alarms", "The small white box in the corner of a room often holds the same sensor, which only takes in. Some add a radar that sends out waves of its own."], ["Cats", "A cat is as warm as you are. Alarms made for homes with pets are built to overlook small animals near the floor."]],
     number: ["10 m", "About how far a common sensor reaches. Farther away, a person no longer fills a strip, and the change is too small."],
-    wrong: ["The lamp sees you with a beam or a camera.", "It sends out nothing and takes no picture that anybody could look at. Two pads feel warmth, and that is all."],
+    wrong: ["The lamp sees you with a beam or a camera.", "This kind sends out nothing and takes no picture that anybody could look at. Two pads feel warmth, and that is all."],
     about: { name: "Passive infrared sensor", wiki: "https://en.wikipedia.org/wiki/Passive_infrared_sensor" }, see: ["animals/compound-eye", "optics/refraction"],
   },
 };

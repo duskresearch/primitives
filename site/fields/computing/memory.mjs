@@ -77,8 +77,8 @@ export default {
       ["Emoji", "One plain letter fits in a single byte. A smiley usually takes four drawers in a row."],
       ["Mailboxes", "A wall of numbered boxes works the same way. The number tells the carrier where to go, and says nothing about the letter inside."],
     ],
-    number: ["33", "Switches are enough to give each of 8,589,934,592 bytes its own address. A computer sold with 8 gigabytes of memory holds that many. Memory grows by doubling, so its gigabyte is a little more than a billion."],
-    wrong: ["A computer looks through its memory to find something.", "It goes straight to an address. In a real chip the switches act together instead of one by one, so the first drawer and the last one take the same time to open."],
+    number: ["33", "Switches are enough to give each of 8,589,934,592 bytes its own address. A computer sold with 8 gigabytes of memory holds that many. Memory grows by doubling, so its gigabyte, properly a gibibyte, is a little more than a billion."],
+    wrong: ["A computer looks through its memory to find the drawer with a certain number.", "It goes straight there. In a real chip the switches act together instead of one by one, so the first drawer and the last one take about the same time to open."],
     about: { name: "Memory address", wiki: "https://en.wikipedia.org/wiki/Memory_address" }, see: ["computing/bit", "computing/hash-table", "cartography/latitude-and-longitude"],
   },
 };

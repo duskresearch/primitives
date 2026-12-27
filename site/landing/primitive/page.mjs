@@ -19,8 +19,10 @@ export default async (data, { esc, curl }) => {
   // a shelf of four shares its row with the other shelf of four
   const shelves = parts.map((p) => `<section class="part" style="--n:${p.fields.length}"><h3>${esc(p.name)}</h3><ul class="shelf${p.fields.length % 2 ? " odd" : ""}">${p.fields.map(book).join("")}</ul></section>`).join("\n");
   return { title: "Primitives: how things work, one drawing at a time", theme: "#efe5cd",
+    // the page takes its shape before anything is painted, so nothing jumps when the drawing arrives. If the script never comes, the pictures for readers without JavaScript come back
+    early: `document.documentElement.classList.add("js");setTimeout(()=>{if(!globalThis.begun){document.documentElement.classList.remove("js");for(const n of document.querySelectorAll(".stop noscript"))n.outerHTML=n.textContent}},9000)`,
     description: `A primitive is a simple thing that other things are made of. ${N} drawings in ${F} fields show how things work, one idea at a time.`,
-    body: `<style>${css}</style><a class="skip" href="#contents">Skip to the fields</a><header class="head"><a class="home" href="#top">Primitives</a><nav aria-label="Main"><button type="button" class="halt" hidden>Pause</button><a href="#contents">Fields</a><a href="${WHERE.index}">Index</a><a href="${WHERE.site}/about">About</a></nav></header>
+    body: `<style>${css}</style><a class="skip" href="#contents">Skip to the fields</a><header class="head"><a class="home" href="#top">Primitives</a><nav aria-label="Main"><button type="button" class="halt" hidden>Pause</button><a href="${WHERE.index}">Index</a><a href="${WHERE.site}/about">About</a></nav></header>
 <main><div class="film" id="top"><div class="hold"><div class="stage" aria-hidden="true"><canvas class="deep"></canvas><canvas class="near"></canvas></div>
 <section class="stop first on">${still(0, "Eight simple solids of painted wood: a box, a cube, a ball, a cone, a rod, a ring and two discs.")}<div class="words"><h1>Primitives</h1><p class="what"><a href="#primitive">What is a primitive?</a></p><p class="line">How things work, one drawing at a time</p><p class="go"><a href="#contents">See all ${F} fields</a></p></div></section>
 ${say(1, "primitive", "The same eight pieces, side by side.", `<p>A primitive is a simple thing that other things are made of.</p>`)}
@@ -34,5 +36,5 @@ ${asks.join("\n")}
 ${shelves}
 <p class="every"><a href="${WHERE.index}">All ${N} drawings by name</a></p>
 </div></main>
-<footer class="foot"><nav aria-label="More"><a href="${WHERE.index}">Index</a><a href="${WHERE.site}/requests">Requests</a><a href="${WHERE.site}/about">About</a></nav><a href="https://duskresearch.com">Dusk Research</a></footer>` };
+<footer class="foot"><a class="mark" href="#top">Primitives</a><nav aria-label="More"><a href="${WHERE.index}">Index</a><a href="${WHERE.site}/requests">Requests</a><a href="${WHERE.site}/about">About</a></nav></footer>` };
 };

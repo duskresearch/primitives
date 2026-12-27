@@ -105,7 +105,7 @@ export default {
     g.rect(...bx, { stroke: look.edge, width: 1 });
   },
   notes: {
-    answer: "Temperature is one number that the model divides its scores by before it turns them into odds. A low number stretches the gaps between scores, so the best word nearly always wins. A high number shrinks the gaps, so unlikely words are picked more often and the text gets stranger. The scores themselves stay the same.",
+    answer: "Temperature is one number that the model divides its scores by before it turns them into odds. A low number stretches the gaps between scores, so the best word nearly always wins. A high number shrinks the gaps, so unlikely words are picked more often and the text gets stranger. The scores it starts from stay the same.",
     meet: [
       ["Building with a model", "Many services let programmers set this number, often from 0 to 2. Low suits sorting and copying facts, higher suits a list of names or story ideas."],
       ["Setting it to 0", "Nothing can be divided by 0, so at that setting the program skips the sum and takes the word with the best score every time."],

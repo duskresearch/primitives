@@ -107,7 +107,7 @@ export default {
   title: { set: { rest: 0.243 }, frame: [-190, -462, 380, 500], tall: [-165, -450, 330, 480], room: [0.44, 0.03, 0.99, 0.99] },
   beats: [
     { say: "Shake oil and water in a jar, and the oil breaks into drops.", at: "l" },
-    { say: "Water holds on to water and leaves oil out. One big drop touches less water than two small ones, so drops that meet join.", at: "br", flood: "water", set: { rest: 0.152 }, frame: [-94, -134, 70, 46], tall: [-98, -140, 52, 72] },
+    { say: "Water holds on to water and leaves oil out. One big drop touches less water than the two it was made of, so drops that meet join.", at: "br", flood: "water", set: { rest: 0.152 }, frame: [-94, -134, 70, 46], tall: [-98, -140, 52, 72] },
     { say: "Bigger drops float up faster. In a few minutes almost all the oil is back on top.", at: "l", set: { rest: 1 }, ...JARFRAME },
     { say: "Now drop in an egg yolk and whisk.", size: "l", at: "r", set: { rest: 1, lid: 0, yolk: 1 } },
     { say: "Yolk is full of molecules with two ends. The round head holds on to water. The two tails hold on to oil. They settle where oil and water meet.", at: "l", flood: "yolk", on: "butter", set: MIXED, room: [0, 0, 1, 1], frame: [HERO.at[0] - 4.25, hy - 7.3, 23.4, 14.6], tall: [hx - 6, hy - 7.5, 11, 15] },

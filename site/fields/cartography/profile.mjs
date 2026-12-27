@@ -34,9 +34,9 @@ export default {
     { say: "Cut the hill along that line and take the front half away. The cut edge shows every climb and every drop.", at: "bl", set: { yaw: 12, pitch: 15, back: 1, front: 1, apart: 1 }, frame: [-440, -248, 880, 378], tall: [-255, -308, 486, 801] },
     { say: "The map can draw that edge without a knife. Each brown line is a contour and marks one height, so every crossing tells you how high the ground is.", at: "bl", set: { yaw: 20, pitch: 50, front: 1, apart: 1, pins: 1 }, frame: [-397, -71, 353, 180], tall: [-263, -86, 167, 275] },
     { say: "Stand lined paper on the walk, with one line for every 50 meters of height. From each crossing, a pin rises to the line for its own height.", at: "bl", set: { ...DRAWN, yaw: 14, pitch: 22, curve: 0 }, frame: [-500, -305, 1000, 500], tall: [-311, -412, 583, 962] },
-    { say: "Join the pins, and the edge of the hill is back.", size: "l", at: "bl", set: { ...DRAWN, yaw: 4, pitch: 14 }, frame: [-480, -285, 935, 420], tall: [-375, -297, 389, 668] },
+    { say: "Join the pins in a smooth curve, and you come very close to the edge of the hill.", size: "l", at: "bl", set: { ...DRAWN, yaw: 4, pitch: 14 }, frame: [-480, -285, 935, 420], tall: [-375, -297, 389, 668] },
     { say: "This side view is called a profile. Many of them stretch the height to make small climbs easy to see. Stretched three times, a steady hill turns into a wall.", at: "r", set: { ...DRAWN, yaw: 14, pitch: 12, stretch: 3 }, frame: [-530, -800, 1000, 905], tall: [-338, -685, 636, 1049] },
-    { say: "At its true height, the drawing fits the cut exactly. Your line on the map says how far you walk, and each contour it crosses says how high you are. Together they give you every climb and drop.", at: "bl", set: { ...DRAWN, yaw: 20, pitch: 20, apart: 0.368 }, frame: [-480, -315, 960, 485], tall: [-290, -437, 565, 931] },
+    { say: "At its true height, the drawing fits the cut. Your line on the map says how far across you go, and each contour it crosses says how high you are. Together they give you nearly every climb and drop.", at: "bl", set: { ...DRAWN, yaw: 20, pitch: 20, apart: 0.368 }, frame: [-480, -315, 960, 485], tall: [-290, -437, 565, 931] },
   ],
   play: { say: "Drag the red line toward the river until a gully opens in the profile. Slide the pin along the edge to read any height.", at: "l", set: { yaw: 16, pitch: 34, apart: 1, walker: 1 }, room: [0.385, 0.04, 1.07, 1], frame: [-505, -372, 940, 640], tall: [-316, -478, 603, 995] },
   handles: [
@@ -61,7 +61,7 @@ export default {
   },
   strip: [2, 4, 6, 7],
   notes: {
-    answer: "Draw a line across the map. Wherever it crosses a contour you know the height, so mark that height on lined paper, straight above the crossing, and join the marks. The curve is the edge you would see if the hill were cut along your line, with every climb and drop in order.",
+    answer: "Draw a line across the map. Wherever it crosses a contour you know the height, so mark that height on lined paper, straight above the crossing, and join the marks. The curve is close to the edge you would see if the hill were cut along your line, with the climbs and drops in order.",
     meet: [
       ["Bicycle races", "The jagged picture shown before each mountain stage is a profile of the road, with its height stretched so that every climb stands out."],
       ["Roads and pipes", "Engineers draw a profile along the whole route first, to find where the ground must be dug away and where it must be built up."],

@@ -69,7 +69,7 @@ export default {
       ["Two attacks at once", "With eight directions to look along, a queen can often check a king and attack a loose piece in the same move."],
     ],
     number: ["27", "The most squares a queen can control. From a corner of an empty board it is still 21, more than any other piece reaches from anywhere."],
-    wrong: ["The queen should come out early, since she is so strong.", "She is worth too much to trade for a smaller piece, so every knight or bishop that attacks her makes her run. The other side brings out its pieces for free."],
+    wrong: ["The queen should come out early, since she is so strong.", "She is worth too much to trade for a smaller piece, so nearly every knight or bishop that attacks her makes her run. The other side brings out its pieces for free."],
     about: { name: "Queen (chess)", wiki: "https://en.wikipedia.org/wiki/Queen_(chess)" }, see: ["mathematics/pigeonhole-principle", "chess/knight", "chess/rook", "chess/bishop"],
   },
 };

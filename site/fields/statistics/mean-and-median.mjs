@@ -56,7 +56,7 @@ export default {
     { say: "One of them gets rich and walks out along the plank. The farther she goes, the harder she pulls it down.", at: "bl", set: { heads: 1, gold: 1, rich: 24, len: 25, even: 0 }, frame: [-150, -140, 620, 240], tall: [-90, -235, 386, 430] },
     { say: "To hold her, the support has to slide to eighty thousand dollars. That is the new mean, and four of the five make less.", at: "bl", set: { heads: 1, gold: 1, rich: 24, len: 25, sum: 1 }, frame: [-306, -140, 760, 276], tall: [-84, -155, 386, 430] },
     { say: "The middle person has not moved. Two people still stand on the left and two on the right, however far away one of them is.", at: "r", set: { heads: 1, gold: 1, rich: 24, len: 25 }, frame: [-114, -124, 184, 140], tall: [-75, -126, 130, 200] },
-    { say: "Pay her a billion, and the five make 200 million on average.", size: "l", at: "l", flood: "blue", set: { heads: 1, gold: 1, rich: 24, len: 25, far: 1 }, frame: [-72, -37, 144, 140], tall: [-80, -120, 160, 230] },
+    { say: "Pay her a billion, and the five make about 200 million on average.", size: "l", at: "l", flood: "blue", set: { heads: 1, gold: 1, rich: 24, len: 25, far: 1 }, frame: [-72, -37, 144, 140], tall: [-80, -120, 160, 230] },
     { say: "At one centimeter a step she is now a kilometer away, and the median is still fifty thousand. The mean counts every step she takes. The median only counts how many people stand on each side.", at: "tl", set: { heads: 1, gold: 1, rich: 24, len: 25, far: 1, home: 1 }, frame: [-160, -150, 420, 190], tall: [-88, -150, 176, 250] },
   ],
   play: { say: "Walk her back along the plank. In two places the support ends up right under the red head. Find both.", at: "bl", set: { heads: 1, gold: 1, rich: 24, len: 25, far: 0, home: 0 }, frame: [-150, -140, 620, 240], tall: [-84, -190, 386, 405] },
@@ -78,14 +78,14 @@ export default {
     peg(c.rich, front(c.rich), mix(look.cream, shade(look.brass, 0.16), s.gold));
   },
   notes: {
-    answer: "The mean adds up every dollar and shares the total equally, so one huge income pulls it far from everyone else. The median is the person in the middle of the line. It depends only on how many people stand on each side, so one person can get as rich as they like and it stays put.",
+    answer: "The mean adds up every dollar and shares the total equally, so one huge income pulls it far from everyone else. The median is the person in the middle of the line. It depends only on how many people stand on each side, so the richest can get as rich as they like and it stays put.",
     meet: [
       ["House prices", "In the United States, reports on home sales usually give the median, so that a few mansions don't make a town look more expensive than it is."],
       ["Legs", "Almost everybody has more than the mean number of legs. Some people have one or none and hardly anyone has ever had three, so the mean is a little under two."],
       ["Pay", "When a company says what its people make on average, ask which average. A few very large salaries lift the mean and barely touch the median."],
     ],
-    number: ["$200M", "The mean yearly pay of five people when one of them makes a billion dollars. The median of the same five is $50,000."],
-    wrong: ["Half of all people are below average.", "Half are below the median. The share below the mean can be far bigger or smaller. In this story it is four people out of five."],
+    number: ["$200M", "About the mean yearly pay of five people when one of them makes a billion dollars. The median of the same five is $50,000."],
+    wrong: ["Half of all people are below average.", "At least half are at the median or below it. The share below the mean can be far bigger or smaller. In this story it is four people out of five."],
     about: { name: "Median", wiki: "https://en.wikipedia.org/wiki/Median" }, see: ["statistics/percentile", "statistics/standard-deviation", "mechanics/leverage"],
   },
 };

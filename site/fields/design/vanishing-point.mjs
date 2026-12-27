@@ -86,7 +86,7 @@ export default {
   title: { set: {}, frame: [-600, -390, 830, 480], tall: [-165, -590, 330, 640], at: "tl", room: ALL },
   beats: [
     { say: "A red ball rolls away down a pier. The ball shrinks, the pier narrows, and both close in on one point.", at: "tr", room: ALL, set: { ball: 45 }, frame: [-296, -350, 830, 480], tall: [-165, -440, 330, 640] },
-    { say: "Walk after it. The ball is as big\nas before, the pier is as wide,\nand the meeting point has moved on.", at: "tl", room: ALL, tallRoom: ALL, set: { walk: 42, ball: 45.3 }, frame: [-205, -262, 410, 256], tall: [-115, -399, 230, 498] },
+    { say: "Walk after it. The ball is big\nagain, the pier is wide again,\nand the meeting point has moved on.", at: "tl", room: ALL, tallRoom: ALL, set: { walk: 42, ball: 45.3 }, frame: [-205, -262, 410, 256], tall: [-115, -399, 230, 498] },
     { say: "From above,\nthe edges never meet.", size: "l", at: "tl", room: ALL, tallRoom: ALL, set: { ball: 15, up: 1 }, flood: "cyan", frame: [-440, -270, 840, 525], tall: [-310, -315, 330, 715] },
     { say: "Look at a plank 3 meters away. To see it from end to end, you take in a wide angle.", at: "tl", room: ALL, tallRoom: ALL, set: { ball: 15, up: 1, near: 1 }, flood: "cyan", frame: [-446, 16, 340, 212], tall: [-310, -17, 190, 412] },
     { say: "A plank twice as far away fills about half that angle, so it looks half as wide.", at: "tl", room: ALL, tallRoom: ALL, set: { ball: 15, up: 1, near: 1, twice: 1 }, flood: "cyan", frame: [-440, -11, 400, 250], tall: [-315, -98, 230, 498] },
@@ -136,9 +136,9 @@ export default {
   },
   notes: {
     answer: "The farther away a thing is, the narrower the angle it fills in your eye. The gap between two parallel edges fills less and less of your view until it is too narrow to see. By then you are looking in the same direction as the edges themselves. That direction is their vanishing point, and every line running that way shares it.",
-    meet: [["Sunbeams", "Rays fanning out below a cloud are very nearly parallel. They fan out for the same reason a pier narrows: the gap between two beams looks wide where it is near and thin where it is far."], ["A street photo", "In a photo, find where the curbs and rooftops meet. That height is how high the camera was held, so you can tell a tall photographer from a child."], ["The sea", "With your eyes 1.6 meters up, the horizon is about 4.5 kilometers away. Climb a 30 meter lighthouse and it moves out to about 20."], ["Masaccio's Trinity", "This fresco in Florence shows a deep stone vault on a flat church wall. Its vanishing point is at the eye level of someone standing in front of it, so the vault seems to open off the real room."]],
+    meet: [["Sunbeams", "Rays fanning out below a cloud are very nearly parallel. They fan out for the same reason a pier narrows: the gap between two beams looks wide where it is near and thin where it is far."], ["A street photo", "In a photo of a level street, find where the curbs and rooftops meet. That height is how high the camera was held, so you can tell a tall photographer from a child."], ["The sea", "With your eyes 1.6 meters up, the horizon is about 4.5 kilometers away. Climb a 30 meter lighthouse and it moves out to about 20."], ["Masaccio's Trinity", "This fresco in Florence shows a deep stone vault on a flat church wall. Its vanishing point is at the eye level of someone standing in front of it, so the vault seems to open off the real room."]],
     number: ["4.5 km", "How far away the sea horizon is when you stand on the beach with your eyes 1.6 meters above the water."],
-    wrong: ["The vanishing point is a place far down the road.", "It is a direction. Walk toward it all day and it stays as far away as ever, straight ahead and level with your eyes."],
+    wrong: ["The vanishing point is a place far down a level road.", "It is a direction. Walk toward it all day and it stays as far away as ever, straight ahead and level with your eyes."],
     about: { name: "Vanishing point", wiki: "https://en.wikipedia.org/wiki/Vanishing_point" }, see: ["perception/ponzo-illusion", "design/two-point-perspective", "perception/moon-illusion"],
   },
 };

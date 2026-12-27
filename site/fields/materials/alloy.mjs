@@ -20,7 +20,7 @@ export default {
     { say: "Bronze is the same copper with a little tin melted into it. Tin is softer still.", set: { soft: 3, melt: 1 }, frame: [POT[0] - 300, POT[1] - 300, 600, 600], tall: [POT[0] - 235, POT[1] - 380, 470, 700], at: "l", room: [0, 0, 1, 1] },
     { say: "Every tin atom\nmakes a bump.", size: "l", set: { soft: 3 }, frame: inside(HARD, -664, -205, 700, 437), tall: inside(HARD, -160, -200, 290, 400), at: "l", room: [0, 0, 1, 1] },
     { say: "Tin atoms are about a fifth wider than copper atoms, and drawn a little wider still. The wrinkle comes to a place where the rows don't fit, and it stops.", set: { soft: 3, hard: 1, push: 1 }, frame: inside(HARD, STUCK - 190, -120, 380, 235), tall: inside(HARD, STUCK - 110, -120, 230, 280), at: "bl", room: [0, 0, 1, 1] },
-    { say: "About one atom in 15 is tin, so a wrinkle never gets far. Copper bends because its rows are smooth. Bronze holds its edge because they are bumpy.", set: { soft: 3, hard: 1 }, frame: [HARD[0] - 420, HARD[1] - 170, 760, 420], tall: [HARD[0] - 190, HARD[1] - 200, 420, 520], at: "l", room: [0, 0, 1, 1] },
+    { say: "About one atom in 15 is tin, so a wrinkle rarely gets far. Copper bends because its rows are smooth. Bronze holds its edge because they are bumpy.", set: { soft: 3, hard: 1 }, frame: [HARD[0] - 420, HARD[1] - 170, 760, 420], tall: [HARD[0] - 190, HARD[1] - 200, 420, 520], at: "l", room: [0, 0, 1, 1] },
   ],
   play: { say: "Press tin into the copper, one atom at a time, and push the rows after each. Find how few it takes to stop them.", set: { soft: 3, tube: 1, push: 1 }, frame: inside(HARD, -440, -585, 880, 790), tall: inside(HARD, -432, -600, 892, 840), at: "l" },
   handles: [{ key: "tin", min: 0, max: 10, step: 1, glide: true, label: "Number of tin atoms", from: 8, value: (s) => `${Math.round(s.tin)} tin ${Math.round(s.tin) === 1 ? "atom" : "atoms"} in the copper`, at: (s) => inside(HARD, 250, PLUNGE(s.tin) - 22, 0, 0).slice(0, 2), drag: (p) => ((p[1] - HARD[1]) / K + 22 + 498) / 27 }],
@@ -56,7 +56,7 @@ export default {
     }
   },
   notes: {
-    answer: "Pure copper is soft because its atoms lie in smooth rows that slide past each other. Tin atoms are larger. Mix a few into the copper, and each one makes a bump that stops the sliding, so the metal keeps its shape. A mix of metals like this is called an alloy.",
+    answer: "Pure copper is soft because its atoms lie in smooth rows that slide past each other. Tin atoms are larger. Mix a few into the copper, and each one makes a bump that holds back the sliding, so the metal keeps its shape better. A mix of metals like this is called an alloy.",
     meet: [["The Bronze Age", "It is named after this one mix. For more than a thousand years, bronze made the best blades there were."], ["Gold rings", "Pure gold bends in your fingers. An 18-karat ring is a quarter other metals, to hold its shape."], ["Nickels", "A US nickel is three quarters copper. The nickel mixed into it makes it silver-colored, and hard enough to last for decades."], ["Church bells", "Bell bronze has more tin, about a fifth. It is hard enough to ring for a long time, and it can crack."]],
     number: ["1 in 15", "The share of tin atoms in bronze that is 12 percent tin by weight."],
     about: { name: "Alloy", wiki: "https://en.wikipedia.org/wiki/Alloy" }, see: ["materials/slip", "materials/steel", "mechanics/static-friction"],

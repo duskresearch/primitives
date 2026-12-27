@@ -115,7 +115,7 @@ export default {
   },
   notes: {
     answer: "She stands up at the bottom of each pass and squats at the top. At the bottom the swing moves fast along a curve and presses her hard into the seat, so standing takes a strong push from her legs. At the top the press is weak, so squatting gives little back. The difference stays in the swing.",
-    meet: [["Kiiking", "In this Estonian sport the ropes are steel bars, and riders squat and stand until they go right over the top. The record swing is 7.43 meters long."], ["Skateboard ramps", "Skaters crouch before the curve and stand up through it. They gain height on every crossing without pushing off the ground."], ["Sitting on a swing", "Leaning back with your legs out, then tucking in, also works. It helps most while the swing is small, and standing up helps more once it is high."]],
+    meet: [["Kiiking", "In this Estonian sport the ropes are steel bars, and riders, strapped in by the feet, squat and stand until they go right over the top. The record swing is 7.43 meters long."], ["Skateboard ramps", "Skaters crouch before the curve and stand up through it. They gain height on every crossing without pushing off the ground."], ["Sitting on a swing", "Leaning back with your legs out, then tucking in, also works, and it is the safe way on a playground. It helps most while the swing is small, and standing up helps more once it is high."]],
     number: [`${LIFT} cm`, "How far this rider lifts the middle of her weight each time she stands. It is the only thing that drives the swing."],
     about: { name: "Swing (seat)", wiki: "https://en.wikipedia.org/wiki/Swing_(seat)" }, see: ["mechanics/pendulum", "motion/angular-momentum", "sports/spin"],
   },

@@ -37,7 +37,7 @@ export default {
     if (v[1] < MAP(env.tall)[1] + 320 && v[0] < 700) map(g, env.look, env);
   },
   notes: {
-    answer: "Cold air is packed tighter than warm air, so it is heavier. When a mass of cold air moves in, it slides along the ground and pushes the warm air up. Rising cools the warm air until its water turns to cloud and rain. The cold, the wind and the rain arrive together, along one edge called a front.",
+    answer: "Cold air is packed tighter than warm air, so it is heavier. When a mass of cold air moves in, it slides along the ground and pushes the warm air up. Rising cools the warm air until its water turns to cloud and rain. The cold, the wind and the rain often arrive together, along one edge called a front.",
     meet: [
       ["A long wall of cloud", "From the ground, a cold front often looks like a dark shelf from one end of the sky to the other. The wind turns cool as it passes over, and the rain follows within minutes."],
       ["The day after a storm", "The deep blue sky behind a front is the cold air itself. It is dry and sinking, so cloud has little to form from."],

@@ -51,7 +51,7 @@ export default {
   },
   notes: {
     answer: "The atoms in metal sit in rows. A small bend leans the rows, and they spring back. A bigger bend sends faults running through them, one line of atoms at a time, like a wrinkle across a rug. Each leaves the rows one place over, as firmly held as before. This is called slip.",
-    meet: [["Foil", "Aluminum foil keeps every crease you give it. Its rows slide almost without a push."], ["A bent spoon", "It is harder to bend back than it was to bend. The wrinkles tangle and get in each other's way."], ["Car fenders", "The front of a car is built to fold. Each fold uses up some of the push of a crash."], ["Glass", "Its atoms have no rows, so nothing can run through them. It can't bend for good, and it breaks."]],
+    meet: [["Foil", "Aluminum foil keeps every crease you give it. Its rows slide almost without a push."], ["A bent spoon", "It is harder to bend back than it was to bend. The wrinkles tangle and get in each other's way."], ["Car fenders", "The front of a car is built to fold. Each fold uses up some of the push of a crash."], ["Glass", "Its atoms have no rows, so no wrinkle can run through them. Cold glass can't bend for good, so it breaks."]],
     number: ["1934", "The year three people, Egon Orowan, Michael Polanyi and Geoffrey Taylor, each worked out that metal must slide by wrinkles."],
     about: { name: "Slip (materials science)", wiki: "https://en.wikipedia.org/wiki/Slip_(materials_science)" }, see: ["geology/fault", "mechanics/spring", "materials/alloy"],
   },

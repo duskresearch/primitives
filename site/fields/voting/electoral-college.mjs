@@ -146,7 +146,7 @@ export default {
       ["Wimbledon, 2019", "Roger Federer won 218 points in the final and Novak Djokovic won 204. Djokovic took more of the close sets, and the title."],
     ],
     number: ["270", "Electors needed to become president of the United States, out of 538."],
-    wrong: ["The candidate with the most votes becomes president.", "The candidate with more than half of the electors does. Votes past the winning line in a state add nothing, and votes for the loser there add nothing."],
+    wrong: ["The candidate with the most votes becomes president.", "The candidate with more than half of the electors does. In 48 states, votes past the winning line add nothing, and neither do votes for the loser."],
     about: { name: "United States Electoral College", wiki: "https://en.wikipedia.org/wiki/United_States_Electoral_College" }, see: ["voting/gerrymandering", "voting/proportional-seats", "voting/plurality"],
   },
 };

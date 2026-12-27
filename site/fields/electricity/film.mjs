@@ -59,7 +59,7 @@ export default {
     { stop: "Magnetism", say: "Charge that moves makes a little magnetism. Send it around and around a coil and it adds up, and every compass nearby swings into line.", go: 1, set: { v: 0.45, compass: 1, leg: 3 }, frame: [150, 240, 600, 540], tall: [190, 220, 520, 600], at: "r" },
     { stop: "Storing", say: "Some of the charge turns off here and piles up on the lower plate. It pushes the same amount off the upper one.", go: 2, set: { auto: 1, compass: 1, leg: 4 }, frame: [-238, 836, 400, 350], tall: [-172, 830, 324, 400], at: "l" },
     { stop: "Switching", say: "The magnet pulls an iron bar up into the coil. The bar lifts a copper bridge off its two contacts, and the loop is open.", go: 3, set: { auto: 1, shift: 0.62, compass: 1, leg: 5 }, frame: [200, 560, 500, 680], tall: [240, 540, 420, 700], at: "r" },
-    { say: "Nothing can cross the gap. All the way back to the battery, the charge stops.", size: "l", set: { auto: 1, shift: 0.42, compass: 1, leg: 6 }, frame: [288, 1008, 324, 192], tall: [318, 985, 264, 270], tallRoom: [0, 0.19, 1, 0.83], at: "bl" },
+    { say: "Nothing can cross the gap. All the way back to the battery, the current stops.", size: "l", set: { auto: 1, shift: 0.42, compass: 1, leg: 6 }, frame: [288, 1008, 324, 192], tall: [318, 985, 264, 270], tallRoom: [0, 0.19, 1, 0.83], at: "bl" },
     { say: "The lamp goes out. The stored charge keeps the magnet on a little longer, then runs down. The bridge drops, the loop closes, and the lamp lights again.", set: { auto: 1, compass: 1, leg: 7 }, frame: [-570, -130, 1400, 1440], tall: [-570, -130, 1210, 1440], tallRoom: [0, 0.09, 1, 0.8], at: "l" },
   ],
   draw(g, s, env) {

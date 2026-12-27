@@ -136,7 +136,7 @@ export default {
     }
   },
   notes: {
-    answer: "A shell keeps its shape by growing the same way all the time. Each new part is the last one, turned a little and made bigger by the same share, about 7 percent for each room of a nautilus. New shell is added only at the open edge, and nothing built earlier has to change.",
+    answer: "A shell keeps its shape by growing the same way all the time. Each new part is the last one, turned a little and made bigger by the same share, about 7 percent for each room of a nautilus. The shell gets longer only at its open edge, and nothing built earlier has to change.",
     meet: [
       ["Rams' horns", "A horn grows from its root. The outer side grows faster than the inner side, so the horn curls as it gets longer."],
       ["Records", "A record has one long groove on each side. It is a nearly even spiral that runs from the rim to the label."],

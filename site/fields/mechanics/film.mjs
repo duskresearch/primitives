@@ -22,15 +22,15 @@ const frame = (u, p, w, h, dx = 0, dy = 0) => { const c = look3(flat, u).p(p); r
 
 export default {
   flow: true, live: true, still: 0.6,
-  ask: "A machine never saves you work. It lets you push less, as long as you push farther.",
+  ask: "A machine never gives back more work than you put in. It can let you push less, as long as you push farther.",
   opening: { u: 0 }, frame: frame(0, [-120, 0, 60], 1100, 640), tall: frame(0, [-60, 0, 60], 900, 900),
   title: { set: { u: 0 }, frame: frame(0, [-60, 0, 70], 860, 560), tall: frame(0, [-135, 0, -300], 1090, 760, 0, -190) }, cover: 0, thumb: 5,
   stops: [
     { stop: "Trading force for distance", say: "The hand pushes the long end a long way. The short end moves a quarter as far, and pushes four times as hard.", go: 0, set: { u: 1 }, frame: frame(1, [-165, 0, 60], 1150, 700, 0, 78), tall: frame(1, [-140, 0, -300], 1090, 1400, 0, -110), at: "bl" },
     { say: "Red is the push. Its width is how hard, its length is how far. Cut the long thin strip in four, lay the pieces side by side, and they fit the short wide one exactly.", set: { u: 2 }, frame: frame(2, [150, 0, 40], 480, 470), tall: frame(2, [150, 0, 20], 440, 520), at: "r" },
     { stop: "Passing motion along", say: "Let go, and the boulder sinks back. Its toothed post turns a small wheel fixed to a big one, and the big one spins the heavy wheel in front four times as fast.", go: 1, set: { u: 3 }, frame: frame(3, [320, 0, -540], 760, 860), tall: frame(3, [300, 0, -560], 700, 960, 0, -40), at: "l" },
-    { say: "A tooth can't slip. It has to move exactly as far as the tooth that pushes it, so painted teeth always meet painted teeth.", set: { u: 4 }, frame: frame(4, [330, 0, -440], 371, 320), tall: frame(4, [300, 0, -430], 312, 330), at: "r" },
-    { stop: "Storing motion", say: "The boulder has landed and the gears have stopped. The heavy wheel still holds the push, so it runs on, like the back wheel of a bicycle when you stop pedaling.", go: 2, set: { u: 5 }, frame: frame(5, on(-85), 640, 640), tall: frame(5, on(-85), 540, 740, -25, -85), at: "l" },
+    { say: "A tooth can't slip. It has to move exactly as far as the tooth that pushes it, so here painted teeth always meet painted teeth.", set: { u: 4 }, frame: frame(4, [330, 0, -440], 371, 320), tall: frame(4, [300, 0, -430], 312, 330), at: "r" },
+    { stop: "Storing motion", say: "The boulder has landed and the gears have stopped. The heavy wheel still holds the push, as motion, so it runs on, like the back wheel of a bicycle when you stop pedaling.", go: 2, set: { u: 5 }, frame: frame(5, on(-85), 640, 640), tall: frame(5, on(-85), 540, 740, -25, -85), at: "l" },
     { stop: "Friction", say: "Anything that rubs turns motion into heat. Here steel balls roll between the shaft and its holder, so almost nothing is lost.", go: 3, set: { u: 6 }, frame: frame(6, on(BALLS - 60), 380, 330, 30, 4), tall: frame(6, on(BALLS - 30), 300, 380), at: "r" },
     { say: "Rubbing can help, too. Three turns of rope and a light pull slow the heavy wheel to a crawl. The missing red has become heat.", set: { u: 7 }, frame: frame(7, on(ROPE, 60), 900, 478, -170, 0), tall: frame(7, on(ROPE, 40), 390, 560, 40, -45), tallRoom: [0, 0.16, 1, 0.985], at: "tl" },
     { stop: "Locks", say: "A lock is built to stop a push. Loose pins stand across the edge of the round plug, and it can't turn.", go: 4, set: { u: 8 }, frame: frame(8, on(SHOULDER - 5, 45), 790, 420), tall: frame(8, on(SHOULDER + 58, 40), 400, 560, 0, -170), at: "bl" },

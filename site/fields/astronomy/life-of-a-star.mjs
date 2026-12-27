@@ -57,7 +57,7 @@ const study = {
     if (s.ball > 0) ball(g, look, s, env, here);
   },
   notes: {
-    answer: "A star is held up by the heat of its middle. When the fuel runs out, the middle falls in and gets hotter, which swells the star into a red giant and drives its outside away. A star like the Sun leaves a white ember, called a white dwarf. One that starts with about eight times its weight or more explodes.",
+    answer: "A star is held up by the heat of its middle. When the fuel runs out in a star like the Sun, the middle falls in and gets hotter, which swells the star into a red giant and drives its outside away. It leaves a white ember, called a white dwarf. A star that starts with about eight times the Sun's weight or more usually explodes.",
     meet: [
       ["Betelgeuse", "The red star in Orion's shoulder is already swollen. It is heavy enough to explode, probably within about 100,000 years."],
       ["The Ring Nebula", "A small telescope shows it as a gray smoke ring in Lyra. It is the outside of a dying star, still drifting away from the ember in the middle."],
@@ -75,7 +75,7 @@ export default study;
 const EXPLODES = 7.5, HOLE = 24.5, YOUNG = 0.795;
 const suns = (M) => (M < 1.75 ? `${(Math.round(M * 10) / 10).toFixed(1).replace(".0", "")} ${M > 0.95 && M < 1.05 ? "Sun" : "Suns"}` : `${Math.round(M)} Suns`);
 const years = (l) => { const y = l * 1000; return l >= 1.05 ? `about ${l > 30 ? Math.round(l / 10) * 10 : Math.round(l)} billion years` : y > 950 ? "about 1 billion years" : `about ${y >= 100 ? Math.round(y / 50) * 50 : y >= 20 ? Math.round(y / 10) * 10 : Math.round(y)} million years`; };
-const ending = (q) => (q.M < YOUNG ? "That is longer than the universe has existed, so no star this light has died of old age yet." : q.M < EXPLODES ? "It ends as a white ember about as big as Earth." : q.M < HOLE ? "It explodes and leaves a neutron star, a ball about 20 kilometers wide." : "It collapses into a black hole.");
+const ending = (q) => (q.M < YOUNG ? "That is longer than the universe has existed, so no star this light has died of old age yet." : q.M < EXPLODES ? "It ends as a white ember about as big as Earth." : q.M < HOLE ? "It usually explodes and leaves a neutron star, a ball about 20 kilometers wide." : "It often leaves a black hole.");
 
 function cloud(g, look, s) {
   const R = s.cloud, cold = mix(look.sea, look.cream, 0.42), warm = s.lit, dim = phase(R, 58, 130) * (1 - phase(s.trail, 0, 0.3));
@@ -217,6 +217,6 @@ function bundle(g, look, s, env, T) {
   }
   if (env.hands && !env.thumb) { // what this star is, how long it lasts and how it ends
     const at = [x0 + (env.tall ? 24 : 52) * g.px, y0 + (env.tall ? 88 : 112) * g.px], put = (text, dy, o) => g.label(text, add(at, [0, dy * g.px]), { anchor: "start", halo: true, ...o });
-    put(suns(q.M), 0, { size: 27, serif: true, color: look.cream }); put(`Fuel for ${years(q.life)}`, 26, { size: 15, color: look.cream }); put(q.M < YOUNG ? "No star this light has died yet" : q.M < EXPLODES ? "Ends as an ember" : q.M < HOLE ? "Explodes and leaves a neutron star" : "Collapses into a black hole", 47, { size: 15, color: look.soft });
+    put(suns(q.M), 0, { size: 27, serif: true, color: look.cream }); put(`Fuel for ${years(q.life)}`, 26, { size: 15, color: look.cream }); put(q.M < YOUNG ? "No star this light has died yet" : q.M < EXPLODES ? "Ends as an ember" : q.M < HOLE ? "Explodes, usually leaves a neutron star" : "Often leaves a black hole", 47, { size: 15, color: look.soft });
   }
 }

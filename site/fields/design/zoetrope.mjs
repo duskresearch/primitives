@@ -90,7 +90,7 @@ export default {
     answer: "A spinning strip of drawings is a blur, because your eye can't follow it. A slit lets you see each drawing for only a moment, then the wall hides the strip until the next drawing stands in the same spot. Your brain gets one still picture after another and joins them into movement.",
     meet: [["Toy shops, 1867", "William Lincoln, a student in Rhode Island, put the slits above the pictures so that the paper strips could be swapped. Milton Bradley sold the drum with strips by the dozen."], ["The New York subway", "Masstransiscope is a zoetrope 90 meters long in an old station in Brooklyn. The pictures stand still behind a wall of slits, and the train does the moving."], ["A physicist's version", "In the 1860s James Clerk Maxwell had one built with lenses in place of the slits. The figures looked sharper and no longer thin."]],
     number: ["1/60", "of a second is how long each slit here takes to pass, when the drum turns once a second."],
-    wrong: ["The pictures move because the drum spins.", "Spinning alone gives you a blur. The movement appears only when something hides the strip between one drawing and the next."],
+    wrong: ["The pictures move because the drum spins.", "Spinning alone gives you a blur. With slits, the movement appears because the wall hides the strip between one drawing and the next."],
     about: { name: "Zoetrope", wiki: "https://en.wikipedia.org/wiki/Zoetrope" }, see: ["perception/apparent-motion", "cinema/frame-rate", "photography/shutter"],
   },
 };

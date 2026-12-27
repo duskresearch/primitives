@@ -25,7 +25,7 @@ export default {
   title: { set: {}, frame: [-695, -221, 872, 470], tall: [-485, -375, 720, 800], at: "bl" },
   beats: [
     { say: "Hold a morpho butterfly\nagainst bright glass\nand the blue is gone.", at: "tr", size: "l", set: { behind: 1 }, frame: [-720, -450, 1440, 900], tall: [-565, -1200, 1130, 2400], ...FULL },
-    { say: "Up close, the wing is roofed with scales, each a tenth of a millimeter wide. The only pigment in them is brown.", at: "bl", flood: "blue", set: { roof: 1 }, frame: [-2.6, -1.6, 5.2, 3.2], tall: [-1.3, -2.8, 2.6, 5.6], ...FULL },
+    { say: "Up close, the wing is roofed with scales, each less than a tenth of a millimeter wide. The only pigment in them is brown.", at: "bl", flood: "blue", set: { roof: 1 }, frame: [-2.6, -1.6, 5.2, 3.2], tall: [-1.3, -2.8, 2.6, 5.6], ...FULL },
     { say: "Slice a scale and look at the cut end. It is combed into ridges, and every ridge is a stack of clear shelves.", at: "tl", flood: "night", set: { tip: 1, dark: 1, roof: 1 }, frame: [-1750 * U, -1290 * U, 3500 * U, 2760 * U], tall: [-1020 * U, -1960 * U, 2040 * U, 3440 * U] },
     { say: "Light comes down on one ridge. At every shelf a little of it turns back, and the rest goes on to the next.", at: "l", flood: "night", set: { tip: 1, dark: 1, solo: 1, send: 1 }, frame: F(-430, 2010, 860, 1240), tall: F(-350, 2010, 800, 1580) },
     { say: "For blue, the trip down to the next shelf and back is one whole wave long. So the returning waves rise and fall together, and add up to one strong wave.", at: "r", flood: "night", set: { tip: 1, dark: 1, solo: 1, send: 1, join: 1 }, frame: F(-430, 2760, 860, 1880), tall: F(-330, 2880, 860, 2450) },

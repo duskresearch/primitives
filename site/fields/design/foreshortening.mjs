@@ -61,7 +61,7 @@ export default {
   frame: [-250, -160, 500, 310], tall: [-215, -220, 430, 460],
   title: { set: { turn: 62, roll: 27, near: 2.7 }, frame: [-215, -92, 400, 250], tall: [-95, -110, 270, 330], at: "bl", room: [0, 0, 1, 1] },
   beats: [
-    { say: "From the side, you see the whole pencil: ten stripes long.", at: "bl", set: { up: 1 }, frame: [-235, -130, 470, 250], tall: [-95, -212, 210, 450] },
+    { say: "From the side, you see the whole pencil: ten stripes and a point.", at: "bl", set: { up: 1 }, frame: [-235, -130, 470, 250], tall: [-95, -212, 210, 450] },
     { say: "Turn the point toward you. All ten stripes are still there, squeezed into half the length.", at: "tl", room: [0, 0, 1, 1], set: { turn: 60, bar: 1, up: 1 }, frame: [-240, -130, 480, 300], tall: [-158, -230, 270, 460] },
     { say: "From above, the pencil is as long as ever. Part of its length reaches across and part reaches toward you. You only see the part that reaches across.", at: "r", set: { turn: 60, above: 1, piv: 1, bar: 1, by: 440, legs: 1 }, frame: [-250, -60, 480, 560], tall: [-235, -70, 470, 580] },
     { say: "Turn it 15 degrees at a time. The first turn takes away almost nothing. The last two take away half the length.", at: "l", set: { fan: 1, piv: 1 }, frame: [-265, -45, 520, 485], tall: [-274, -45, 548, 860] },

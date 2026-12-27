@@ -21,8 +21,8 @@ export default {
     { say: "Gravity pulls straight down. Add ten seconds of that pull, and the arrow has swung over a little. Every second it swings a little more.", at: "r", set: { T: 55, lK: L(60), S: 0.56, speed: 1, pull: 1 }, frame: [-60, -560, 400, 420], tall: [-50, -560, 350, 440] },
     { say: "The rocket points the way it is moving, so the air always meets it nose first. Hit from the side at this speed, it would break.", at: "br", set: { T: 85, lK: L(40), S: 1.4, wind: 1 }, frame: [40, -720, 620, 400], tall: [130, -740, 420, 520] },
     { say: "The engines push the way the rocket points, and gravity keeps bending that way over. The whole climb becomes one smooth curve.", at: "r", set: { T: 152, lK: L(7.6), S: 0.3, follow: 0, many: 1 }, frame: [-110, -610, 760, 660], tall: [-70, -650, 760, 790] },
-    { say: "A rocket that only goes up reaches space, then falls straight back down.", size: "l", at: "r", set: { T: 176, lK: L(2.5), S: 0.36, follow: 0, up: 1 }, frame: [-290, -640, 840, 700], tall: [-290, -670, 740, 830] },
-    { say: "To stay in space it needs almost 8 kilometers (5 miles) a second of sideways speed. Most of the climb is spent on that. The dots are 20 seconds apart.", at: "tr", set: { T: CUT, lK: L(0.64), S: 0.34, follow: 0, up: 2, dots: 1, lit: 0.6 }, frame: [-60, -230, 890, 330], tall: [-20, -330, 800, 520] },
+    { say: "Send this rocket only up, and it reaches space, then falls straight back down.", size: "l", at: "r", set: { T: 176, lK: L(2.5), S: 0.36, follow: 0, up: 1 }, frame: [-290, -640, 840, 700], tall: [-290, -670, 740, 830] },
+    { say: "To stay up at this height it needs almost 8 kilometers (5 miles) a second of sideways speed. Most of the climb is spent on that. The dots are 20 seconds apart.", at: "tr", set: { T: CUT, lK: L(0.64), S: 0.34, follow: 0, up: 2, dots: 1, lit: 0.6 }, frame: [-60, -230, 890, 330], tall: [-20, -330, 800, 520] },
     { say: "It leans over because up only gets it there. Going sideways this fast, it falls and the ground curves away beneath it. The engine is off, and it stays up.", at: "r", set: { T: 2350, lK: L(0.0355), S: 0.24, follow: 0, ay: -R * 0.0355, up: 2 }, frame: [-285, -285, 570, 570], tall: [-150, -300, 420, 600] },
   ],
   play: { say: "Drag the rocket to find the first tip that takes it all the way around. A quarter of a degree more or less, and it misses.", at: "tl", set: { kick: 3.25, lit: 0.6, T: 240, lK: L(0.64), S: 0.3, follow: 0, ax: 0, ay: 0, dots: 0, up: 2, rest: 1 }, frame: [-60, -270, 850, 370], tall: [-20, -330, 800, 520] },
@@ -92,10 +92,10 @@ export default {
     if (s.rest > 0.01) { g.label(`First tip: ${s.kick.toFixed(2)}°\n${fate(s.kick)}`, env.tall ? [0, -430] : [-44, -212], { size: 16, anchor: "start", alpha: phase(s.rest, 0.55, 0.9) }); }
   },
   notes: {
-    answer: "Staying in orbit takes sideways speed, almost 8 kilometers a second, far more than climbing to that height does. So a rocket tips over slightly soon after launch and lets gravity bend its path the rest of the way. Its engines keep pushing along that path, and it meets the thick air nose first.",
+    answer: "Staying in a low orbit takes sideways speed, almost 8 kilometers a second, far more than climbing to that height does. So a rocket tips over slightly soon after launch and lets gravity do most of the work of bending its path. Its engines keep pushing along that path, and it meets the thick air nose first.",
     meet: [
       ["Long exposure photographs", "Leave a camera's shutter open during a night launch and the whole turn is one bright curve, bending out to sea."],
-      ["Launches from Florida", "Rockets lean east because the ground there already moves east at about 1,470 kilometers an hour. That speed comes free."],
+      ["Launches from Florida", "Most rockets lean east because the ground there already moves east at about 1,470 kilometers an hour. That speed comes free."],
       ["The radio call Max Q", "It marks the moment the air pushes hardest on the rocket, about a minute or so after launch."],
       ["The Moon", "With no air to worry about, the top half of the Apollo lander leaned over about ten seconds after lifting off."],
     ],

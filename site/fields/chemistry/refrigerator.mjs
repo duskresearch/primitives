@@ -41,7 +41,7 @@ export default {
   title: { set: {}, at: "tl", frame: [-705, -603, 1029, 643], room: [0, 0, 1, 1], tall: [-178, -966, 482, 1043], tallRoom: [0, 0, 1, 1] },
   beats: [
     { say: "Warm milk stands in a refrigerator. Air carries its heat, drawn as orange dots, up to a cold pipe at the top.", at: "l", set: { crank: 1.2, T: 20 }, frame: [-214, -434, 330, 276], tall: [-150, -424, 200, 290], room: [0.35, 0.09, 1, 1] },
-    { say: "The pipe holds isobutane, a gas used in camping stoves. Here the pressure is so low that it boils at 25 degrees below zero. Even cold milk is hot enough to boil it.", at: "bl", set: { crank: 2.1, T: 15 }, frame: [-128, -412, 130, 58], tall: [-124, -424, 100, 124], room: [0, 0.1, 1, 0.8] },
+    { say: "The pipe holds isobutane, a gas used in camping stoves. Here the pressure is so low that it boils at about −25 °C (−13 °F). Even cold milk is hot enough to boil it.", at: "bl", set: { crank: 2.1, T: 15 }, frame: [-128, -412, 130, 58], tall: [-124, -424, 100, 124], room: [0, 0.1, 1, 0.8] },
     { say: "To get out of the liquid, a molecule has to tear loose from its neighbors. That takes heat, and the molecule carries the heat away with it.", at: "bl", set: { crank: 2.6, T: 14 }, frame: [SEE[0] - 13, SEE[1] - 8.4, 26, 16.8], tall: [SEE[0] - 8.5, SEE[1] - 10, 17, 21], room: [0, 0.08, 1, 0.8] },
     { say: "A pump squeezes the gas. As the piston rises, it knocks into the molecules, and they fly off faster.", at: "r", set: { crank: 3.55, T: 11 }, frame: [96, -172, 176, 178], tall: [118, -172, 128, 190], room: [0, 0.09, 0.64, 1] },
     { say: "The faster they fly, the hotter the gas.", size: "l", at: "r", set: { crank: 3.87, T: 10 }, frame: [128, -160, 108, 112], tall: [136, -172, 88, 128], room: [0, 0.09, 0.52, 1] },
@@ -76,11 +76,11 @@ export default {
     heat(g, look, run, t, px, on);
   },
   notes: {
-    answer: "A refrigerator moves heat instead of making cold. A liquid boils at about −25 °C in a pipe inside, and boiling takes heat from the food. A pump squeezes the gas until it is hotter than the kitchen. In the pipe at the back it gives that heat to the room and turns liquid again. That is why the back is warm.",
+    answer: "A refrigerator moves heat instead of making cold. A liquid boils at about −25 °C in a pipe inside, and boiling takes heat from the food. A pump squeezes the gas until it is hotter than the kitchen. In the pipe at the back it gives that heat to the room and turns liquid again. That is why the back is warm, or the sides in many new ones.",
     meet: [
       ["Air conditioners", "The same loop with a room in place of the food. The part that hangs outside blows hot air, because it is getting rid of the heat from indoors."],
       ["Heat pumps", "Turn the loop around and it warms a house. It boils its liquid with outdoor air, which works even on a freezing day because the liquid is colder still."],
-      ["[Spray cans](/objects/spray-can)", "Shake a can, spray for ten seconds, and it turns cold in your hand. The liquid inside is boiling, and it takes the heat from the metal and from you."],
+      ["[Spray cans](/objects/spray-can)", "When a painter sprays for ten seconds, the can turns cold in the hand. The liquid inside is boiling, and it takes the heat from the metal and from the hand."],
       ["Wet skin", "Stepping out of a pool feels cold for the same reason. Water leaving your skin takes heat along, one molecule at a time."],
     ],
     number: ["−25 °C", "About where the liquid boils inside a kitchen refrigerator. At ordinary pressure it would boil at −12 °C."],

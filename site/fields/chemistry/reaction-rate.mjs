@@ -21,7 +21,7 @@ export default {
   frame: [-343, -480, 660, 545], tall: [-314, -770, 540, 836],
   title: { set: { deep: 64 }, at: "tl", frame: [-817, -669, 1134, 709], room: [0, 0, 1, 1], tall: [-314, -960, 540, 1168], tallRoom: [0, 0, 1, 1], flood: "night" },
   beats: [
-    { say: "Two glow sticks, bent and lit at the same moment. One stands in ice water. The other is in hot water, at 50 degrees.", at: "bl", flood: "night", set: {}, tallRoom: [0, 0.06, 1, 0.8] },
+    { say: "Two glow sticks, bent and lit at the same moment. One stands in ice water. The other is in hot water, at 50 °C.", at: "bl", flood: "night", set: {}, tallRoom: [0, 0.06, 1, 0.8] },
     { say: "An hour later the hot one is nearly spent. The cold one is dim, and will still be glowing tomorrow.", at: "l", flood: "night", set: { lateB: 1 }, frame: [-312, -444, 602, 452], tall: [-300, -720, 508, 790], tallRoom: [0, 0.06, 1, 0.82] },
     { say: "Inside the cold stick, large molecules and small ones drift in a liquid. They bump into each other all the time, and hardly ever does a hit give off light.", at: "bl", flood: "water", set: { lateB: 1 }, frame: box(-3900, -2900, 7800, 5800), tall: box(-2500, -3200, 5000, 6400) },
     { say: "A small one drifts in and bounces off. The atoms in each molecule hold on to each other, and a soft knock can't shake them loose.", at: "bl", flood: "water", set: { lateB: 1, soft: 1 }, frame: box(-1080, -960, 2160, 1560), tall: box(-1020, -1150, 2040, 2100) },

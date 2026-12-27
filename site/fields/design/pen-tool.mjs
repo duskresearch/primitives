@@ -86,7 +86,7 @@ export default {
       ["Adobe Illustrator", "John Warnock of Adobe wanted a program to take over many of the tasks his wife Marva, a graphic designer, did by hand. It went on sale in 1987."],
     ],
     number: ["0.55", "Four points are enough for a circle. Pull each handle out to 0.55 of the radius, and the line stays within about one part in 800 of a true circle."],
-    wrong: ["More points make a smoother curve.", "Each extra point is one more place where the hand can be a little off. When this page's shaky hand sets 11 points around the bird, the line switches from bending one way to bending the other about 12 times. With 44 points it switches about 60 times."],
+    wrong: ["More points make a smoother curve.", "Each extra point is one more place where the hand can be a little off. When this page's shaky hand sets 11 points around the bird, the line switches from bending one way to bending the other a dozen times or more. With 44 points it switches more than 60 times."],
     about: { name: "Composite Bézier curve", wiki: "https://en.wikipedia.org/wiki/Composite_B%C3%A9zier_curve" }, see: ["mathematics/bezier-curve", "design/vector-and-pixel", "design/easing", "typography/serif"],
   },
 };

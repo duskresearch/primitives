@@ -19,7 +19,7 @@ export default {
   frame: [-545, -1132, 1260, 455], tall: [-225, -1725, 620, 860],
   title: { set: {}, frame: [-545, -1132, 1260, 455], tall: [-225, -1725, 620, 850], room: [0.03, 0.09, 0.97, 0.715] },
   beats: [
-    { say: "Put a slice of bread in a toaster. For a minute and a half it only gets warm and dry. It stays white.", at: "l", set: { sec: 84, down: 1 }, frame: [-222, -232, 614, 470], tall: [-222, -400, 614, 640] },
+    { say: "Put a slice of bread in a toaster. For a minute and a half it only heats up and dries. It stays white.", at: "l", set: { sec: 84, down: 1 }, frame: [-222, -232, 614, 470], tall: [-222, -400, 614, 640] },
     { say: "Cut the slice and look from the side. Bread is more than a third water, and the wires boil it away at the surface. While water is left there, the surface stays at 100 °C (212 °F).", at: "l", flood: "iron", set: { sec: 84, down: 1, turn: 1, home: 1 }, frame: [-62, -42, 124, 84], tall: [-60, -72, 120, 126] },
     { say: "Then the surface runs dry. It shoots past 140 °C and browns.", at: "r", room: [0, 0, 1, 1], flood: "iron", set: { sec: 160, down: 1, turn: 1, home: 1 }, frame: [C[0] - 33, C[1] - 20.5, 66, 41], tall: [C[0] - 25, C[1] - 32, 50, 64] },
     { say: "About a tenth of flour is protein, long chains with loose ends. Above about 140 °C (284 °F) the loose ends are quick to catch a sugar and lock on to it.", at: "br", flood: "dough", set: { sec: 160, down: 1, turn: 1, dock: 1, home: 1 }, frame: [C[0] - 6.6, C[1] - 3.3, 13.2, 7.6], tall: [C[0] - 3.7, C[1] - 4.7, 7.4, 9.4] },
@@ -45,9 +45,9 @@ export default {
     answer: "Bread is more than a third water. While its surface is wet, boiling water holds it at 100 °C, too cool to brown fast. Once the surface is dry it climbs past 140 °C. There, sugar and protein quickly join, break up and join again as brown, tasty molecules. That is the Maillard reaction, and it comes in a rush.",
     meet: [
       ["Steamed buns", "Steam never lets the dough get past 100 °C, so a steamed bun comes out white. Bake the same dough in a hot oven and it comes out brown."],
-      ["Pretzels", "Bakers dip them in lye before baking. Lye frees the loose ends of the protein, so the crust turns deep brown in minutes."],
+      ["Pretzels", "Bakers dip them in lye before baking. Lye burns skin and eyes, so they wear gloves and goggles. It frees the loose ends of the protein, so the crust turns deep brown in minutes."],
       ["Fake tan", "Many tanning lotions hold a simple sugar called DHA. It reacts with protein in the dead outer layer of the skin and turns it brown, with no heat but your own."],
-      ["Black garlic", "Whole heads kept warm for weeks, far below 100 °C, slowly turn black, soft and sweet. Heat only makes the reaction faster."],
+      ["Black garlic", "Whole heads kept at about 60 to 90 °C (140 to 194 °F) for weeks slowly turn black, soft and sweet. Heat only makes the reaction faster."],
     ],
     number: ["140 °C", "About where browning gets fast, or 284 °F. Boiling water stops 40 degrees short of it, so wet food stays pale."],
     wrong: ["Searing a steak seals in the juices.", "The brown crust leaks. The sizzle you hear is juice still coming out and boiling away. People sear meat for the hundreds of new flavors in the brown."],

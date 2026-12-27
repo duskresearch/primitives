@@ -14,7 +14,7 @@ const DECK = [[-560, 6.4, 470, 170, 5], [250, 6.4, 520, 170, 8], [1130, 6.4, 480
 const floorSays = (air) => (s) => `${air} air. The floor of every cloud over the fields now stands ${Math.round(cloudBase(T0, air === "Dry" ? 10 : 18) * 100) * 10} meters up`;
 
 export default {
-  ask: "Why are clouds flat underneath?",
+  ask: "Why are puffy clouds flat underneath?",
   live: true, still: 1.2,
   opening: { km: 0.55, dew: DEW, gx: 0, tags: 0, ring: 0, near: 0, shell: 0, dust: 0, flock: 0, level: 0, grow: 0, up: 1, cx: 0, deck: 0, day: 0, tagged: 19, seed: 1 },
   frame: [-95, -120, 190, 124], tall: [-62, -128, 124, 160],
@@ -61,7 +61,7 @@ export default {
   },
   notes: {
     answer: "Because rising air turns to cloud at one height. As air climbs it swells and cools, and at a certain height it is too cold to keep all its water hidden. Tiny drops form on specks of dust. Air over one area starts out much the same, so it all turns white at the same level.",
-    meet: [["Summer afternoons", "Puffy clouds with flat floors are called cumulus. Their floor often climbs through the day as the ground gets hotter."], ["Glider pilots", "They steer for those flat floors, because each one marks a column of air going up."], ["Fog", "Fog is a cloud whose floor is on the ground. On a clear night the ground cools, and the air on top of it cools too, without rising."], ["Ship tracks", "Specks in the smoke of ships give drops more places to form. From space you can see bright lines of cloud drawn along the routes."]],
+    meet: [["Summer afternoons", "Puffy clouds with flat floors are called cumulus. Their floor often climbs through the day as the ground gets hotter."], ["Glider pilots", "They steer for those flat floors, because a fresh one marks a column of air going up."], ["Fog", "Fog is a cloud whose floor is on the ground. On a clear night the ground cools, and the air on top of it cools too, without rising."], ["Ship tracks", "Specks in the smoke of ships give drops more places to form. From space you can see bright lines of cloud drawn along the routes."]],
     number: ["125 m", "How much higher the floor of a puffy cloud is for each degree Celsius between the air temperature and the dew point at the ground (about 230 feet for each degree Fahrenheit)."],
     wrong: ["Clouds are made of water vapor.", "Water vapor is invisible. What you see is drops of liquid water, each much thinner than a hair, or tiny crystals of ice."],
     about: { name: "Cumulus cloud", wiki: "https://en.wikipedia.org/wiki/Cumulus_cloud" }, see: ["weather/dew-point", "weather/rain", "flight/thermal"],

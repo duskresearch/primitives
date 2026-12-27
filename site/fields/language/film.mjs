@@ -28,11 +28,11 @@ export default {
     { say: "The push comes from the lungs. To speak is to breathe out slowly.", set: { d: 0.97 }, frame: [-490, 140, 1170, 800], tall: [-105, 40, 500, 930], at: "r" },
     { stop: "Words", say: "When you talk, the words run together. The breath swells once for each syllable, loud in the vowel and quiet at the edges.", go: 1, set: { d: 2.05 }, frame: [-600, Y1 - 125, 1200, 310], tall: [-446, Y1 - 260, 400, 540], at: "tl", room: [0, 0.53, 1, 1] },
     { say: "You hear separate words because you know them. Some have smaller pieces inside: moon and light, bird and s.", set: { d: 2.15, fold: 1, split: 1 }, frame: [-330, Y1 - 335, 660, 670], tall: [-240, Y1 - 320, 480, 670], at: "tr", room: [0, 0.12, 0.6, 0.99] },
-    { stop: "Sentences", say: "The order of the words says who did what. Here the moonlight does the waking.", go: 2, set: { ...TOLD, d: 3.02, swap: 0 }, frame: [-430, 1745, 860, 975], tall: [-256, 1780, 512, 930], at: "l" },
+    { stop: "Sentences", say: "In English the order of the words says who did what. Here the moonlight does the waking.", go: 2, set: { ...TOLD, d: 3.02, swap: 0 }, frame: [-430, 1745, 860, 975], tall: [-256, 1780, 512, 930], at: "l" },
     { say: "Swap two words and leave the rest alone. Now the birds do the waking.", set: { ...TOLD, d: 3.05 }, frame: [-430, 1745, 860, 975], tall: [-256, 1780, 512, 930], at: "r" },
     { say: "A sentence can hold another sentence, and that one can hold another. You can always add one more.", set: { ...TOLD, d: 4 }, frame: [-380, 2810, 760, 720], tall: [-368, 2710, 736, 760], at: "l" },
     { stop: "Writing", say: "The moon again, in ink. Spanish {es:luna} has one mark for each of its four sounds. Arabic qamar writes three consonants and leaves the vowels to the reader.", go: 3, set: { ...TOLD, d: 4.62, ink: 0.456 }, frame: [-280, 3700, 560, 700], tall: [-250, 3700, 500, 690], at: "l" },
-    { say: "Japanese can spell tsuki with two marks, one for each syllable. Or it can use a single mark for moon, which came from China.", set: { ...TOLD, d: 5, ink: 0.952 }, frame: [-280, 4400, 560, 780], tall: [-250, 4390, 500, 770], at: "r" },
+    { say: "Japanese can spell tsuki with two marks, one for each syllable. Or it can use a single mark for moon. It came from China, where people read it {zh:yuè}.", set: { ...TOLD, d: 5, ink: 0.952 }, frame: [-280, 4400, 560, 780], tall: [-250, 4390, 500, 770], at: "r" },
     { say: "The writer may be far away, or long gone. Read the marks out loud and they are breath again.", set: { ...TOLD, d: 6, ink: 1 }, frame: [-490, 5520, 890, 610], tall: [-330, 5465, 710, 770], at: "r" },
   ],
   draw(g, s, env) {

@@ -37,11 +37,11 @@ export default {
   beats: [
     { say: "DNA is two long strands wound around each other. It is so thin that 40,000 of them side by side are about as wide as one hair.", at: "br", set: { f: 72, tilt: -38, stand: 118, calm: 0 }, frame: [-105, -72, 210, 130], tall: [-62, -80, 124, 160] },
     { say: "Unwind it and you get a ladder. Each rung is two letters that meet in the middle. There are four kinds, A, T, G and C, and each is a small molecule.", at: "bl", set: { f: 72, tilt: 0, stand: 90, calm: 1200, last: 25 }, frame: [-78, -34, 190, 74], tall: [-38, -50, 76, 124] },
-    { say: "A fits T. G fits C. No other pair closes the gap. So if you have one strand, you know every letter of the other.", at: "r", set: { f: 72, tilt: 0, stand: 90, calm: 1200, last: 25, hub: 176 }, frame: [146, -27, 61, 54], tall: [-27, 118, 54, 92] },
+    { say: "A pairs with T, and G with C. Other pairs fit badly. So if you have one strand, you know what the other should say.", at: "r", set: { f: 72, tilt: 0, stand: 90, calm: 1200, last: 25, hub: 176 }, frame: [146, -27, 61, 54], tall: [-27, 118, 54, 92] },
     { say: "To make a copy, a ring of protein slides along one strand and pulls the pairs apart, the way a slider opens a zipper.", at: "l", set: { f: -25, last: 25, tilt: -90, stand: 90, calm: 70, ladder: 1200, gapA: 1000, gapB: 1000, hub: -204 }, frame: [-354, -240, 300, 330], tall: [-120, -314, 240, 330] },
-    { say: "Now every letter has lost its partner. Loose letters drift by, and in each place only the right one sticks.", at: "bl", set: { f: -25, last: 25, tilt: 0, stand: 90, calm: 70, ladder: 215, gapA: 96, gapB: 40, hub: -204 }, frame: [-156, -8, 190, 140], tall: [-128, -164, 130, 170] },
+    { say: "Now every letter has lost its partner. Loose letters drift by, and in each place the right one sticks best.", at: "bl", set: { f: -25, last: 25, tilt: 0, stand: 90, calm: 70, ladder: 215, gapA: 96, gapB: 40, hub: -204 }, frame: [-156, -8, 190, 140], tall: [-128, -164, 130, 170] },
     { say: "Each old strand rebuilds the half it lost.", size: "l", at: "l", set: { f: -25, tilt: 0, stand: 90, calm: 70, ladder: 150, gapA: 96, gapB: 40, wide: 118, away: 1 }, frame: [58, -160, 400, 320], tall: [-140, 58, 280, 380], room: [0, 0.02, 1, 0.98] },
-    { say: "That makes two threads, each half old and half new. They match letter for letter, because every letter fits only one partner.", at: "bl", set: { f: -25, tilt: 0, stand: 90, calm: 70, ladder: 1400, gapA: 96, gapB: 40, wide: 46, away: 1 }, frame: [70, -76, 210, 152], tall: [-64, 90, 128, 196], room: [0, 0.07, 1, 0.77] },
+    { say: "That makes two threads, each half old and half new. They match almost perfectly, letter for letter, because every letter fits one partner best.", at: "bl", set: { f: -25, tilt: 0, stand: 90, calm: 70, ladder: 1400, gapA: 96, gapB: 40, wide: 46, away: 1 }, frame: [70, -76, 210, 152], tall: [-64, 90, 128, 196], room: [0, 0.07, 1, 0.77] },
   ],
   play: { say: "Pull the ring from one end to the other. The thread ahead has to spin to unwind. Go all the way and you have two.", at: "bl", set: { f: -4, first: -14, last: 21, tilt: 0, stand: 90, calm: 34, ladder: 108, gapA: 56, gapB: 34, wide: 82, away: 0 }, frame: [-248, -114, 486, 226], tall: [-112, -250, 224, 484] },
   handles: [{ key: "f", min: -28, max: 23, label: "The ring, along the thread", from: 8, value: (s) => { const n = Math.round(clamp(21 - s.f, 0, 35)); return n === 0 ? "One thread, still closed" : n === 35 ? "Two threads that match" : `${n} of 35 pairs are open`; }, at: (s, env) => turn(ringAt(s, env).c, angleOf(s, env)), drag: (p, s, env) => clamp((turn(p, -angleOf(s, env))[0] - 19) / STEP, -28, 23) }],
@@ -86,14 +86,14 @@ export default {
     half(true);
   },
   notes: {
-    answer: "DNA is two strands held together by pairs of letters, and each letter fits only one partner: A with T, G with C. When the strands are pulled apart, each one works as a pattern for the half it lost. Loose letters fill the empty places, and one thread becomes two that match. Biologists call this copying replication.",
+    answer: "DNA is two strands held together by pairs of letters, and each letter fits one partner best: A with T, G with C. When the strands are pulled apart, each one works as a pattern for the half it lost. Loose letters fill the empty places, and one thread becomes two that match. Biologists call this copying replication.",
     meet: [
       ["In one cell", "The DNA in one human cell is about two meters long. It fits in a ball about a hundredth of a millimeter wide."],
       ["How long it takes", "One ring opens only 20 to 50 letters a second. Your cells open their DNA at thousands of places at once, and copy six billion letters in about eight hours."],
       ["Crime labs and virus tests", "A PCR machine does the same thing with heat. It pulls the strands apart, lets new letters fill in, and repeats. After 30 rounds one piece can become a billion."],
       ["Made in pieces", "New letters can only join one end of a strand. So one copy is made in a single run, and the other in short pieces that are joined up afterward."],
     ],
-    number: ["2 nm", "The width of DNA, whatever its letters say. Every pair that fits has the same width, so a wrong one makes a bump."],
+    number: ["2 nm", "The width of DNA, whatever its letters say. The right pairs all have the same width. A wrong pair usually changes the shape, but a few slip through."],
     wrong: ["The cell keeps the original and makes a copy beside it.", "The original is split between the two. Each copy has one old strand and one new one. Matthew Meselson and Franklin Stahl showed this in 1958."],
     about: { name: "DNA replication", wiki: "https://en.wikipedia.org/wiki/DNA_replication" }, see: ["cells/mutation", "objects/zipper", "computing/parity-bit"],
   },

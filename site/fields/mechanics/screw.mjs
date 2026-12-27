@@ -45,7 +45,7 @@ export default {
     answer: "A screw is a ramp wrapped around a post. When the handle goes once around, the ridge slides up its ramp by one small step and carries the house with it. The hand travels a long way and the house a short way, so a light push at the handle becomes a very large one under the house.",
     meet: [["Chicago, 1861", "The Tremont House, a brick hotel with 260 rooms, was raised on screw jacks to match the new, higher street. It stayed open for business the whole time."], ["Jar lids", "The glass has short ramps around its neck. A twist slides small tabs in the lid under them and pulls the lid down tight."], ["3D printers", "A motor turns a long screw a known part of a turn, and the printing head rises by a fraction of a millimeter."], ["Piano stools", "The seat sits on a thick screw. Spin it and it climbs, and your weight can't push it back down."]],
     number: ["52×", "How much farther the hand travels than the house rises on this jack: a circle of 2.8 meters for a step of 5.4 centimeters."],
-    wrong: ["The ridges on a screw are rings.", "They are one long ridge that winds from bottom to top. Separate rings would go around and around without ever climbing."],
+    wrong: ["The ridges on a screw are rings.", "On most screws they are one long ridge that winds from bottom to top. Separate rings would go around and around without ever climbing."],
     about: { name: "Screw (simple machine)", wiki: "https://en.wikipedia.org/wiki/Screw_(simple_machine)" }, see: ["joinery/screw", "water/archimedes-screw", "objects/corkscrew"],
   },
 };

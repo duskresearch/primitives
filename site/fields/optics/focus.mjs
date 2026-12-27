@@ -90,7 +90,7 @@ export default {
       ["Movie theaters", "A projector does what the candle does here. A small bright picture, a lens, and a white screen placed where the light meets."],
       ["Lighthouses", "Run it backward. A lamp sits at the focus, and the glass sends its spreading light out to sea as one level beam."],
     ],
-    number: ["1/107", "Hold a lens up to sunlight and the bright spot is a picture of the Sun. It is about 1/107 as wide as its distance from the lens, so it is small and round, and never quite a point."],
+    number: ["1/107", "The bright spot a lens makes in sunlight is a picture of the Sun. It is about 1/107 as wide as its distance from the lens, so it is small and round, and never quite a point. It can burn skin and start a fire. Never look at the Sun through a lens."],
     wrong: ["A lens makes light stronger.", "It adds nothing. It takes light that was going to land on a wide patch of the card and sends it all to one spot. The rest of that patch goes dark."],
     about: { name: "Focus", wiki: "https://en.wikipedia.org/wiki/Focus_(optics)" }, see: ["optics/refraction", "optics/magnifier", "optics/eye", "optics/depth-of-field"],
   },

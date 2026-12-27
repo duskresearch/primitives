@@ -69,7 +69,7 @@ export default {
     });
   },
   notes: {
-    answer: "When a boat leans, more of its hull goes under on the low side, so the water's push moves to that side. The weight stays closer to the middle. The push lifts the low side and turns the boat up again. That takes a wide hull and a low load, so the push ends up farther out than the weight. This power to right itself is called stability.",
+    answer: "When a boat leans, more of its hull goes under on the low side, so the water's push moves to that side. The weight stays closer to the middle. The push lifts the low side and turns the boat up again. A wide hull helps, and so does a low load, because both keep the push farther out than the weight. This power to right itself is called stability.",
     meet: [
       ["Standing up in a canoe", "Standing lifts the middle of the weight, and a canoe is so narrow that the push can't move far enough to catch it. In rough water paddlers kneel."],
       ["Catamarans", "Two thin hulls far apart make a very wide boat. Lean it a little, and nearly all of the push moves over to the low hull."],

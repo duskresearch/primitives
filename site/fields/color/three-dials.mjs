@@ -3,14 +3,14 @@ import { mix, shade } from "../../engine/color.mjs";
 import { space } from "../../engine/solid.mjs";
 import { dial, dialGrip, eye, lch, linear } from "./parts.mjs";
 
-// Every color a screen can show, sorted: hue is the way around, saturation the way out from the middle, lightness the way up.
+// Every color a screen can show, sorted: hue is the way around, chroma the way out from the middle, lightness the way up (OKLCH).
 const HIGH = 440, STEP = 36, RISE = 0.1, TURN = 15, CHROMA = 0.04, R = (c) => (c / CHROMA) * STEP;
 const fits = (L, C, h) => { const a = C * Math.cos(rad(h)), b = C * Math.sin(rad(h)), l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].every((v) => v > -Math.min(0.002, 0.02 * L ** 3) && v < 1.002); };
 const most = (L, h) => { let a = 0, b = 0.4; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; if (fits(L, m, h)) a = m; else b = m; } return a; };
 const HUES = 360 / TURN, LAYERS = 10, BLOCKS = range(HUES, (i) => range(LAYERS, (l) => { let k = 0; while (fits((l + 0.5) * RISE, (k + 1) * CHROMA, i * TURN)) k++; return k; })), has = (i, l, k) => l >= 0 && l < LAYERS && k <= BLOCKS[mod(i, HUES)][l];
 const COLORS = range(HUES, (i) => range(LAYERS, (l) => range(BLOCKS[i][l] + 1, (k) => lch((l + 0.5) * RISE, k * CHROMA, i * TURN))));
 
-const SPOTS = [["h", -128, (v) => mod(v, 360.001) / 360, "HUE"], ["c", 0, (v) => v / 0.32, "SATURATION"], ["L", 128, (v) => v, "LIGHTNESS"]], KNOB = 42;
+const SPOTS = [["h", -128, (v) => mod(v, 360.001) / 360, "HUE"], ["c", 0, (v) => v / 0.32, "CHROMA"], ["L", 128, (v) => v, "LIGHTNESS"]], KNOB = 42;
 const view = (s, g) => space(g ?? { look: {} }, { yaw: 0, pitch: s.pitch }), now = (s) => { const c = Math.min(s.c, most(clamp(s.L, 0.001, 0.999), s.h)); return { c, color: lch(s.L, c, s.h) }; };
 const HUE = [[15, "pink"], [35, "red"], [85, "orange"], [118, "yellow"], [165, "green"], [225, "blue-green"], [290, "blue"], [318, "purple"], [345, "magenta"], [361, "pink"]];
 const TELL = { h: (s) => `${Math.round(s.h)} degrees, ${HUE.find((a) => s.h < a[0])[1]}`, c: (s) => { const { c } = now(s); return s.c > c + 0.002 ? "The flag has stopped at the edge" : c < 0.01 ? "Gray" : `${Math.round((c / 0.32) * 100)} percent`; }, L: (s) => `${Math.round(s.L * 100)} percent of the way from black to white` };
@@ -24,14 +24,14 @@ export default {
   title: { set: {}, frame: [-290, -452, 580, 640], tall: [-262, -440, 524, 640], room: [0.4, 0.05, 1, 1] },
   beats: [
     { say: "Turn the first dial and the color travels around a ring, from red through yellow, green, blue and purple to pink. This is hue.", at: "l", set: { pitch: 50, lo: 0.7, hi: 0.8, near: 0.1, far: 0.14, away: 272, h: 345, flag: 1 }, frame: [-205, -170, 410, 450], tall: [-198, -180, 396, 460] },
-    { say: "Turn the second and it slides to the middle. The color drains away until only gray is left. This is saturation.", at: "r", set: { pitch: 50, spin: 65, lo: 0.7, hi: 0.8, near: 0, far: 0.14, away: 272, h: 345, c: 0.012, flag: 1 }, frame: [-64, -146, 270, 396], tall: [-112, -152, 224, 410] },
+    { say: "Turn the second and it slides to the middle. The color drains away until only gray is left. This is chroma, how far a color is from gray.", at: "r", set: { pitch: 50, spin: 65, lo: 0.7, hi: 0.8, near: 0, far: 0.14, away: 272, h: 345, c: 0.012, flag: 1 }, frame: [-64, -146, 270, 396], tall: [-112, -152, 224, 410] },
     { say: "The third dial, lightness, lifts the color from black toward white.", at: "r", set: { pitch: 22, spin: -15, far: 0.34, sweep: 15, away: 318, h: 345, c: 0.05, L: 0.9, flag: 1 }, frame: [-205, -492, 460, 632], tall: [-178, -500, 440, 660] },
     { say: "Put every step together,\nand all the colors\nof a screen make\none lumpy solid.", at: "tr", size: "l", set: { pitch: 31, spin: 30, h: 345, c: 0.16, L: 0.65 }, frame: [-262, -452, 524, 470], tall: [-250, -452, 500, 600], room: [0, 0.03, 0.64, 1] },
     { say: "Cut it open and the lumps make sense. Each hue is strongest at its own height: yellow near the top, blue less than halfway up.", at: "l", set: { pitch: 7, spin: -82.5, from: 262.5, sweep: 210, away: 520, h: 345, c: 0.16, L: 0.65 }, frame: [-200, -440, 480, 330], tall: [-192, -462, 420, 640] },
     { say: "Your eye catches light with three kinds of cell, called cones, and each sends its own amount to the brain. Two dials can't set three amounts. Three can.", at: "tl", set: { pitch: 30, spin: -150, from: 262.5, hi: 0.72, away: 480, h: 55, c: 0.17, L: 0.72, flag: 1, eye: 1 }, frame: [-470, -405, 560, 285], tall: [-368, -410, 330, 520] },
   ],
-  play: { say: "Turn saturation up until the flag stops at the edge. Then find the hue that lets it go farthest out.", at: "l", set: { pitch: 40, spin: -250, from: 262.5, sweep: 360, hi: 0.72, away: 335, h: 40, c: 0.14, L: 0.72, flag: 1, eye: 0 }, frame: [-275, -440, 550, 700], tall: [-255, -440, 510, 700] },
-  handles: [knob("h", 0, 360, "Hue, in degrees around the ring"), knob("c", 0, 0.32, "Saturation, from gray to full color"), knob("L", 0.03, 1, "Lightness, from black to white")],
+  play: { say: "Turn chroma up until the flag stops at the edge. Then find the hue that lets it go farthest out.", at: "l", set: { pitch: 40, spin: -250, from: 262.5, sweep: 360, hi: 0.72, away: 335, h: 40, c: 0.14, L: 0.72, flag: 1, eye: 0 }, frame: [-275, -440, 550, 700], tall: [-255, -440, 510, 700] },
+  handles: [knob("h", 0, 360, "Hue, in degrees around the ring"), knob("c", 0, 0.32, "Chroma, from gray to full color"), knob("L", 0.03, 1, "Lightness, from black to white")],
   strip: [0, 1, 3, 5],
   draw(g, s, env) {
     const { look } = env, w = view(s, g), { c, color } = now(s), high = env.hands ? s.L : s.hi, base = s.lo * HIGH;
@@ -52,16 +52,16 @@ export default {
     if (s.eye > 0.01) look3(g, look, s, w, c, color);
   },
   notes: {
-    answer: "The eye catches light with three kinds of cone, so every color reaches the brain as three amounts. That is why three numbers can name any color, and two leave something out. A handy choice of three is hue, which color it is, saturation, how strong it is, and lightness, how close to white or black.",
+    answer: "The eye catches light with three kinds of cone, so every color reaches the brain as three amounts. That is why three numbers can name any color, and two leave something out. A handy choice of three is hue, which color it is, chroma, how far it is from gray, and lightness, how close to white or black.",
     meet: [
-      ["Color pickers", "Most drawing apps offer these three as sliders. They are often labeled HSL or HSB."],
-      ["Old color televisions", "The knobs marked tint, color and brightness were hue, saturation and lightness."],
+      ["Color pickers", "Most drawing apps have three sliders like these. In HSL and HSB, saturation takes the place of chroma, and every hue can reach 100 percent."],
+      ["Old color televisions", "The knobs marked tint, color and brightness changed roughly the same three things."],
       ["Munsell's color tree", "In 1905 the painter Albert Munsell published a system that sorts paint chips by hue, value and chroma. Soil scientists still match dirt to his charts."],
       ["Traffic lights", "Red and green differ in hue. Many people can't tell those hues apart, so it helps that the red lamp keeps to its own place."],
     ],
     number: ["256³", "Settings on an ordinary screen: 256 steps each of red, green and blue light, which is about 16.8 million."],
     wrong: ["The rainbow has every color in it.", "A rainbow turns only the hue dial, and not all the way around: it has no magenta. Pink, brown, gray, black and white need the other two."],
-    about: { name: "HSL and HSV", wiki: "https://en.wikipedia.org/wiki/HSL_and_HSV" }, see: ["color/additive-color", "color/metamers", "color/complementary-colors"],
+    about: { name: "Oklab color space", wiki: "https://en.wikipedia.org/wiki/Oklab_color_space" }, see: ["color/additive-color", "color/metamers", "color/complementary-colors"],
   },
 };
 

@@ -46,7 +46,7 @@ const study = {
     { say: "The hotter they are, the closer they get. Most that touch fly apart again. A speck waits billions of years for the one that stays, held by a far stronger pull.", at: "r", flood: "sun", set: { gap: 3.6, press: 1, crowd: 1, fan: 1, one: 1, a: 0.5, hit: 1 }, room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], frame: [-10.5, -7.5, 24, 15], tall: [-7, -11, 14, 29.6] },
     { say: "Four specks joined this way make one speck of helium. The real path takes several steps, left out here, and two of the four change on the way.", at: "l", flood: "sun", set: { ...quiet }, frame: [-5.3, -5.3, 10.6, 10.6], tall: [-4.7, -5.6, 9.4, 11.2] },
     { say: "Four go in, one comes out,\nand it weighs less.", size: "l", at: "l", set: { ...quiet, night: 1, gold: 10, bal: 1 }, frame: [-18.4, -11.6, 37, 23.6], tall: [-18.2, -17, 36.4, 34] },
-    { say: "Start with 1,000 grams of hydrogen, and you end with 993 grams of helium. The missing 7 grams have turned into light.", at: "r", set: { ...quiet, night: 1, gold: 0, cube: 1, rise: 1 }, room: [0, 0, 0.66, 1], frame: [-8, -13.2, 16, 17.5], tall: [-8.6, -14, 17.2, 24] },
+    { say: "Start with 1,000 grams of hydrogen, and you end with 993 grams of helium. Nearly all of the missing 7 grams has turned into light.", at: "r", set: { ...quiet, night: 1, gold: 0, cube: 1, rise: 1 }, room: [0, 0, 0.66, 1], frame: [-8, -13.2, 16, 17.5], tall: [-8.6, -14, 17.2, 24] },
     { say: "That light takes about 170,000 years to wander out of the Sun, and eight minutes more to reach Earth. Sunshine is the weight that hydrogen loses when the Sun squeezes it into helium.", at: "l", set: { ...quiet, burst: 1, out: 1, press: 0 }, room: [0.42, 0, 1.1, 1], frame: [-212, -240, 450, 480], tall: [-262, -330, 524, 640] },
   ],
   play: { say: "The core has gone slack, and the Sun is almost out. Squeeze it back to 15 million degrees, then a little past.", at: "r", set: { ...quiet, burst: 1, core: 80, press: 1 }, frame: [-150, -112, 300, 224], tall: [-112, -130, 224, 260] },
@@ -77,7 +77,7 @@ const study = {
       ["Every second", "The Sun turns about 600 million metric tons of hydrogen into helium, and more than 4 million metric tons of that leave as light and other energy."],
     ],
     number: ["0.7%", "The share of the hydrogen's weight that turns into light and other energy. The other 99.3 percent becomes helium."],
-    wrong: ["The Sun is a ball of fire.", "Fire needs oxygen, and it only rearranges atoms. In the Sun the middles of the atoms join, which gives millions of times as much energy from the same weight."],
+    wrong: ["The Sun is a ball of fire.", "Ordinary fire needs oxygen, and it only rearranges atoms. In the Sun the middles of the atoms join, which gives millions of times as much energy from the same weight."],
     about: { name: "Nuclear fusion", wiki: "https://en.wikipedia.org/wiki/Nuclear_fusion" }, see: ["astronomy/life-of-a-star", "chemistry/combustion", "spacetime/speed-of-light"],
   },
 };

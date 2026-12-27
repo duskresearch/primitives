@@ -30,7 +30,7 @@ export default {
   draw(g, s, env) {
     const { look } = env, a = lean(s, env), { hand, pitch: P } = arm(s), pitch = rad(P), on = hand > GONE + 1, R3 = rings(s.pull, on ? hand : null), { back, front } = cuff(look, R3, pitch, s.names);
     const c = [[env.view[0], env.view[1]], [env.view[2], env.view[1]], [env.view[2], env.view[3]], [env.view[0], env.view[3]]].map((p) => turn(p, -a)), X = c.map((p) => p[0]), Y = c.map((p) => p[1]);
-    const o = { view: [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)], turn: a, soft: false, eye: s.far > 0.01 ? [0, 0, 900 / s.far] : undefined, step: g.px > 0.7 ? 9 : 5 };
+    const o = { view: [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)], turn: a, soft: false, eye: s.far > 0.01 ? [0, 0, 900 / s.far] : undefined, step: g.px > 0.7 ? 9 : 5, quick: env.moving ? (env.weak ? 2 : 1) : 0 }; if (o.quick > 1) o.step *= 3; // hundreds of stitches move at once: on the move in longer pieces, and on a slow machine without the finest marks. At rest everything is there
     g.with({ rot: a }, () => { if (s.names < 1) g.with({ alpha: 1 - s.names }, () => strands(g, look, back, o)); if (on) woodenHand(g, look, hand, pitch); strands(g, look, front, o); });
     if (s.ghost > 0) g.line(ghost, { stroke: look.ink, width: 1.6, dash: [5, 6], alpha: s.ghost });
     const arcs = s.curl * phase(P, 70, 90); if (arcs > 0) for (const [u, k, name] of [[1, 1, "Knit"], [3, -1, "Purl"], [-1, -1, env.tall ? "" : "Purl"]]) { // the bend of the cloth itself, drawn a little way off
@@ -39,7 +39,7 @@ export default {
     }
   },
   notes: {
-    answer: "A ribbed cuff is folded. Its columns of knit and purl stitches curl in opposite directions, so the cloth pleats like a fan and the ring is about half as wide as it could be. Your hand opens the folds. At the wrist nothing holds them open, and the bent yarn closes them.",
+    answer: "A ribbed cuff is folded. Its columns of knit and purl stitches curl in opposite directions, so the cloth pleats like a fan and this ring is about half as wide as it could be. Your hand opens the folds. At the wrist nothing holds them open, and the bent yarn closes them.",
     meet: [["Socks and hats", "The top of a sock and the brim of a knitted hat are ribbed for the same reason. They have to pass something wide and then hold something narrow."], ["T-shirts", "Look closely at the neck band. It is a tiny rib, knitted by machine, and it opens for your head and closes again."], ["A cut T-shirt", "Cut a T-shirt across and the edge rolls up by itself. That is the curl of plain knitting with no purl columns to answer it."]],
     number: ["1/2", "About how wide this cuff is at rest, measured against the same stitches pulled flat."],
     wrong: ["A cuff stretches because its yarn is stretchy.", "Wool gives a little, but most of the stretch is folds opening and loops changing shape. A rib knitted in stiff cotton still opens and closes."],

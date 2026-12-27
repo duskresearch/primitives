@@ -76,7 +76,7 @@ export default {
       ["Robot turtles", "Children learning to program steer a turtle with forward and turn. Repeating the two draws every shape on this page."],
     ],
     number: ["360°", "All the turns of a polygon with no dents added together, whether it has three corners or three hundred."],
-    wrong: ["More corners mean more turning.", "The turning is always one full turn in all. More corners share it into smaller pieces, which is why a shape with many sides looks round."],
+    wrong: ["More corners mean more turning.", "If the path never crosses itself, the turning is one full turn in all. More corners share it into smaller pieces, which is why a shape with many sides looks round."],
     about: { name: "Regular polygon", wiki: "https://en.wikipedia.org/wiki/Regular_polygon" }, see: ["mathematics/tessellation", "optics/iris-diaphragm", "mathematics/pi"],
   },
 };

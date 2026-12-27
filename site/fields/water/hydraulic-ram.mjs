@@ -130,7 +130,7 @@ export default {
       ["Farms without power", "Rams have supplied farms and villages for two centuries. They have two moving parts, and run day and night as long as the stream does."],
     ],
     number: ["1 in 6", "About how much of the water a good ram sends to a tank four times as high as the stream's own fall. If nothing were lost, it would be 1 in 4."],
-    wrong: ["It lifts water for nothing.", "Five liters have to fall and run away to send one liter up. More energy goes in than comes out."],
+    wrong: ["It lifts water for nothing.", "Here five liters have to fall and run away to send one liter up. More energy goes in than comes out."],
     about: { name: "Hydraulic ram", wiki: "https://en.wikipedia.org/wiki/Hydraulic_ram" }, see: ["motion/momentum", "motion/inertia", "water/check-valve", "water/lift-pump"],
   },
 };

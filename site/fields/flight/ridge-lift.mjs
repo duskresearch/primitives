@@ -96,7 +96,7 @@ export default {
   beats: [
     { say: "In still air a glider sinks the whole time. The pale ones show where it was 3, 6, 9, 12 and 15 seconds ago.", at: "l",
       set: { yaw: 4, pitch: 10, W: 0, blow: 0, lie: 0, gz: LOW, gyaw: -64, groll: 0, gh: 1 }, frame: [-458, -490, 214, 176], tall: [-452, -520, 204, 220] },
-    { say: "Now the wind blows, and a hill stands in its way. The air can only go up and over.", at: "tr",
+    { say: "Now the wind blows, and a long hill stands in its way. The air has to go up and over.", at: "tr",
       set: { yaw: 0, pitch: 5, lie: 0, gz: 440, gyaw: -67, groll: 0 }, frame: [-820, -600, 1400, 640], tall: [-480, -600, 620, 700] },
     { say: "Close to the slope the air climbs 3 meters every second. The glider still sinks 70 centimeters through it in that second, so it ends up 2.3 meters higher.", at: "tl",
       set: { yaw: 0, pitch: 5, lie: 0, gz: START, gyaw: -67, groll: 0, air: 1 }, frame: [-540, -440, 350, 225], tall: [-486, -450, 248, 330] },
@@ -162,7 +162,7 @@ export default {
     }
   },
   notes: {
-    answer: "Wind that meets a hill has to climb over it. In front of the slope the air rises several meters every second, while a glider sinks through it at less than one. So the glider goes up. Pilots call this ridge lift, and they stay up by flying back and forth along the slope.",
+    answer: "Wind that meets a long hill has to climb over it. In front of the slope the air rises several meters every second, while a glider sinks through it at less than one. So the glider goes up. Pilots call this ridge lift, and they stay up by flying back and forth along the slope.",
     meet: [
       ["Kill Devil Hills", "In October 1911 Orville Wright hung over a sand dune in a strong wind for 9 minutes and 45 seconds, with no engine. Nobody beat it for almost ten years."],
       ["Gulls on a cliff", "A gull that hangs still above a sea cliff without a wingbeat is gliding down through air that is coming up."],

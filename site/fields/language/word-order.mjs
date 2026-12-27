@@ -52,7 +52,7 @@ export default {
     if (u > 0.3) g.circle(knot, 6 * phase(u, 0.36, 0.64), { fill: look.lining, stroke: look.edge, width: 1.3 });
   },
   notes: {
-    answer: "In English the place of a word says what it does. The name in front of the action belongs to the one who acts, and the name after it to the one it happens to. Swap man and dog in “The man walks the dog” and every word stays the same, but the roles change hands.",
+    answer: "In English the place of a word says what it does. The name in front of the action usually belongs to the one who acts, and the name after it to the one it happens to. Swap man and dog in “The man walks the dog” and every word stays the same, but the roles change hands.",
     meet: [
       ["Headlines", "Dog bites man is hardly news. Man bites dog is, and it uses the same three words."],
       ["Small children", "In one study, children about 17 months old heard that Cookie Monster was tickling Big Bird. Of two film clips side by side, they looked longer at the one where he was."],

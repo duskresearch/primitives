@@ -32,7 +32,7 @@ export default {
   title: { set: { look: 1, yaw: -9, pitch: 13, spin: -9, high: 36, take: 1 }, frame: [-600, -432, 1200, 570], tall: [-365, -590, 730, 990], at: "bl", room: [0, 0.03, 1, 0.695], tallRoom: [0, 0.07, 1, 0.76] },
   beats: [
     { say: "He left the boat at the bank. That last word could mean the edge of a river, or a place that keeps money.", set: { yaw: 3, spin: 3 }, frame: [-700, -410, 1400, 640], tall: [-400, -500, 800, 940], at: "bl" },
-    { say: "Inside the model a word is a stack of numbers, drawn here as discs. A wide disc is a large number. On its own, bank is the same stack in every sentence.", set: { yaw: -12, pitch: 34, spin: -12, high: 40 }, frame: around(-12, 34, false, [-150, -236, 300, 310]), tall: around(-12, 40, true, [-140, -235, 280, 330]), at: "r" },
+    { say: "Inside the model each of these words is a stack of numbers, drawn here as discs. A wide disc is a large number. On its own, bank is the same stack in every sentence.", set: { yaw: -12, pitch: 34, spin: -12, high: 40 }, frame: around(-12, 34, false, [-150, -236, 300, 310]), tall: around(-12, 40, true, [-140, -235, 280, 330]), at: "r" },
     { say: "Bank looks back. It asks every earlier word the same thing: anything about water, money or land?", set: { yaw: 0, pitch: 55, high: 56, look: 1, even: 1 }, frame: [-700, -515, 1400, 915], tall: [-430, -540, 860, 1100], at: "tl" },
     { say: "The better a word fits, the more attention it gets. Boat gets 83 percent. The little words share what is left.", set: { yaw: 7, pitch: 36, spin: -4, high: 46, look: 1, pct: 1 }, frame: [-690, -490, 1380, 790], tall: [-405, -560, 810, 1050], at: "bl" },
     { say: "Then bank takes in the numbers of the others, each by its share. Most of what arrives is boat.", set: { yaw: -13, pitch: 19, spin: -13, high: 34, look: 1, take: 0.5 }, frame: [-350, -500, 860, 620], tall: [-330, -610, 700, 920], at: "tl" },
@@ -92,7 +92,7 @@ export default {
   notes: {
     answer: "The model compares the word bank with every word before it. Words that fit what bank is looking for, such as boat or gold, get most of the attention. Then bank takes in some of their numbers. After boat it leans toward rivers, and after gold it leans toward money.",
     meet: [["He, she and it", "In a long sentence, the word it is only useful once the model has worked out what it stands for. Attention can carry that over from many words back."], ["Translation", "Attention was first added to translation programs in 2014, so that each new word could look back at the right part of the original sentence."], ["The T in ChatGPT", "It stands for Transformer, a design from 2017. The paper that introduced it is called Attention Is All You Need."], ["Pictures too", "The same looking back and forth works between patches of a photograph, so image models use it as well."]],
-    number: ["96", "The layers in GPT-3, a model from 2020. In every one of them each word looks back 96 times over, and each look can search for something else."],
+    number: ["96", "The layers in GPT-3, a model from 2020. In every one of them each piece of text looks back 96 times over, and each look can search for something else."],
     about: { name: "Attention in machine learning", wiki: "https://en.wikipedia.org/wiki/Attention_(machine_learning)" }, see: ["ai/embedding", "ai/context-window", "language/word-order"],
   },
 };

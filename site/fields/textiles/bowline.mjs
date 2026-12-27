@@ -58,10 +58,10 @@ export default {
     });
   },
   notes: {
-    answer: "The weight pulls a small loop in the rope shut around two strands of the same rope. The heavier the load, the harder it squeezes, so nothing slides and the big loop keeps its size. The bend at the top carries little weight, so once the load is off you can push it down and the knot opens.",
-    meet: [["Old sailing ships", "A bow line was the rope that pulled the edge of a square sail toward the bow, and the knot is named after it."], ["Rescue at sea", "Sailors learn to tie it around their own waist with one hand, because the other hand is holding on."], ["Parked airplanes", "Many pilots use it to tie small planes to the ground, so wind can't move them. For years the American aviation authority recommended it."]],
+    answer: "The weight pulls a small loop in the rope shut around two strands of the same rope. The heavier the load, the harder it squeezes, so ordinary rope hardly slides and the big loop keeps its size. The top bend carries little weight, so with the load off you can push it down and the knot opens. But a slack bowline can shake loose, so never hang from one.",
+    meet: [["Old sailing ships", "A bow line was the rope that pulled the edge of a square sail toward the bow, and the knot is named after it."], ["Rescue at sea", "Sailors learn to tie it around their own waist with one hand, because the other hand is holding on. It is for emergencies only. A rope that jerks tight there can badly hurt you."], ["Parked airplanes", "Many pilots use it to tie small planes to the ground, so wind can't move them. For years the American aviation authority recommended it."]],
     number: ["1627", "The year Captain John Smith praised a boling knot in A Sea Grammar, probably this one. He said the sail would split before the knot slipped."],
-    wrong: ["A knot that holds hard must be hard to undo.", "What jams a knot is a bend that gets crushed under load. In a bowline the top bend is spared, so there is always a place to start."],
+    wrong: ["A knot that holds hard must be hard to undo.", "What jams a knot is a bend that gets crushed under load. In a bowline the top bend is spared, so there is usually a place to start."],
     about: { name: "Bowline", wiki: "https://en.wikipedia.org/wiki/Bowline" }, see: ["textiles/sheet-bend", "textiles/clove-hitch", "mechanics/static-friction"],
   },
 };

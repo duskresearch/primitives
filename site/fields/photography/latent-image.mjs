@@ -51,7 +51,7 @@ export default {
     { say: "It happens again and again. A speck of about four atoms is enough to last. The billions of others in this crystal have not changed.", at: "tl", set: { z: NEAR, atoms: 4, mark: 1 }, frame: [-30, -21, 60, 39], tall: [-20, -24, 42, 58] },
     { say: "Light has drawn a gull on this film, and nothing shows.", size: "l", at: "r", set: { atoms: 4 }, frame: [-80, -25, 102, 94], tall: [-66, -22, 62, 88] },
     { say: "Dim the film and mark every speck in gold. The bright sky left one in almost every crystal, the dark gull in none. This hidden picture is the latent image.", at: "r", set: { atoms: 4, show: 1, dim: 1 }, frame: [-82, -9, 95, 66], tall: [-81, -25, 94, 94] },
-    { say: "A bath of developer can only start work at a speck. From there it turns the whole crystal into black silver.", at: "r", set: { atoms: 4, show: 1, bath: 1, wet: 1 }, frame: [-13, 9, 25, 24], tall: [-10, 6, 20, 27] },
+    { say: "A bath of developer starts work much sooner at a speck. From there it turns the whole crystal into black silver.", at: "r", set: { atoms: 4, show: 1, bath: 1, wet: 1 }, frame: [-13, 9, 25, 24], tall: [-10, 6, 20, 27] },
     { say: "Crystals without a speck stay as they were. A second bath, the fixer, washes them away and leaves clear film.", at: "l", set: { atoms: 4, bath: 60, fix: 1, lit: 1 }, frame: [-81, -25, 94, 94], tall: [-81, -25, 94, 94] },
     { say: "That patch was as wide as a hair. On the whole film its gull is a dot. Four atoms of silver are far too few to see, yet they tell the developer where light fell.", at: "bl", set: { z: FAR, atoms: 4, bath: 60, fix: 1, lit: 1, ring: 1 }, frame: [-60, -43, 160, 116], tall: [-34, -46, 84, 110] },
   ],
@@ -107,7 +107,7 @@ export default {
     });
   },
   notes: {
-    answer: "It is in the film already, as specks of silver too small to see. Where light fell, crystals of silver salt gained a speck of about four silver atoms. The developer turns only those crystals into black silver, atom by atom, until the picture shows. The specks are called the latent image.",
+    answer: "It is in the film already, as specks of silver too small to see. Where light fell, crystals of silver salt gained a speck of about four silver atoms. A timed bath of developer turns those crystals into black silver, atom by atom, until the picture shows. The specks are called the latent image.",
     meet: [
       ["A roll in a drawer", "The specks can last for years. Films left in old cameras have been developed decades later and still held faint pictures."],
       ["An Antarctic hut", "In 2013, conservators found 22 negatives in a hut on Ross Island. They had been left there by Shackleton's Ross Sea party almost a hundred years before."],
@@ -115,7 +115,7 @@ export default {
       ["The dentist", "Dental X-rays were made on film for about a century. The picture stayed hidden until the film had been through the same two baths."],
     ],
     number: ["4 atoms", "About how much silver one crystal needs before a developer will turn all of it black."],
-    wrong: ["The developer makes the picture.", "The light has already made it. The developer only turns each marked crystal black, so a film that caught no light comes out clear."],
+    wrong: ["The developer makes the picture.", "The light has already made it. The developer only turns each marked crystal black, so a film that caught no light comes out nearly clear."],
     about: { name: "Latent image", wiki: "https://en.wikipedia.org/wiki/Latent_image" }, see: ["chemistry/crystal-lattice", "chemistry/ionic-bond", "optics/pinhole-camera", "chemistry/catalyst"],
   },
 };

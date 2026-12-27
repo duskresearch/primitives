@@ -42,12 +42,12 @@ export default {
   frame: MAP, tall: [-250, -340, 500, 560],
   title: { set: SKY, frame: [-330, -290, 660, 500], tall: [-262, -330, 524, 560], room: [0.385, 0, 1.06, 1] },
   beats: [
-    { say: "A glider has no engine, so it is always coming down. This one sinks one meter while it flies 40 meters forward. Its glide ratio is 40.", at: "tl", set: { ...FLY, dims: 1 }, frame: [-880, -330, 1860, 720], tall: [-860, -1900, 1800, 2900] },
+    { say: "A glider has no engine, so in still air it is always coming down. This one sinks one meter while it flies 40 meters forward. Its glide ratio is 40.", at: "tl", set: { ...FLY, dims: 1 }, frame: [-880, -330, 1860, 720], tall: [-860, -1900, 1800, 2900] },
     { say: "Gravity slides it down the air like a sled down a hill.", size: "l", at: "tl", room: [0.3, 0.08, 1.03, 1], set: { gx: -40, yaw: 21, vp: 19, slide: 1, pull: 1 }, frame: [-202, -116, 345, 228], tall: [-160, -150, 290, 330] },
     { say: "What slows it down is drag, the push of the air against it. This glider weighs 400 kilograms, and the drag is only as strong as a bucket of water pulling on a rope.", at: "r", set: { gx: -40, yaw: 0, vp: 8, bucket: 1 }, frame: [108, -64, 204, 134], tall: [102, -80, 200, 200] },
     { say: "Now the pilot raises two flat blades out of the wings. They stand up in the wind, and the drag grows almost six times. The red arrows are drawn five times too long.", at: "bl", set: { gx: -40, yaw: 50, vp: 27, brake: 1, drag: 1 }, frame: [-112, -86, 204, 138], tall: [-90, -92, 170, 190] },
     { say: "The old slope is too gentle to beat that much drag. The glider has to come down one meter for every seven, and it lands much sooner.", at: "tl", set: { ...FLY, gx: -60, gy: 146, brake: 1, trail: 1500, old: 1 }, frame: [-560, -230, 1300, 560], tall: [-400, -860, 940, 1400] },
-    { say: "With the blades put away, start one kilometer up. The glider can reach any field inside this circle, 40 kilometers away on every side.", at: "l", set: { gx: C[0], gy: C[1] - KM * 0.77 - 1, gs: 0.05, yaw: 27, vp: 40, map: 1, tilt: 40, pin: 1 }, frame: [-314, -120, 628, 430], tall: [-300, -150, 600, 500] },
+    { say: "With the blades put away, start one kilometer up in still air. The glider can reach any field inside this circle, 40 kilometers away on every side.", at: "l", set: { gx: C[0], gy: C[1] - KM * 0.77 - 1, gs: 0.05, yaw: 27, vp: 40, map: 1, tilt: 40, pin: 1 }, frame: [-314, -120, 628, 430], tall: [-300, -150, 600, 500] },
     { say: "From the same height an airliner with its engines off gets about 17 kilometers, a small airplane 9, a person in a wingsuit 3. The more the air drags on you for your weight, the steeper you come down.", at: "br", set: { gx: C[0], gy: C[1] - KM * 0.77 - 1, gs: 0.05, yaw: 27, vp: 40, map: 1, tilt: 40, others: 1 }, frame: [-170, 6, 340, 190], tall: [-142, -30, 284, 280] },
   ],
   play: { say: "Tip the glider by its tail. Nose down it flies faster, nose up it flies slower. Find the speed that reaches the edge of the circle. The height is drawn much too tall.", at: "tl", room: [0.2, 0.03, 1.02, 1], tallRoom: [0, 0.2, 1, 1], set: { ...SKY, others: 0, pin: 0, tilt: 27, gs: 1, v: 150 }, frame: [-330, -290, 660, 540], tall: [-262, -330, 524, 570] },
@@ -122,7 +122,7 @@ export default {
     }
   },
   notes: {
-    answer: "About 40 kilometers for every kilometer of height, if it is a good one. That number is its glide ratio. A glider slides down a gentle slope of air, pulled along by gravity. Drag decides how steep the slope must be, so long thin wings and a smooth body carry it far before it lands.",
+    answer: "In still air, about 40 kilometers for every kilometer of height, if it is a good one. That number is its glide ratio. A glider slides down a gentle slope of air, pulled along by gravity. Drag decides how steep the slope must be, so long thin wings and a smooth body carry it far before it lands.",
     meet: [
       ["Over the Atlantic", "In August 2001 an Air Transat jet with 306 people on board ran out of fuel. It glided about 120 kilometers and landed safely on an island in the Azores."],
       ["Race day", "Glider pilots fill tanks in the wings with water before a race. The extra weight makes them faster along the same slope, and they let the water out before landing."],

@@ -33,7 +33,7 @@ export default {
     { say: "Suppose we could find them. Put their holes on a drawing of their own, in blue.", at: "tl", set: { blue: 1, level: 1 }, frame: [-120, -238, 940, 470], tall: [-326, -232, 652, 984], tallRoom: [0.03, 0.17, 0.97, 0.96] },
     { say: "Every lost bomber was hit in an engine or in the cockpit. One hit there was enough to bring it down.", at: "l", set: { blue: 1, level: 1, fatal: 1 }, frame: [560, -240, 280, 230], tall: [-206, 262, 250, 410], tallRoom: [0, 0.085, 1, 0.86] },
     { say: "The engines looked clean because no plane hit there came home.", size: "l", at: "r", room: [0.02, 0.08, 0.6, 0.96], set: { blue: 1, apart: 0 }, frame: [-335, -240, 670, 490], tall: [-240, -330, 480, 660] },
-    { say: "Shells hit every part alike. A hit in an engine took the plane, and its dot went too. The clean parts are the ones to armor. A hit there leaves a dent now, and the plane comes home.", at: "bl", set: { armor: 1, apart: 0 }, frame: [-338, -186, 580, 236], tall: [-140, -330, 320, 520] },
+    { say: "Here shells hit every part alike. A hit in an engine took the plane, and its dot went too. The clean parts are the ones to armor. A hit there leaves a dent now, and the plane comes home.", at: "bl", set: { armor: 1, apart: 0 }, frame: [-338, -186, 580, 236], tall: [-140, -330, 320, 520] },
   ],
   play: { say: "The same hundred bombers fly again. Slide the armor until more than 80 of them come home.", at: "r", set: { armor: 1, fleet: 1, blue: 1, apart: 0, ax: 226, ay: -30 }, frame: [-335, -240, 670, 670], tall: [-240, -330, 480, 860], tallRoom: [0.03, 0.075, 0.97, 0.765] },
   buttons: [{ name: "again", label: "Fly another raid", from: 9, lasts: 2.4 }],
@@ -63,9 +63,9 @@ export default {
     if (s.fleet > 0) fleet(g, look, s, planes, tall, again ? since.again : 9);
   },
   notes: {
-    answer: "You only see the planes that came home. Shells hit every part about equally, so a part with no holes is a part whose planes never returned. The holes you can count mark the places a bomber can be hit and still fly. The clean places are the ones that need armor. Forgetting the ones you never get to see is called survivorship bias.",
+    answer: "You only see the planes that came home. If shells hit every part about equally, a part with no holes is a part whose planes never returned. The holes you can count mark the places a bomber can be hit and still fly. The clean places are the ones that need armor. Forgetting the ones you never get to see is called survivorship bias.",
     meet: [["Old buildings", "Houses from 1700 look solid because the flimsy ones fell down long ago. They were not all built better."], ["Success stories", "A founder who left school and got rich gives talks. The thousands who left school and did not get rich are not on stage."], ["Investment funds", "Funds that do badly get closed, so the average of the funds you can still buy looks better than the real average."]],
-    number: ["8", "The memos Abraham Wald wrote at Columbia University in 1943 on how many hits a plane can take, worked out from the planes that returned. One of them compares the parts of the plane."],
+    number: ["1943", "The year Abraham Wald, at Columbia University, worked out, from the planes that returned, how many hits a plane can take. Part of his work compares the parts of the plane."],
     wrong: ["If something is missing from the data, it is not a problem.", "Ask how each thing got into the data. If failing keeps things out, the gap may be the most important part. The holes on this page are scattered evenly by a computer, and the engines still look safe."],
     about: { name: "Survivorship bias", wiki: "https://en.wikipedia.org/wiki/Survivorship_bias" }, see: ["statistics/sampling", "statistics/false-positives", "statistics/confounding"],
   },

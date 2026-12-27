@@ -67,7 +67,7 @@ export default {
     { say: "Part of that heat lands back on the ground. So the ground is warmed twice, by the Sun and by the air, until it gives off enough for as much heat to leave as arrives. That is at about 15 °C (59 °F).", at: "l", set: { T: warmth(1), swarm: 1 }, frame: [-228, -234, 296, 272], tall: [-222, -322, 224, 372] },
   ],
   play: { say: "Push the molecule right to take gas out of the air, or pull it left to add more. Find the point where the snow comes. (All the gases change at once here, so the change is far stronger than in life.)", at: "l", set: { rise: 0, run: 0, catch: 0, auto: 1, swarm: 1, lead: 1 }, frame: [-218, -402, 452, 444], tall: [-216, -606, 438, 680] },
-  handles: [{ key: "n", min: 0, max: 1.5, label: "Amount of water vapor and carbon dioxide, compared with today", from: 7, value: (s) => { const T = Math.round(warmth(s.n)); return `${Math.round(s.n * 100)} percent of today's gases, and the ground is at ${T < 0 ? "minus " : ""}${Math.abs(T)} degrees Celsius`; }, at: (s) => leadAt(s.n) }],
+  handles: [{ key: "n", min: 0, max: 1.5, label: "Amount of water vapor and carbon dioxide, compared with today", from: 7, value: (s) => { const T = Math.round(warmth(s.n) + 0.1); return `${Math.round(s.n * 100)} percent of today's gases, and the ground is at ${T < 0 ? "minus " : ""}${Math.abs(T)} degrees Celsius`; }, at: (s) => leadAt(s.n) }],
   draw(g, s, env) {
     const { look, t, view } = env, T = lerp(s.T, warmth(s.n), s.auto), snow = clamp((9 - T) / 24), hot = HOT(look);
     // ---- the air: darker and more crowded low down

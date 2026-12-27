@@ -38,7 +38,7 @@ export default {
     { stop: "Extremes", say: "Pack a star into a small enough ball and even light cannot get out. Bent light shows the far side of its glowing gas, over the top and underneath.", go: 2, set: { ...at(5), ...facing(5, ...HOLE.at, EYE, 9), rate: 0.85, cloth: 0, disc: 1 }, frame: box(1700, 1000), tall: box(1120, 1240, -40), at: "tl", room: [0.27, 0.15, 1.13, 1.09] },
     { say: "At the brink the clock runs at half speed, seen from far away. Its light climbs out stretched and red.", set: { ...at(6), ...look(60, 60, 60, 46), rate: 0.5, climb: 1 }, frame: box(900, 640, 0, 60), tall: box(620, 760), at: "bl", room: [0.2, 0.05, 1, 0.98] },
     { say: "Two heavy stars circle each other and shake space itself. Each ripple squeezes and stretches the clock, drawn here far more than it really does.", set: { ...at(7), ...look(-120, 200, 60, 38), wave: 1 }, frame: box(1100, 720), tall: box(760, 900), at: "l" },
-    { say: "Space is growing everywhere at once. The galaxies drift apart, and light stretches on the way between them, redder the farther it goes.", set: { ...at(8), ...look(0, 0, 80, 40), grow: 1, ring: 1 }, frame: box(1200, 760), tall: box(800, 940), at: "br" },
+    { say: "Space is growing between all the far galaxies at once. They drift apart, and light stretches on the way between them, redder the farther it goes.", set: { ...at(8), ...look(0, 0, 80, 40), grow: 1, ring: 1 }, frame: box(1200, 760), tall: box(800, 940), at: "br" },
     { say: "Home again, beside a clock that never left. An hour went by here, and only 45 minutes for the traveler. Both clocks are right.", set: { ...at(9), ...look(-74, 0, 132, 14), twin: 1, ring: 0.5 }, frame: box(420, 300), tall: box(280, 340), at: "bl" },
   ],
   draw(g, s, env) {

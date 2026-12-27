@@ -58,7 +58,7 @@ export default {
     answer: "The dark square in full light and the light square in shadow send the same amount of light to your eye, so on the page they are one gray. Your brain finds the shadow and allows for it. It reports the paint, which really is different, and you see one square as black and the other as white.",
     meet: [
       ["Snow in the shade", "Snow in a blue evening shadow can send you less light than gray pavement did at noon. It still looks white."],
-      ["Paint shops", "A test patch on a sunny wall and the same paint in a dim corner look alike to you. A camera records two different colors."],
+      ["Paint shops", "You can tell that a test patch on a sunny wall and one in a dim corner are the same paint. A camera records two different colors."],
       ["Where it comes from", "Edward Adelson, who studies vision at MIT, published the checker shadow in 1995. His used a green cylinder in place of the ball."],
       ["Old paintings", "To paint a white cloth in shadow, a painter has to mix gray. Beginners reach for white, because white is what they see."],
     ],

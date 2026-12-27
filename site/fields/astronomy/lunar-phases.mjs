@@ -30,7 +30,7 @@ export default {
   frame: [-45, -40, 90, 80], tall: [-31, -46, 62, 80],
   title: { set: { yaw: 52 }, room: [0, 0, 1, 1], frame: [-77, -37, 110, 69], tall: [-25, -44, 57, 80], tallRoom: [0, 0.06, 1, 0.68] },
   beats: [
-    { say: "The Sun lights the half of the Moon that faces it. The other half is in the dark. It is always half and half.", at: "l", tallRoom: [0, 0.09, 1, 0.86] },
+    { say: "The Sun lights the half of the Moon that faces it. The other half is in the dark. Outside an eclipse it is always half and half.", at: "l", tallRoom: [0, 0.09, 1, 0.86] },
     { say: "This is where day meets night on the Moon. It is not Earth's shadow. It is the edge of the Moon's own night.", at: "bl", room: [0, 0, 1, 1], frame: [-15, 3.1, 35, 21.9], tall: [-10, -17, 21, 37], tallRoom: [0, 0, 1, 0.82] },
     { say: "From the Sun's side, the Moon is always full.", size: "l", at: "r", set: { yaw: -88 }, frame: [-37.5, -35, 75, 70], tall: [-31, -46, 62, 80], tallRoom: [0, 0.09, 1, 0.86] },
     { say: "Now come around behind Earth. From here the Moon's bright half points away from us, and only a thin edge of it shows.", at: "bl", set: { yaw: 60, pitch: 27, hold: 0, up: 1 }, room: [0, 0, 1, 1], frame: [-140, -122, 280, 200], tall: [-86, -136, 172, 240], tallRoom: [0, 0.06, 1, 0.84] },

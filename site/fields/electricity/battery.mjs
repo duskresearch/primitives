@@ -96,7 +96,7 @@ export default {
   title: { at: "br", set: {}, frame: [-262, -196, 224, 236], tall: [-255, -212, 210, 270], room: [-0.05, 0.03, 0.66, 1.04] },
   beats: [
     { say: "A battery lights a lamp. The electrons were in the wire all along, and the battery pushes them around.", set: { front: 0, leg: 1 }, ...ALL, at: "r" },
-    { say: "Cut it open. The gray can is zinc. Inside it is a layer of wet paste, then black powder packed around a rod of carbon.", set: { leg: 2 }, frame: [-262, -200, 224, 470], tall: [-262, -196, 224, 460], at: "l" },
+    { say: "Here it is, cut open. (Never cut a real one. What is inside can burn you.) The gray can is zinc. Inside it is a layer of wet paste, then black powder packed around a rod of carbon.", set: { leg: 2 }, frame: [-262, -200, 224, 470], tall: [-262, -196, 224, 460], at: "l" },
     { say: "Where the zinc is wet, atoms come loose and drift off into the paste. Each leaves two electrons behind, and they crowd the metal and push each other away.", set: { leg: 3 }, frame: [EDGE - 13.6, 34, 25, 19.5], tall: [EDGE - 6.4, 34, 13.6, 18], at: "l" },
     { say: "The paste won't carry them. The wire is their only way out.", size: "l", set: { leg: 4 }, frame: [-142, -160, 88, 100], tall: [-150, -186, 140, 170], room: [-0.15, 0, 0.45, 1], at: "br" },
     { say: "It takes them the long way, to the rod in the middle. The powder around the rod grabs them, because its atoms hold electrons harder than zinc does.", set: { leg: 5 }, frame: [-246, -30, 192, 140], tall: [-218, -80, 136, 190], at: "r" },
@@ -104,7 +104,7 @@ export default {
     { say: "A dead battery still has all its electrons. What is used up is the zinc that gave them away and the powder that took them in, so nothing moves.", set: { use: 1, leg: 7 }, frame: [-268, -190, 400, 480], tall: [-296, -190, 264, 470], at: "l" },
   ],
   play: { say: "Lift the red handle, and everything stops, inside the battery too. Then leave the lamp on, and find what gets used up.", set: { use: 0, front: 1, open: 0 }, ...ALL, at: "l" },
-  handles: [{ key: "open", min: 0, max: 1, label: "Switch, closed to open", from: 8, keeps: true, value: (s) => (s.open < 0.05 ? "The switch is shut, and electrons go around" : "The switch is open, and every electron stands still"), at: (s, env) => at((env.tall ? TALL : WIDE).KN, KNIFE.tip(s.open)), drag: (p, s, env) => { const o = at((env.tall ? TALL : WIDE).KN, [-78, 0, 52]); return clamp(Math.atan2((o[1] - p[1]) / Math.cos(TILT), Math.max(1, p[0] - o[0])) / ((62 * Math.PI) / 180), 0, 1); } }],
+  handles: [{ key: "open", min: 0, max: 1, label: "Switch, closed to open", from: 8, keeps: true, value: (s) => (s.open < 0.05 ? "The switch is shut, and electrons go around" : "The switch is open, and no current flows"), at: (s, env) => at((env.tall ? TALL : WIDE).KN, KNIFE.tip(s.open)), drag: (p, s, env) => { const o = at((env.tall ? TALL : WIDE).KN, [-78, 0, 52]); return clamp(Math.atan2((o[1] - p[1]) / Math.cos(TILT), Math.max(1, p[0] - o[0])) / ((62 * Math.PI) / 180), 0, 1); } }],
   buttons: [{ name: "drain", label: "Leave the lamp on", from: 8, lasts: 6.6, set: { open: 0 }, says: "The zinc can is eaten away, and the lamp goes out" }, { name: "fresh", label: "New battery", from: 8, lasts: 0.6, says: "The new battery has all its zinc, and the lamp is bright" }],
   thumb: 0, strip: [0, 2, 3, 7],
   draw(g, s, env) {
@@ -138,9 +138,9 @@ export default {
     answer: "A chemical reaction. In a common dry cell, zinc atoms drift off into a wet paste and leave their electrons behind in the metal. A black powder on the other side of the paste takes electrons in. The paste won't carry electrons, so they go the long way, out through the wire. That steady push is the battery's voltage.",
     meet: [
       ["Flashlights", "The cheapest AA cells are built this way. The zinc is the can itself, so an old one can wear through and leak. Alkaline cells keep their zinc as a powder in the middle."],
-      ["Lemons", "Push a zinc nail and a copper coin into a lemon and you have a weak battery. The juice does the job of the paste, and the energy comes from the zinc."],
+      ["Lemons", "Push a zinc nail and a copper coin into a lemon and you have a weak battery. (Don't eat that lemon afterward.) The juice does the job of the paste, and the energy comes from the zinc."],
       ["Phones", "Charging pushes the reaction backward. In a lithium battery the same atoms move across and back hundreds of times."],
-      ["Oxford", "An electric bell in a university laboratory has been ringing on the same pair of batteries since about 1840. Nobody has opened them to see what is inside."],
+      ["Oxford", "An electric bell in a university laboratory has been ringing on the same pair of batteries since about 1840. Nobody knows exactly what is inside them."],
     ],
     number: ["1.5 V", "The push from zinc and this black powder. A bigger can of the same two lasts longer but pushes no harder."],
     wrong: ["A battery is a can full of electricity.", "It is a can of chemicals. The electrons go around and come back, and the chemicals get used up."],

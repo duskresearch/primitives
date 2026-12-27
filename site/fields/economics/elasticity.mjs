@@ -65,7 +65,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "It depends on where else people can go. If the next choice is far away, or there is none, they pay the higher price and buy almost as much. If something as good is close by, a small rise sends them there. Elasticity measures how strongly buying answers a price.",
+    answer: "It depends mostly on where else people can go. If the next choice is far away, or there is none, they pay the higher price and buy almost as much. If something as good is close by, a small rise sends them there. Elasticity measures how strongly buying answers a price.",
     meet: [["Two gas stations", "Stations on the same corner watch each other's signs. A few cents more, and drivers turn in across the street."], ["Salt", "It costs little, a bag lasts for months, and nothing else does its job. If the price doubles, people keep buying about as much."], ["Popcorn at the movies", "Once you are inside, no other shop is selling popcorn. The theater can ask for far more than the store down the street."]],
     number: ["6%", "Roughly how much less fuel people use in the long run after its price goes up 10% and stays there. Within the first year it is about 2.5%. Time lets them move, or buy a different car."],
     wrong: ["Raise the price and you earn more.", "You earn more from each buyer, but you have fewer of them. When buyers can easily go elsewhere, the ones you lose cost you more than the higher price brings in."],

@@ -6,15 +6,15 @@ import { BALL, FACE, HALF, HIGH, ROPE, TOP, ballAt, bowling, ceiling, line, nail
 const FLASHES = range(37, (k) => k * 0.05), LIVE = 2 * HALF, SHOVE = 200;
 
 export default {
-  ask: "Why is it safe to stand still when the ball swings back?",
+  ask: "Why does the ball stop at your chin when it swings back?",
   live: true, still: 0.12, thumb: 5, strip: [1, 3, 5, 7],
   opening: { t: 0, prints: 0, string: 0, rods: 0, red: 0, hold: 0, nail: 0, peg: 120, pull: 0, run: 0, swept: 0, from: 50.7 },
   frame: [-290, -240, 560, 262], tall: [-285, -372, 300, 400],
   title: { set: { run: 1 }, frame: [-300, -214, 210, 140], tall: [-280, -230, 150, 210] },
   beats: [
-    { say: "A bowling ball hangs from a long rope. Hold it to your chin, and stand very still.", at: "br", set: { hold: 1 }, frame: [-300, -212, 380, 246], tall: [-285, -372, 300, 400] },
+    { say: "A bowling ball hangs from a long rope. Imagine holding it to your chin and standing very still. (Don't try it. One push or one step forward, and the ball hits your face.)", at: "br", set: { hold: 1 }, frame: [-300, -212, 380, 246], tall: [-285, -372, 300, 400] },
     { say: "Let go. It drops away, faster and faster, down to the bottom.", at: "br", set: { t: 0.917, prints: 1 }, frame: [-290, -240, 560, 262], tall: [-285, -372, 300, 400] },
-    { say: "Then it climbs, slower and slower. It stops at chin height, where it started.", at: "bl", set: { t: HALF, prints: 1, string: 1 }, tall: [-46, -372, 300, 400] },
+    { say: "Then it climbs, slower and slower. It stops at chin height, as high as it started.", at: "bl", set: { t: HALF, prints: 1, string: 1 }, tall: [-46, -372, 300, 400] },
     { say: "Stand a brass rod under every pale ball. It shows how high the ball was there.", at: "br", set: { t: HALF, prints: 1, string: 1, rods: 1 }, tall: [-285, -372, 300, 400] },
     { say: "Push a red rod out of each one. It shows how much higher the ball's speed could still carry it.", at: "br", set: { t: HALF, prints: 1, string: 1, rods: 1, red: 1 } },
     { say: "Height turns into speed, and speed back into height. Together they always reach the same line. That total is called energy.", at: "tl", set: { t: HALF, prints: 1, string: 1, rods: 1, red: 1 }, frame: [-110, -172, 150, 150], tall: [-120, -190, 120, 160] },
@@ -41,7 +41,7 @@ export default {
     bowling(g, look, b, { nail: peg });
   },
   notes: {
-    answer: "Because the ball can only climb as high as it fell. On the way down its height turns into speed, and on the way up the speed turns back into height. Let go at your chin without a push, it stops at your chin. Nothing has added any energy, so it can go no farther.",
+    answer: "Because the ball can only climb as high as it fell. On the way down its height turns into speed, and on the way up the speed turns back into height. Let go at your chin without a push, and it stops at your chin, as long as you haven't leaned in. Nothing has added any energy, so it can go no farther.",
     meet: [["A roller coaster", "On a classic coaster the first hill is the highest. With no engine on board, the cars can't climb back above it."], ["A playground swing", "Sit still and each swing ends no higher than the last one. To go higher, you have to put energy in."], ["A pole vault", "The vaulter's run bends the pole, and the pole lifts the vaulter. Speed goes in and height comes out."]],
     number: ["4.6 m/s", "How fast the ball passes the bottom after falling 110 centimeters, an easy pace on a bicycle. A light ball on the same rope would pass at the same speed."],
     wrong: ["Energy gets used up.", "It only changes form. When the swings die down, the missing energy has not gone. It is in the air, the rope and the hook, which are now a tiny bit warmer."],

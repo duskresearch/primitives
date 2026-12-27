@@ -112,7 +112,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "The groove is a gap with no board in it. A cover board is stiff and thick, so it cannot fold. The cloth and paper in the gap can, and they give the board room to swing over. Without the gap, opening the cover would drag on the first pages and tear them from the spine.",
+    answer: "The groove is a gap with no board in it. A cover board is stiff and thick, so it cannot fold. The cloth and paper in the gap can, and they give the board room to swing over. Without the gap, opening the cover would drag on the first pages and could tear them from the spine.",
     meet: [
       ["Cracked hinges", "Booksellers use the words for a book whose paper has split along the inside of this gap. It is one of the first things a buyer looks for."],
       ["Pizza boxes", "The lid of a cardboard box turns on a crushed line, where the board is thin enough to bend. A hardcover leaves the board out completely."],

@@ -17,7 +17,7 @@ export default {
   title: { set: { arm: L0 - 360, line: 1, dial: 1, north: 1, count: 1 }, frame: [-470, -470, 940, 900], room: [0.33, 0.05, 1.02, 1.05], tall: [-345, -480, 760, 940], at: "bl" },
   beats: [
     { say: "Stand in a field and turn around once. The horizon runs all the way around you, with the mountains, the sea and the village each in its own direction.", at: "l", set: {} },
-    { say: "Pointing works for a friend beside you. To send a direction to someone far away, you both need the same place to start from. Mapmakers start at north.", at: "r", set: { line: 1, north: 1 }, frame: [-430, -470, 900, 660], tall: [-250, -480, 640, 860] },
+    { say: "Pointing works for a friend beside you. To send a direction to someone far away, you both need to start from the same direction. Mapmakers start at north.", at: "r", set: { line: 1, north: 1 }, frame: [-430, -470, 900, 660], tall: [-250, -480, 640, 860] },
     { say: "Split the circle into 360 degrees, with north at 0.", at: "bl", set: { dial: 1, north: 1, line: 0.001 }, frame: [-330, -300, 660, 400], tall: [-150, -262, 330, 400] },
     { say: "Face north, then turn to the right until you face the lighthouse. You turned 64 degrees. That number is the lighthouse's azimuth.", at: "l", set: { line: 1, dial: 1, north: 1, count: 1 }, frame: [-440, -440, 880, 640], tall: [-110, -440, 560, 760] },
     { say: "Always turn to the right, even when left is shorter. The windmill is 75 degrees to the left of north, so you turn most of the way around, to 285.", at: "r", set: { arm: M0, line: 1, dial: 1, north: 1, count: 1 }, room: [-0.05, 0.03, 0.65, 1.02], frame: [-470, -460, 920, 880], tall: [-460, -480, 690, 960] },

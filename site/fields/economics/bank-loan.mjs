@@ -38,18 +38,19 @@ export default {
   frame: [-190, -205, 320, 235], tall: [-178, -225, 258, 290],
   title: { set: { full: 1 }, frame: [-122, -232, 262, 258], tall: [-178, -330, 320, 370], at: "bl" },
   beats: [
-    { say: "You bring ten coins to the bank. It writes ten promises on paper. Hand one back, and you get a coin.", at: "r", set: {} },
+    { say: "Picture a simple bank that deals only in coins. You bring ten, and it writes ten promises on paper. Hand one back, and you get a coin.", at: "r", set: {} },
     { say: "The bank keeps one coin in ten and lends the rest. A woman borrows nine, and will pay them back over the years.", at: "bl", set: { laps: 0.36 }, frame: [-166, -190, 312, 222], tall: [-178, -190, 322, 240] },
     { say: "She gives all nine to a carpenter for mending her roof.", at: "tr", set: { laps: 0.64 }, frame: [72, -94, 200, 140], tall: [76, -120, 176, 172] },
     { say: "He puts them in the same bank, and it writes nine more promises. Still ten coins. Now nineteen promises.", at: "r", set: { laps: 1, tell: 1 }, frame: [-165, -225, 225, 250], tall: [-160, -245, 300, 290] },
     { say: "The coins go out again, and come back again. One in ten stays behind each time, so every loan is smaller. In the end they add up to ninety.", at: "l", set: { laps: 3, tell: 1 }, frame: [-172, -312, 420, 345], tall: [-168, -330, 400, 380] },
     { say: "Ten coins now stand under a hundred promises.", size: "l", at: "l", set: { laps: 3, full: 1, tell: 1 }, frame: [-190, -640, 400, 680], tall: [-190, -640, 420, 690] },
-    { say: "It works because a promise buys as much as a coin, and few people want their coins on the same day. If everyone comes at once, ten coins cannot keep a hundred promises.", at: "bl", set: { laps: 3, full: 1, crowd: 1 }, frame: [-330, -250, 640, 318], tall: [-190, -300, 352, 400] },
+    { say: "Banks today don't wait for the coins. When they agree to a loan, they write new promises into the borrower's account, and note down the same amount as a debt. Here are twenty more of each, and not one coin has moved.", at: "l", set: { laps: 3, full: 1, tell: 1, sum: 120 }, frame: [-190, -735, 440, 775], tall: [-190, -735, 460, 790] },
+    { say: "It works because a promise buys as much as a coin, and few people want their coins on the same day. If everyone comes at once, ten coins cannot keep even a hundred promises.", at: "bl", set: { laps: 3, full: 1, crowd: 1 }, frame: [-330, -250, 640, 318], tall: [-190, -300, 352, 400] },
   ],
   play: { say: "Pull the paper tower up or down, then send everyone in at once. Find the tallest tower that keeps every promise.", at: "l", buttons: "left", set: { laps: 3, full: 1, sum: 50, tell: 1, crowd: 0, near: 1 }, frame: [-190, -640, 400, 680], tall: [-176, -640, 420, 690] },
-  handles: [{ key: "sum", from: 8, min: 10, max: 100, label: "Promises the bank has written", value: (s) => `${Math.round(s.sum)} promises on ten coins, so the bank keeps ${Math.round(1000 / s.sum)} coins for every hundred promises`, at: (s, env) => at2([CHIMNEY[0], CHIMNEY[1], CHIMNEY[2] + (s.sum - kept(s, env.since)) * H]).map((v) => v * zoom(s, env.tall)) }],
-  buttons: [{ name: "run", label: "Send everyone in", from: 8, lasts: 4.2, says: (s) => (Math.round(s.sum) <= COINS ? "Two people come. Both get their coins, and no promise is left" : `The first two people take all ten coins. ${Math.round(s.sum) - COINS} promises are left with no coin behind them`) }],
-  thumb: 0, strip: [1, 3, 6, 7],
+  handles: [{ key: "sum", from: 9, min: 10, max: 100, label: "Promises the bank has written", value: (s) => `${Math.round(s.sum)} promises on ten coins, so the bank keeps ${Math.round(1000 / s.sum)} coins for every hundred promises`, at: (s, env) => at2([CHIMNEY[0], CHIMNEY[1], CHIMNEY[2] + (s.sum - kept(s, env.since)) * H]).map((v) => v * zoom(s, env.tall)) }],
+  buttons: [{ name: "run", label: "Send everyone in", from: 9, lasts: 4.2, says: (s) => (Math.round(s.sum) <= COINS ? "Two people come. Both get their coins, and no promise is left" : `The first two people take all ten coins. ${Math.round(s.sum) - COINS} promises are left with no coin behind them`) }],
+  thumb: 0, strip: [1, 3, 7, 8],
   draw(g, s, { look, view, since, tall }) {
     const w = space(g, { yaw: YAW, pitch: PITCH, scale: zoom(s, tall) }), t = s.near > 0.5 && Number.isFinite(since?.run) ? since.run : -1, paid = kept(s, since);
     const n = Math.floor(s.laps + 1e-9), grown = lerp(owed(n), owed(n + 1), phase(s.laps - n, 0.7, 1)), T = lerp(grown, s.sum, s.full) - paid, q = 1 - COINS / s.sum;
@@ -82,6 +83,18 @@ export default {
     person(w, look, { at: [-158, -27], coat: look.red, face: -18, reach: [[-126, -26, 49], [-125, -46, 46]] });
     person(w, look, { at: [140, -64], coat: shade(look.paper, -0.22), hat: "scarf", hatColor: look.copper, face: -140, reach: [[120, -84, 42], [116, -60, 44]] });
     person(w, look, { at: [232, -52], coat: look.blue, hat: "straw", apron: look.wheat, face: -150, reach: [[212, -78, 42], [206, -52, 44]] });
+    // the other half of a new loan: what the borrower owes, as many slips as there are new promises
+    const debt = s.near > 0.5 ? 0 : clamp(s.sum - 100, 0, 20) * s.full, OWES = [185, -112, 0];
+    if (debt > 0.01) {
+      cast(w, range(24, (i) => [OWES[0] + R * Math.cos((i / 24) * TAU), OWES[1] + R * Math.sin((i / 24) * TAU), debt * H * (i % 2)]));
+      w.paint(OWES, () => {
+        const x = g.ctx, e = g.px, k = zoom(s, tall), rr = R * k, ry = rr * Math.sin(rad(PITCH)), N = Math.ceil(debt - 1e-6);
+        for (let i = 0; i < N; i++) {
+          const dx = (hash(i, 12) - 0.5) * 2.6, a = w.p([OWES[0] + dx, OWES[1], i * H]), b = w.p([OWES[0] + dx, OWES[1], Math.min(debt, i + 1) * H]), body = (q, ya, yb, fill) => { x.beginPath(); x.ellipse(a[0], ya, rr + q, ry, 0, 0, Math.PI); x.ellipse(a[0], yb, rr + q, ry, 0, Math.PI, TAU); x.closePath(); x.fillStyle = fill; x.fill(); }, y = (u) => lerp(a[1], b[1], u), shine = (c) => g.linear([a[0] - rr, 0], [a[0] + rr, 0], [[0, shade(c, -0.12)], [0.3, shade(c, 0.2)], [1, shade(c, -0.42)]]);
+          body(e, y(0), y(1), look.edge); body(0, y(0), y(1), shine(look.paper)); body(0, y(0.24), y(0.76), shine(look.red)); g.ellipse(b, rr, ry, { fill: shade(look.paper, 0.12), stroke: look.edge, width: 0.7 });
+        }
+      });
+    }
     // the day everybody comes
     const crowd = t > 0 ? clamp(t / 1.7) : s.crowd;
     if (crowd > 0.001) range(t > 0 ? Math.ceil(Math.round(s.sum) / 5) : 22, (i) => {
@@ -92,11 +105,12 @@ export default {
     if (s.tell > 0) {
       const o = { alpha: s.tell, size: 16, bold: true, anchor: "start" }, c = w.p([cx, cy, cz + T * H]), h = w.p([HOME[0], -62, 0]);
       g.label(`${Math.round(T)} promises`, [c[0] + 30 * zoom(s, tall), c[1] + 10], o).label("10 coins", [h[0], h[1] + 16 * g.px], { ...o, anchor: "middle", alpha: s.tell * (1 - clamp(crowd * 4)) });
+      if (debt > 0.01) { const d = w.p([OWES[0], OWES[1], debt * H]); g.label(`${Math.round(debt)} owed back`, [d[0], d[1] - 20 * g.px], { ...o, anchor: "middle", alpha: s.tell * phase(debt, 1, 6) }); }
     }
     w.done();
   },
   notes: {
-    answer: "A loan is spent, and whoever is paid puts the money back in a bank, which can lend most of it again. If banks kept one coin for every ten they owe, ten coins could stand behind a hundred promises. Banks today write the promise first, and find the coins to back it afterward.",
+    answer: "When a bank agrees to a loan, it writes the money into the borrower's account. That is a new promise, and the borrower owes the same amount back. No coins have to move, so a bank can owe far more than it holds. With one coin for every ten it owes, ten coins stand behind a hundred promises. Rules, and loans that may never be paid back, set the limit.",
     meet: [["Your bank balance", "It is not a pile of cash with your name on it. It is a number the bank has promised to pay you when you ask."], ["A new mortgage", "Today the bank types the loan straight into the borrower's account. The promise comes first, and no coins move at all."], ["Bank runs", "In 1933 so many Americans asked for their money at once that the president closed every bank in the country for a week."], ["Paying a loan back", "It runs the other way. As the debt is paid, the promises it made are crossed out, and there is less money again."]],
     number: ["0%", "The share of deposits that banks in the United States have been required to hold in reserve since March 2020. In the euro area it was 1 percent at the end of 2026. Other rules, and careful bankers, set the real limit."],
     wrong: ["A bank lends out your savings, so somebody else has your money now.", "Your balance stays the same while the loan is out. Both of you can spend, and that is why lending adds to the amount of money."],

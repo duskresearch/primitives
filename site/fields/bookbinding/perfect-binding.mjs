@@ -90,7 +90,7 @@ export default {
     if (s.mill > -0.96 && s.mill < 3.1) cutter(g, look, P, lead, near);
   },
   notes: {
-    answer: "In most paperbacks the folds of the paper are cut off, so every page is a loose leaf. Only a strip of glue holds it, by one thin edge. The glue bends each time the book opens. With age it turns stiff and cracks, and the page comes free. Binders call this perfect binding.",
+    answer: "In most paperbacks the folds of the paper are cut off, so every page is a loose leaf. Only a strip of glue holds it, by one thin edge. The glue bends each time the book opens. With age it can turn stiff and crack, and then the page comes free. Binders call this perfect binding.",
     meet: [["The top of the spine", "Look down on it. Rows of little loops mean folded sheets. Straight lines, with every page on its own, mean the folds were cut off."], ["Notepads", "A pad of paper is bound the same way, with glue that stays soft and weak, so each sheet peels off."], ["Paperbacks that keep their folds", "In some, the folds are slit in places and not cut off. The glue runs in through the slits, and each page stays joined to its other half."], ["Magazines with a flat spine", "Thick magazines are glued. Thin ones are folded and stapled."]],
     number: ["0.1 mm", "About how thick a page is. That is all the edge the glue has to hold on to, along the full height of the page."],
     wrong: ["Hardbacks are sewn and paperbacks are glued.", "Many hardbacks are glued in this same way, with a stiff cover around them. A few paperbacks are sewn."],

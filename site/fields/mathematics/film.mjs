@@ -57,7 +57,7 @@ export default {
     { stop: "Surfaces", say: "Carry the circle around a bigger circle and it sweeps out a ring.", go: 2, set: { u: 4 }, frame: [-225, 1491, 500, 440], tall: [-222, 1425, 496, 500], at: "l" },
     { say: "Two turns reach every spot on it: one around the hole, one around the tube.", set: { u: 5 }, frame: [-230, 1549, 214, 29], room: [0.03, -0.08, 0.64, 0.12], tall: [-222, 1541, 214, 290], at: "r" },
     { stop: "Counting", say: "At each peg the point goes left or right. The number on a peg counts the ways to reach it. It is the sum of the numbers right above it.", go: 3, set: { u: 6 }, frame: [-226, 2077, 520, 448], tall: [-150, 2097, 440, 470], at: "l" },
-    { stop: "Chance", say: "One drop is anybody's guess. With a hundred and sixty more, a shape appears, because most of the ways down lead to the middle.", go: 4, set: { u: 7 }, frame: [-218, 2068, 576, 776], tall: [-218, 2091, 576, 790], at: "l" },
+    { stop: "Chance", say: "One drop is anybody's guess. With a hundred and sixty more, a shape appears, because most of the ways down lead near the middle.", go: 4, set: { u: 7 }, frame: [-218, 2068, 576, 776], tall: [-218, 2091, 576, 790], at: "l" },
     { say: "There are 256 ways down, and 28 of them end where this point did. Before it fell, that was all anyone could know.", set: { u: 8 }, frame: [-214, 2686, 226, 182], tall: [-142, 2641, 180, 224], at: "l" },
   ],
   draw(g, s, env) {

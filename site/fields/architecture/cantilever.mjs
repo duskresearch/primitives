@@ -43,7 +43,7 @@ export default {
   title: { at: "tl", set: { walk: 286, tail: 300 }, frame: [-215, -255, 680, 425], tall: [-28, -485, 375, 811], room: FULL, tallRoom: FULL },
   beats: [
     { say: "Lay a plank on the edge of a wall and walk out along it. There is nothing under the far end. The plank tips like a seesaw.", at: "tl", room: FULL, tallRoom: FULL, set: { walk: 170, kilos: 0 } },
-    { say: "Put a heavy weight on the tail, the end that stays on the wall. Now the plank holds, and you can walk out over the water.", at: "tl", room: FULL, tallRoom: FULL, set: { walk: 210 } },
+    { say: "Put a heavy weight on the tail, the end that stays on the wall. Now the plank holds, even with somebody out over the water.", at: "tl", room: FULL, tallRoom: FULL, set: { walk: 210 } },
     { say: "Draw a box on each side, as wide as the distance from the edge and as tall as the weight. While the left box has at least as many squares as the right, the plank holds.", at: "tl", tallRoom: FULL, set: { walk: 150, tail: 120, box: 1 }, frame: [-230, -205, 560, 300], tall: [-175, -480, 390, 844] },
     { say: "Walk twice as far out, and your box has twice as many squares. The tail needs twice the weight.", at: "tl", tallRoom: FULL, set: { walk: 300, tail: 120, kilos: 200, box: 1 }, frame: [-230, -252, 640, 338], tall: [-165, -640, 510, 1104] },
     { say: "A balcony has a tail too, and the house sits on it.", size: "l", at: "tr", room: FULL, tallRoom: FULL, set: { press: 1 }, frame: home(0, [-158, -313, 758, 474]), tall: home(1, [-112, -379, 325, 703]) },

@@ -17,7 +17,7 @@ export default {
   frame: [-330, -480, 660, 560], tall: [-190, -480, 380, 580],
   title: { frame: [-190, -425, 380, 500], tall: [-150, -430, 300, 500], room: [0.36, 0.06, 1, 1], tallRoom: [0.05, 0.08, 0.95, 0.71] },
   beats: [
-    { say: "A mallet taps a string of beads, one bead to a beat. Every bead is alike, so there is nowhere to start counting.", set: { strong: 0 }, frame: [-1190, -590, 380, 200], tall: [-1160, -640, 215, 300] },
+    { say: "A mallet taps a string of beads, one bead to a beat. Every bead is alike, so nothing tells you where to start counting.", set: { strong: 0 }, frame: [-1190, -590, 380, 200], tall: [-1160, -640, 215, 300] },
     { say: "Hit every third bead harder, the red one here. A strong beat sounds like a beginning, so your ear starts counting again each time one comes.", at: "bl", set: {}, frame: [-1215, -575, 290, 170], tall: [-1200, -640, 225, 300] },
     { say: "Wind that string around a post with three sides. Every beat turns the post by one side, so the strong beads line up on one corner.", at: "l", set: {}, frame: [-250, -440, 460, 500], tall: [-160, -450, 320, 520] },
     { say: "One, two, three.\nOne, two, three.\nThat is a waltz.", size: "l", at: "r", set: {}, frame: [-120, -425, 210, 215], tall: [-88, -430, 176, 260] },
@@ -49,7 +49,7 @@ export default {
     capstan(g, look, view, { ...kit, n: s.n, turns: 5, hits: up < 0.001 && view[0] < -500 });
   },
   notes: {
-    answer: "The count from one strong beat to the next. Both have evenly spaced beats, but a waltz makes every third one strong and a march makes every second one strong. Each strong beat sounds like a beginning, so your ear starts counting again when it comes. That repeating count is called the meter.",
+    answer: "The count from one strong beat to the next. Both have evenly spaced beats, but a waltz makes every third one strong and a march usually makes every second one strong. Each strong beat sounds like a beginning, so your ear starts counting again when it comes. That repeating count is called the meter.",
     meet: [["A ticking clock", "The ticks of a quartz clock are all alike, yet many people hear tick-tock. With no strong beat to follow, the mind makes one up and counts in twos."], ["A conductor's hand", "It falls straight down on the first beat of every group. That is why musicians call that beat the downbeat."], ["The start of a page of music", "Two numbers sit there, one above the other. The top one usually says how many beats are in a group."], ["Take Five", "The Dave Brubeck Quartet recorded it in 1959. It counts in fives, as a three and then a two."]],
     number: ["3/4", "What you see at the start of a waltz on paper. There are three beats in a group, and each is written as a quarter note."],
     wrong: ["A waltz is slower than a march.", "It can be faster. A Viennese waltz runs at about 180 beats a minute, and a military march at about 120. The difference is the count."],

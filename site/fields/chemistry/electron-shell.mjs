@@ -27,7 +27,7 @@ export default {
     { say: "One too few is as restless as one too many. Fluorine has a gap close to its nucleus, where the pull is strong. It tears an electron from almost anything.", at: "l", set: { shell: 1, gone: 2, neon: 1, stray: 2, aside: 1, fluor: 1, pitch: 66 }, frame: [180, -440, 240, 275], tall: [8, 465, 226, 325] },
     { say: "Set out the first eighteen atoms, a new row for each new layer. That is the top of the periodic table. The full ones, on the right, leave everything alone. One electron more starts a new row, far out and easy to lose.", at: "tc", set: { neon: 2, fluor: 2, stray: 3, table: 1, pitch: 62 }, frame: [-150, -840, 2480, 1040], tall: [1412, -990, 900, 1210], room: [0.03, 0.1, 0.97, 0.97] },
   ],
-  play: { say: "Take hold of the last electron and lead it around. Every step adds one more. Find the three atoms with no gaps.", at: "r", set: { pitch: 62, name: 1, table: 0, neon: 2, fluor: 2, stray: 3 }, frame: [-175, -165, 350, 400], tall: [-162, -190, 324, 420], room: undefined },
+  play: { say: "Take hold of the last electron and lead it around. Every step adds one more, and one more plus to the nucleus, so it is a new atom each time. Find the three with no gaps.", at: "r", set: { pitch: 62, name: 1, table: 0, neon: 2, fluor: 2, stray: 3 }, frame: [-175, -165, 350, 400], tall: [-162, -190, 324, 420], room: undefined },
   handles: [{ key: "z", min: 1, max: 18, step: 1, glide: true, label: "Number of electrons", value: (s) => { const n = Math.round(s.z), left = gaps(n); return `${NAMES[n - 1]}: ${n} ${n === 1 ? "electron" : "electrons"}, ${left ? `${left} ${left === 1 ? "gap" : "gaps"} in the outer layer` : "every layer full"}`; }, from: 9, at: (s) => grip(s), drag: (p, s) => {
     const z = Math.round(s.z); let best = z, far = Infinity; // only the neighbors: the way through the layers is one long spiral
     for (const n of [z, z - 1, z + 1]) { if (n < 1 || n > 18) continue; const q = beadAt(n, n, { pitch: s.pitch }), d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < far - 4) { far = d; best = n; } } return best;
@@ -76,7 +76,7 @@ export default {
     meet: [
       ["Neon signs", "Electricity knocks neon's electrons up to higher layers. They give off red-orange light as they drop back, and the gas is as good as new."],
       ["Street lamps", "The deep yellow of an old sodium lamp comes from that one outer electron. Electricity lifts it a little, and it glows yellow as it drops back."],
-      ["Toothpaste", "The fluoride in it is fluorine that already has its extra electron. With its gap filled, it is calm enough to put in your mouth."],
+      ["Toothpaste", "The fluoride in it is fluorine that already has its extra electron. With its gap filled, it no longer tears at things."],
       ["Double glazing", "The space between the panes is often filled with argon, the next full atom after neon. It carries less heat than air and never reacts with the frame."],
     ],
     number: ["9×", "Pulling a second electron off sodium takes nine times the energy of the first, because the second has to come out of a full layer close to the nucleus."],

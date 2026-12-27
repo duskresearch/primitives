@@ -40,7 +40,7 @@ function vase(g, look, x, lit) {
 }
 
 export default {
-  ask: "You can see a vase, or two faces. Why never both at once?",
+  ask: "A vase, or two faces. Why is it hard to see both at once?",
   opening: { lit: 0, away: 0, bust: 0, apart: 0, wake: 0, edge: 0, gap: 0, lid: 0 },
   frame: [-150, -186, 300, 410], tall: [-128, -215, 256, 450],
   title: { set: {}, frame: [-130, -172, 260, 372], tall: [-122, -238, 244, 440], at: "l", flood: "jet", room: [0.32, 0, 1, 1] },

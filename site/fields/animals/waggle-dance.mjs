@@ -138,8 +138,8 @@ export default {
     front.forEach((q) => q[1]());
   },
   notes: {
-    answer: "A bee dances on the upright comb inside the dark hive. The angle between her line and straight up is the angle between the flowers and the sun. How long she shakes tells the distance, about a second and a half for each kilometer. Bees that follow her with their antennae then fly that way, for that far.",
-    meet: [["A beekeeper's hive", "Lift out a comb on a warm day and you may see one. Look for a small ring of bees all facing the same dancer."], ["A new home", "A swarm that needs a nest uses the same dance. Scouts dance for the holes they have found until most of them dance for one place."], ["Reading the dance", "Karl von Frisch worked out what the dance means and shared a Nobel Prize for his work in 1973. Scientists now film dances to map where bees find food."]],
+    answer: "A honeybee dances on the upright comb inside the dark hive. The angle between her line and straight up is the angle between the flowers and the sun. How long she shakes tells the distance, about a second and a half for each kilometer. Bees that follow her with their antennae then fly that way, for that far.",
+    meet: [["A beekeeper's hive", "When a beekeeper lifts out a comb on a warm day, you may see one. Look for a small ring of bees all facing the same dancer."], ["A new home", "A swarm that needs a nest uses the same dance. Scouts dance for the holes they have found until most of them dance for one place."], ["Reading the dance", "Karl von Frisch worked out what the dance means and shared a Nobel Prize for his work in 1973. Scientists now film dances to map where bees find food."]],
     number: ["1.5 s", "About how long a bee shakes for flowers one kilometer away. Different landscapes and kinds of bee change it somewhat."],
     wrong: ["The dance points at the flowers.", "On the upright comb it points nowhere outside. The others have to turn an angle from up into an angle from the sun."],
     about: { name: "Waggle dance", wiki: "https://en.wikipedia.org/wiki/Waggle_dance" }, see: ["animals/ant-trail", "animals/honeycomb"],

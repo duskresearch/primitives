@@ -53,7 +53,7 @@ export default {
     if (s.label > 0) range(2, (i) => { const k = part(s.label, 0.6, 1) * part(s.out - i, 0.85, 1); if (k > 0) g.label(i ? "34 mm" : "36 mm", move(placed([standing(s, i + 1, tall) + 10, (fretY(i) + fretY(i + 1)) / 2], lie)), { size: 17, bold: true, anchor: lie > 0.5 ? "middle" : "start", alpha: k }); });
   },
   notes: {
-    answer: "Each fret cuts the same share off the string, about one eighteenth of what is left. The string keeps getting shorter, so each slice is shorter than the one before, and each fret sits closer to the last. Equal shares speed the string up by the same amount every time, and the ear takes those as equal steps.",
+    answer: "Each fret cuts the same share off the string, about one eighteenth of what is left. The string keeps getting shorter, so each slice is shorter than the one before, and each fret sits closer to the last. Equal shares speed the string up by the same share every time, and the ear takes those as equal steps.",
     meet: [
       ["Copies of copies", "Set a copier to 94 percent, then copy the copy. After twelve rounds the picture is about half its size, the way a string is at the twelfth fret."],
       ["The rule of eighteen", "For centuries, guitar makers divided the string by 18 to place the first fret, then divided what was left by 18 for the next one."],

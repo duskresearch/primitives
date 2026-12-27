@@ -161,7 +161,7 @@ export default {
     { say: "He opens ninety-eight doors, all goats, and steers around number 77. Yours was a blind guess. That one he left shut on purpose.", at: "l", set: { yaw: -12, pitch: 7, wall: 1, op: 1 }, frame: [-345, -640, 600, 520], room: [0.36, 0, 1, 1], tall: [-215, -640, 430, 560] },
     { say: "Your first pick is right one time in three. He can always find a goat, so showing you one tells you nothing about your door. The other two times, he has shown you where the car is by leaving it shut.", at: "l", set: { host: 1, swap: 1, reveal: 1, yaw: -8, pitch: 20 }, frame: [-182, -166, 240, 222], room: [0.36, 0, 1, 1], tall: [-92, -170, 190, 240] },
   ],
-  play: { say: "Stay, switch, or roll the ball for a fresh round. The choice that would have won gets a counter. Make the left pile the taller one.", at: "tc", set: { host: 1, piles: 1, yaw: -8, pitch: 18, swap: 0, reveal: 0 }, frame: [-292, -176, 590, 268], tall: [-190, -120, 380, 450] },
+  play: { say: "Stay, switch, or roll the ball for a fresh round. The choice that would have won gets a counter. Try to make the left pile the taller one.", at: "tc", set: { host: 1, piles: 1, yaw: -8, pitch: 18, swap: 0, reveal: 0 }, frame: [-292, -176, 590, 268], tall: [-190, -120, 380, 450] },
   buttons: [
     { name: "stay", label: "Stay", from: 10, lasts: 4, set: more(1), says: (s) => `Every door opens and shuts again. Staying has won ${wins(Math.round(s.r))[0]} rounds and switching ${wins(Math.round(s.r))[1]}. A new round begins` },
     { name: "swap", label: "Switch", from: 10, lasts: 4, set: more(1), says: (s) => `The ball moves to the other shut door, and every door opens. Staying has won ${wins(Math.round(s.r))[0]} rounds and switching ${wins(Math.round(s.r))[1]}. A new round begins` },

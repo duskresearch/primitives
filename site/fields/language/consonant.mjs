@@ -41,7 +41,7 @@ export default {
     { say: "Raise the back of the tongue and the road is shut further in, against the soft part of the roof. That burst is k.", at: "l", set: { g: 3, press: 1, out: 4 }, frame: [-40, -100, 268, 250], tall: [-34, -120, 246, 300] },
     { say: "Leave a gate open by a crack and the breath squeezes through in a thin, fast jet. It breaks on the teeth and hisses. That is s.", at: "bl", set: { g: 4, press: 1, out: 6, hiss: 1, candle: 0 }, frame: [-113, -52, 170, 106], tall: [-74, -80, 124, 170], room: [0.02, 0.06, 0.98, 1] },
     { say: "Shut the lips, but open the door at the back of the nose, and the breath hums out that way. That is m.", at: "l", set: { g: 5, out: 6, hiss: 2, candle: 0 }, frame: [-112, -165, 340, 300], tall: [-100, -180, 312, 350] },
-    { say: "Say topic. The tip of the tongue shuts the road, then the lips, then the back of the tongue. A shut gate is silent. What you hear is the crowded air let go.", at: "tl", set: { g: 6, out: 6, hiss: 2, candle: 0, say: 1 }, frame: [-890, -150, 1110, 400], tall: [-412, -320, 490, 560], tallRoom: [0, 0.2, 1, 1], room: [0.02, 0.2, 1, 1] },
+    { say: "Say topic. The tip of the tongue shuts the road, then the lips, then the back of the tongue. A shut gate is silent. What you mostly hear is the crowded air let go.", at: "tl", set: { g: 6, out: 6, hiss: 2, candle: 0, say: 1 }, frame: [-890, -150, 1110, 400], tall: [-412, -320, 490, 560], tallRoom: [0, 0.2, 1, 1], room: [0.02, 0.2, 1, 1] },
   ],
   play: { say: "Lift the tip of the tongue slowly and find the place where the breath hisses. Then press a letter to let one go at the candle.", at: "bl", set: { g: 6, press: 1, out: 6, hiss: 2, ready: 1, say: 2, candle: 1 }, frame: [-400, -140, 620, 420], tall: [-340, -300, 500, 600], tallRoom: [0, 0.06, 1, 0.78], room: [0.02, 0.09, 1, 0.8] },
   handles: [{ key: "lift", min: 0, max: 1, label: "How high the tip of the tongue is", value: (s) => (s.lift > 0.95 ? "The tip is pressed to the ridge. Nothing gets out, and the flame stands still" : s.lift > 0.6 ? "The tip almost touches the ridge. The breath hisses out as s and pushes the flame over" : "The tip is low. The breath runs out freely over the tongue"), from: 8, at: (s) => TIP(s.lift) }],
@@ -88,13 +88,13 @@ export default {
   notes: {
     answer: "A consonant is made by getting in the way of the breath. To say p, the lips shut and air crowds up behind them in silence. When they spring apart it bursts out, and the burst is the sound. The tongue shuts the same road for t and k. A gate left open by a crack makes a hiss.",
     meet: [
-      ["A candle", "Hold a lit candle in front of your lips and say pin, then spin. In most English accents pin makes the flame jump and spin hardly moves it. The p after an s has almost no puff."],
+      ["A strip of paper", "Hold a strip of thin paper in front of your lips and say pin, then spin. In most English accents pin makes the paper jump and spin hardly moves it. The p after an s has almost no puff."],
       ["A microphone", "The round screen in front of a singer breaks up the puff of a p or b. Without it, the air thumps the microphone and the recording booms."],
       ["A ventriloquist", "You can say t, k and s with your lips held still. You can't say a real p, b or m that way, so ventriloquists trade them for sounds made with the tongue."],
       ["A blocked nose", "With a cold the nose is shut, so the hum of m has no way out. My comes out closer to by."],
     ],
     number: ["0.1 s", "About how long the lips stay shut in the middle of a word such as topic."],
-    wrong: ["The sound of p is made by closing the lips.", "Closing them makes silence. The sound comes when they open and the trapped air gets away."],
+    wrong: ["The sound of p is made by closing the lips.", "Closing them makes silence. In pin, the sound comes when they open and the trapped air gets away."],
     about: { name: "Consonant", wiki: "https://en.wikipedia.org/wiki/Consonant" }, see: ["body/lungs", "water/check-valve", "music/sound-wave"],
   },
 };

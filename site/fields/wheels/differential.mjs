@@ -115,13 +115,13 @@ export default {
   notes: {
     answer: "The engine turns a big ring, and the ring carries a pair of small gears around with it. Each small gear sits between two gears, one for each wheel, and pushes both equally. On a straight road it rides along without spinning. In a corner it rolls between them, so the outer wheel can speed up by exactly what the inner wheel loses.",
     meet: [
-      ["A car on a lift", "Put it in gear with the engine off and spin one driven wheel by hand. The other one turns backward, because the ring between them is held still."],
-      ["A wheel on ice", "Both wheels always get the same push. If one stands on ice it spins, and the other gets almost no push either."],
+      ["A car on a lift", "With the car in gear and the engine off, a mechanic can spin one driven wheel by hand. The other one turns backward, because the ring between them is held still."],
+      ["A wheel on ice", "An ordinary differential gives both wheels the same push. If one stands on ice it spins, and the other gets almost no push either."],
       ["Tractors", "Many have a pedal that locks the two halves together, for mud, and lets go again for turning."],
       ["Go-karts", "Most have a solid back axle and no differential. The inside back wheel has to lift or slide in every corner."],
     ],
     number: ["½", "The ring always turns at the average of the two wheels. Hold one wheel still and the other goes twice as fast as the ring."],
-    wrong: ["The differential sends the power to the wheel that has grip.", "It pushes both wheels equally hard, whatever they stand on. That is why one wheel on ice can leave a car stuck."],
+    wrong: ["The differential sends the power to the wheel that has grip.", "An ordinary one pushes both wheels equally hard, whatever they stand on. That is why one wheel on ice can leave a car stuck."],
     about: { name: "Differential (mechanical device)", wiki: "https://en.wikipedia.org/wiki/Differential_(mechanical_device)" }, see: ["wheels/gearbox", "wheels/ackermann-steering", "mechanics/gear-ratio", "mechanics/leverage"],
   },
 };

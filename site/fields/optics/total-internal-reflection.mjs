@@ -73,7 +73,7 @@ export default {
     if (s.thread > 0) moved(g, sub(to.thread.at, cam), () => thread(g, s, env));
   },
   notes: {
-    answer: "Light leaving water tips over toward the surface, and the more it slants, the flatter it comes out. Past 49 degrees there is no flatter direction left, so the surface turns all of it back. That is called total internal reflection. In a thin stream the light always meets the edge past that angle, so it bounces along inside.",
+    answer: "Light leaving water tips over toward the surface, and the more it slants, the flatter it comes out. Past 49 degrees there is no flatter direction left, so the surface turns all of it back. That is called total internal reflection. In a thin stream that bends gently, the light meets the edge past that angle, so it bounces along inside.",
     meet: [
       ["Undersea cables", "Most messages between continents cross the ocean as flashes of light in threads of glass, each about as thick as a hair."],
       ["Looking up from a pool", "From underwater, the whole sky fits into one round window above you. Around it, the surface is a mirror that shows the pool."],

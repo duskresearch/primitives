@@ -50,7 +50,7 @@ export default {
     { say: "Now slide the letter half a square to the right. The squares stay put. Down its left side they turn paler, and you see the edge pull back.", at: "l", flood: "paper", set: { gray: 1, line: 1, ox: 14 }, frame: [-128, -214, 310, 194], tall: [-14, -240, 200, 260], room: FULL },
     { say: "The first reader has only black and white. The second has grays. At this size your eye can't tell a light gray square from one that is a quarter black, so the curve looks smooth.", at: "bl", set: { gray: 1 }, frame: [-5750, -1400, 8930, 4560], room: [0, 0.075, 1, 0.735], tall: [-1110, -6300, 4300, 9500], tallRoom: [0, 0.075, 1, 0.76] },
   ],
-  play: { say: "Nudge the letter by less than a square, and only the grays change. Then take the grays away and try to move it smoothly.", at: "l", flood: "paper", set: { gray: 1, line: 1, ox: 9, oy: -6, tiny: 1 }, frame: [-30, -466, 520, 510], tall: [-10, -640, 470, 690] },
+  play: { say: "Nudge the letter by less than a square, and the squares along its edge change shade. Then take the grays away and try to move it smoothly.", at: "l", flood: "paper", set: { gray: 1, line: 1, ox: 9, oy: -6, tiny: 1 }, frame: [-30, -466, 520, 510], tall: [-10, -640, 470, 690] },
   handles: [{ keys: ["ox", "oy"], ranges: [[-42, 42], [-28, 28]], label: ["Letter, left and right", "Letter, up and down"], from: 8, keeps: true, value: (s) => { const q = (v, a, b) => (Math.abs(v) < 1.4 ? "" : `${(Math.abs(v) / S).toFixed(1)} of a square ${v > 0 ? a : b}`), m = [q(s.ox, "to the right", "to the left"), q(s.oy, "down", "up")].filter(Boolean); return m.length ? `The letter has moved ${m.join(" and ")}` : "The letter is where it started"; }, at: (s) => [272 + s.ox, -196 + s.oy], drag: (p) => ({ ox: p[0] - 272, oy: p[1] + 196 }) }],
   buttons: [{ name: "two", label: "Black and white only", from: 8, lasts: 1, says: "Every square is black or white. The curves are staircases, and moving the letter makes whole squares flip", set: { bw: 1 } }, { name: "grays", label: "With grays", from: 8, lasts: 1, says: "The squares along the edge are gray again, and the letters on the small reader look smooth", set: { bw: 0 } }],
   thumb: 0, strip: [1, 2, 4, 7],
@@ -84,7 +84,7 @@ export default {
       ["Pixel art", "Artists who draw games in the old style turn it off. They want every square to stay sharp."],
     ],
     number: ["16", "Shades on a typical e-reader, from white to black. That is enough to make small letters look smooth."],
-    wrong: ["Gray edges make letters blurry, so sharp black and white is easier to read.", "On ordinary screens it is the other way around for curves. Without grays, thin strokes break up and round letters turn lumpy."],
+    wrong: ["Gray edges make letters blurry, so sharp black and white is easier to read.", "Tests found that people read about as fast either way. What the grays save is the shape. Without them, thin strokes break up and round letters turn lumpy."],
     about: { name: "Spatial anti-aliasing", wiki: "https://en.wikipedia.org/wiki/Spatial_anti-aliasing" }, see: ["design/vector-and-pixel", "design/halftone", "typography/x-height", "optics/cone-cells"],
   },
 };

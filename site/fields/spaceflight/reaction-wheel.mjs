@@ -140,7 +140,7 @@ export default {
       ["The space station", "It holds itself steady with four big wheels of a similar kind, which spin all the time and are tilted when it needs to turn."],
     ],
     number: ["15 min", "How long the Hubble telescope takes to turn a quarter circle. That is as fast as the minute hand of a clock."],
-    wrong: ["A spacecraft needs its engines to turn around.", "It only needs something to push on, and that can be a wheel inside it. Engines are needed to change its path."],
+    wrong: ["A spacecraft needs its engines to turn around.", "It only needs something to push on, and that can be a wheel inside it. The wheel can't change the ship's path. An engine can, and so can sunlight on a sail."],
     about: { name: "Reaction wheel", wiki: "https://en.wikipedia.org/wiki/Reaction_wheel" }, see: ["motion/angular-momentum", "motion/action-and-reaction", "motion/gyroscope", "spaceflight/solar-sail"],
   },
 };

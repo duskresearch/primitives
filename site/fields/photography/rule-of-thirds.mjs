@@ -22,7 +22,7 @@ export default {
     { say: "Try the same with the horizon. Through the middle, it cuts the picture in half. Sea and sky are equal, and neither one leads.", at: "l", room: LEFT, set: { wx: -16, wy: 4, grid: 1 }, frame: [-46, -19, 68, 46], tall: [-44.4, -58, 56, 88] },
     { say: "Set it on the lower thread and the sky gets two thirds. The picture is about the evening light.", at: "l", room: LEFT, set: { wx: -16, grid: 1 }, frame: [-46, -19.5, 51, 38], tall: [-33, -26, 32.5, 50] },
     { say: "There is no magic in a third. A little more or less works too.", size: "l", at: "l", room: LEFT, set: { wx: 2.4, wy: 1.6, u: 0.4, grid: 1 }, frame: [-46, -21, 76, 47], tall: [-25.6, -58, 56, 88] },
-    { say: "The eye still lands near the middle, but the tower stands off to one side. To reach it, the eye has to cross the picture. On the way it may find the walker and the jetty.", at: "r", room: RIGHT, set: { path: 1 }, frame: [-20, -16, 57, 34], tall: [-13.4, -23, 26, 42] },
+    { say: "The eye still lands near the middle, but the tower stands off to one side. To reach it, the eye has to cross part of the picture. On the way it may find the walker and the jetty.", at: "r", room: RIGHT, set: { path: 1 }, frame: [-20, -16, 57, 34], tall: [-13.4, -23, 26, 42] },
   ],
   play: { say: "A thread glows when the tower or the horizon rests on it. Slide the card and make two glow at once. There are four places to find.", at: "r", set: { wx: -7, wy: -4, grid: 1, u: THIRD, path: 0 }, frame: [-49, -31, 87, 62], tall: [-45.4, -65, 80, 95] },
   handles: [{ keys: ["wx", "wy"], ranges: [[-23, 12], [-11, 9.5]], label: ["Card, left and right", "Card, up and down"], from: 9, value: where, at: (s) => [s.wx + 22, s.wy + 18.5], drag: (p) => ({ wx: settle(p[0] - 22, SPOTS[0]), wy: settle(p[1] - 18.5, SPOTS[1]) }) }],
@@ -37,7 +37,7 @@ export default {
     });
   },
   notes: {
-    answer: "The eye tends to land near the middle of a picture first. If the subject is there too, the look can end where it began. Set it about a third of the way in, and the eye has to cross the picture to reach it. It can take in the rest on the way. This is the rule of thirds.",
+    answer: "The eye tends to land near the middle of a picture first. If the subject is there too, the look can end where it began. Set it about a third of the way in, and the eye has to cross part of the picture to reach it. It can take in the rest on the way. This is the rule of thirds.",
     meet: [
       ["Your phone", "The camera settings hide a switch called Grid. It draws these same four lines over the picture before you take it."],
       ["A book from 1797", "The engraver John Thomas Smith is the first person known to have written the rule down. He liked a sky that fills about one third or two thirds of a picture better than one that fills half."],

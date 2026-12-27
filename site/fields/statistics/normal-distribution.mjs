@@ -61,7 +61,7 @@ export default {
     { say: "Use only four rings. The tallest person needs red every time, and only one run of tosses gives that. The same goes for the shortest.", at: "l", set: { crowd: 1, lined: 1, here: 0 }, frame: [438, -98, 164, 150], tall: [437, -116, 166, 180] },
     { say: "There are six ways to stack an average person, and only one to stack the tallest.", size: "l", at: "l", set: { crowd: 1, lined: 1, rest: 1, here: 0 }, frame: [328, -366, 384, 440], tall: [330, -366, 380, 440] },
     { say: "Real height adds up thousands of small pushes, mostly from genes. Nearly every mix comes out close to the middle, so most people do too.", at: "tl", set: { crowd: 1, lined: 1, rest: 1, here: 0 }, frame: [880, -86, 160, 54], tall: [904, -112, 112, 130] },
-    { say: "From above, the crowd fills a curve with a high middle and thin ends. This is the normal distribution, or bell curve. You find it wherever many small chances add up.", at: "r", set: { crowd: 1, lined: 1, pitch: 80, gap: 50, wire: 1, rest: 1 }, frame: [-300, -374, 600, 418], tall: [-232, -430, 464, 480] },
+    { say: "From above, the crowd fills a curve with a high middle and thin ends. This is the normal distribution, or bell curve. You find it wherever many small, separate chances add up.", at: "r", set: { crowd: 1, lined: 1, pitch: 80, gap: 50, wire: 1, rest: 1 }, frame: [-300, -374, 600, 418], tall: [-232, -430, 464, 480] },
   ],
   play: { say: "Toss the coins until somebody comes out red from top to bottom. It happens in about one crowd out of six.", at: "r", set: { crowd: 1, lined: 1, pitch: 62, gap: 56, wire: 1 }, frame: [-300, -374, 600, 422], tall: [-282, -426, 564, 476] },
   buttons: [{ name: "toss", label: "Toss again", from: 8, lasts: 3.4, says: "A new crowd stands in line, and most of it stands near the middle" }],
@@ -93,14 +93,14 @@ export default {
     if (near(CX - 260, CX + 260)) MANY.forEach((r, i) => figure(g, look, [CX + (i - 4) * 34, 0], r, viewAt(24)));
   },
   notes: {
-    answer: "Height is the sum of thousands of small pushes, some up and some down. To be very tall, almost every push must go the same way, and few mixes of pushes do that. A great many mixes come out even. So most people land near the middle, and the numbers thin out the same way toward both ends.",
+    answer: "Height is the sum of thousands of small pushes, some up and some down. To be very tall, more of them than usual must go up, and only a small share of all the mixes do that. Most mixes come out close to even. So most people land near the middle, and the numbers thin out the same way toward both ends.",
     meet: [
       ["A photograph from 1914", "Students at a college in Connecticut stood in lines by height for a camera. The lines of people made the curve."],
       ["Factories", "Filled bottles and cut bolts miss their target by tiny amounts that add up, so engineers expect the misses to follow this curve."],
       ["Stars", "Measure the same star twice and you get two slightly different answers. In 1809 Gauss used this curve to handle those small errors."],
     ],
     number: ["95%", "The share of people within two standard deviations of the average, whenever the crowd follows this curve."],
-    wrong: ["Everything follows the bell curve.", "Only sums of many small, separate pushes do. Incomes, city sizes and book sales do not. A few giants sit far out on one side."],
+    wrong: ["Everything follows the bell curve.", "Expect it from sums of many small, separate pushes. Incomes, city sizes and book sales do not follow it. A few giants sit far out on one side."],
     about: { name: "Normal distribution", wiki: "https://en.wikipedia.org/wiki/Normal_distribution" }, see: ["mathematics/galton-board", "statistics/central-limit-theorem", "statistics/standard-deviation", "mathematics/pascals-triangle"],
   },
 };

@@ -51,15 +51,15 @@ export default {
   thumb: 5, strip: [1, 2, 4, 7],
   handles: [["y", 3, "yellow"], ["m", 1, "magenta"], ["c", 2, "cyan"]].map(([k, i, name]) => ({ from: 9, keys: [k + "x", k + "y"], ranges: [[-24, 24], [-24, 24]], label: [`Slide the ${name} ink sideways`, `Slide the ${name} ink up or down`], value: (s) => slip(name, s[k + "x"] / MM, s[k + "y"] / MM), at: (s) => add(CROSS[i], [s[k + "x"], s[k + "y"]]), drag: (p) => ({ [k + "x"]: snap(p[0] - CROSS[i][0]), [k + "y"]: snap(p[1] - CROSS[i][1]) }) })),
   notes: {
-    answer: "Each ink is printed on its own, so the paper has to come back to the same place every time. It is pushed against three fixed stops, two along one side and one around the corner, which leave it only one way to lie. A small cross printed in every ink shows any slip. Making the four prints line up is called registration.",
+    answer: "When a picture is printed by hand, each ink goes on by itself, so the paper has to come back to the same place every time. It is pushed against three fixed stops, two along one side and one around the corner, which leave it only one way to lie. A small cross printed in every ink shows any slip. Making the four prints line up is called registration.",
     meet: [
-      ["Old comic books", "The color often sits a little outside its black outline. The paper ran fast off big rolls, and an ink that landed slightly off was good enough."],
+      ["Old comic books", "The color often sits a little outside its black outline. They were made to be cheap, and an ink that landed slightly off was good enough."],
       ["A T-shirt with four colors", "The shirt stays flat on a board. The screens come down on it one after another, each to the same position, so the inks meet."],
       ["Japanese woodblock prints", "Two notches are cut into every block, one for a corner of the paper and one for its long edge. The printer sets each sheet into the same notches for every color."],
       ["The flaps of a food box", "Open one out and look for small colored squares or a cross. They are printed outside the picture so the printer can check each ink."],
     ],
     number: ["3", "Stops that fix a sheet of paper. On a flat table it can slide two ways and it can turn. Each stop takes one of these away, and then nothing is left."],
-    wrong: ["That blurry newspaper photo was out of focus.", "Look for a thin colored fringe along the edges. If you find one, the photo was sharp, and one of its four inks landed a little to the side."],
+    wrong: ["That blurry newspaper photo was out of focus.", "Look for a thin colored fringe along the edges. It often means that one of the four inks landed a little to the side, and that alone can blur a sharp photo."],
     about: { name: "Printing registration", wiki: "https://en.wikipedia.org/wiki/Printing_registration" },
     see: ["design/cmyk", "bookbinding/imposition", "color/subtractive-color"],
   },

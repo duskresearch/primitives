@@ -29,13 +29,13 @@ export default {
   title: { set: { away: 1 }, frame: [-150, -492, 300, 412], tall: [-165, -600, 330, 560], room: [0.53, 0, 1, 1] },
   beats: [
     { say: "Open the switch, and every nail drops. Close it, and they leap back up to the iron bar.", set: { amp: 0, open: 1, fall: 1 }, frame: [-960, -650, 1160, 700], tall: [-262, -640, 500, 1000], at: "tl", room: [0.02, 0.05, 0.99, 0.95], tallRoom: [0, 0.16, 1, 0.97] },
-    { say: "Follow the wire up to a card with twelve compasses on it. No charge is moving, and every needle points north.", set: { amp: 0, open: 1, fall: 1 }, frame: [-590, -1360, 460, 360], tall: [-590, -1450, 460, 560], at: "l" },
+    { say: "Follow the wire up to a card with twelve compasses on it. No charge flows along it yet, and every needle points north.", set: { amp: 0, open: 1, fall: 1 }, frame: [-590, -1360, 460, 360], tall: [-590, -1450, 460, 560], at: "l" },
     { say: "Send charge down the wire and the needles swing into a ring. Moving charge makes magnetism, and it circles the wire.", frame: [-590, -1360, 460, 360], tall: [-590, -1450, 460, 560], at: "l" },
     { say: "Wind the wire into a coil, cut in half here on a card of iron dust. Inside it the circles from every turn run the same way, so they add up.", set: { fall: 1, card: 1, lift: 1 }, frame: [-205, -672, 410, 400], tall: [-194, -760, 388, 575], at: "r" },
     { say: "The iron bar still hangs above. Iron is full of tiny magnets. They point every way, so they cancel, and the bar picks up nothing.", set: { amp: 0, open: 1, fall: 1, card: 1, lift: 1 }, frame: [-66, -1136, 132, 104], tall: [-56, -1164, 112, 160], at: "r" },
     { say: "Lower it into the coil, and the coil lines them up. Now they all pull the same way, many times harder than the coil could alone.", set: { card: 1 }, frame: [-202, -655, 404, 350], tall: [-150, -680, 300, 420], at: "r" },
     { say: "Each nail turns\ninto a magnet and\nholds the next.", size: "l", set: { away: 1 }, frame: [-150, -352, 300, 235], tall: [-140, -400, 280, 330], room: [0.034, 0.07, 0.64, 0.945], at: "tr" },
-    { say: "Stop the charge, and the tiny magnets in the iron turn every way again. Their pulls cancel, and the nails fall.", set: { amp: 0, open: 0.8, fall: 0.62 }, frame: [-270, -440, 500, 490], tall: [-240, -470, 480, 850], at: "r" },
+    { say: "Stop the charge, and most of the tiny magnets in the iron turn every way again. Their pulls cancel, and the nails fall.", set: { amp: 0, open: 0.8, fall: 0.62 }, frame: [-270, -440, 500, 490], tall: [-240, -470, 480, 850], at: "r" },
   ],
   play: { say: "Swing the switch open and shut. Then carry the compass once around the coil and count how often its needle turns.", set: { hand: 1, carry: 1, open: 0, fall: 0, amp: 1 }, frame: [-1070, -830, 1400, 880], tall: [-262, -850, 510, 1210], at: "tl", room: [0.02, 0.03, 0.99, 0.96], tallRoom: [0, 0.16, 1, 0.98] },
   handles: [

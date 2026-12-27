@@ -60,7 +60,7 @@ export default {
       ["Mail filters", "SpamAssassin gives points for every suspicious sign in a message. With its usual settings, 5 points mark the message as spam."],
       ["A machine from 1959", "The Mark I Perceptron looked through 400 light sensors. Its weights were dials, and small electric motors turned them as it learned."],
       ["Your brain", "A nerve cell adds up the signals that reach it. Past a certain level it sends a pulse of its own. Computer neurons are named after it."],
-      ["Chatbots", "They hold billions of weights, added up in the same way and then passed through a softer kind of threshold."],
+      ["Chatbots", "The large ones hold billions of weights, added up in the same way and then passed through a softer kind of threshold."],
     ],
     number: ["1943", "The year Warren McCulloch and Walter Pitts first described a nerve cell as a sum and a threshold."],
     wrong: ["An artificial neuron is a copy of a brain cell.", "It is a sum and a comparison. It borrows one idea from nerve cells, which also add up signals before they fire. A living cell does far more than that."],

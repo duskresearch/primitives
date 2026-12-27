@@ -135,14 +135,14 @@ export default {
     if (s.rib < 0.9) pendulum(g, K, l.C, l.L, rad(lerp(read(own, loop), down, s.two)));
   },
   notes: {
-    answer: "The hairspring pulls in step with the turn. Twice as far means twice the pull, so the wheel moves twice as fast and gets home in the same time. A wide swing and a narrow one take equally long. Watchmakers call this isochronism, from the Greek words for equal and time.",
+    answer: "The hairspring pulls in step with the turn. Twice as far means twice the pull, so the wheel moves twice as fast and gets home in the same time. A wide swing and a narrow one take almost exactly as long. Watchmakers call this isochronism, from the Greek words for equal and time.",
     meet: [
       ["On a guitar string", "A plucked note grows quieter but keeps its pitch. The string swings less and less, and every swing takes the same time."],
       ["In a tall clock", "The pendulum moves only a few degrees to each side. Wide swings of a pendulum take longer, so clockmakers keep them small."],
       ["In a scrambled word", "In 1676 Robert Hooke hid his rule for springs in the letters ceiiinosssttuv. Two years later he gave the answer, Latin for “as the stretch, so the pull”."],
       ["Inside a fine watch", "The last turn of the hairspring is often lifted and curved in over the others. Abraham-Louis Breguet did this around 1795, so that the coil opens evenly and all swings match better."],
     ],
-    number: ["18%", "How much longer a pendulum takes when it swings out a quarter turn to each side. A wheel on a good hairspring takes the same time from there as from anywhere else."],
+    number: ["18%", "How much longer a pendulum takes when it swings out a quarter turn to each side. A wheel on a good hairspring takes almost exactly the same time from there as from anywhere else."],
     wrong: ["A wider swing takes longer.", "It has farther to go, but it also goes faster, by the same share. That holds only because the pull of the spring grows in step with the turn."],
     about: { name: "Isochronous timing", wiki: "https://en.wikipedia.org/wiki/Isochronous_timing" },
     see: ["watches/balance-wheel", "mechanics/pendulum", "mechanics/spring"],

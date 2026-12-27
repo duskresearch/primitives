@@ -31,7 +31,7 @@ export default {
     { say: "The stop keeps a list: the first part of an address, and the cable that leads there. This card is for 203.0.113.7, so the pointer swings to 203.0.113.", at: "bl", room: [0, 0, 1, 1], set: { u: 1, one: 1, signs: 1 }, frame: box(WIDE, S, 762, 476, 68, 6), tall: box(TALL, S, 410, 500, 0, -60) },
     { say: "The next card is for somebody else, and the pointer swings again. A big stop can do this billions of times a second.", at: "br", set: { stream: 1, signs: 1 }, frame: box(WIDE, S, 760, 470, 118, 14), tall: box(TALL, S, 480, 640, 0, -20) },
     { say: "Once a card has gone, the stop forgets it. The next stop reads the address again and passes it one step closer.", at: "bl", set: { u: 2, one: 1 }, frame: box(WIDE, WIDE.road[2], 900, 520, -128, 0), tall: box(TALL, TALL.road[2], 440, 620) },
-    { say: "No stop has a map\nof the whole internet.\nEach knows only the next step.", size: "l", at: "bl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 0.76], set: { train: 1, way: 1 }, frame: [-1200, -507, 1950, 1219], tall: [-385, -620, 770, 1130] },
+    { say: "No stop has a map\nof the whole internet.\nEach list gives only the next step.", size: "l", at: "bl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 0.76], set: { train: 1, way: 1 }, frame: [-1200, -507, 1950, 1219], tall: [-385, -620, 770, 1130] },
     { say: "The pointers set themselves.\nThe stop beside your friend\ntells every neighbor that it\nis one step away.", at: "bl", room: [0, 0, 1, 1], set: { num: 1, news: 1.55 }, frame: [-104, -455, 847, 530], tall: box(TALL, TALL.goal, 480, 640, 0, -45) },
     { say: "Each neighbor adds one and\npasses the news on. Soon every\nstop has a number, and its pointer\nturns to the lowest one beside it.", at: "bl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 0.76], set: { num: 1, news: 9 }, frame: [-1060, -560, 1750, 1094], tall: [-385, -620, 770, 1130] },
     { say: "Every stop passes the card to a\nlower number. The lowest one is beside\nyour friend, so each step has to\nbring it closer.", at: "bl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 0.78], set: { num: 1, news: 14, train: 1, way: 1 }, frame: [-1200, -507, 1950, 1219], tall: [-385, -620, 770, 1130] },
@@ -73,7 +73,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "It is handed from stop to stop. Each stop, called a router, looks up the address in its own list and sends the message down one cable, to a neighbor that is closer. The lists come from the neighbors: every router tells the ones beside it which addresses it can reach, and how far away they are. This is called routing.",
+    answer: "It is handed from stop to stop. Each stop, called a router, looks up the address in its own list and sends the message down one cable, to a neighbor that is closer. Most big routers fill their lists by swapping news: which addresses they can reach, or which of their cables work. A small one at home sends whatever leaves the house to one place. This is called routing.",
     meet: [
       ["The box with the blinking lights", "Your router at home has about the shortest list there is. If an address isn't in your house, the message goes to your internet company."],
       ["Traceroute", "Type traceroute and a website's name into the Terminal on a Mac (tracert on Windows). Most of the stops on the way answer, one after another."],

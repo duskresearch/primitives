@@ -12,7 +12,7 @@ export default {
   beats: [
     { say: "This shirt has no diamond. While the arm hangs down, the cloth hangs straight.", at: "l" },
     { say: "Raise the arm and the seam under it goes up too, dragging the side of the shirt along. The waist shows, and the cuff slides down the wrist.", at: "l", set: { lift: UP, hem: 1 } },
-    { say: "All of that pull lands on one point, and shirts tear there.", at: "r", size: "l", set: { lift: UP, yaw: 45, down: 2, turn: 0, hem: 1 }, frame: [20, -60, 170, 170], tall: [35, -70, 140, 200] },
+    { say: "That pull is hardest on one point, and shirts tear there.", at: "r", size: "l", set: { lift: UP, yaw: 45, down: 2, turn: 0, hem: 1 }, frame: [20, -60, 170, 170], tall: [35, -70, 140, 200] },
     { say: "Four seams meet there. Cut the stitches and the arm is free: the shirt drops back into place, and a gap opens under the arm.", at: "l", set: { lift: UP, open: 0.1, yaw: 48, down: 4, turn: 4, hem: 1 }, frame: [-160, -262, 460, 556], tall: TALL },
     { say: "Seen from the side, the gap is a diamond. Two of its edges belong to the shirt and two to the sleeve.", at: "l", set: { lift: UP, open: 0.1, yaw: 85, down: -18, turn: 0 }, frame: [-110, -100, 220, 220], tall: [-75, -125, 165, 260] },
     { say: "So fill it with a square of cloth, set on its corner and sewn in along all four edges. This is a gusset.", at: "l", set: { lift: UP, open: 0.1, yaw: 85, down: -18, turn: 0, gus: 1 } },

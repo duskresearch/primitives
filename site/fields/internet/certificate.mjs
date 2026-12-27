@@ -34,7 +34,7 @@ export default {
     { say: "Lighthouse's ring did not come over the internet. It was already in your phone when you bought it, one of more than a hundred.", at: "l", set: { lines: 1, up: 1, top: 1 }, frame: [-250, -946, 340, 250], tall: [-120, -950, 240, 270] },
     { say: "Everything hangs from something you already had. The ring in your phone holds Harbor's page, and Harbor's ring holds the bank's.", at: "r", set: { lines: 1, up: 1, top: 1, out: 1 }, room: [0.04, 0, 0.6, 1], frame: [-215, -700, 430, 910], tall: [-215, -750, 430, 950] },
     { say: "One hole is left. A thief can copy the bank's page, seal and all, and show it to you. The copy fits the ring too.", at: "bl", set: { lines: 1, up: 1, top: 1, out: 1, copy: 1 }, frame: [-230, -230, 900, 430], tall: [-162, -800, 676, 1000] },
-    { say: "Your phone sends a number nobody has used before and asks for a seal on it. Only the bank has the stamp that fits the ring on its page. A seal the thief makes up slips out.", at: "bl", set: { lines: 1, up: 1, top: 1, out: 1, own: 1, copy: 1, fresh: 1, fail: 1, st2: 100 }, frame: [-250, 196, 850, 380], tall: [-134, -270, 622, 830] },
+    { say: "So your phone put a fresh number in its first hello. The bank seals all that was said so far, that number too. Only the bank has the stamp that fits the ring on its page. A seal the thief makes up slips out.", at: "bl", set: { lines: 1, up: 1, top: 1, out: 1, own: 1, copy: 1, fresh: 1, fail: 1, st2: 100 }, frame: [-250, 196, 850, 380], tall: [-134, -270, 622, 830] },
   ],
   play: { say: "Pull on a letter to change it. One of the two brings the whole chain down. Find it.", at: "r", set: { lines: 1, up: 1, top: 1, out: 1, hold: 1, own: 0, copy: 0, fresh: 0, fail: 0, st2: 900 }, room: [0.04, 0, 0.6, 1], frame: [-215, -690, 430, 930], tall: [-215, -720, 430, 980] },
   handles: [
@@ -74,10 +74,10 @@ export default {
     if (s.st2 < 890) stamp(g, look, { at: [0, STEP + CY], lift: s.st2, lean: [-1, -0.7], n: 9 });
   },
   notes: {
-    answer: "The site shows a certificate, a page with its name and a seal. Your phone tests the seal with the signer's ring, and that ring hangs from one it has had since you bought it. Then it sends a fresh number, which only the real site can seal. Engineers call the stamp a private key and the ring a public key.",
+    answer: "The site shows a certificate, a page with its name and a seal. Your phone tests the seal with the signer's ring, and that ring hangs from one your phone already had. The site also seals what it and your phone have said, your phone's fresh number included. Only the real site can do that. Engineers call the stamp a private key and the ring a public key.",
     meet: [["This page", "Your browser tested a certificate for primitiv.es before it showed you the first line. On a computer, press the small mark beside the address and you can open it."], ["A signer that was robbed", "In 2011 a thief broke into DigiNotar, a Dutch signer, and made more than 500 false certificates, some of them for Google. Browsers took its ring off their lists, and within a month the company was bankrupt."], ["Passports", "The chip in a passport carries a seal made by the country that issued it. The gate at the airport tests it, and compares your face with the picture on the chip."], ["Apps", "Every app from the store carries a seal. On an iPhone, Apple makes it. Change one letter inside the app and the seal no longer fits, so the phone turns it away."]],
     number: ["90 days", "How long the certificate of this site is good for. Then a signer has to check the name again."],
-    wrong: ["A padlock means that a site is honest.", "It means that you reached the name in the address bar, and that nobody can read along. A thief who owns bunk.example can get a certificate for bunk.example, so read the name."],
+    wrong: ["A padlock means that a site is honest.", "It means that you reached the name in the address bar, and that nobody on the way can read along. A thief who owns bunk.example can get a certificate for bunk.example, so read the name."],
     about: { name: "Public key certificate", wiki: "https://en.wikipedia.org/wiki/Public_key_certificate" }, see: ["computing/public-key", "internet/hash", "internet/key-exchange", "mechanics/pin-tumbler-lock"],
   },
 };

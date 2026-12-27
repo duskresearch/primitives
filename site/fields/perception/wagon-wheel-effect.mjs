@@ -54,7 +54,7 @@ export default {
       ["Car engines", "Mechanics use the trick on purpose. A timing light flashes in step with the engine, so a mark on a spinning pulley looks frozen and can be read."],
     ],
     number: ["2 turns", "A wheel with 12 spokes that turns twice a second seems to stand still on film shot at 24 pictures a second."],
-    wrong: ["The film is running backward.", "Then the wagon would roll backward too. The film runs forward, and only things that repeat, such as spokes, can turn the wrong way."],
+    wrong: ["The film is running backward.", "Then the wagon would roll backward too. The film runs forward, and only things that keep coming back to the same places, such as spokes, can seem to turn the wrong way."],
     about: { name: "Wagon-wheel effect", wiki: "https://en.wikipedia.org/wiki/Wagon-wheel_effect" }, see: ["perception/apparent-motion", "cinema/geneva-drive", "design/zoetrope"],
   },
 };

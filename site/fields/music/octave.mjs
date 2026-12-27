@@ -29,7 +29,7 @@ export default {
   beats: [
     { say: "Harp makers dye some strings so the player can find them. Every red string plays a note called C.", at: "l", set: { ring: 1 }, tallRoom: [0, 0.07, 1, 0.84] },
     { say: "Count up from a red string: C, D, E, F, G, A, B. The eighth string is C again. That step from C to C is an octave.", at: "bl", set: { names: 1 }, frame: [-318, -158, 480, 300], room: [0, 0, 1, 1], tall: [-215, -350, 290, 480], tallRoom: [0, 0, 1, 0.86] },
-    { say: "Go up one octave, and the string is half as long. All that halving is what curves the neck of the harp.", at: "l", set: { halving: 1, ring: 0.6 }, frame: [-600, -805, 650, 900], room: [0.3, 0, 1, 1], tall: [-600, -850, 720, 960], tallRoom: [0, 0.07, 1, 0.84] },
+    { say: "Go up one octave on this harp, and the string is half as long. All that halving is what curves its neck.", at: "l", set: { halving: 1, ring: 0.6 }, frame: [-600, -805, 650, 900], room: [0.3, 0, 1, 1], tall: [-600, -850, 720, 960], tallRoom: [0, 0.07, 1, 0.84] },
     { say: "Lift two neighboring Cs out of the harp. The high one, now blue, is half as long, and it swings twice as fast.", at: "bl", set: { body: 0, tip: 1, blue: 1, copy: 1, ring: 1 }, frame: [-785, -190, 850, 531], room: [0, 0, 1, 1], tall: [-250, -770, 360, 830], tallRoom: [0, 0.05, 1, 0.84] },
     { say: "The paper records every swing. There are two blue ones for each red one, so they always finish together.", at: "bl", set: { body: 0, tip: 1, blue: 1, ring: 1, wave: 1 }, frame: [-395, -150, 890, 556], room: [0, 0, 1, 1], tall: [-265, -470, 400, 920], tallRoom: [0, 0, 1, 0.86] },
     { say: "At the same time, the red string swings in two halves. Each half is as long as the blue string, and it moves the same way.", at: "bl", set: { body: 0, tip: 1, blue: 1, ring: 1, halves: 1 }, frame: [-765, -160, 810, 506], room: [0, 0, 1, 1], tall: [-245, -760, 330, 790], tallRoom: [0, 0.04, 1, 0.85] },
@@ -86,7 +86,7 @@ export default {
     if (s.finger > 0.01) finger(g, look, M, [-LONG * s.stop, 6 + 760 * (1 - smooth(clamp(s.finger / 0.75)))]);
   },
   notes: {
-    answer: "The high C string is half as long as the low one, so it swings exactly twice as fast. But the low string also swings in halves, quarters and other parts at the same time. Every swing in the high C is already going on inside the low C. The two sounds blend so well that we give them the same name.",
+    answer: "On this harp the high C string is half as long as the low one, so it swings twice as fast. But the low string also swings in halves, quarters and other parts at the same time. Every swing in the high C is already going on inside the low C. The two sounds blend so well that we give them the same name.",
     meet: [
       ["A family singing together", "When a man and a child sing the same tune, the child usually sings an octave higher. Most people still call it singing the same notes."],
       ["A guitar's twelfth fret", "It sits halfway along the string. Press there and the note is one octave above the open string."],

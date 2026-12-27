@@ -44,8 +44,8 @@ const place = (u, hi, lo) => {
   const k = part(u, 4, 4.6); return [lerp(102, 138, k), k < 1 ? R * 0.7 + 11 * Math.sin(Math.PI * k) : lerp(R * 0.7, -13, part(u, 4.6, 5)), 0];
 };
 
-/** The chip. V is the push in volts, wall 0 to 1 raises the wall, crowd 0 to 1 brings the electrons in, hot is the glow of a chip in its lamp. Returns the waves it has thrown off, to be drawn later. */
-export function chip(g, K, { at = [0, 0], yaw = 0, pitch = 0, E, V = 0, wall = 1, hot = 0, crowd = 1, beat, t = 0, deep = DEEP }) {
+/** The chip. V is the push in volts, wall 0 to 1 raises the wall, tell 1 marks what is left to climb and 2 the fall as well, crowd 0 to 1 brings the electrons in, hot is the glow of a chip in its lamp. Returns the waves it has thrown off, to be drawn later. */
+export function chip(g, K, { at = [0, 0], yaw = 0, pitch = 0, E, V = 0, wall = 1, hot = 0, crowd = 1, beat, t = 0, deep = DEEP, tell = 0 }) {
   const w = space(g, { yaw, pitch, at }), P = (x, y, z) => w.p([x, y, z]), hi = KE * V, lo = KE * E * wall, color = lightOf(E), vis = seen(E), go = beat.go, on = beat.flow * vis, fine = clamp((0.75 - g.px) / 0.35), signs = clamp((1.12 - g.px) / 0.1);
   const nC = shade(mix(K.iron, K.teal, 0.55), -0.3), pC = shade(mix(K.iron, K.vermilion, 0.4), -0.36), wC = mix(shade(K.glass, -0.42), color, 0.45 * on);
   const quad = (pts, n, c, low) => { const q = pts.map((p) => w.p(p)), f = w.tone(n, c); g.poly(q, { fill: low ? g.linear(q[0], q[3], [[0, shade(f, 0.06)], [0.5, shade(f, -0.16)], [1, shade(f, low)]]) : f, stroke: K.edge, width: 1.1 }); return q; };
@@ -89,6 +89,10 @@ export function chip(g, K, { at = [0, 0], yaw = 0, pitch = 0, E, V = 0, wall = 1
   if (flat) top(-SEAM, 0, lo, wC);
   if (hot > 0.01) { g.poly([P(-A, -D, 0), P(A, -D, 0), P(A, -D, -deep), P(-A, -D, -deep)], { fill: g.linear(P(-A, -D, 0), P(A, -D, 0), [[0, alpha(color, 0.35 * hot)], [0.46, alpha(color, 0.95 * hot)], [1, alpha(color, 0.4 * hot)]]), blend: "screen" }); g.poly([P(-SEAM, -D, 0), P(0, -D, 0), P(0, -D, -deep), P(-SEAM, -D, -deep)], { fill: mix(color, K.ink, 0.86), alpha: hot }); g.glow(P(-SEAM / 2, -D, -deep / 2), 330, color, 0.8 * hot); }
   for (const [u, y, k] of all) if (over || u > 0.15) ball(u, y, k);
+  if (tell > 0 && flat) { // two different lengths: the battery shortens the climb, and only the crystal changes the fall
+    const mark = (x, a, b, words, k, end) => { if (k < 0.01) return; const p = P(x, -D - 3, a), q = P(x, -D - 3, b), c = 5 * g.px; g.line([[p, q], [[p[0] - c, p[1]], [p[0] + c, p[1]]], [[q[0] - c, q[1]], [q[0] + c, q[1]]]], { stroke: K.ink, width: 1.8, alpha: k, cap: "butt" }).label(words, end ? [q[0] + 4 * g.px, Math.min(q[1], P(-70, ROWS[0], hi + 2 * R)[1]) - 13 * g.px] : [p[0] + 4 * g.px, p[1] + 19 * g.px], { size: 15, bold: true, anchor: end ? "end" : "start", alpha: k, halo: K.edge }); };
+    mark(-SEAM - 9, hi, lo, `${Math.max(0, E - V).toFixed(1)} V to climb`, clamp(tell) * part(lo - hi, 9, 16), true); mark(9, 0, lo, `falls ${E.toFixed(1)} eV`, clamp(tell - 1) * part(lo, 20, 40), false);
+  }
   return beat.at.map((p, i) => ({ from: P(18, ROWS[i], 12), d: (p - LANDS) * ROUND * SPEED, wave: nm(E) * 0.1, color, vis, a: go })).filter((q) => q.a > 0.01);
 }
 

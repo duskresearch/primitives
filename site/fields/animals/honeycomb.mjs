@@ -42,7 +42,7 @@ export default {
   frame: [-104, -64, 170, 112], tall: [-58, -80, 116, 128],
   title: { set: {}, frame: [-112, -62, 172, 104], tall: [-54, -78, 108, 124] },
   beats: [
-    { say: "Bees make wax from honey. They eat about eight grams of honey to make one gram of wax, so they use it carefully.", at: "r", set: {}, frame: [-30, 47.5, 58, 55], tall: [-27, 38, 54, 66] },
+    { say: "Honeybees make wax from honey. They eat about eight grams of honey to make one gram of wax, so they use it carefully.", at: "r", set: {}, frame: [-30, 47.5, 58, 55], tall: [-27, 38, 54, 66] },
     { say: "One cell by itself would be round. No other shape holds as much honey inside so little wall.", at: "l", set: { ring: 1, full: 1 }, frame: [9.4, 126.4, 9.2, 9.2], tall: [9.4, 125.4, 9.2, 11.4] },
     { say: "A hive needs thousands. Round cells leave gaps, in red, and each cell has to have a whole wall of its own.", at: "bl", room: [0, 0, 1, 1], set: { ring: 1, full: 1, pack: 1, gap: 1 }, frame: [2, 122, 24, 15], tall: [5, 120, 18, 25] },
     { say: "Push them together, and each wall does the work of two.", size: "l", at: "tl", set: { ring: 1, full: 1, pack: 1, press: 1 }, frame: [-29, 113.5, 57, 35.5], tall: [2, 116, 24, 32] },

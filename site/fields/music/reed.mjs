@@ -54,8 +54,8 @@ export default {
     answer: "Breath pushes the reed shut. Air packed inside the tube pushes it back open. Each time the reed opens, packed air runs down the tube, spills out at the end, and the loss runs back and lets the reed shut. The length of the tube times each trip, so the reed opens and shuts at a steady rate, and that is the note.",
     meet: [
       ["Oboes and bassoons", "Two strips of cane are tied face to face, and each is the other one's door."],
-      ["Your voice", "Two folds in your throat open and shut too, more than a hundred times a second while you talk. There, breath pushes the door open, and the folds set their own rate."],
-      ["Harmonicas", "Each brass reed swings at its own rate, with no tube to time it. That is why a harmonica needs a separate reed for every note."],
+      ["Your voice", "Two folds in your throat open and shut too, usually more than a hundred times a second while you talk. There, breath pushes the door open, and the folds set their own rate."],
+      ["Harmonicas", "Each brass reed swings at its own rate, with no tube to time it. That is why a harmonica needs a separate reed for nearly every note."],
       ["A blade of grass", "Stretch one between your thumbs and blow. The grass is the reed and your thumbs are the mouthpiece."],
     ],
     number: ["147", "Times a second the reed opens and shuts for the lowest note of an ordinary B flat clarinet."],

@@ -89,7 +89,7 @@ export default {
     }
   },
   notes: {
-    answer: "Matching endings show which words belong together. In Spanish, a noun hands its group and its number to the words that describe it, so {es:rojo} goes with {es:pájaro} and {es:roja} goes with {es:luna}. A listener can join the right words even when others stand between them. Grammar books call this agreement.",
+    answer: "Matching endings show which words belong together. In Spanish, a noun hands its group and its number to many of the words that describe it, so {es:rojo} goes with {es:pájaro} and {es:roja} goes with {es:luna}. A listener can join the right words even when others stand between them. Grammar books call this agreement.",
     meet: [["Four words for red", "{es:Rojo}, {es:roja}, {es:rojos} and {es:rojas} all mean red. Which one a Spanish speaker says depends on the thing that is red, and on how many there are."], ["Swahili", "{sw:Kitabu kizuri} means a good book. In the plural the start of both words changes instead: {sw:vitabu vizuri}."], ["The key to the cabinets", "People sometimes say the key to the cabinets are missing. The nearest noun, cabinets, pulls the verb away from key. Psychologists use this slip to study how we build sentences."]],
     number: ["4", "Forms of the Spanish word for red. English gets by with one."],
     wrong: ["A moon is somehow female and a bird is male.", "In grammar, gender means kind. The group belongs to the word. The moon is masculine in German, {de:der Mond}, and feminine in Spanish, {es:la luna}."],

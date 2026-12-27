@@ -52,7 +52,7 @@ export default {
     meet: [
       ["School lockers and gym bags", "John Junkunc of Pocatello, Idaho, patented a padlock with one dial on February 1, 1910. Inside were three rings that picked each other up with pins, much like these discs."],
       ["Safes", "The same idea with heavier discs. Many safe locks have three discs, and some have four."],
-      ["Suitcases", "Here each disc sticks out through the side, so you set every number directly and the order doesn't matter."],
+      ["Suitcases", "Here each disc sticks out through the side, so you set each number directly, starting with any one you like."],
       ["Athens, Roman times", "The oldest one known was found in a woman's grave, on a small box. It had two dials where a keyhole would be."],
     ],
     number: ["64,000", "Three numbers from 0 to 39 can be dialed in 40 × 40 × 40 ways. At ten seconds a try, all of them would take more than seven days without a break. Real padlocks forgive a near miss, so the true count is lower."],

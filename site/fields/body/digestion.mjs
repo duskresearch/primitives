@@ -41,7 +41,7 @@ export default {
     meet: [
       ["Bread that turns sweet", "Chew a bite of plain bread for a minute. It starts to taste sweet, because your spit holds the same kind of cutter and has begun on the starch."],
       ["Milk", "Milk sugar is a pair. Many adults no longer make the cutter that splits it, so it stays in the gut, and bacteria turn it into gas."],
-      ["Fiber", "Fiber is a chain of the same sugar, with every second one turned over. No cutter of yours fits it, so it goes all the way through."],
+      ["Fiber", "The kind drawn here, cellulose, is a chain of the same sugar with every second one turned over. No cutter of yours fits it, so most of it goes all the way through."],
       ["Eating upside down", "The ring of muscle pushes food along without any help from gravity. That is how astronauts swallow, and how a horse drinks with its head down."],
     ],
     number: ["4 grams", "All the sugar dissolved in your blood at any moment, about a teaspoon. One slice of bread holds about three times as much."],

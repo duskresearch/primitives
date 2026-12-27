@@ -59,7 +59,7 @@ export default {
     answer: "It is molded into tiny corners of clear plastic, each with three faces at right angles that act as mirrors. Every face turns light around in one direction: sideways, front to back, or up and down. Light that meets all three runs the opposite way, back to its lamp, even when that lamp stands off to one side. Anything that does this is called a retroreflector.",
     meet: [
       ["Road signs", "The bright sheets on road signs are full of tiny corners or glass beads. They send headlight back to the car, so the sign seems lit."],
-      ["Small boats", "Many carry a metal corner on the mast. It sends a ship's radar straight back, so even a small boat shows up on the screen."],
+      ["Small boats", "Many carry a metal corner on the mast. It sends a ship's radar straight back, so a small boat is easier to see on the screen. It can still be missed, so the crew has to keep a lookout."],
       ["Surveyors", "A corner of glass on a pole sends a laser back to the instrument that fired it. The time it takes gives the distance."],
       ["Cat's eyes at night", "They shine back too, but in another way. The eye focuses light onto a shiny layer at the back, which returns it the way it came."],
     ],

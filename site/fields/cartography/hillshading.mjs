@@ -22,7 +22,7 @@ export default {
     { say: "Press the model flat, and every piece keeps its tone.", at: "l", set: { fine: 0 }, frame: [-650, -440, 1050, 880], tall: [-330, -505, 525, 865] },
     { say: "Now make the pieces smaller. As they shrink, mountains appear on the paper.", at: "bl", set: { fine: 0.5 }, room: [0, 0, 1, 1], frame: [-590, -400, 1180, 737.5], tall: [-262, -505, 525, 865] },
     { say: "Look along the sheet. The mountains are only ink.", at: "bl", size: "l", set: { yaw: -14, pitch: 11 }, frame: [-300, -122, 600, 250], tall: [-75, -118, 150, 236] },
-    { say: "Move the lamp to the southeast, and the land turns inside out. The river now seems to run along the top of a ridge.", at: "bl", set: { az: 135, lamp: 1 }, frame: [-400, -260, 800, 500], tall: [-210, -304, 420, 754], tallRoom: [0, 0, 1, 0.83] },
+    { say: "Move the lamp to the southeast, and for many people the land turns inside out. The river now seems to run along the top of a ridge.", at: "bl", set: { az: 135, lamp: 1 }, frame: [-400, -260, 800, 500], tall: [-210, -304, 420, 754], tallRoom: [0, 0, 1, 0.83] },
     { say: "These two cards are the same print, and one of them is upside down. We expect light to come from above, so one shows bumps and the other shows hollows.", at: "bl", set: { discs: 1, turned: 1, sheet: 0, az: 135, lamp: 1 }, frame: [-520, -262, 1040, 524], tall: [-290, -510, 580, 1020] },
     { say: "Mapmakers keep the lamp at the top left, even where the midday Sun stands in the south. We expect light from above, so pale ink looks lit, dark ink looks shaded, and the mountains rise.", at: "bl", set: { tint: 1, lamp: 1 }, frame: [-400, -260, 800, 500], tall: [-210, -286, 420, 736], tallRoom: [0, 0, 1, 0.81] },
   ],

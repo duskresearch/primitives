@@ -72,7 +72,7 @@ export default {
   notes: {
     answer: "A wide, flat front traps air ahead of the ship. That air is squeezed until it glows, but it forms a cushion that keeps the hottest layer away from the surface, and most of its heat flows off around the edge. A sharp nose has no cushion. The hot air runs along its skin and heats it far more.",
     meet: [
-      ["Shooting stars", "Most are grains no bigger than a pea. The air ahead of them is squeezed in the same way, and they burn up some 80 to 100 kilometers (50 to 60 miles) above you."],
+      ["Shooting stars", "Most are grains no bigger than a pea. They hit the air even faster than the ship does, and the heat burns them up some 80 to 100 kilometers (50 to 60 miles) above you."],
       ["The first warheads", "In the early 1950s engineers drew missiles with needle noses. Harvey Allen at NACA, the agency that became NASA, showed that a blunt one would stay far cooler, and the idea was kept secret for years."],
       ["A bicycle pump", "Pump hard and the end gets warm. Most of that heat comes from squeezing the air, as it does in front of the ship, only far more gently."],
       ["Apollo", "The crews came back from the Moon lying on their backs, feet up, with the heat shield behind them. It was at most about 7 centimeters (under 3 inches) thick."],

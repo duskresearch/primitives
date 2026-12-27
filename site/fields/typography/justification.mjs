@@ -59,7 +59,7 @@ export default {
     { say: "Do that to every line and both edges stand straight.", at: "r", set: { river: 0, slips: 0 }, frame: [-150, -170, 1320, 1500], tall: [-90, -170, 1200, 1500] },
     { say: "The cost is in the gaps. Here the word hundred did not fit, so a third of the line was left over, with only two gaps to take it.", at: "bl", set: { river: 0, open: 1 }, frame: [-90, 13 * LEAD - 80, 1200, 540], tall: [-60, 12 * LEAD - 160, 1130, 900] },
     { say: "Wide gaps fall under one another and run together. Printers call it a river.", size: "l", at: "r", set: {}, frame: near, tall: [-70, 1300, 1150, 1420] },
-    { say: "Let long words break with a hyphen, and each line fills up further. Less is left over to share, so the gaps shrink and the river dries up.", at: "r", set: { hy: 1 }, frame: near, tall: [-70, 1300, 1150, 1420] },
+    { say: "Let long words break with a hyphen, and many lines fill up further. Less is left over to share, so the gaps shrink and the river dries up.", at: "r", set: { hy: 1 }, frame: near, tall: [-70, 1300, 1150, 1420] },
   ],
   play: { say: "Pull the edge of the column and find the width that grows the longest river. Then shrink it with hyphens.", at: "l", set: { hy: 0 }, frame: [-150, -170, 2420, 2050], tall: [-90, -170, 1500, 2000] },
   handles: [{ key: "n", min: 17, max: 56, step: 1, glide: true, keeps: true, label: "Width of the column, in letters", from: 9, at: (s, env) => { const z = away(s, env); return [(s.n * U + 65) * z, 5 * LEAD * z]; }, value: (s) => `The column is ${Math.round(s.n)} letters wide, and ${riverSays(Math.round(s.n), s.hy > 0.5 ? 1 : 0)}` }],

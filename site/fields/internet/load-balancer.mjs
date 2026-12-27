@@ -25,7 +25,7 @@ export default {
     { say: "Every cabinet got eight cards, but some got thick ones. Your card landed on the tallest pile, while the cabinet two places to its left is almost done.", at: "tr", set: { way: 1, row: 1 }, frame: [-290, -548, 900, 562], tall: [-225, -400, 480, 560], room: [0, 0, 1, 1] },
     { say: "A better door looks first, and picks the lowest pile.", size: "l", at: "l", set: { way: 2, row: 1 }, frame: [-600, -130, 760, 475], tall: [-372, -330, 505, 660], room: [0, 0, 1, 1] },
     { say: "The same forty cards come out nearly level. Your wait drops from 4.5 seconds to 1.9.", at: "tr", set: { way: 2, row: 1 }, frame: [-350, -548, 900, 562], tall: [-225, -345, 480, 560], room: [0, 0, 1, 1] },
-    { say: "Every few seconds the door also asks each cabinet whether it is still there. When one stays silent, its cards are dealt again and nobody outside notices.", at: "l", set: { way: 3, row: 1 }, frame: [-480, -330, 760, 560], tall: [-315, -370, 590, 780] },
+    { say: "Every few seconds the door also asks each cabinet whether it is still there. When one stays silent, the door deals its waiting cards again. A card that was being answered may have to be sent once more.", at: "l", set: { way: 3, row: 1 }, frame: [-480, -330, 760, 560], tall: [-315, -370, 590, 780] },
     { say: "The address leads to the door, and the door shares out the work, so no cabinet stands idle while another has a tower to get through. When the crowd grows, the website adds more cabinets.", at: "l", set: { way: 2, row: 1 }, frame: [-980, -400, 1640, 1025], room: [0, 0, 1, 1], tall: [-345, -390, 690, 940] },
   ],
   play: { say: "Pull the last cabinet along to add another, and try both ways of dealing. Get the longest wait under 1.5 seconds.", at: "l", buttons: "left", set: { way: 1, row: 1, all: 1, tag: 0, t: LATE }, frame: [-990, -520, 1636, 1022], tall: [-415, -500, 880, 1000], room: [0.05, 0, 1, 1] },
@@ -64,7 +64,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Behind the address there are many computers doing the same job. The first one a question meets, the load balancer, only decides who should answer. If it sends each question to whoever has the least work waiting, no computer stands idle while another has a long line, and nobody waits much longer than anybody else.",
+    answer: "Behind the address there are many computers doing the same job. The first one a question meets, the load balancer, only decides who should answer. If it sends each question to whoever has the least work waiting, no computer stands idle while another has a long line, and that usually evens out the wait.",
     meet: [
       ["Airports", "One long line that feeds every check-in desk does the same job. The next person always goes to the first desk that is free."],
       ["Supermarkets", "Separate lines are cards dealt in turn. One full cart in front of you and the other line moves faster."],

@@ -22,9 +22,9 @@ export default {
   notes: {
     answer: "An iris is a ring of thin curved blades. Each turns on a fixed pin, and one ring swings all of them by the same amount at once, so the hole stays centered as it shrinks. With twelve curved edges around it, the hole has twelve sides but passes for a circle.",
     meet: [
-      ["Camera lenses", "The f-number is the focal length divided by the width of this hole, so a bigger number means a smaller hole."],
+      ["Camera lenses", "The f-number is the focal length divided by the width of this hole, as you see it through the front of the lens, so a bigger number means a smaller hole."],
       ["Microscopes", "A small lever under the stage opens and closes one to control contrast."],
-      ["Stage lights", "A sharp circle of light that shrinks to nothing is an iris closing."],
+      ["Stage lights", "A sharp circle of light that shrinks to a dot is an iris closing."],
       ["Your eye", "The colored part does the same job with muscle instead of metal."],
     ],
     number: ["4×", "Open the hole to twice the width and four times as much light gets in, because the area grows with the square of the width."],

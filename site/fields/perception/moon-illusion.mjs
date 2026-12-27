@@ -20,7 +20,7 @@ export default {
   beats: [
     { flood, say: "The full Moon comes up behind a village, and it looks enormous.", at: "bl", set: {}, frame: over(LOW, VIEW), tall: over(LOW, TALL), room: [0, 0, 1, 1] },
     { flood, say: "Later that night it hangs alone, high in the sky. Now it looks small.", at: "bl", set: { hi: 1 }, frame: over(HIGH, VIEW), tall: over(HIGH, TALL), room: [0, 0, 1, 1] },
-    { flood, say: "Photograph it the whole way up and lay the pictures on top of each other. Every Moon comes out the same size.", at: "tl", set: { hi: 1, lo: 0, copy: 1, trail: 1 }, frame: [-420, -1440, 1560, 1560], tall: [-150, -1400, 1290, 1540], room: [0, 0.1, 1, 1] },
+    { flood, say: "Photograph it the whole way up and lay the pictures on top of each other. Every Moon comes out nearly the same size.", at: "tl", set: { hi: 1, lo: 0, copy: 1, trail: 1 }, frame: [-420, -1440, 1560, 1560], tall: [-150, -1400, 1290, 1540], room: [0, 0.1, 1, 1] },
     { flood, size: "l", say: "Half the low Moon and half the high Moon make one circle.", at: "l", set: { hi: 1, lo: 1, copy: 1, keep: 1, half: 1 }, frame: over(HIGH, [-66, -58, 132, 116]), tall: over(HIGH, [-52, -68, 104, 136]), room: [0.36, -0.08, 1.08, 1.08] },
     { flood, say: "So the Moon never changed. Its neighbors did. Lift the village up to one of two equal Moons, and that one looks bigger.", at: "bl", set: { hi: 1, lo: 1, copy: 1, apart: 1, landX: beside[0], land: beside[1] }, frame: over(HIGH, [-420, -190, 660, 420]), tall: over(HIGH, [-222, -260, 306, 440]) },
     { flood, say: "The brain seems to judge size by what sits nearby. Next to this Moon it finds a whole church and a street of houses, and all of them are tiny.", at: "r", set: { hi: 1, lo: 1, copy: 1, apart: 1, landX: beside[0], land: beside[1] }, frame: over(HIGH, [-95, -69, 156, 146]), tall: over(HIGH, [-78, -62, 112, 150]), room: [-0.06, 0, 0.62, 1.02] },
@@ -50,7 +50,7 @@ export default {
     if (y1 > home[1] - 130) g.with({ at: home }, () => village(g, look, [x0 - home[0], y0 - home[1], x1 - home[0], y1 - home[1]]));
   },
   notes: {
-    answer: "The brain seems to judge size by what sits nearby. A rising Moon stands beside houses and trees that look tiny, so it seems huge. High up, in empty sky, it seems small. Its measured width stays the same all night. Others say the land makes the horizon seem farther away, so the brain takes the Moon there to be bigger. Nobody has settled the Moon illusion yet.",
+    answer: "The brain seems to judge size by what sits nearby. A rising Moon stands beside houses and trees that look tiny, so it seems huge. High up, in empty sky, it seems small. Its measured width stays nearly the same all night. Others say the land makes the horizon seem farther away, so the brain takes the Moon there to be bigger. Nobody has settled the Moon illusion yet.",
     meet: [
       ["At arm's length", "One pea held out at arm's length covers the whole Moon. It covers the rising Moon and the high one equally well."],
       ["Through a paper tube", "Look at a rising Moon through a rolled sheet of paper. With the houses and trees hidden, most people see it shrink."],

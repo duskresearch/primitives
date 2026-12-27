@@ -163,7 +163,7 @@ export default {
     paper(g, look, s, m, env);
   },
   notes: {
-    answer: "A balance always has one spot that is slightly too heavy. In a watch that stays upright, gravity pulls that spot the same way all day, so the watch steadily gains or loses. A tourbillon turns the balance over once a minute in a cage, so what is gained in one half minute is lost in the next.",
+    answer: "A balance always has one spot that is slightly too heavy. In a watch that stays upright, gravity pulls that spot the same way all day, so the watch can gain or lose a little every day. A tourbillon turns the balance over once a minute in a cage, so what is gained in one half minute is lost in the next.",
     meet: [
       ["Pocket watches", "Abraham-Louis Breguet patented it in Paris on June 26, 1801, for watches that spent the day upright in a pocket. Tourbillon is French for whirlwind."],
       ["A freshly wound watch", "The balance drawn here swings a quarter turn each way. A real one can swing more than 220 degrees each way, and there the rule flips: a low heavy spot loses time. The turning cage cancels that too."],

@@ -48,10 +48,10 @@ export default {
     if (s.low > 0) g.rect(view[0] - 4, 10, view[2] - view[0] + 8, Math.max(view[3], 11) - 6, { fill: g.linear([0, 10], [0, 42], [[0, alpha(look.night, 0)], [1, look.night]]), alpha: s.low });
   },
   notes: {
-    answer: "For you on the train, yes. For someone standing beside the track, the same ball falls in a curve, because it keeps the train's sideways speed while it drops. Neither of you is wrong. A path is always measured from something, and you two measure from different things. What you measure from is called your reference frame.",
-    meet: [["The Earth itself", "At the equator the ground carries you east at about 465 meters a second. You don't notice, because the air and everything around you go along."], ["The next train", "When the train beside yours pulls out of a station, it can feel as if you are the one moving. Your eyes picked the wrong thing to measure from."], ["Refueling in the air", "Two planes flying hundreds of kilometers an hour can join up gently, because next to each other they hardly move."]],
+    answer: "For you on the train, yes, if it runs straight ahead at a steady speed. For someone standing beside the track, the same ball falls in a curve, because it keeps the train's sideways speed while it drops. Neither of you is wrong. A path is always measured from something, and you two measure from different things. What you measure from is called your reference frame.",
+    meet: [["The Earth itself", "At the equator the ground carries you east at about 465 meters a second. You don't notice, because the air and everything around you go along."], ["The next train", "When the train beside yours pulls out of a station, it can feel as if you are the one moving. Your eyes took the other train for the thing that stands still."], ["Refueling in the air", "Two planes flying hundreds of kilometers an hour can join up gently, because next to each other they hardly move."]],
     number: ["2 m", "How far this ball moves sideways while it falls, seen from the grass. Seen from the train it is zero."],
-    wrong: ["A ball dropped on a moving train lands behind you.", "On a train at a steady speed it lands right below your hand. It only drifts back if the train speeds up while the ball is in the air."],
+    wrong: ["A ball dropped on a moving train lands behind you.", "On a straight track at a steady speed it lands right below your hand. It only drifts back if the train speeds up while the ball is in the air."],
     about: { name: "Frame of reference", wiki: "https://en.wikipedia.org/wiki/Frame_of_reference" }, see: ["motion/inertia", "motion/free-fall", "spaceflight/orbit"],
   },
 };

@@ -48,10 +48,10 @@ export default {
     w.done();
   },
   notes: {
-    answer: "An electric car's motor also works as a generator. When the driver lifts off, the rolling wheels turn the motor, and its magnets sweep past copper coils and push charge back into the battery. That charge makes the coils pull back on the magnets, which slows the car. About two thirds of the energy returns. This is called regenerative braking.",
+    answer: "An electric car's motor also works as a generator. When the driver lifts off, the rolling wheels turn the motor, and its magnets sweep past copper coils and push charge back into the battery. That charge makes the coils pull back on the magnets, which slows the car. In a gentle stop about two thirds of the energy returns. This is called regenerative braking.",
     meet: [
       ["Ore trains", "Trains loaded with iron ore roll downhill from Kiruna in Sweden to the port of Narvik in Norway. Their motors brake them, and the electricity helps pull the empty trains back up."],
-      ["One-pedal driving", "Many electric cars slow so strongly when the driver lifts off that the brake pedal is hardly used. Their brake lights still come on."],
+      ["One-pedal driving", "Many electric cars slow so strongly when the driver lifts off that the brake pedal is hardly used. On most of them the brake lights still come on."],
       ["Every electric car has pads too", "Ordinary brakes help with hard stops, and take over when the battery is full and has no room for more charge."],
       ["Gears in between", "Most electric cars have gears that let the motor turn about nine times for each turn of the wheel. This drawing leaves them out."],
     ],

@@ -75,8 +75,8 @@ export default {
       ["Old sewing machines", "The foot pedal pushes only on part of each turn. The iron wheel under the table carries the needle through the rest."],
       ["Power grids", "Some grids use fast wheels in a vacuum to take in spare electricity and give it back within seconds."],
     ],
-    number: ["4×", "Spin the same wheel twice as fast and it holds four times as much. Twice the weight holds only twice as much."],
-    wrong: ["A flywheel gives a machine extra power.", "It only gives back what was put in. The thick stone and the thin one turn the pot the same number of times for the same kicks. The thick one does it evenly."],
+    number: ["4×", "Spin the same wheel twice as fast and it holds four times as much. A wheel twice as thick holds only twice as much."],
+    wrong: ["A flywheel makes extra energy for a machine.", "It only gives back what was put in. The thick stone and the thin one turn the pot the same number of times for the same kicks. The thick one does it evenly."],
     about: { name: "Flywheel", wiki: "https://en.wikipedia.org/wiki/Flywheel" }, see: ["motion/inertia", "motion/moment-of-inertia", "motion/energy", "watches/balance-wheel"],
   },
 };

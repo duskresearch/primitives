@@ -37,7 +37,7 @@ const film = {
     { stop: "Shape", say: "Every leaf has a bud at its foot. The growing tip sends down a signal that tells the buds to wait. The lowest are far enough away to start growing.", go: 2, set: { a: 3 }, frame: [T3[0] - 2800, T3[1] - 1560, 5600, -T3[1] + 2360], tall: [T3[0] - 2500, T3[1] - 1300, 5000, -T3[1] + 2100], at: "l" },
     { say: "From above you can see how the leaves share the light. After the first few pairs, each new one stands 137.5 degrees around from the last, so it falls in a gap.", set: { a: 3, over: 1 }, frame: [T3[0] - 3085, T3[1] - 3140, 6170, 5908], tall: [T3[0] - 2150, T3[1] - 2850, 4300, 5700], tallRoom: [0.02, 0.08, 0.98, 0.85], at: "l" },
     { say: "Then the tip stops making leaves and opens into hundreds of tiny flowers, packed into one head. The same turn sets the place of each, and spirals appear.", set: { a: 3, over: 1, bloom: 1 }, frame: [T3[0] - 1320, T3[1] - 1430, 2640, 2640], tall: [T3[0] - 1190, T3[1] - 1500, 2380, 3000], tallRoom: [0.02, 0.08, 0.98, 0.85], at: "r" },
-    { say: "Weeks later each tiny flower has left a seed like the first one. The plant never took a step, but a bird can carry its seeds somewhere new.", set: { a: 3, over: 1, bloom: 1, ripe: 1 }, frame: [T3[0] - 760, T3[1] - 330, 620, 520], tall: [T3[0] - 830, T3[1] - 330, 500, 700], tallRoom: [0.02, 0.08, 0.98, 0.85], at: "l" },
+    { say: "Weeks later nearly every tiny flower has left a seed like the first one. The plant never took a step, but a bird can carry its seeds somewhere new.", set: { a: 3, over: 1, bloom: 1, ripe: 1 }, frame: [T3[0] - 760, T3[1] - 330, 620, 520], tall: [T3[0] - 830, T3[1] - 330, 500, 700], tallRoom: [0.02, 0.08, 0.98, 0.85], at: "l" },
   ],
   draw(g, s, env) { scene(g, s, env); },
 };

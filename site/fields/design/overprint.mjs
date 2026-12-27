@@ -53,7 +53,7 @@ export default {
     { say: "The yellow fish is printed first, and left to dry.", at: "bl", flood: "paper", set: { h: 640, cx: 900, cy: 900 }, frame: [-268, -156, 512, 312], tall: [-268, -170, 330, 330], room: [0, 0.02, 1, 0.84], tallRoom: [0, 0.05, 1, 0.8] },
     { say: "Then a cyan fish is printed across it. The crossing comes out green, and there is no green ink on this press.", at: "l", set: {}, frame: [-285, -290, 570, 580], tall: [-285, -290, 570, 580] },
     { say: "Lift the two inks off the paper. Each is a thin film you can see through, like colored glass, and light falls through both onto the paper.", at: "r", flood: "paper", set: { h: BIG, pitch: 34, yaw: -16, lift: 1, ...ASIDE }, frame: [-300, -450, 640, 640], tall: [-285, -620, 610, 840] },
-    { say: "White light is red, green and blue light traveling together. The cyan film soaks up the red.", at: "l", flood: "paper", set: { h: BIG, pitch: 26, yaw: -16, lift: 1, ray: 2.9, ...ASIDE }, frame: [-150, -470, 330, 260], tall: [-196, -720, 290, 330], tallRoom: [0, 0.06, 1, 0.78] },
+    { say: "Here the white light is drawn as three bands: red, green and blue. The cyan film soaks up the red.", at: "l", flood: "paper", set: { h: BIG, pitch: 26, yaw: -16, lift: 1, ray: 2.9, ...ASIDE }, frame: [-150, -470, 330, 260], tall: [-196, -720, 290, 330], tallRoom: [0, 0.06, 1, 0.78] },
     { say: "The yellow film soaks up the blue. Only the green reaches the paper, bounces off the white, and comes back up through both films to your eye.", at: "r", flood: "paper", set: { h: BIG, pitch: 26, yaw: -16, lift: 1, ray: 8, ...ASIDE }, frame: [-220, -470, 440, 520], tall: [-225, -720, 460, 870] },
     { say: "Slip in a magenta film, and it soaks up the green. Now all three colors of light are stopped, and the paper under the three films is almost black.", at: "l", flood: "paper", set: { ...hung(WHEEL, 1.3), h: BIG, pitch: 33, yaw: 12, lift: 1.3, ray: 8, stop: 1 }, frame: [-310, -520, 620, 680], tall: [-385, -800, 640, 980] },
     { say: "The green was in the light all along. Yellow took the blue, cyan took the red.", size: "l", at: "l", flood: "paper", set: { h: BIG, yaw: 64, ray: -30, stop: 1, mx: 438, my: -899, ma: 20 }, frame: [-160, -150, 320, 300], tall: [-118, -178, 236, 356], room: [0.37, 0, 1, 1], tallRoom: [0, 0.05, 1, 0.78] },
@@ -102,7 +102,7 @@ export default {
     }); }
   },
   notes: {
-    answer: "The green was already in the white light. White light holds red, green and blue. Ink is a see-through film, and each one soaks up part of the light that passes. Yellow ink takes out the blue and cyan ink takes out the red. Only green is left to bounce off the paper and reach your eye. Printing one ink over another is called overprinting.",
+    answer: "The green was already in the white light, together with red and blue. These inks are see-through films, and each one soaks up part of the light that passes. Yellow ink takes out the blue and cyan ink takes out the red. Only green is left to bounce off the paper and reach your eye. Printing one ink over another is called overprinting.",
     meet: [
       ["Highlighter pens", "Run a yellow highlighter over blue handwriting and the blue turns green. The yellow lies on top and still changes the color below it."],
       ["Black type", "Printers lay black letters straight over a colored background instead of leaving letter-shaped holes in it. If the paper slips a little, no white gap shows."],

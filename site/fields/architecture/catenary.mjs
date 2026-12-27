@@ -114,7 +114,7 @@ export default {
     balance(g, look, K, s, 1, phase(s.near, 0.45, 1)); balance(g, look, K, s, -1, phase(s.press, 0.6, 1));
   },
   notes: {
-    answer: "A chain can only pull, so it settles into the one curve where pulling alone balances the weight of every link. Turn that curve over and each pull becomes an equal push. Stones are good at being pushed and bad at being pulled or bent, so an arch in that shape stands on pushes alone. The curve is called a catenary, from the Latin word for chain.",
+    answer: "A chain can only pull, so it settles into the one curve where pulling alone balances the weight of every link. Turn that curve over and each pull becomes an equal push. Stones are good at being pushed and bad at being pulled or bent, so an arch in that shape carries its own weight on pushes alone. The curve is called a catenary, from the Latin word for chain.",
     meet: [
       ["St. Paul's Cathedral, London", "A hidden cone of brick carries the heavy stone lantern on top. Its architect, Christopher Wren, worked alongside Robert Hooke, who had worked out how a hanging chain gives the shape of an arch."],
       ["Gaudí's workshop", "For the church at Colònia Güell near Barcelona, Antoni Gaudí hung strings loaded with small bags of lead shot, then turned photographs of them upside down to see the building."],

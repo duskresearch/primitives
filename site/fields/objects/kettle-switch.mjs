@@ -144,15 +144,15 @@ export default {
   buttons: [{ name: "on", label: "Switch it on", says: "The kettle is on and the water boils", from: 9, lasts: 6, set: { done: 0 } }],
   draw(g, s, env) { kettle(g, env.look, now(s, env), null, env.t ?? 0); },
   notes: {
-    answer: "It feels the steam. When water boils, steam fills the kettle and slips through a small hole to a disc in the handle, or down a tube to one in the base. The disc is made of two metals that grow by different amounts when they get hot. It bends, pops through, and pushes a lever that cuts the power.",
+    answer: "Most electric kettles feel the steam. When water boils, steam fills the kettle and slips through a small hole to a disc in the handle, or down a tube to one in the base. The disc is made of two metals that grow by different amounts when they get hot. It bends, pops through, and pushes a lever that cuts the power.",
     meet: [
-      ["In the mountains", "At 3,000 meters water boils near 90 degrees. The disc is set to pop well below 100, so the kettle still turns itself off up there."],
+      ["In the mountains", "At 3,000 meters water boils near 90 degrees. This kind of disc pops well below 100, so the kettle still turns itself off up there. Some other kettles boil on until somebody turns them off."],
       ["Cambridge, England", "John Taylor, whose switches are in kettles all over the world, also gave his old college its Corpus Clock, with a metal grasshopper that eats the seconds."],
       ["Hand warmers", "The metal button in a reusable gel hand warmer is a small dished disc. It pops through under your thumb in the same way."],
       ["Hair dryers", "A small disc of two metals sits near the heater. If the air stops moving, it gets too hot, bends and cuts the power."],
     ],
     number: ["30°", "About how far a kettle's disc has to cool, in Celsius, before it pops back to its first shape."],
-    wrong: ["A thermometer in the water turns the kettle off.", "The switch never touches the water. Boil with the lid open and it may never click off."],
+    wrong: ["A thermometer in the water turns the kettle off.", "In most kettles the switch never touches the water. With the lid open it may never click off, and the kettle can boil dry."],
     about: { name: "Bimetallic strip", wiki: "https://en.wikipedia.org/wiki/Bimetallic_strip" }, see: ["chemistry/boiling", "chemistry/pressure-and-boiling", "electricity/circuit", "objects/toaster"],
   },
 };

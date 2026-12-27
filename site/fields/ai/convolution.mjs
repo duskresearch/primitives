@@ -113,10 +113,10 @@ export default {
     }
   },
   notes: {
-    answer: "It slides a small window, often nine numbers, over the picture. At each stop it multiplies the tiles by those numbers and adds them up. A large answer means the pattern is there. The answers form a new picture of edges. More windows slide over that and find ears, then a cat. This sliding sum is called convolution.",
+    answer: "One way is to slide a small window, often nine numbers, over the picture. At each stop the computer multiplies the tiles by those numbers and adds them up. A large answer means the pattern is there. The answers form a new picture of edges. More windows slide over that and find ears, then a cat. This sliding sum is called convolution.",
     meet: [
       ["Reading checks", "In the 1990s a network of sliding windows built by Yann LeCun's group at Bell Labs read the handwritten amounts on bank checks."],
-      ["Phone cameras", "The blur, sharpen and edge filters in photo apps are the same sum, with the nine numbers chosen by a person."],
+      ["Phone cameras", "The blur, sharpen and edge filters in photo apps are the same sum, with the numbers chosen by a person."],
       ["A cat's brain", "In 1959 David Hubel and Torsten Wiesel reported brain cells in cats that answer to edges at one slant. The idea of small edge finders in layers comes from there."],
       ["Hospital scans", "Networks of this kind mark spots on X-rays and eye scans for a doctor to look at again."],
     ],

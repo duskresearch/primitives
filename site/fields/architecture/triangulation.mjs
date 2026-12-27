@@ -65,7 +65,7 @@ export default {
     if (s.line > 0) { const e = rope(s, env), c = pg(P.C), slack = s.brace > 0.5 ? lerp(1.05, 1.0002, phase(s.tug, 0, 0.1)) : 1.02, len = Math.hypot(e[0] - c[0], e[1] - c[1]), q = hang([c[0] + 14, c[1]], e, (len - 14) * slack, 30); g.cord(q, 7, mix(look.linen, look.timber, 0.45), { twist: 7, alpha: s.line }); if (s.brace > 0.5 && pull > 0.1) force(g, look, q, { tons: pull, pull: true, t, alpha: s.line * upright }); g.with({ alpha: s.line }, () => g.circle(add(e, [13, 0]), 13, { stroke: look.edge, thick: 7 + 2 * g.px }).circle(add(e, [13, 0]), 13, { stroke: look.iron, thick: 7 })); }
   },
   notes: {
-    answer: "A frame of four bars can lean without any bar changing length, because its corners turn like hinges. Leaning moves opposite corners closer together. A slanted bar between those corners would have to get shorter, and it can't, so the frame stays put. The bar has made triangles, and a triangle can't change shape unless a side does. Builders call this triangulation.",
+    answer: "A frame of four bars can lean without any bar changing length, because its corners turn like hinges. Leaning moves opposite corners closer together. A slanted bar between those corners would have to get shorter, and it hardly can, so the frame stays put. The bar has made triangles, and a triangle can't change shape unless a side does. Builders call this triangulation.",
     meet: [
       ["Farm gates", "The slanted board keeps the free end from sagging. Without it the gate slowly becomes a diamond and drags on the ground."],
       ["Bicycle frames", "The back is a triangle, and the front is nearly one, with a short fourth side at the fork. That is how a frame of about two kilograms carries a grown rider."],

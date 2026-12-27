@@ -81,7 +81,7 @@ export default {
   notes: {
     answer: "By keeping the cards in order and always looking in the middle. The middle card says which side the wanted card is on, so one look throws half of them away. 1,023 cards become 511, then 255, then 127, and after nine looks one card is left for the tenth. This is called binary search.",
     meet: [["A paper dictionary", "Open it near the middle, see that you have gone too far, and turn back. People do a rough version of this without being taught."], ["Finding a bad change", "Programmers test the middle version of a program to find the one that broke it. Git, a tool most of them use, has a command for this called bisect."], ["Guess my number", "With yes or no answers, twenty questions are enough to pick one number out of a million."], ["Databases", "Finding one row among millions takes a few steps, because an index keeps the values in order."]],
-    number: ["20", "Looks needed to find one card among a million in order. Nineteen halvings turn 1,048,575 cards into one, and the twentieth look reads it."],
+    number: ["20", "Looks are always enough to find one card among a million in order. Nineteen halvings turn 1,048,575 cards into one, and the twentieth look reads it."],
     wrong: ["Twice as many cards take twice as long to search.", "They take one more look. That holds only while the cards stay in order. In a shuffled pile you may have to look at every one."],
     about: { name: "Binary search", wiki: "https://en.wikipedia.org/wiki/Binary_search" }, see: ["computing/growth", "computing/merge-sort", "computing/prefix-tree"],
   },

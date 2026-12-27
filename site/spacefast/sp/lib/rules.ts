@@ -1,4 +1,5 @@
-// What counts as a field, and when two names mean the same one. There is no list of rude words, because nothing goes on the board unread unless it is a subject we know (site/subjects.mjs).
+// What counts as an idea, and when two names mean the same one. Nothing goes on the board unread unless it is a subject we know (site/subjects.mjs) or an idea of ours (site/ideas.mjs).
+// Links, code, keyboard noise and rude words are turned away at the door, so they do not even wait to be read.
 const FILLER = ["a", "an", "the", "for", "of", "and"];
 const TROLLS = ["test", "testing", "hello", "hi", "hey", "lol", "nothing", "none", "nope", "whatever", "qwerty", "asdf", "spam", "ok", "okay", "yes", "no", "abc", "foo", "bar", "stuff", "random", "idea", "ideas", "anything", "something"];
 
@@ -41,10 +42,47 @@ export function alike(a: string, b: string): boolean {
 export function tidy(text: string): string {
   return text.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e]/g, "").replace(/\s+/g, " ").trim();
 }
-/** Whether this reads like the name of a field at all. */
+/** An address of any kind, also one that is spelled out: example.com, t.me/x, www example, example dot com. */
+export function linkish(name: string): boolean {
+  const t = name.toLowerCase();
+  if (t.includes("://") || t.includes("www") || t.includes("@") || t.includes("/") || t.includes("http")) return true;
+  if (/[a-z0-9]\.[a-z0-9]/.test(t)) return true;
+  if (/\bdot (com|net|org|io|co|app|dev|xyz|shop|site|online|info|biz)\b/.test(t)) return true;
+  return /[0-9]{5,}/.test(t);
+}
+// Beginnings of rude words, and whole words that are rude only by themselves. Written as people write around a filter, too: 0 for o, 3 for e, letters apart, letters doubled
+const RUDE = ["fuck", "fuk", "shit", "bitch", "cunt", "nigg", "fagg", "whore", "slut", "porn", "pussy", "dildo", "blowjob", "handjob", "rimjob", "masturb", "orgasm", "ejacul", "jizz", "cumsh", "hentai", "milf", "bdsm", "boob", "titties", "penis", "vagina", "clitor", "genital", "erotic", "erotik", "nude", "naked", "nsfw", "onlyfan", "escort", "stripper", "stripcl", "incest", "rapist", "raping", "pedoph", "paedoph", "molest", "bestial", "retard", "tranny", "kike", "hitler", "nazi", "suicid", "viagra", "cialis", "casino", "bastard", "wanker", "bollock", "asshole", "arsehole", "motherf", "cocksuck", "dickhead", "kurwa", "puta", "merde", "scheiss", "chutiy", "bhench", "madarch", "randi"];
+const RUDE_WORDS = ["sex", "sexy", "sexual", "xxx", "anal", "anus", "ass", "arse", "tit", "tits", "cock", "cocks", "dick", "dicks", "cum", "rape", "fag", "fags", "poop", "piss", "crap", "cocaine", "heroin", "crypto", "bitcoin", "nft", "forex", "seo", "backlinks", "betting", "gambling"];
+// Rude wherever they stand in a word. Only what no ordinary word contains: Scunthorpe and Shitake are fine
+const RUDE_INSIDE = ["fuck", "bitch", "whore", "bullshit", "horseshit", "batshit", "dipshit", "apeshit", "shithead", "dumbass", "asshole", "blowjob", "hentai", "dildo"];
+const FINE = ["shitake", "shiitake", "booby", "boobies"];
+const LEET: { [sign: string]: string } = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "$": "s", "!": "i", "|": "i" };
+export function rude(name: string): boolean {
+  const words = plain(name).split("").map((c) => LEET[c] ?? c).join("").replace(/[^a-z]+/g, " ").trim().split(" ");
+  let apart = ""; // f u c k
+  let joined = "";
+  for (const w of words) {
+    if (w.length === 1) apart += w;
+    else { joined += " " + apart; apart = ""; }
+    if (FINE.includes(w)) continue;
+    const once = w.replace(/(.)\1+/g, "$1"); // fuuuck
+    const twice = w.replace(/(.)\1\1+/g, "$1$1");
+    if (RUDE_WORDS.includes(w) || RUDE_WORDS.includes(once) || RUDE_WORDS.includes(twice)) return true;
+    for (const r of RUDE_INSIDE) if (twice.includes(r) || (!/(.)\1/.test(r) && once.includes(r))) return true;
+    for (const r of RUDE) if (twice.startsWith(r) || (!/(.)\1/.test(r) && once.startsWith(r))) return true;
+  }
+  joined += " " + apart;
+  for (const w of joined.split(" ")) {
+    if (w.length < 3) continue;
+    if (RUDE_WORDS.includes(w)) return true;
+    for (const r of RUDE) if (w.includes(r)) return true;
+  }
+  return false;
+}
+/** Whether this reads like the name of an idea at all. */
 export function reads(name: string): boolean {
   if (name.length < 2 || name.length > 48 || name.split(" ").length > 5) return false;
-  if (/(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|co|app|dev|xyz|ru|cn|info|biz)\b|@|\d{7,})/i.test(name) || /[<>{}[\]\\|`^~=_*#$%]/.test(name)) return false;
+  if (linkish(name) || rude(name) || /[<>{}[\]\\|`^~=_*#$%]/.test(name)) return false;
   if (TROLLS.includes(name.toLowerCase().replace(/[^a-z]/g, "")) || /(.)\1{3,}/.test(name)) return false;
   const letters = (name.match(/\p{L}/gu) ?? []).length;
   return letters >= name.replace(/\s/g, "").length * 0.7;

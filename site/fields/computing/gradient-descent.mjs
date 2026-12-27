@@ -43,10 +43,10 @@ export default {
     { at: "r", say: "Here the ground is level, so there is no arrow to follow. You stop. You found the bottom without ever seeing the valley.", ...shot({ leg: 10, arrow: 1, see: 95 }, [3, 440, 500], [1.7, 195, 430]) },
     { at: "tr", size: "l", say: "Lift the fog, and there is the valley.", ...shot({ leg: 10, fog: 0 }, [1.02, 372, 742], [0.78, 175, 625]) },
     { at: "r", say: "This ground is a map of mistakes. Every spot on it is one setting of the red wave. The height of the spot is how badly that wave misses the dots.", ...shot({ leg: 14, fog: 0, board: 1, pitch: 40, yaw: -20 }, [1.08, 505, 815], [0.5, 211, 425]) },
-    { at: "l", say: "Each step downhill bends the wave closer to the dots. This is how a machine learns, and it is called gradient descent.", ...shot({ leg: 10, fog: 0, board: 1, pitch: 40, yaw: -20 }, [0.68, 846, 814], [0.5, 126, 600]) },
+    { at: "l", say: "Each step downhill bends the wave closer to the dots. Many machines learn this way, and it is called gradient descent.", ...shot({ leg: 10, fog: 0, board: 1, pitch: 40, yaw: -20 }, [0.68, 846, 814], [0.5, 126, 600]) },
     { at: "l", say: "Giant steps don't help. They jump over the bottom, land on the far side, and jump back again.", ...shot({ leg: 24, fog: 0 }, [1.2, 992, 601], [0.95, 160, 520]) },
     { at: "r", say: "And the walk can end in the wrong place. Start a little to the side, and the same rule leads to a shallower valley. The pawn cannot tell.", ...shot({ leg: 36, fog: 0, yaw: 0, spin: -90, pitch: 82, both: 1 }, [0.92, 640, 368], [0.455, 260, 496]) },
-    { at: "l", say: "Large networks have billions of settings, and nobody can see that ground. Nobody has to. The slope under your feet says which way is down, and enough small steps reach a bottom.", ...shot({ leg: 41, fog: 1, see: 200, hx: -20, hy: 10, arrow: 1, yaw: -34, pitch: 40 }, [2, 1160, 470], [1.2, 235, 330]) },
+    { at: "l", say: "Large networks have billions of settings, and nobody can see that ground. Nobody has to. The slope under your feet says which way is down, and small step by small step the mistakes shrink.", ...shot({ leg: 41, fog: 1, see: 200, hx: -20, hy: 10, arrow: 1, yaw: -34, pitch: 40 }, [2, 1160, 470], [1.2, 235, 330]) },
   ],
   play: { at: "bl", say: "Drag the pawn and let it walk. Find a start that misses the deepest valley.", ...shot({ leg: 40, yaw: -22, pitch: 48, spin: -68, fog: 0, board: 1, side: 1, arrow: 1 }, [0.58, 1008, 300], [0.41, 242, 404]) },
   handles: [{
@@ -124,14 +124,14 @@ export default {
     w.done();
   },
   notes: {
-    answer: "You do not need to see the valley. Feel which way the ground drops, take a step that way, and feel again. Each step brings you lower. Where the ground is level you stop. That is nearly always a bottom, though it may not be the lowest one. Computers learn this way, by walking down a map of their own mistakes.",
+    answer: "You do not need to see the valley. Feel which way the ground drops, take a step that way, and feel again. If the steps are small enough, each one brings you lower. Where the ground is level you stop. On ground like this that is a bottom, though it may not be the lowest one. Many computers learn this way, by walking down a map of their mistakes.",
     meet: [
       ["Chatbots and image makers", "Their weights are set by this walk. Each step uses a small sample of the examples, so the slope is a good guess instead of an exact answer."],
       ["Straight lines through dots", "A computer can fit a line to measurements in the same way. That ground has only one valley, so any start will do."],
       ["Water", "Rain also runs along the steepest way down, and it also gets stuck. A lake is water that has stopped in a valley that is not the lowest."],
     ],
     number: ["1847", "The year Augustin-Louis Cauchy described the method. He wanted it for working out orbits in the sky, about a hundred years before there were computers to run it."],
-    wrong: ["It always finds the best answer.", "It finds a place where every direction goes up. On this page some starts end in a valley that is higher than the deepest one, and nothing at your feet can tell you so."],
+    wrong: ["It always finds the best answer.", "On ground like this it finds a bottom near its start, and that is all. Some starts end in a valley that is higher than the deepest one, and nothing at your feet can tell you so."],
     about: { name: "Gradient descent", wiki: "https://en.wikipedia.org/wiki/Gradient_descent" }, see: ["cartography/contours", "ai/loss", "ai/backpropagation", "computing/neural-network"],
   },
 };

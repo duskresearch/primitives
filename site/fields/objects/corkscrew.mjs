@@ -21,7 +21,7 @@ export default {
     { say: "While the screw goes down, the two wings go up by themselves.", at: "r", set: { screw: 1 }, frame: [-430, -880, 860, 1050], tall: [-400, -880, 800, 1100] },
     { say: "Each wing ends in a gear, and its teeth sit between rings on the shaft. Rings are the same on every side, so the handle can turn and the gears still hold.", at: "l", set: { screw: 1, lift: 0.06 }, frame: [-235, -500, 470, 330], tall: [-215, -520, 430, 420] },
     { say: "Push the wings down. The gears lift the shaft, and the cork comes with it.", size: "l", at: "r", set: { lift: 0.56 }, room: [0, 0, 0.6, 1], frame: [-315, -790, 985, 1010], tall: [-330, -700, 660, 900] },
-    { say: "The end of a wing travels six times as far as the cork. In return, the cork is pulled six times as hard as you push.", at: "l", set: { lift: 0.8, trail: 1 }, frame: [-250, -905, 960, 1050], tall: [-130, -880, 800, 1000] },
+    { say: "The end of a wing travels six times as far as the cork. In return, the cork is pulled nearly six times as hard as you push.", at: "l", set: { lift: 0.8, trail: 1 }, frame: [-250, -905, 960, 1050], tall: [-130, -880, 800, 1000] },
     { say: "Out of the glass, the cork swells again, most of the way to its old width. That is why it is so hard to put back.", at: "r", set: { lift: 1 }, frame: [-310, -400, 690, 570], tall: [-140, -280, 280, 430] },
     { say: "A small tug frees the last bit. The screw held on, the long wings made your push stronger, and the cork had to slide.", at: "l", set: { lift: 1, pop: 1 }, frame: [-400, -735, 800, 1040], tall: [-360, -900, 720, 1240] },
   ],
@@ -41,10 +41,10 @@ export default {
     if (s.tool > 0) g.with({ at: [0, off] }, () => { rim(g, look); shaft(g, look, q); for (const k of [-1, 1]) wing(g, look, q, k); });
   },
   notes: {
-    answer: "It holds the cork from inside and makes your push stronger. The screw winds into the cork. Each wing ends in a gear that grips rings on the shaft. Pushing a wing down turns its gear and lifts the shaft. The wings are long and the gears are small, so a long, easy push becomes a short, strong pull.",
+    answer: "A corkscrew with wings holds the cork from inside and makes your push stronger. The screw winds into the cork. Each wing ends in a gear that grips rings on the shaft. Pushing a wing down turns its gear and lifts the shaft. The wings are long and the gears are small, so a long, easy push becomes a short, strong pull.",
     meet: [["A priest in England", "The Reverend Samuel Henshall was granted the first corkscrew patent in 1795."], ["Muskets", "The idea may come from the gun worm, a twisted wire for pulling a stuck bullet or charge out of a gun. It was in use by the 1630s."], ["A bar in Chicago", "Domenico Rosati came from Italy and tended bar in Chicago. In 1930 he was granted the first American patent for a corkscrew with wings."], ["The steering of a car", "Many steering wheels turn a small gear against a toothed bar. It is the same pair of parts, used to push the front wheels left and right."]],
-    number: ["6×", "How much harder this corkscrew pulls than you push. Each wing is about six times as long as the distance from the middle of its gear to the rings."],
-    wrong: ["The screw pulls the cork out.", "The screw only holds on to it. The two wings do the pulling, through the gears."],
+    number: ["6×", "How much harder this corkscrew pulls than you push, if nothing rubs. Each wing is about six times as long as the distance from the middle of its gear to the rings."],
+    wrong: ["The screw pulls the cork out.", "Here the screw only holds on to it. The two wings do the pulling, through the gears."],
     about: { name: "Corkscrew", wiki: "https://en.wikipedia.org/wiki/Corkscrew" }, see: ["mechanics/leverage", "mechanics/screw", "mechanics/gear-ratio"],
   },
 };

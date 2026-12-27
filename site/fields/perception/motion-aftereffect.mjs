@@ -22,8 +22,8 @@ export default {
     { say: "Shut off the water, and the rock climbs without ever moving.", size: "l", at: "l", set: { water: 2, rule: 1, down: 2, up: 5 }, frame: [-140, 58, 290, 330], tall: [-150, 60, 300, 400], room: [0.465, 0, 1, 1] },
     { say: "Some cells in your brain signal movement down. Others signal movement up. While nothing moves, both send a few signals anyway. They balance, and you see things standing still.", at: "r", set: { water: 2, down: 5, up: 5 }, frame: [616, 236, 308, 390], tall: [-160, 750, 320, 360] },
     { say: "Falling water makes the down cells race and slows the up cells a little. Down outweighs up, and you see movement down.", at: "bl", set: { water: 3, down: 14, up: 4 }, frame: [-60, 172, 1010, 452], tall: [-170, 452, 340, 672] },
-    { say: "They can't keep up that pace. After half a minute of falling water the down cells tire, and send fewer and fewer signals.", at: "l", set: { water: 3, down: 8, up: 4 }, frame: [564, 306, 186, 200], tall: [-184, 838, 190, 230] },
-    { say: "Stop the water. The tired down cells drop below their resting pace, and the up cells go back to theirs. Up now outweighs down, so rock that isn't moving seems to climb.", at: "bl", set: { water: 4, down: 2, up: 5 }, frame: [-60, 172, 1010, 452], tall: [-170, 452, 340, 672] },
+    { say: "They don't keep up that pace. After half a minute of falling water the down cells have grown dull, and send fewer and fewer signals.", at: "l", set: { water: 3, down: 8, up: 4 }, frame: [564, 306, 186, 200], tall: [-184, 838, 190, 230] },
+    { say: "Stop the water. The dulled down cells drop below their resting pace, and the up cells go back to theirs. Up now outweighs down, so rock that isn't moving seems to climb.", at: "bl", set: { water: 4, down: 2, up: 5 }, frame: [-60, 172, 1010, 452], tall: [-170, 452, 340, 672] },
   ],
   play: { say: "Stare at the glass eye for half a minute. Shut off the water without looking away, and count how long the rock climbs. Then stare longer and beat your count.", at: "l", set: { water: 5, down: 14, up: 4 }, frame: [-140, 58, 290, 330], tall: [-150, 40, 300, 420], room: [0.465, 0, 1, 1] },
   buttons: [{ name: "stop", label: "Shut off the water", from: 7, lasts: 20, says: "The water stops. For a while the bare rock seems to climb, although nothing moves" }],
@@ -46,7 +46,7 @@ export default {
     balance(g, look, tall ? [0, 1098] : [770, 612], s.down, s.up);
   },
   notes: {
-    answer: "Some cells in your brain signal movement down, others movement up. What you see depends on the balance between them. Falling water tires the down cells. When you look at something still, they send fewer signals than usual while the up cells send their normal number. Up outweighs down, so the rock seems to rise. This is called the motion aftereffect, or the waterfall illusion.",
+    answer: "Some cells in your brain signal movement down, others movement up. What you see depends on the balance between them. Falling water dulls the down cells. When you look at something still, they send fewer signals than usual while the up cells send their normal number. Up outweighs down, so the rock seems to rise. This is called the motion aftereffect, or the waterfall illusion.",
     meet: [
       ["Falls of Foyers, Scotland", "In 1834 Robert Addams wrote that after he watched the falls there, the rocks beside the water seemed to move up. The effect is still called the waterfall illusion."],
       ["Rolling credits", "Watch a long list of names climb the screen at the end of a film. When it stops, the last line can seem to sink."],

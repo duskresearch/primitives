@@ -45,7 +45,7 @@ export default {
   notes: {
     answer: "Six rods as long as half the width fit inside a circle, corner to corner, and six halves are three widths. The circle curves out past each rod, so it is a little longer than three. The same drawing fits a circle of any size, so the number is always the same. It is called pi, and it begins 3.14159.",
     meet: [
-      ["Bicycle computers", "The computer counts turns of the wheel and multiplies by pi and the width. Fit a different wheel and the distance comes out wrong until you reset it."],
+      ["Bicycle computers", "A simple one counts turns of the wheel and multiplies by pi and the width. Fit a wheel of another size and the distance comes out wrong until you reset it."],
       ["Tree trunks", "Foresters measure width with a tape around the trunk. Its marks are 3.14 centimeters apart, so each one stands for a centimeter of width."],
       ["Tennis ball cans", "Three balls fit in a can. It is farther around the can than up it, because three widths is less than pi widths."],
       ["Archimedes", "Around 250 BC he fitted shapes with 96 sides inside and outside a circle, and showed that pi lies between 3 10/71 and 3 1/7."],

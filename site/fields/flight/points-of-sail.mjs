@@ -107,7 +107,7 @@ export default {
       set: { yaw: -30, pitch: 34, tp: 40, b: -180, out: 0, buoy: 0, gather: 0, run: 0, bars: 0, air: 1, lane: 0 }, frame: [-330, -440, 800, 560], tall: [-235, -390, 470, 590] },
     { say: "Now it turns across the wind and pulls the sail halfway in. The air slides along both sides of the cloth, and the curve bends it like a wing.", at: "bl", flood: "sea",
       set: { yaw: -40, pitch: 40, tp: 44, b: -90, out: 0, buoy: 0, gather: 0, run: 0, bars: 0, air: 1, lane: 0 }, frame: [-250, -330, 520, 430], tall: [-175, -330, 350, 470], tallRoom: [0, 0.1, 1, 0.86] },
-    { say: "The sail bends the wind one way, so the wind pushes the sail the other way. The keel under the boat stops the sideways part of that push, and the rest drives the boat ahead.", at: "r", flood: "sea",
+    { say: "The sail bends the wind one way, so the wind pushes the sail the other way. The keel under the boat holds against the sideways part of that push, and the rest drives the boat ahead.", at: "r", flood: "sea",
       set: { yaw: 0, pitch: 62, tp: 62, b: -60, out: 0, buoy: 0, gather: 0, run: 0, bars: 0, air: 1, lane: 0, split: 1, see: 1 }, frame: [-240, -220, 540, 420], tall: [-215, -240, 430, 480] },
     { say: "Pulled in tight, the sail still bends the wind. This boat is sailing toward the wind, about 45 degrees to one side of it.", at: "tr", flood: "sea",
       set: { yaw: -16, pitch: 26, tp: 32, b: -45, out: 0, buoy: 0, gather: 0, run: 0, bars: 0, air: 1, lane: 0 }, frame: [-420, -420, 820, 520], tall: [-225, -430, 450, 600] },
@@ -167,15 +167,15 @@ export default {
     }
   },
   notes: {
-    answer: "A sail turns the wind, and the wind pushes back on the sail. The keel under the boat stops it sliding sideways, so what is left of that push drives it forward. This works on every course except the ones that point nearly into the wind. The closer a boat points to the wind, the tighter its sail is pulled in.",
+    answer: "A sail turns the wind, and the wind pushes back on the sail. The keel under the boat nearly stops it sliding sideways, so what is left of that push drives it forward. This works on every course except the ones that point nearly into the wind. The closer a boat points to the wind, the tighter its sail is pulled in.",
     meet: [
       ["Following the flag", "Sailors let the sail out until its front edge starts to flutter, then pull it in until the flutter stops. That is the right place on every course except downwind, where the sail goes right out."],
       ["Ice boats", "On runners there is so little drag that an ice boat can go several times as fast as the wind that pushes it."],
       ["Old square-riggers", "Big ships with square sails could seldom point closer than about 70 degrees to the wind. Crews could wait weeks in port for the wind to change."],
-      ["Right of way", "The side the wind comes from is windward, and the other side is leeward. When two sailboats have the wind on the same side and meet, the windward one must keep clear."],
+      ["Windward and leeward", "The side the wind comes from is windward, and the other side is leeward. Boats often anchor on the leeward side of an island, where the land keeps off the wind."],
     ],
     number: ["45°", "About as close to the wind as an ordinary sailboat can go. A racing yacht can get nearer."],
-    wrong: ["A sailboat is fastest with the wind straight behind it.", "It is fastest with the wind from the side. A boat running with the wind can never go faster than the wind, and it feels less of it the faster it goes."],
+    wrong: ["A sailboat is fastest with the wind straight behind it.", "Most are fastest with the wind from the side, or a little behind. A boat running with the wind can never go faster than the wind, and it feels less of it the faster it goes."],
     about: { name: "Point of sail", wiki: "https://en.wikipedia.org/wiki/Point_of_sail" }, see: ["flight/tacking", "flight/keel", "flight/airfoil"],
   },
 };

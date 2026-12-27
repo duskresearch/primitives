@@ -20,7 +20,7 @@ export default {
   beats: [
     { say: "Saw through a wing and look at the cut end. It is round in front, arched on top and sharp at the back.", at: "tl", set: {}, frame: [-165, -95, 480, 190], tall: [-140, -260, 440, 470] },
     { say: "The air comes in level. The round front parts it, and the red stream goes over the top.", at: "bl", set: {}, frame: [-235, -92, 260, 150], tall: [-225, -215, 260, 400] },
-    { say: "Behind the front, the top slopes away. The air higher up presses down on the stream, so it bends along the slope and never flies straight on.", at: "tl", set: { hold: 1 }, frame: [-20, -132, 330, 184], tall: [15, -235, 300, 420] },
+    { say: "Behind the front, the top slopes away. The air higher up presses down on the stream, so it bends along the slope and does not fly straight on.", at: "tl", set: { hold: 1 }, frame: [-20, -132, 330, 184], tall: [15, -235, 300, 420] },
     { say: "The air came in level\nand leaves heading down.", size: "l", at: "tr", set: { level: 1 }, frame: [150, -190, 400, 250], tall: [170, -230, 300, 420], room: [0, 0, 1, 1] },
     { say: "Air presses on the wing from every side. Where the stream bends over the top, it presses less. The arrows make the difference far bigger than it is.", at: "tl", set: { press: 1 }, frame: [-195, -112, 540, 215], tall: [-145, -255, 440, 470] },
     { say: "Air rushes toward that weak spot. Each row of puffs set off together, and the ones on top reach the back edge first. They never wait for the rest.", at: "bl", set: { race: 1 }, frame: [-215, -105, 700, 225], tall: [-155, -255, 480, 470] },

@@ -68,7 +68,7 @@ export default {
       ["Clocks in orbit", "Satellites that guide your phone fly at about 3.9 kilometers per second. Their speed alone makes their clocks lose 7 millionths of a second a day, and engineers allow for it."],
       ["Particles that live longer", "Muons fall apart after about 2 millionths of a second. In a ring at CERN they circled at 99.94 percent of the speed of light, and lasted 29 times as long."],
     ],
-    number: ["0.005", "Seconds that an astronaut is younger, after six months on the International Space Station, than if they had stayed on the ground."],
+    number: ["0.0045", "Seconds that an astronaut is younger, after six months on the International Space Station, than if they had stayed on the ground."],
     wrong: ["On board, you would feel time slowing down.", "You would notice nothing. For you the flash goes straight up and down and your heart beats as always. Look out of the window, and it is the clocks outside that run slow."],
     about: { name: "Time dilation", wiki: "https://en.wikipedia.org/wiki/Time_dilation" }, see: ["spacetime/speed-of-light", "spacetime/length-contraction", "spacetime/slow-clocks", "spacetime/twin-paradox"],
   },

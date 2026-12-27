@@ -116,7 +116,7 @@ export default {
     answer: "It circles inside a thermal, a column of warm air that is rising. The glider is always sinking through the air around it, by about one meter each second. If that air goes up three meters each second, the glider goes up two. When the climb ends, it glides to the next thermal.",
     meet: [
       ["Vultures and storks", "Big birds that circle without flapping are riding a thermal. Glider pilots watch for them, and birds and gliders often share the same one."],
-      ["Puffy clouds on a sunny day", "Each small cloud with a flat bottom is the top of a thermal. The bottoms are all at one height, because the rising air cools enough at the same level."],
+      ["Puffy clouds on a sunny day", "Each small cloud with a flat bottom is the top of a thermal. The bottoms are all at about one height, because the rising air cools enough at the same level."],
       ["A bumpy landing", "Airplanes often shake on their way in on a hot afternoon. They are crossing one thermal after another, going up in each and down in between."],
     ],
     number: ["1°C", "How much rising dry air cools for every 100 meters it climbs. It cools because it swells as the pressure drops."],

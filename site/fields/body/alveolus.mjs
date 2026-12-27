@@ -21,7 +21,7 @@ export default {
   beats: [
     { say: "Breathe in. The air runs down smaller and smaller tubes and ends in bunches of tiny bubbles.", at: "r", set: {}, frame: [-290, -430, 580, 700], tall: [-245, -430, 490, 700] },
     { say: "One bubble is called an alveolus. It is 0.2 millimeters across, and a net of blood vessels wraps it. Blood comes in dark on one side and leaves bright on the other.", at: "l", set: { apart: 1, swell: 0 }, frame: [-102, -112, 212, 218], tall: [-104, -128, 208, 246] },
-    { say: "Open it up. There is nothing inside but air, and the wall is one layer of thin, flat cells.", at: "l", set: { ...CUT }, frame: [-112, -128, 402, 240], tall: [-112, -160, 290, 290] },
+    { say: "Open it up. It is full of air, and its lining is one layer of thin, flat cells, kept wet.", at: "l", set: { ...CUT }, frame: [-112, -128, 402, 240], tall: [-112, -160, 290, 290] },
     { say: "This is the wall, cut through. Air is above it and blood is below. What keeps them apart is thinner than a thousandth of a millimeter.", at: "bl", set: { ...CUT }, frame: [-20, 88, 40, 19.5], tall: [-14.5, 60, 29, 54] },
     { say: "Oxygen molecules, drawn thousands of times too big, knock about in the air. Some hit the wall and slip through to the blood.", at: "bl", set: { ...CUT, out: 1 }, frame: [-39, 86, 37, 21.5], tall: [-40, 66, 25, 46] },
     { say: "Red cells grab them and turn bright. That leaves hardly any loose oxygen in the blood, so far more wanders in than wanders back out.", at: "bl", set: { ...CUT, out: 1 }, frame: [-68, 58, 98, 48], tall: [-58, 16, 56, 103] },
@@ -30,7 +30,7 @@ export default {
     { say: "Laid out flat, their walls would cover half a tennis court.", size: "l", at: "tl", room: [0, 0, 1, 1], set: { vine: 1, court: 1 } },
     { say: "Nothing pumps the oxygen across. The wall is so thin, and there is so much of it, that enough wanders into your blood by itself.", at: "tr", set: { ...CUT, out: 1, court: 2 }, frame: [-78, 38, 156, 73], tall: [-48, -58, 96, 176] },
   ],
-  play: { say: "Pull the wall thicker until the cells on the right stop turning bright. Twice as thick does no harm, because the cells have time to spare.", at: "bl", set: { ...CUT, out: 1, court: 2, thick: THIN }, frame: [-34, 84, 68, 38], tall: [-22, 46, 44, 80] },
+  play: { say: "Pull the wall thicker until the cells on the right stop turning bright. At rest, the cells drawn here can fill even through a wall twice as thick.", at: "bl", set: { ...CUT, out: 1, court: 2, thick: THIN }, frame: [-34, 84, 68, 38], tall: [-22, 46, 44, 80] },
   handles: [{ key: "thick", min: THIN, max: 12, label: "Thickness of the wall, in thousandths of a millimeter", from: 11, at: (s) => at(3, s.thick), drag: (p) => Math.hypot(p[0], p[1]) - R, value: (s) => `The wall is ${s.thick.toFixed(1)} thousandths of a millimeter thick, and the last cell leaves ${Math.round(100 * filled(34, s.thick))} percent full` }],
   strip: [0, 3, 5, 9],
   draw(g, s0, env) {

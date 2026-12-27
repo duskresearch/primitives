@@ -39,7 +39,7 @@ export default {
     answer: "All the wires of the eye leave through one hole in its back wall, and no cells that catch light fit there. You never notice, because the two holes sit in different places, so each eye sees what the other loses. With one eye closed, the brain fills the spot with whatever lies around it.",
     meet: [
       ["At the eye doctor", "The doctor looks through your pupil at this same wall, and sees arteries, veins and the end of a nerve without making a single cut."],
-      ["Glaucoma", "This disease kills the wires little by little, and blind patches grow. The brain fills those in too, so many people notice nothing until a test finds them."],
+      ["Glaucoma", "This disease usually kills the wires little by little, and blind patches grow. The brain fills those in too, so many people notice nothing until a test finds them."],
       ["Octopuses", "An octopus has an eye much like ours, with its wires behind the cells that catch light. They never have to pass through, so it has no blind spot."],
       ["A king's party trick", "Edme Mariotte found the blind spot in the 1660s. King Charles II of England is said to have used it to make his courtiers' heads disappear."],
     ],

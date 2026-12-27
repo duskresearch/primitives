@@ -41,14 +41,15 @@ const spots = (n, row) => range(Math.ceil(n), (i) => {
 
 function stack(w, K, gap, n, pull) {
   const g = w.g, se = w.eye[2], list = spots(n, pull).sort((p, q) => q.q[1] - p.q[1]), up = gap + T;
-  // an empty place sits in the rim of the upper plate, and from the side it hangs right above its electron, clear of the rim
-  const empty = ({ q: [x, y], slot }) => { const b = ((270 + slot * 4.7) * Math.PI) / 180, r = w.p([RAD * Math.cos(b), RAD * Math.sin(b), up + T / 2]), h = w.p([x, -Math.sqrt(RAD * RAD - x * x), up]); return [lerp(r[0], h[0], pull), lerp(r[1], h[1] + 12 - (y / RAD) * 4.5, pull)]; };
+  // an empty place sits in the rim of the upper plate, and from the side it hangs clear of the rim. It belongs to no electron: charge can move about on each plate
+  const empty = ({ q: [x, y], slot }) => { const b = ((270 + slot * 4.7) * Math.PI) / 180, r = w.p([RAD * Math.cos(b), RAD * Math.sin(b), up + T / 2]), h = w.p([-x, -Math.sqrt(RAD * RAD - x * x), up]); return [lerp(r[0], h[0], pull), lerp(r[1], h[1] + 12 - (y / RAD) * 4.5, pull)]; };
   const sheen = (z, layer) => w.paint([0, 0, z], () => { const c = w.p([0, 0, z]); if (se < 0.02) return; g.ellipse(c, RAD - g.px, RAD * se - g.px, { fill: g.linear([c[0] - RAD, c[1] - RAD * se], [c[0] + RAD, c[1] + RAD * se], [[0, alpha(K.ink, 0.24)], [0.4, alpha(K.ink, 0.02)], [0.5, alpha(K.ink, 0.17)], [0.58, alpha(K.edge, 0)], [1, alpha(K.edge, 0.36)]]) }); for (const q of [0.3, 0.52, 0.74, 0.93]) g.ellipse(c, RAD * q, RAD * se * q, { stroke: K.edge, width: 0.7, alpha: 0.2 }); }, { layer });
   w.cylinder({ at: [0, 0, 0], r: RAD, h: T, color: K.iron, rim: 0.04, n: 110, layer: 0 }); sheen(T, 1);
   w.paint([0, 0, T], () => { const c = w.p([0, 0, T]); g.with({ clip: range(60, (i) => [c[0] + RAD * Math.cos(i / 60 * 6.2832), c[1] + RAD * se * Math.sin(i / 60 * 6.2832)]) }, () => g.ellipse([c[0] + 16, c[1] + 6 * se], RAD * 0.98, RAD * se * 0.96, { fill: K.edge, alpha: 0.42 * clamp((130 - gap) / 70 + 0.35) })); }, { layer: 1.2 });
   w.paint([0, 0, T], () => {
     for (const { q, a } of list) { const p = w.p([...q, T + 8]); g.ellipse([p[0] + 3, p[1] + 7 * w.eye[1] * -1 + 1], 8.5, 1.2 + 7 * se * 0.5, { fill: K.edge, alpha: 0.4 * a }); }
-    if (pull > 0) for (const m of list) { const p = w.p([...m.q, T + 8]), e = empty(m); g.line([[p[0], p[1] - 9], [e[0], e[1] + 8]], { stroke: K.ink, width: 1.1 * Math.min(2.2, 120 / gap), alpha: 0.62 * pull ** 3 * m.a, dash: [2, 5] }); } // the pull is as strong as the gap is narrow
+    // the pull between the plates: even lines from one to the other, the closer together the stronger it is
+    if (pull > 0 && n > 0.5) { const step = (RAD * 0.21 * gap) / 120, m = Math.floor((RAD * 0.93) / step); g.line(range(2 * m + 1, (i) => { const x = (i - m) * step; return [w.p([x, 0, T]), w.p([x, 0, up])]; }), { stroke: K.ink, width: 1.2, alpha: 0.42 * pull ** 3, dash: [2, 5] }); }
     for (const { q, a } of list) electron(g, K, w.p([...q, T + 8]), 7.8 * (0.4 + 0.6 * a), { a, glow: 0.8 });
   }, { layer: 2 });
   for (const a of [158, 22]) { const x = RAD * 0.94 * Math.cos((a * Math.PI) / 180), y = RAD * 0.94 * Math.sin((a * Math.PI) / 180); w.paint([x, y, gap / 2], () => { const p = w.p([x, y, T]), q = w.p([x, y, up]); g.line([p, q], { stroke: mix(K.glass, K.ink, 0.2), thick: 9, alpha: 0.42, cap: "butt" }).line([p, q].map(([m, b]) => [m - 2, b]), { stroke: K.ink, thick: 1.6, alpha: 0.5, cap: "butt" }); }, { layer: 1.5 }); }
@@ -81,13 +82,13 @@ export default {
   beats: [
     { say: "One wire goes to the lower plate, another to the upper one. Between them is a gap that no electron can cross.", set: { fill: 0, high: 1 }, frame: [-150, -205, 300, 516], tall: [-175, -235, 350, 550], at: "r" },
     { say: "Swing the arm over to a battery. It pushes electrons onto the lower plate and draws the same number off the upper one.", set: { sw: -1, bat: 1 }, frame: [-580, -310, 740, 626], tall: [-306, -300, 480, 1040], at: "r" },
-    { say: "Each electron pulls on the empty place above it. They can't reach each other, so there they stay, held in pairs.", set: { sw: -1, bat: 1, pitch: 4, pull: 1 }, frame: [-100, -162, 200, 184], tall: [-66, -162, 132, 184], at: "bl" },
-    { say: "Bring the plates closer, and the pull gets stronger. With half the gap, the battery can fit twice as many on.", set: { sw: -1, bat: 1, pitch: 4, pull: 1, gap: 60 }, frame: [-100, -140, 200, 184], tall: [-66, -146, 132, 184] },
+    { say: "The electrons below and the empty places above pull on each other. Nothing can cross the gap, so the pull holds them on their two plates.", set: { sw: -1, bat: 1, pitch: 4, pull: 1 }, frame: [-100, -162, 200, 184], tall: [-66, -162, 132, 184], at: "bl" },
+    { say: "Bring the plates closer with the battery still on, and the pull gets stronger. At half the gap, twice as many fit.", set: { sw: -1, bat: 1, pitch: 4, pull: 1, gap: 60 }, frame: [-100, -140, 200, 184], tall: [-66, -146, 132, 184] },
     { say: "Unhook the battery, and the charge stays.", size: "l", set: { gap: 60, high: 0.4 }, frame: [-150, -150, 300, 470], tall: [-150, -190, 300, 480], room: [0.54, 0.045, 1.02, 0.94], at: "bl" },
-    { say: "A lamp gives the electrons an easy way around the gap. They rush to the empty places that held them there, all at once, in one bright flash.", set: { gap: 60, auto: 1, bat: 1, bulb: 1 }, ...ALL, at: "bl" },
+    { say: "A lamp gives the electrons an easy way around the gap. They run off the lower plate, and the same number move onto the upper one and fill its empty places, almost all at once, in one bright flash.", set: { gap: 60, auto: 1, bat: 1, bulb: 1 }, ...ALL, at: "bl" },
   ],
   play: { say: "Drag the upper plate, then fire the flash. Find the gap that gives the brightest one, and the gap that barely glows.", set: { gap: 60, sw: -1, auto: 0, fill: 1, bat: 1, bulb: 1, pitch: 22, pull: 0 }, ...ALL, at: "bl" },
-  handles: [{ key: "gap", min: 56, max: 200, label: "Gap between the plates", from: 7, keeps: true, value: (s) => `The gap holds ${Math.round(fits(s.gap))} electrons in place`, at: (s) => { const a = (s.pitch * Math.PI) / 180; return [0, RAD * Math.sin(a) - (s.gap + 1.5 * T) * Math.cos(a)]; }, drag: ([, y], s) => { const a = (s.pitch * Math.PI) / 180; return (RAD * Math.sin(a) - y) / Math.cos(a) - 1.5 * T; } }],
+  handles: [{ key: "gap", min: 56, max: 200, label: "Gap between the plates", from: 7, keeps: true, value: (s) => `At this gap, ${Math.round(fits(s.gap))} electrons fit on the lower plate`, at: (s) => { const a = (s.pitch * Math.PI) / 180; return [0, RAD * Math.sin(a) - (s.gap + 1.5 * T) * Math.cos(a)]; }, drag: ([, y], s) => { const a = (s.pitch * Math.PI) / 180; return (RAD * Math.sin(a) - y) / Math.cos(a) - 1.5 * T; } }],
   buttons: [{ name: "flash", label: "Fire the flash", from: 7, lasts: 4.7, says: "The stored electrons rush through the lamp, and it flashes" }],
   thumb: 0, strip: [2, 3, 4, 6],
   draw(g, s, env) {
@@ -109,9 +110,9 @@ export default {
     stand([0, node], (w) => post(w, K, { at: [0, 0, -10], r: 13, h: 28 }));
   },
   notes: {
-    answer: "A battery crowds electrons onto one plate and draws the same number off the other. The electrons can't cross the gap, but they pull on the empty places on the far side, and that pull holds both in place. Give them a path around the gap and they all go at once.",
+    answer: "A battery crowds electrons onto one plate and draws the same number off the other. The electrons can't cross the gap, but they pull on the empty places on the far side, and that pull holds both on their plates. Give them a path around the gap and they all go at once.",
     meet: [
-      ["Camera flash", "The whine you hear before a flash is ready comes from the circuit that fills its capacitor. Filling takes seconds. The flash is over in about a thousandth of one."],
+      ["Camera flash", "The whine you hear before a flash is ready comes from the circuit that fills its capacitor. Filling takes seconds. The flash is over in about a thousandth of one. Never open a flash: it holds its charge with the battery out, and the shock can hurt you badly."],
       ["Defibrillators", "A capacitor fills from a battery, then sends a jolt through a person's chest in about a hundredth of a second. It halts a heart that only quivers, so that a steady beat can take over."],
       ["Touch screens", "Under the glass is a grid of tiny capacitors. A fingertip changes how much charge they hold, and that tells the phone where you touched."],
       ["Computer memory", "Each bit in a computer's main memory is a capacitor too small to see. It leaks, so every one is read and filled again many times a second."],

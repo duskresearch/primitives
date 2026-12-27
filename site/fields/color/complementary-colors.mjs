@@ -37,17 +37,17 @@ export default {
     { say: "Spin a top painted half red and half blue green.", at: "l", set: { turn: 2.2, blur: 0.3, lean: 5, pitch: 30 }, frame: wide(-190, -215, 380, 290), tall: long(-168, -250, 336, 380) },
     { say: "Both colors are gone.", size: "l", at: "tl", set: { turn: 4.4, blur: 1, lean: 0, pitch: 40 }, frame: wide(-96, -150, 250, 130), tall: long(-110, -190, 210, 260) },
     { say: "Cut the top in two and look at the light each half sends back. Red returns the red end of the rainbow. Blue green returns what red leaves out.", at: "l", set: { turn: 4.75, lean: 0, pitch: 90, open: 1 }, frame: wide(-165, -285, 330, 570), tall: long(-176, -300, 352, 600) },
-    { say: "The two fit like teeth, with no gap left. Together they return every color of light in equal parts, and that is what your eye calls gray.", at: "l", set: { turn: 4.75, lean: 0, pitch: 90, open: 1, join: 1 }, frame: wide(-152, -128, 304, 256), tall: long(-120, -170, 240, 340) },
-    { say: "Wet paint does it too. Drag red into blue green, and it passes through gray on the way.", at: "bl", set: { turn: 4.75, lean: 0, pitch: 90, open: 1, join: 1, sweep: 1 }, frame: [X1 - 400, -330, 1000, 470], tall: [PX - 172, -142, 374, 716] },
+    { say: "These two fit like teeth, with no gap left. Together they return every color of light in about equal parts, and your eye calls that gray.", at: "l", set: { turn: 4.75, lean: 0, pitch: 90, open: 1, join: 1 }, frame: wide(-152, -128, 304, 256), tall: long(-120, -170, 240, 340) },
+    { say: "Two wet paints like these do it too. Drag red into blue green, and it passes through gray on the way.", at: "bl", set: { turn: 4.75, lean: 0, pitch: 90, open: 1, join: 1, sweep: 1 }, frame: [X1 - 400, -330, 1000, 470], tall: [PX - 172, -142, 374, 716] },
     { say: "Keep the two colors apart and the reverse happens. These fish are cut from the same red paper, and the one on blue green looks redder.", at: "bl", set: { turn: 4.75, lean: 0, pitch: 90, open: 1, join: 1, sweep: 1 }, frame: [X2 - 640, -305, 1280, 612], room: [0.02, 0.085, 0.98, 0.71], tall: [FX - 325, -625, 650, 1250] },
-    { say: "Red and blue green each send back the light the other is missing. Together they leave no color out, and your eye sees gray. Side by side they differ as much as two colors can, so each looks stronger.", at: "r", set: { turn: 4.75, lean: 0, pitch: 90, open: 1, join: 1, sweep: 1 }, frame: [X2 + 318, -205, 340, 390], tall: [FX - 90, 90, 330, 430] },
+    { say: "This red and this blue green each send back the light the other is missing. Together they leave no color out, and your eye sees gray. Side by side they differ as much as two colors can, so each looks stronger.", at: "r", set: { turn: 4.75, lean: 0, pitch: 90, open: 1, join: 1, sweep: 1 }, frame: [X2 + 318, -205, 340, 390], tall: [FX - 90, 90, 330, 430] },
   ],
   play: { say: "Turn the wheel to any two opposites and spin them. Then pull one away from its opposite, spin again, and some color stays.", at: "l", set: { lean: LEAN, pitch: PITCH, sweep: 1 }, frame: [X3 - 310, -318, 620, 630], tall: [X3 - 312, -320, 624, 660] },
   handles: [
     { key: "hue", min: 0, max: 360, label: "First color, in degrees around the wheel", from: 8, value: (s) => `${named(s.hue)} with ${named(s.hue + s.off)}. ${apart(s)}`, at: (s) => ringPoint(s.hue, 262), drag: hueAt },
     { key: "off", min: 30, max: 330, label: "Second color, in degrees from the first", from: 8, value: (s) => `${named(s.hue + s.off)} with ${named(s.hue)}. ${apart(s)}`, at: (s) => ringPoint(s.hue + s.off, 262), drag: (p, s) => mod(hueAt(p) - s.hue, 360) },
   ],
-  buttons: [{ name: "spin", label: "Spin", from: 8, lasts: 6 }],
+  buttons: [{ name: "spin", label: "Spin", from: 8, lasts: 6, calm: 2.4 }],
   draw(g, s, env) {
     const { look, view: [x0, , x1, y1] } = env, sees = (a, b) => x1 > a && x0 < b, C = home(env.tall);
     if (sees(C[0] - 320, C[0] + 320) && y1 > C[1] - 330) {
@@ -66,7 +66,7 @@ export default {
     }
   },
   notes: {
-    answer: "Two colors are opposites, or complementary, when each one sends back the light the other is missing. Mix them and every part of the rainbow comes back in about equal amounts, which the eye sees as gray. Set them side by side and they differ as much as two colors can, so both look stronger.",
+    answer: "Two colors are opposites, or complementary, when their light, mixed in the right amounts, gives your eye the same signal as gray. This red and blue green do it by sharing out the rainbow: each sends back what the other is missing. Other pairs leave gaps and still look gray. Set them side by side and they differ as much as two colors can, so both look stronger.",
     meet: [["Painting", "Vincent van Gogh wrote that he painted The Night Café in red and green to express terrible human passions. The two are near opposites, so each makes the other louder."], ["The sea", "Life jackets and rescue rafts are orange because orange is close to the opposite of blue water."], ["Purple shampoo", "It leaves a trace of violet on blond or gray hair, which cancels the yellow."], ["Skin", "A green cream under makeup hides a red patch by turning it a neutral shade."]],
     number: ["180°", "On a color wheel, opposites sit half a turn apart. The line between them passes through gray at the center."],
     wrong: ["Two bright colors mix into an even brighter one.", "The closer two colors are to being opposites, the duller their mixture. The brightest mixtures come from close neighbors on the wheel."],

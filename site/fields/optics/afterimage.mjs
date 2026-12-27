@@ -149,7 +149,7 @@ export default {
     if (s.cells > 0.001) g.with({ alpha: clamp(s.cells * 25) }, () => carpet(g, s, env));
   },
   notes: {
-    answer: "An afterimage comes from the back of your eye, where signals that stay busy are turned down. Stare at something blue, and the blue signal is turned down, mostly in the cells right behind the color cells. The red and green signals stay fresh. On a pale page they are then the stronger ones, and that patch looks yellow until all three even out.",
+    answer: "An afterimage comes from the back of your eye, where signals that stay busy are turned down. Stare at something blue, and the blue signal is turned down, mostly in the next cells along, on the way to the brain. The red and green signals stay fresh. On a pale page they are then the stronger ones, and that patch looks yellow until all three even out.",
     meet: [["Operating rooms", "Surgeons look at red for hours, and staff in white would seem to carry green ghosts. Green and blue gowns hide them."], ["A camera flash", "The dark spot that floats in front of you afterward is a patch of cells that has not recovered yet."], ["A far wall", "Look at the wall across the room while you still see the fish, and it grows. The patch in your eye stays the same size, but your brain reads it as something far away and large."]],
     number: ["5 million", "Color cells in each eye, roughly. Fewer than one in ten is the blue kind. The drawing shows more of them, so the pattern is easy to see."],
     wrong: ["An afterimage is light left over in your eye.", "Left-over light would keep the same color. The fish turns yellow because the cells that saw blue are answering less. Much of the slowing seems to happen in the next cells along, on the way to the brain."],

@@ -83,7 +83,7 @@ export default {
     }
   },
   notes: {
-    answer: "The feet are called serifs. They probably came from the flat brushes that Roman sign painters used to lay out letters for carving, where a last short sweep tidied the end of each stroke. Early printers copied the old letters, feet and all, and readers grew used to them. Feet also help tell a capital I from a small l.",
+    answer: "The feet are called serifs. They probably came from the flat brushes that Roman sign painters used to lay out letters for carving, where a last short sweep tidied the end of each stroke. Early printers in Italy copied the old letters, feet and all, and readers grew used to them. Feet also help tell a capital I from a small l.",
     meet: [
       ["Passwords", "In many plain fonts a capital I and a small l look the same. That is why a printed password often leaves both out."],
       ["Code", "Programmers often use fonts with bare strokes that still give feet to i, l and 1, because mixing up two of them breaks the program."],

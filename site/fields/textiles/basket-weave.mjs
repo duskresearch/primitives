@@ -37,7 +37,7 @@ export default {
     if (s.peg > 0) { const away = 230 * (1 - phase(s.peg, 0.08, 0.62)); pegs(g, look, open, tear(open, 1), F, tall ? 0 : away, tall ? away : 0); } // they come down from above, or in from the sides on a phone, where the plain cloth is above
   },
   notes: {
-    answer: "Basket weave is plain weave done with pairs of threads. Because two cross as one, each thread bends half as often, and bends are what grip it. The threads can slide, so when something tears the cloth they bunch up and share the pull. That makes basket weave soft and hard to tear.",
+    answer: "Basket weave is plain weave done with pairs of threads. Because two cross as one, each thread bends half as often, and bends are what grip it. The threads can slide, so when something tears the cloth they bunch up and share the pull. With the same yarn, that makes it softer than plain weave and harder to tear.",
     meet: [
       ["Tough luggage", "Ballistic nylon was made for the flak jackets of airmen in the Second World War. Its threads cross two by two, and it now covers suitcases and backpacks."],
       ["Oxford shirts", "The cloth pairs its threads in one direction only: two thin ones cross a single thicker one."],

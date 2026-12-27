@@ -71,10 +71,10 @@ export default {
     { say: "A pier of concrete holds up a bridge. It was poured into the river as gray mud, and it got hard down there in the water.", set: { day: 90 }, frame: [-590, -720, 1180, 1190], tall: [-430, -640, 880, 1040], at: "l" },
     { say: "Go back to the day it was poured and look inside. Stones and sand lie in a soup of cement powder and water.", set: { cut: 1 }, frame: [-40, -26, 80, 50], tall: [-25, -32, 50, 66], at: "bl" },
     { say: "Between two stones, the grains of powder float free. (They are drawn far too large.) Nothing holds them yet.", set: { cut: 1, day: 0.02 }, frame: [-3.4, -2.3, 6.8, 4.25], tall: [-2, -2.6, 4, 5.6], at: "br" },
-    { say: "Concrete doesn't dry.\nIt grows.", size: "l", set: { cut: 1, day: 0.62 }, frame: [-6.2, -4.55, 9.4, 5.9], tall: [-3.4, -4, 4.6, 6], room: [0, 0, 1, 1], at: "tl", on: "concrete" },
+    { say: "Concrete doesn't harden\nby drying. It grows.", size: "l", set: { cut: 1, day: 0.62 }, frame: [-6.2, -4.55, 9.4, 5.9], tall: [-3.4, -4, 4.6, 6], room: [0, 0, 1, 1], at: "tl", on: "concrete" },
     { say: "The powder joins with the water, and the two of them grow into needles. After a day, the needles of one grain reach in between the needles of the next.", set: { cut: 1, day: 1.4 }, frame: [-0.85, -0.85, 2.4, 1.6], tall: [-0.5, -1.1, 1.7, 2.3], at: "bl" },
-    { say: "After four weeks they have filled nearly every gap, and stones, sand and needles are one solid piece.", set: { cut: 1, day: 28 }, frame: [-3.1, -7, 11.6, 7.25], tall: [-2.6, -3.4, 5.2, 7.2], room: [0, 0, 1, 1], at: "tr", on: "concrete" },
-    { say: "The water becomes part of the needles, so a river around them only helps. While there is water, they keep growing, and the pier keeps getting stronger.", set: { day: 90, cut: 0 }, frame: [-370, -420, 800, 560], tall: [-370, -480, 780, 920], at: "r" },
+    { say: "After four weeks they have filled most of the gaps, and stones, sand and needles are one solid piece.", set: { cut: 1, day: 28 }, frame: [-3.1, -7, 11.6, 7.25], tall: [-2.6, -3.4, 5.2, 7.2], room: [0, 0, 1, 1], at: "tr", on: "concrete" },
+    { say: "The water becomes part of the needles, so a river around them helps. While there is water, they keep growing, and the pier keeps getting stronger.", set: { day: 90, cut: 0 }, frame: [-370, -420, 800, 560], tall: [-370, -480, 780, 920], at: "r" },
   ],
   play: { say: "Pile cars on a cube as wide as your hand. (The cars are drawn small.) Then drain the tank on day 3, and pile on more.", set: { play: 1, load: 14 }, frame: [-310, -275, 620, 610], tall: [-292, -290, 584, 640], at: "l" },
   handles: [
@@ -87,7 +87,7 @@ export default {
     if (s.play > 0) g.with({ at: [0, -1.4 * tall * come] }, () => { const r = cube(g, look, s), d = r.day; g.label(r.over > 0 ? "crushed" : d < 0.95 ? `${Math.max(6, Math.round(d * 24))} hours` : `day ${Math.round(d)}`, [-270, 300], { size: 28, serif: true, anchor: "start" }).label(`${Math.floor(s.load)} cars`, [270, 300], { size: 28, serif: true, anchor: "end" }); });
   },
   notes: {
-    answer: "Concrete doesn't dry. Cement powder joins with water and grows tiny needles and crumpled sheets of new mineral, which reach from grain to grain and lock the sand and stones together. The water becomes part of them, so being under water only helps. Keeping concrete wet while it hardens is called curing.",
+    answer: "Concrete doesn't harden by drying. Cement powder joins with water and grows tiny needles and crumpled sheets of new mineral, which reach from grain to grain and lock the sand and stones together. The water becomes part of them, so being under water helps. Keeping concrete wet while it hardens is called curing.",
     meet: [
       ["A new sidewalk", "Workers cover it with wet cloth or plastic. If it dries out in the first days, it stops getting stronger."],
       ["Rome", "The dome of the Pantheon was finished around the year 128. It is still the largest in the world made of concrete with no steel in it."],

@@ -37,7 +37,7 @@ export default {
     { say: "Here are 400 people. Three in every ten are red, and red ones like to stand together. The bench in front is painted in the same shares.", set: {}, frame: [-50, -344, 740, 528], tall: [-28, -656, 436, 794], tallRoom: [0, 0.085, 1, 0.845] },
     { say: "You want to know how many are red without asking everyone. So you ask the forty nearest you.", at: "l", set: { hoop: 1 }, frame: [-26, -216, 330, 236], tall: [-84, -420, 352, 566], tallRoom: [0, 0.08, 1, 0.88] },
     { say: "31 of the forty are red. The red seats run far past the red paint, because people who stand together tend to be alike.", at: "bl", set: { hoop: 1, ask: 1 }, frame: [-30, -206, 700, 362], tall: [-28, -656, 436, 794], tallRoom: [0, 0.085, 1, 0.845] },
-    { say: "Start again. Give everyone a number, and draw forty numbers out of a hat.", at: "bl", set: { num: 1, rise: 1, quiet: 1 }, frame: [150, -262, 330, 170], tall: [200, -420, 170, 280], tallRoom: [0, 0.08, 1, 0.88] },
+    { say: "Start again. Give everyone a number, mix all 400 in a hat, and draw forty, one at a time.", at: "bl", set: { num: 1, rise: 1, quiet: 1 }, frame: [150, -262, 330, 170], tall: [200, -420, 170, 280], tallRoom: [0, 0.08, 1, 0.88] },
     { say: "Now the forty come from all over. Everyone had the same chance, so each pick is red about three times in ten.", at: "l", set: { rise: 1, quiet: 1 }, frame: [-20, -360, 690, 500], tall: [-28, -656, 436, 794], tallRoom: [0, 0.085, 1, 0.845] },
     { say: "13 of the forty are red, one more than a perfect copy would have. Each pick follows the crowd's shares, however big the crowd.", at: "bl", set: { pick: 1 }, frame: [-30, -206, 700, 362], tall: [-28, -656, 436, 794], tallRoom: [0, 0.085, 1, 0.845] },
     { say: "Forty drawn from a hat can speak for 400, or for 4,000.", size: "l", at: "bl", set: { big: 1, far: 1 }, frame: [-700, -920, 2060, 1230], tall: [-420, -2060, 1260, 2230], tallRoom: [0, 0.08, 1, 0.84] },
@@ -70,10 +70,10 @@ export default {
     air.sort((a, b) => (a[1].t >= 1) - (b[1].t >= 1) || (b[1].k % 2) - (a[1].k % 2)).forEach(([p, w]) => person(g, look, w.at, { h: H, color: p.red ? look.red : look.blue, shadow: w.t >= 1 ? 0.8 : 0 }));
   },
   notes: {
-    answer: "It works if everyone has the same chance of being asked. Then each pick matches the crowd's shares on average, and a few dozen picks make a sample, a small and rough copy of the whole. The size of the crowd barely matters. Asking whoever is nearest fails, because neighbors tend to be alike.",
+    answer: "It works if you mix all the names and draw them one at a time. Then each pick matches the crowd's shares on average, and a few dozen picks usually make a sample, a small and rough copy of the whole. The size of the crowd barely matters. Asking whoever is nearest fails, because neighbors tend to be alike.",
     meet: [["Tasting soup", "One spoonful is enough for a small pot or a huge one, as long as you stir first."], ["Election polls", "About 1,000 people picked at random describe a country of any size to within about 3 points, most of the time."], ["The Literary Digest, 1936", "The magazine heard from more than two million people and still picked the wrong winner. Its lists leaned toward people with cars and telephones, and only one in four of the people it asked wrote back."], ["Counting birds", "Nobody counts every bird. Counters visit patches of land chosen at random and scale up."]],
     number: ["1,000", "People in a typical national poll. The same number works for a small country and for a very large one."],
-    wrong: ["A bigger crowd needs a bigger sample.", "Once the crowd is much larger than the sample, its size hardly matters. What counts is how many you ask, and that chance alone picks them."],
+    wrong: ["A bigger crowd needs a bigger sample.", "Once the crowd is much larger than the sample, its size hardly matters. What counts is how many you ask, and that each one is drawn by chance from the whole crowd."],
     about: { name: "Sampling (statistics)", wiki: "https://en.wikipedia.org/wiki/Sampling_(statistics)" }, see: ["statistics/margin-of-error", "voting/plurality", "mathematics/expected-value"],
   },
 };

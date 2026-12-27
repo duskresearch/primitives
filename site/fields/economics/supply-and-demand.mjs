@@ -70,7 +70,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Nobody decides it alone. If the price is high, bakers make more bread than shoppers will buy, and the loaves left over push it down. If it is low, shoppers want more than bakers will make, and they bid it up. It rests where the two amounts match. What bakers will make is called supply, and what shoppers will buy is demand.",
+    answer: "In an open market nobody decides it alone. If the price is high, bakers make more bread than shoppers will buy, and the loaves left over push it down. If it is low, shoppers want more than bakers will make, and they bid it up. It rests where the two amounts match. What bakers will make is called supply, and what shoppers will buy is demand.",
     meet: [["A rainy street", "When a downpour starts, many people want a ride at once and few drivers are out. Ride apps raise the fare until the two numbers match again."], ["Strawberries", "In early summer every grower picks at the same time, so the price drops. In winter few are for sale, and they cost far more."], ["Concert tickets", "When a band prices its tickets too low, they sell out in minutes. The higher price that would have matched seats to fans turns up later, with resellers."]],
     number: ["2", "Lines on the best known drawing in economics. One slopes down because fewer people buy as the price rises. The other slopes up because more people sell."],
     wrong: ["A thing costs what it cost to make.", "Costs move only the sellers' line. A jug that took a month to make still sells for what the next shopper will pay for it, and if that is too little, nobody makes another."],

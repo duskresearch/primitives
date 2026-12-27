@@ -72,7 +72,7 @@ export default {
   frame: [-124, -124, 248, 248], tall: [-124, -124, 248, 260],
   title: { set: { yaw: 148, fill: 1, loop: 1, follow: 1, push: 1 }, frame: [-98, 5, 162, 108], tall: [-76, 10, 130, 122] },
   beats: [
-    { say: "In a watch you wind by hand, the outer end of the spring is hooked to the drum. When the coils are packed tight, the key stops. Force it, and something breaks.", at: "r", set: { yaw: 148, hand: 1, lid: 1 }, frame: [-86, -92, 214, 184], tall: [-94, -128, 220, 256] },
+    { say: "In a watch you wind by hand, the outer end of the spring is hooked to the drum. When the coils are packed tight, the key stops. Force it, and something can break.", at: "r", set: { yaw: 148, hand: 1, lid: 1 }, frame: [-86, -92, 214, 184], tall: [-94, -128, 220, 256] },
     { say: "Nobody feels that stop in a self-winding watch. A weight inside swings whenever you move, and each swing winds the spring a little more. It goes on all day, far more slowly than here.", at: "l", set: { yaw: 148, tick: 1, lid: 1, weight: 1 }, frame: [-147, -135, 498, 454], tall: [-63, -150, 304, 502] },
     { say: "So here the outer end isn't hooked. The ribbon ends in a thicker strip that springs wide open when it is free. Squeezed into the drum, it presses on the wall.", at: "bl", set: { yaw: 255, pitch: 50, out: 1, open: 1 }, frame: [-428, -146, 562, 268], tall: [-182, -320, 360, 440] },
     { say: "Eight shallow notches run down the wall. A small foot at the tip of the strip rests in one of them. The fuller the spring, the harder it pulls on that foot.", at: "bl", set: { ...near, yaw: 363, pitch: 64, fill: 0.68, push: 1 }, frame: [-26, -8, 48, 24], tall: [-9, -13, 31, 40] },

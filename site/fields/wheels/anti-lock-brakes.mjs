@@ -49,7 +49,7 @@ export default {
   beats: [
     { say: "A rolling tire sets its rubber down, lets it stand, and lifts it off again. The painted patch prints once each turn.", set: { x: XL - 5760, go: 0, free: 1, yaw: 56, tip: 23, pitch: 13, brake: 0, line: 0 }, frame: [-1500, -405, 1920, 1200], room: [0, 0, 1, 1], tall: [-570, -420, 900, 1240], at: "tl" },
     { say: "Brake too hard and the wheel stops turning while the car keeps going. Now one patch of rubber is dragged along the road.", set: { x: XL + 1750, go: 0, yaw: -60, pitch: 28, line: 0 }, frame: [-650, -410, 1110, 780], tall: [-560, -520, 900, 1040], at: "r" },
-    { say: "Rubber that stands still sinks in between the stones and holds. Rubber that is dragged skips over them, and on a wet road it holds about a third less.", set: { x: XL + 1750, go: 0, yaw: 0, pitch: 0, fz: 0, micro: 1, line: 0 }, frame: [-64, -36, 128, 62], tall: [-60, -56, 120, 196], at: "tl", flood: "rubber" },
+    { say: "Rubber that stands still sinks in between the stones and holds. Rubber that is dragged skips over them and holds less, above all on a wet road.", set: { x: XL + 1750, go: 0, yaw: 0, pitch: 0, fz: 0, micro: 1, line: 0 }, frame: [-64, -36, 128, 62], tall: [-60, -56, 120, 196], at: "tl", flood: "rubber" },
     { say: "It can't steer either. The front wheels point left, but a tire that slides goes straight on.", set: { x: XL + SKID, go: 0, yaw: -27, pitch: 52, fz: 0, car: 1, point: 30, crate: 1 }, frame: [-6900, -2900, 9000, 5300], tall: [-4600, -3500, 5900, 6600], at: "bl" },
     { say: "Anti-lock brakes watch for this. A toothed ring turns with the wheel, and a sensor counts its teeth. When they slow down too fast, the wheel is about to lock.", set: { x: X0 + LOOP, go: 1, yaw: -40, pitch: 14, fy: -92, fz: 312, ring: 1, line: 0 }, frame: [-250, -160, 440, 300], tall: [-150, -190, 270, 330], at: "l" },
     { say: "The pads\nlet go and grab,\nup to 15 times\na second.", size: "l", set: { x: X0 + LOOP, go: 1, yaw: -60, pitch: 28, ring: 1, say: 1, line: 0 }, frame: [-900, -580, 1250, 970], tall: [-700, -640, 990, 1150], at: "r" },
@@ -86,7 +86,7 @@ export default {
   notes: {
     answer: "A locked wheel slides, and sliding rubber grips less than rubber that stands still for a moment as the tire rolls over it. It can't steer either. Anti-lock brakes, or ABS, sense when a wheel is about to lock, let the pads go, and grab again, many times a second. The tire keeps rolling, so it keeps its grip.",
     meet: [
-      ["The buzzing pedal", "Brake hard on ice and the pedal shivers under your foot. That is the brakes letting go and grabbing. Keep pressing."],
+      ["The buzzing pedal", "In a car with anti-lock brakes, brake hard on ice and the pedal shivers under your foot. That is the brakes letting go and grabbing. Keep pressing."],
       ["Jet airplanes", "Anti-lock brakes were flying before most cars had them. In the early 1950s the Dunlop Maxaret kept airliners from bursting their tires on wet runways."],
       ["Snow and gravel", "Here a locked wheel can stop a car sooner, because it digs in and piles up a small wedge in front of the tire. Anti-lock brakes take longer, but they still let you steer."],
       ["Crash scenes", "Investigators used to work out a car's speed from the length of its skid marks. Cars with anti-lock brakes leave only faint, broken ones."],

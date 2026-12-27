@@ -43,7 +43,7 @@ export default {
     if (s.load > 0.01) { const w = yard(g), z = s.h - sag * sink(3, S.I) + 900 * (1 - s.load) ** 1.6, x = 520 * (1 - s.load) ** 1.2; weight(w, look, { at: [x - 5, 5, z], tons: 2, shadow: 0 }); w.done(); } // it swings in from the upper right
   },
   notes: {
-    answer: "When a beam bends, its top is squeezed and its underside is stretched, while the steel halfway up feels almost nothing. An I-beam moves steel out of that idle middle to the top and bottom, where it has the most leverage. The same amount of steel becomes about forty times stiffer.",
+    answer: "When a beam sags between two supports, its top is squeezed and its underside is stretched, while the steel halfway up feels almost nothing. An I-beam moves steel out of that idle middle to the top and bottom, where it has the most leverage. In the beam drawn here, the same amount of steel becomes about forty times stiffer.",
     meet: [["Railroad tracks", "A rail is a kind of I, with a thick head on top for the wheels to wear down."], ["Your floor", "Many new houses have wooden I-beams under the floor, with a thin sheet of wood chips as the web."], ["Bones", "The long bones in your arms and legs are hollow. The hard bone sits at the outside, where bending pushes and pulls the most."]],
     number: ["40×", "How much stiffer 100 square centimeters of steel becomes when a solid square bar is reshaped into an I-beam 45 centimeters tall."],
     wrong: ["A solid bar is always the strongest.", "For the same weight of steel, it is one of the weakest shapes for a beam. Strength against bending comes from having steel far from the middle."],

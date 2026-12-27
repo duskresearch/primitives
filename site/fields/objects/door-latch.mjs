@@ -124,7 +124,7 @@ export default {
     if (!env.hands || s.d <= SLACK + 0.5) push(g, w, look, s, b, s.force * (env.hands ? 1 - phase(s.turn, 0.1, 0.5) : 1));
   },
   notes: {
-    answer: "A door latch has a sloped bolt held out by a spring. Push the door shut and the frame slides along the slope, which shoves the bolt back until it springs into a hole. Pull the door and the frame meets the flat side. That push has no part pointing into the door, so only the handle can draw the bolt back.",
+    answer: "A door latch has a sloped bolt held out by a spring. Push the door shut and the frame slides along the slope, which shoves the bolt back until it springs into a hole. Pull the door and the frame meets the flat side. That push has no part pointing into the door, so the bolt stays until the handle draws it back.",
     meet: [
       ["Your front door", "Open it and press the bolt with a fingertip. It gives way if you push on the slope or the end, and it won't move if you push on the flat side."],
       ["Movies", "The credit card trick works by pressing on the slope. Many locks add a small second pin beside the bolt that stops the bolt being pushed back once the door is shut."],

@@ -37,7 +37,7 @@ export default {
       ["Drawing numbers", "On twos, the sheets in a stack are often numbered 1, 3, 5, 7. The even numbers are left free in case a drawing has to go in between."],
     ],
     number: ["12", "New drawings a second are enough for most drawn movement, with each one shown twice."],
-    wrong: ["Smooth animation needs a new drawing for every picture on the film.", "Most of it uses each drawing twice. Only fast movement needs a new one every time."],
+    wrong: ["Smooth animation needs a new drawing for every picture on the film.", "Much of it uses each drawing two or even three times. Only fast movement needs a new one every time."],
     about: { name: "Frame rate", wiki: "https://en.wikipedia.org/wiki/Frame_rate" }, see: ["cinema/frame-rate", "design/zoetrope", "mechanics/pendulum", "perception/wagon-wheel-effect"],
   },
 };

@@ -64,7 +64,7 @@ export default {
     answer: "Books are printed on large sheets with many pages on each side, and the sheet is folded afterward. Folding moves the pages around and turns some of them over. So the printer places each page where the folds will carry it into order. On the flat sheet the numbers look scrambled, and half are upside down. Working out that order is called imposition.",
     meet: [["Try it with office paper", "Fold a sheet twice, number the eight pages, and open it flat. Printers make the same small model, called a dummy."], ["Neighbors that add up", "On this sheet, any two pages side by side add up to 9. With sixteen pages to a sheet, the pairs that share a fold at the spine add up to 17."], ["Movable type", "Printers once locked heavy blocks of metal type into a frame in this order, half of them upside down."], ["Extra pages at the end", "Pages come off the sheet in groups of four, eight or sixteen, so some books end with a few blank ones."]],
     number: ["9", "What any two pages side by side add up to on a sheet of eight: 1 and 8, 2 and 7, 3 and 6, 4 and 5."],
-    wrong: ["The printer prints page 1, then page 2, then page 3.", "All the pages on one side of the sheet are printed at the same moment. The folds put them in order."],
+    wrong: ["The printer prints page 1, then page 2, then page 3.", "On a book press, all the pages on one side of the sheet are printed in one go. The folds put them in order."],
     about: { name: "Imposition", wiki: "https://en.wikipedia.org/wiki/Imposition" }, see: ["bookbinding/folio", "bookbinding/gathering", "bookbinding/perfect-binding"],
   },
 };

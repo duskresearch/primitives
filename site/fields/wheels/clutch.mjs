@@ -68,7 +68,7 @@ function section(g, s, look, a, view, arrive) {
     g.line(dish, { stroke: look.edge, thick: 3 + 2.4 * g.px, cap: "round" }).line(dish, { stroke: look.brass, thick: 3, cap: "round" }).line(dish.map(([x, r]) => [x - 0.6, r + 0.3]), { stroke: shade(look.brass, 0.6), thick: 0.7, cap: "round" });
     for (const k of [-3.7, 3.7]) g.circle([PIV[0] + k, PIV[1] + k * 0.25], 2.1, { fill: shade(steel, 0.3), stroke: look.edge, width: 1 });
   });
-  if (close && lift > 1.5) for (const [x, side] of [[-4.5, 1], [4.5 + lift, -1]]) { const y = -112.7, b = x + (side * lift) / 2; g.line([[[x, y], [b, y]], [[x, y - 0.35], [x, y + 0.35]], [[b, y - 0.35], [b, y + 0.35]]], { stroke: look.ink, width: 1.6 }); g.label("1 mm", [x + side * 0.15, y - 1.1], { size: 18, bold: true, anchor: side > 0 ? "start" : "end" }); }
+  if (close && lift > 1.5) for (const [x, side] of [[-4.5, 1], [4.5 + lift, -1]]) { const y = -112.7, b = x + (side * lift) / 2; g.line([[[x, y], [b, y]], [[x, y - 0.35], [x, y + 0.35]], [[b, y - 0.35], [b, y + 0.35]]], { stroke: look.ink, width: 1.6 }); g.label("gap", [x + side * 0.15, y - 1.1], { size: 18, bold: true, anchor: side > 0 ? "start" : "end" }); }
   if (arrive < 0.001) return;
   const push = REACH * p, bx = 42.7 - push + away, tip = push / 52, ink = look.edge, blue = look.enamel;
   g.with({ at: [away, 0] }, () => { // the gearbox wall
@@ -105,7 +105,7 @@ export default {
     { say: "A ring and a strong spring squeeze the disc against the flywheel. No teeth and no bolts hold it there. The squeeze alone makes it stick, and all of it turns as one.", at: "tr", set: { sep: 0, yaw: -128, pitch: 16, whole: 1 }, frame: cam(-128, 16, 30, 440, 300, 30), tall: cam(-128, 16, 20, 310, 330) },
     { say: "Cut it in half. The brass dish is the spring. Its edge leans on the ring, and the ring pins the tan disc to the flywheel.", at: "l", set: { sep: 0, yaw: -90, pitch: 0, cut: 1, whole: 1 }, frame: [-60, -146, 150, 160], tall: [-62, -150, 150, 200] },
     { say: "Press the pedal. The cable tips the fork, and the fork pushes the middle of the spring. The spring tips like a seesaw, so its edge lets go of the ring.", at: "tl", room: page, set: { sep: 0, yaw: -90, pitch: 0, cut: 1, link: 1, press: 1 }, frame: story, tall: [-70, -240, 410, 430] },
-    { say: "A gap\nof about a\nmillimeter\nis enough.", size: "l", at: "l", room: page, set: { sep: 0, yaw: -90, pitch: 0, cut: 1, link: 1, press: 1 }, frame: [-28.4, -118.5, 66, 41.2], tall: [-13, -123, 38, 48] },
+    { say: "A tiny gap\nis enough.", size: "l", at: "l", room: page, set: { sep: 0, yaw: -90, pitch: 0, cut: 1, link: 1, press: 1 }, frame: [-28.4, -118.5, 66, 41.2], tall: [-13, -123, 38, 48] },
     { say: "The flywheel spins on with the engine. The disc rests, and so does the shaft to the wheels. The car can wait at a red light with its engine running.", at: "bl", room: page, set: { sep: 0, yaw: -90, pitch: 0, cut: 1, link: 1, press: 1 }, frame: [-235, -95, 385, 240], tall: [-110, -170, 270, 330] },
     { say: "Let the pedal up slowly, and the faces rub before they grip. That brings the disc up to speed without a jerk. Only the squeeze joins engine and wheels, so a foot can part them.", at: "tl", room: page, set: { sep: 0, yaw: -90, pitch: 0, cut: 1, link: 1, press: 0.5, half: 1 }, frame: [-170, -140, 280, 175], tall: [-92, -140, 190, 230] },
   ],
@@ -120,7 +120,7 @@ export default {
     if (saw > 0) g.with(full ? {} : { clip: [[x0 - 9, Math.min(y0, y) - 9], [x1 + 9, Math.min(y0, y) - 9], [x1 + 9, y], [x0 - 9, y]] }, () => section(g, s, look, a, view, phase(s.link, 0, 0.9)));
   },
   notes: {
-    answer: "A clutch joins the engine to the wheels by squeezing. A spring presses a disc on the wheels' shaft against a flywheel on the engine, and friction makes them turn together. Pressing the pedal takes the squeeze away. The faces part by about a millimeter, so the engine can spin while the disc and the car stand still.",
+    answer: "A clutch joins the engine to the wheels by squeezing. A spring presses a disc on the wheels' shaft against a flywheel on the engine, and friction makes them turn together. Pressing the pedal takes the squeeze away. A tiny gap opens between the faces, so the engine can spin while the disc and the car stand still.",
     meet: [["Stalling", "Let the pedal up too quickly and the disc grips at once. The car is too heavy to jump to speed, so the engine is dragged to a stop."], ["Motorcycles", "Most have a stack of small clutch discs running in oil. The rider lets go of the engine with the left hand."], ["Electric cars", "Most have no clutch and need none. An electric motor can push from a standstill, so it may stop whenever the car stops."], ["A cordless screwdriver", "The numbered collar sets a clutch. When the screw gets tight enough, the clutch slips and clicks, so the screw head survives."]],
     number: ["0 teeth", "Nothing locks the engine to the wheels. All of its push goes through flat faces that are held together by a spring."],
     wrong: ["Pressing the clutch pedal connects the engine.", "It does the opposite. The spring holds the clutch together all by itself, and the pedal pulls it apart."],

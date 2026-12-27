@@ -49,7 +49,7 @@ export default {
   beats: [
     { say: "Ice is water holding still. Every molecule is held by the ones next to it, and together they make rings of six.", hint: "The molecules are drawn 28 million times too large.", at: "l", set: {}, frame: [-84, 96, 168, 128], tall: [-70, 80, 140, 170] },
     { say: "Each row of dots is a hold, where a hydrogen of one molecule pulls on the oxygen of the next. A held molecule can shake, but it cannot leave.", at: "r", set: { shake: 0.8 }, frame: [10, 142, 52, 46], tall: [2, 130, 58, 66] },
-    { say: "The sun warms the ice to zero degrees. Now the shaking is so hard that holds snap. The outside goes first, because a molecule there has fewer neighbors to hold it.", at: "l", set: { melt: 17, shake: 1.05 }, frame: [-78, 130, 92, 82], tall: [-76, 110, 88, 112] },
+    { say: "The sun warms the ice to 0 °C, or 32 °F. Now the shaking is so hard that holds snap. The outside goes first, because a molecule there has fewer neighbors to hold it.", at: "l", set: { melt: 17, shake: 1.05 }, frame: [-78, 130, 92, 82], tall: [-76, 110, 88, 112] },
     { say: "Loose molecules still touch, but they slide around each other. They run down the ice and gather at the tip as liquid water.", at: "r", set: { melt: 30, shake: 1.05 }, frame: [-62, 306, 124, 138], tall: [-54, 296, 108, 156] },
     { say: "The ice stays at zero.", size: "l", at: "r", set: { melt: 37, shake: 1.05, th: 1, T: 0 }, frame: [-318, -40, 440, 430], tall: [-128, -40, 226, 430] },
     { say: "The sun goes on heating. All of that heat is spent on breaking holds, so none is left to make the ice warmer.", at: "l", set: { melt: 43, shake: 1.05, th: 1, T: 0 }, frame: [-80, 98, 124, 104], tall: [-76, 77, 104, 136] },
@@ -123,14 +123,14 @@ export default {
     if (y0 < 4) { const c = look.wood; g.rect(x0 - 4, -400, x1 - x0 + 8, 372, { fill: look.cream }).rect(x0 - 4, -28, x1 - x0 + 8, 28, { fill: g.linear([0, -28], [0, 0], [[0, shade(c, 0.12)], [0.6, c], [1, shade(c, -0.34)]]) }).line([[[x0 - 4, -28], [x1 + 4, -28]], [[x0 - 4, 0], [x1 + 4, 0]]], { stroke: look.edge, width: 1.4 }); const i0 = Math.floor(x0 / 70) - 2; g.line(range(Math.min(60, Math.ceil((x1 - x0) / 70) + 4), (j) => { const i = i0 + j, x = i * 70 + hash(i, 61) * 50, y = -23 + 18 * hash(i, 62); return [[x, y], [x + 40 + 90 * hash(i, 63), y + 0.4]]; }), { stroke: shade(c, -0.36), width: 0.9, alpha: 0.6 }); }
   },
   notes: {
-    answer: "The holds between the molecules. In ice, each water molecule is held in place by its neighbors, in rings of six. Heat makes them shake. At zero degrees the shaking breaks enough holds for molecules to slip past each other, and the ice turns liquid. The molecules themselves do not change.",
+    answer: "The holds between the molecules. In ice, each water molecule is held in place by its neighbors, in rings of six. Heat makes them shake. At 0 °C the shaking breaks enough holds for molecules to slip past each other, and the ice turns liquid. The molecules themselves do not change.",
     meet: [
-      ["A glass of ice water", "It stays close to zero degrees until the ice is gone. The heat of the room goes into breaking holds first."],
+      ["A glass of ice water", "It stays close to 0 °C until the ice is gone. The heat of the room goes into breaking holds first."],
       ["Ice cubes", "The rings in ice have empty middles. When they break, molecules move into the gaps, so ice takes about 9 percent more room than the water it came from, and floats."],
       ["Icicles", "Look for ripples on the side. They are about 1 centimeter apart on nearly every icicle in the world, long or short."],
       ["Chocolate", "The crystals of cocoa butter in good chocolate melt at about 34 degrees, a little below the warmth of your mouth."],
     ],
-    number: ["80°", "How hot the water would get if the heat that melts ice at zero degrees went into it instead, gram for gram."],
+    number: ["80 °C", "How hot the water would get if the heat that melts ice at 0 °C went into it instead, gram for gram."],
     about: { name: "Melting", wiki: "https://en.wikipedia.org/wiki/Melting" }, see: ["chemistry/hydrogen-bond", "chemistry/boiling", "geology/glacier"],
   },
 };

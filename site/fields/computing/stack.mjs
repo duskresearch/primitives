@@ -46,14 +46,14 @@ export default {
     g.with({ at: [((x + x1) / 2) * (1 - k), y1 * (1 - k) + 30 * px * near(7)], scale: k }, () => scene(g, s, env));
   },
   notes: {
-    answer: "Every step you take is written down and laid on top of a pile, and undo takes the top one. That is a stack: last in, first out. The newest step is always the one in reach. It is also the right one to take back first, because later steps are built on earlier ones.",
+    answer: "Every step you take is written down and laid on top of a pile, and undo takes the top one. That is a stack: last in, first out. The newest step is always the one in reach. It is also the right one to take back first, because later steps can be built on earlier ones.",
     meet: [
       ["The back button", "Each page you open goes on a stack. Going back takes the top page off and shows the one below."],
       ["Socks and shoes", "Socks go on first and shoes go on last, so the shoes have to come off first."],
       ["Inside every program", "When a program stops one job to do a smaller one, it puts its place on a stack. When the small job is done, the top of the stack says where to go on."],
       ["Cafeterias", "Spring-loaded wells in the counter hold a pile of trays at the same height. The last tray washed is the first one taken."],
     ],
-    number: ["100", "steps are the most that Excel will take back. After that, every new card pushes the oldest one out at the bottom."],
+    number: ["100", "steps are as many as Excel takes back, unless you change its settings. After that, every new card pushes the oldest one out at the bottom."],
     wrong: ["However far you undo, redo can bring it all back.", "Only until you do something new. The steps you undid wait on a second stack, and in most programs a new step throws that stack away."],
     about: { name: "Stack (abstract data type)", wiki: "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)" }, see: ["computing/queue", "language/recursion", "mechanics/spring"],
   },

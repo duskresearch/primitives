@@ -72,7 +72,7 @@ export default {
     });
   },
   notes: {
-    answer: "Every page is ruled with the same columns before anything is placed on it. Each picture and each block of words starts on one line and ends on another. Sizes change from page to page, but the edges keep landing in the same places, so your eye always knows where to look.",
+    answer: "Most pages of a magazine are ruled with the same columns before anything is placed on them. Each picture and each block of words starts on one line and ends on another. Sizes change from page to page, but the edges keep landing in the same places, so your eye always knows where to look.",
     meet: [
       ["National park maps", "The folded guides handed out at parks in the United States have shared one grid since 1977. Massimo Vignelli designed it, and new guides still fit their maps and pictures into it."],
       ["Websites", "Many are built on twelve columns, because twelve splits evenly into halves, thirds, quarters and sixths. On a phone the pieces stack up in one."],

@@ -44,7 +44,7 @@ const sink = (k) => 350 * k * k;
 const STAMP = [1, 2, 4, 4, 3, 4, 4, 4, 4];
 
 export default {
-  ask: "Why do balls that bounce at random always pile up in the same shape?",
+  ask: "Why do balls that bounce at random keep piling up in the same shape?",
   live: true, still: 7.4,
   // edge, next and mid are the ways into the first, second and middle bin: 0 not drawn yet, 1 there, 2 run out at the bottom. hand is the ways into the bin the reader holds.
   // pour (one ball for each way) and chance (balls that choose for themselves): 0 none, 1 all in the bins, 2 gone again. gone is how much of the first line has run out.
@@ -53,7 +53,7 @@ export default {
   title: { set: { yaw: 21, pitch: 52, run: 1, fall: -1 }, frame: [-372, 62, 860, 640], tall: [-200, -40, 560, 760], room: [0.3, 0, 1, 1], tallRoom: [0, 0, 1, 0.7] },
   beats: [
     { say: "A ball lands on a peg. It bounces off to the left or to the right, and nobody can tell which it will be.", at: "r", flood: "indigo", room: [0, 0, 0.66, 1], set: { fork: 1, fall: 0.7, pitch: 78 }, frame: [-74, -76, 148, 140], tall: [-62, -23, 124, 140] },
-    { say: "Eight pegs later it drops into a bin.", at: "l", set: { fall: 13 }, frame: [-388, -92, 790, 740], tall: [-190, -104, 500, 1010] },
+    { say: "After eight pegs it drops into a bin.", at: "l", set: { fall: 13 }, frame: [-388, -92, 790, 740], tall: [-190, -104, 500, 1010] },
     { say: "Only one way leads to the bin at the edge: left at every peg.", at: "l", set: { gone: 1, edge: 1, bin: 0, count: 1 }, frame: [-388, -92, 790, 740], tall: [-310, -104, 500, 1010] },
     { say: "For the next bin, one of the eight bounces has to go right. It can be any of them, so there are eight ways.", at: "l", set: { gone: 1, edge: 2, next: 1, bin: 1, count: 2 } },
     { say: "Four lefts and four rights, in any order: seventy ways to the middle.", size: "l", at: "r", room: [0.02, 0.09, 0.62, 0.955], set: { gone: 1, edge: 2, next: 2, mid: 1, bin: 4, count: 3 }, frame: [-388, -92, 790, 740], tall: [-250, -104, 500, 1010] },
@@ -103,7 +103,7 @@ export default {
   },
   notes: {
     answer: "Each ball bounces left or right at random, but the bins are not equally easy to reach. On a board with eight rows, one way down leads to the bin at the edge and seventy lead to the middle. Every way is equally likely, so the middle fills fastest and the pile takes the shape of a bell.",
-    meet: [["Science museums", "Charles and Ray Eames built giant ones for their Mathematica exhibition. You can still watch one run at the Museum of Science in Boston."], ["Five dots on a die", "Francis Galton, who invented the board, called it the quincunx. That is the name for the pattern of five on a die, and it is how the pegs are set."], ["Your height", "Many genes each push it up or down a little, the way pegs do. That is one reason most adults are near the average."], ["Two dice", "Seven comes up most because six of the 36 pairs add up to it. Only one pair makes twelve."]],
+    meet: [["Science museums", "Charles and Ray Eames built giant ones for their Mathematica exhibition. The exhibition came to the Museum of Science in Boston in 1981, and the museum lists it as permanent."], ["Five dots on a die", "Francis Galton, who invented the board, called it the quincunx. That is the name for the pattern of five on a die, and it is how the pegs are set."], ["Your height", "Many genes each push it up or down a little, the way pegs do. That is one reason most adults are near the average."], ["Two dice", "Seven comes up most because six of the 36 pairs add up to it. Only one pair makes twelve."]],
     number: ["70", "Ways to reach the middle bin on a board with eight rows of pegs. Only one way reaches each edge."],
     wrong: ["Something steers the balls to the middle.", "No peg favors the middle. Each bounce is an even chance, but more of the ways down end there than in any other bin."],
     about: { name: "Galton board", wiki: "https://en.wikipedia.org/wiki/Galton_board" }, see: ["mathematics/pascals-triangle", "statistics/normal-distribution", "statistics/central-limit-theorem"],

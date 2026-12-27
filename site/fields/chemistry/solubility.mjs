@@ -29,7 +29,7 @@ export default {
   frame: [-190, -440, 340, 480], tall: [-190, -440, 340, 480],
   title: { set: { d: 9.02 }, frame: [-192, -462, 336, 496], tall: [-190, -520, 330, 570], at: "bl", room: [0.42, 0.08, 0.98, 1] },
   beats: [
-    { say: "This glass holds 100 grams of water. The tower is twice that weight in sugar, and the cubes go in one at a time.", at: "r", set: { d: 27 }, frame: [-196, -400, 356, 440], tall: [-190, -440, 330, 490], room: [0.02, 0.09, 0.64, 0.99] },
+    { say: "This glass holds 100 grams of water. The tower is a little over twice that weight in sugar, and the cubes go in one at a time.", at: "r", set: { d: 27 }, frame: [-196, -400, 356, 440], tall: [-190, -440, 330, 490], room: [0.02, 0.09, 0.64, 0.99] },
     { say: "Fifty cubes of sugar dissolve, but the last two stay.", size: "l", at: "l", set: { d: 66, tilt: 20 }, frame: [-178, -132, 164, 144], tall: [-193, -308, 198, 352], tallRoom: [0, 0, 1, 0.83], room: [0.41, 0, 1.03, 1] },
     { say: "Come close to one of them. Sugar is molecules in neat rows. Water sticks to the outer ones and tugs until one comes loose.", at: "bl", set: { d: 66, tilt: 0, off: 1 }, frame: [SX - 9.6, TOP - 7.6, 19.2, 11.4], tall: [SX - 6.4, TOP - 10.6, 12.8, 16], room: [0, 0, 1, 0.8] },
     { say: "Loose molecules drift about in the water. When one bumps into the sugar again, it can stick.", at: "bl", set: { d: 66, tilt: 0, off: 1, back: 1, crowd: 0.45 }, frame: [SX - 6, TOP - 5.4, 12, 7.6], tall: [SX - 4.4, TOP - 7.6, 8.8, 11], room: [0, 0, 1, 0.8] },

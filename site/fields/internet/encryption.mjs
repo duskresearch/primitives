@@ -24,7 +24,7 @@ export default {
   title: { set: { d: 0.45 }, at: "tl", frame: [1850, -147, 520, 340], tall: [-120, 1555, 270, 420], room: [0.12, 0.13, 1, 1], tallRoom: [0.04, 0.24, 0.98, 0.9] },
   beats: [
     { say: "Your message passes through machines that belong to strangers. Any of them can turn a card over and read it.", at: "bl", room: [0, 0, 1, 1], set: { d: 1 }, frame: [606, 84, 700, 437], tall: [-215, 620, 430, 740] },
-    { say: "So your phone scrambles it before it leaves. The h is made of small tiles, coral on one side and cream on the other.", at: "l", set: { d: 2 }, frame: [-300, -110, 264, 238], tall: [-75, -330, 150, 190] },
+    { say: "So many message apps scramble it before it leaves your phone. The h is made of small tiles, coral on one side and cream on the other.", at: "l", set: { d: 2 }, frame: [-300, -110, 264, 238], tall: [-75, -330, 150, 190] },
     { say: "A brass shutter slides over it, with a door for every tile. Push in the key, and about half of the doors open. The teeth decide which ones.", at: "l", set: { d: 3 }, frame: [-300, -205, 300, 320], tall: [-100, -355, 285, 330] },
     { say: "Every tile behind an open door turns over.", at: "l", set: { d: 4 }, frame: [-297, -65, 110, 100], tall: [-42, -330, 84, 115] },
     { say: "The shutter counts the cards, and with each number the key opens other doors. The two l's come out different, and nobody can tell that they were the same letter.", at: "bl", set: { d: 5 }, frame: [-60, -212, 350, 345], tall: [-100, -150, 290, 480] },
@@ -62,13 +62,13 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Your phone scrambles the message before it leaves, which is called encryption. A key decides which small parts are flipped, about half of them, in no order anyone can see. Strangers carry every part but can't tell which to flip back. Your friend's phone has the same key, flips the same parts again, and the message is whole.",
+    answer: "Many message apps scramble the message before it leaves your phone, which is called encryption. A key decides which small parts are flipped, about half of them, in no order anyone can see. Strangers carry every part but can't tell which to flip back. Your friend's phone has the same key, flips the same parts again, and the message is whole.",
     meet: [
       ["A phone that erases itself", "Everything stored on your phone is scrambled. To wipe it, the phone throws away the key. What stays on the chip is noise that nobody can turn back into photos."],
       ["The hotline between Washington and Moscow", "From 1963 its messages were scrambled with paper tapes of random holes, each tape as long as the message and used only once. A code like that can't be broken, however long you try."],
       ["Wi-Fi at home", "Your neighbors' phones can pick up the radio waves your router sends. The password helps make a key, and without it those waves are noise."],
     ],
-    number: ["1 in 2", "The share of tiles that turn over. If it were 1 in 10, you could still read the letter. At 9 in 10 you could read it too, with its colors swapped. Half is the one amount that hides everything."],
+    number: ["1 in 2", "The share of tiles that turn over. If it were 1 in 10, you could still read the letter. At 9 in 10 you could read it too, with its colors swapped. Half is the one amount that hides the letter."],
     wrong: ["A code is safe as long as nobody knows how it works.", "Phones use recipes that anyone can look up, and experts have tried to break them in public for many years. The doors on this page follow one of them, called ChaCha20. The key is the only secret, and each conversation gets a new one."],
     about: { name: "Encryption", wiki: "https://en.wikipedia.org/wiki/Encryption" }, see: ["internet/key-exchange", "computing/public-key", "computing/bit", "internet/hash"],
   },

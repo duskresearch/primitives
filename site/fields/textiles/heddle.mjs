@@ -24,13 +24,13 @@ export default {
   buttons: [{ name: "row", label: "Weave two rows", from: 9, lasts: 4.6, says: "Two new rows are in the cloth. The red threads were on top for the first and the white ones for the second" }],
   draw(g, s, env) { loom(g, env.look, stand(s, env), now(s, env), env); },
   notes: {
-    answer: "A heddle is a bar with holes and slots, and one lengthwise thread runs through each. When the bar goes up, the holes carry their threads up while the slots slide past theirs. That opens a gap across the whole width, and the yarn goes through in one throw.",
+    answer: "This heddle is a bar with holes and slots, and one lengthwise thread runs through each. When the bar goes up, the holes carry their threads up while the slots slide past theirs. That opens a gap across the whole width, and the yarn goes through in one throw.",
     meet: [
       ["A small loom from a craft shop", "The wooden comb across the middle is a heddle like this one, a hole and a slot in turn. The same comb packs each row down."],
       ["Belts and ribbons", "Narrow bands have long been woven with a heddle no bigger than a hand. One end of the threads is tied to a post and the other to the weaver's waist."],
       ["Bigger looms", "Here every thread has its own heddle, a cord or a wire with an eye in the middle. They hang in rows on frames, and each frame lifts its whole set at once."],
     ],
-    number: ["300", "threads or more run the length of a handwoven tea towel. A needle would have to go over or under each one, on every row. A heddle raises half of them in one move."],
+    number: ["300", "threads or more run the length of a handwoven tea towel. A needle would have to go over or under each one, on every row. This bar raises half of them in one move."],
     about: { name: "Heddle", wiki: "https://en.wikipedia.org/wiki/Heddle" }, see: ["textiles/plain-weave", "textiles/twill", "mechanics/cam"],
   },
 };

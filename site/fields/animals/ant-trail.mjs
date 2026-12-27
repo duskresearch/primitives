@@ -32,11 +32,11 @@ export default {
   title: { set: {}, frame: [-164, -64, 336, 200], tall: [-64, -158, 204, 336], at: "br", room: [0, 0.02, 0.8, 1] },
   beats: [
     { say: "An ant has found a crumb of bread. She carries a piece home and touches her tail to the ground as she goes, leaving a line of scent.", set: { T: 0, busy: 0, scent: 0, scout: 1 }, frame: [52, -54, 100, 60], tall: [-46, 44, 86, 112], at: "bl" },
-    { say: "The others smell it and come out. At the stone nobody knows which way is shorter, so about half go each way.", set: { T: 45 }, frame: [-162, -58, 340, 196], tall: [-56, -158, 196, 336], at: "r", room: [0, 0, 0.655, 1] },
+    { say: "The others smell it and come out. One ant's line is too faint to steer them all, so at the stone about half go each way.", set: { T: 45 }, frame: [-162, -58, 340, 196], tall: [-56, -158, 196, 336], at: "r", room: [0, 0, 0.655, 1] },
     { say: "Follow two ants that leave the crumb together. One is home and on her way out again while the other is still walking.", set: { T: 45, busy: 0, scent: 0, race: 1 }, frame: [-152, -46, 330, 178], tall: [-56, -158, 196, 336], at: "bl", room: [0.12, 0.02, 1, 0.86] },
     { say: "The short way gets fresh scent more often. Where the ways part, most ants take the one that smells stronger.", set: { T: 190 }, frame: [-158, -44, 124, 98], tall: [-46, -152, 100, 128], at: "l" },
     { say: "More scent brings more ants.", size: "l", set: { T: 400 }, frame: [-162, -60, 340, 196], tall: [-56, -158, 196, 336], at: "br", room: [0, 0, 0.74, 0.92] },
-    { say: "And more ants leave more scent. The long way is marked less and less, and the scent on it fades until no one follows it.", set: { T: 620, lone: 1 }, frame: [-42, 74, 112, 70], tall: [72, -48, 88, 116], at: "bl", room: [0, 0, 1, 0.92] },
+    { say: "And more ants leave more scent. The long way is marked less and less, and the scent on it fades until hardly anyone follows it.", set: { T: 620, lone: 1 }, frame: [-42, 74, 112, 70], tall: [72, -48, 88, 116], at: "bl", room: [0, 0, 1, 0.92] },
     { say: "The shorter walk was marked more often, so it smelled stronger, and the whole nest followed its nose.", set: { T: 900 }, frame: [-60, -88, 124, 80], tall: [-64, -62, 92, 126], at: "tl", room: [0, 0, 1, 1] },
   ],
   play: { say: "Drag the stone across the line. The ants start fresh, and settle on the side that is now shorter. Find the spot where they take longest to choose.", set: { T: 520, y: 30 }, frame: [-150, -128, 310, 256], tall: [-134, -158, 268, 336], at: "l" },
@@ -53,7 +53,7 @@ export default {
       ["The ant mill", "Army ants cut off from the main column can end up following each other in a circle, round and round, until they die of exhaustion."],
     ],
     number: ["1989", "The year scientists in Brussels showed this with Argentine ants and a bridge that had a short branch and a long one."],
-    wrong: ["A scout or a queen works out the best route and tells the others.", "No ant knows the route. Each one follows the strongest smell and adds a little more."],
+    wrong: ["A scout or a queen works out the best route and tells the others.", "No ant has to know the route. Most follow the stronger smell and add a little more."],
     about: { name: "Trail pheromone", wiki: "https://en.wikipedia.org/wiki/Trail_pheromone" }, see: ["animals/flocking", "animals/waggle-dance", "internet/routing"],
   },
 };

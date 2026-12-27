@@ -125,7 +125,7 @@ export default {
     { say: "So before it climbs, the needle goes back down. It slips behind the stitch that ties the two gatherings below.", set: DOWN, frame: edge(DOWN, 1, 19, [66, 48]), tall: near(DOWN, true, [57, 18], [38, 48]), at: "l" },
     { say: "Then it comes up through its own loop.", set: LOOP, frame: edge(LOOP, 1, 21, [46, 34]), tall: near(LOOP, true, [56, 20], [30, 40]), at: "l" },
     { say: "Pull, and the loop closes into a small knot. The coral gathering comes down tight against the others.", set: SHUT, frame: edge(SHUT, 1, 27, [92, 62]), tall: near(SHUT, true, [54, 26], [48, 64]), at: "l" },
-    { say: "Now the needle goes into the next gathering, runs along inside, and makes the same knot at the far end.", set: MORE, frame: edge(MORE, 1, 44, [184, 128]), tall: near(MORE, true, [20, 38], [140, 140]), at: "l" },
+    { say: "Now the needle goes into the next gathering, runs in and out along the fold, and makes the same knot at the far end.", set: MORE, frame: edge(MORE, 1, 44, [184, 128]), tall: near(MORE, true, [20, 38], [140, 140]), at: "l" },
     { say: "Each knot hangs on the one below, so a chain climbs both ends of the spine. No gathering has a loose end left.", set: CHAIN, frame: edge(CHAIN, -1, 40, [88, 74]), tall: near(CHAIN, true, [-54, 42], [50, 80]), at: "r" },
   ],
   play: { say: "Lead the needle down, behind the stitch and up through its own loop. Then pull until the gap shuts.", set: { ...opening, ...HAND }, frame: edge(HAND, 1, 29, [84, 70]), tall: near(HAND, true, [55, 28], [42, 72]), at: "l" },

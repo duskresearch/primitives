@@ -116,7 +116,7 @@ export default {
       ["Riding no hands", "Lean a rolling bicycle to the left and its front wheel turns a little to the left too. The spin helps with that, and so do the slant of the fork and the weight in front of it."],
     ],
     number: ["6.2 s", "One trip around the rope for this wheel, at 2.5 turns a second. Spin it half as fast and the trip takes half as long."],
-    wrong: ["A spinning wheel weighs less, so it floats.", "The rope carries the whole weight of the wheel, spinning or still. The spin changes only which way the wheel turns."],
+    wrong: ["A spinning wheel weighs less, so it floats.", "The rope carries the whole weight of the circling wheel, as much as if the wheel hung there still. The spin changes only which way the wheel turns."],
     about: { name: "Gyroscope", wiki: "https://en.wikipedia.org/wiki/Gyroscope" }, see: ["motion/angular-momentum", "motion/moment-of-inertia", "motion/centripetal-force"],
   },
 };

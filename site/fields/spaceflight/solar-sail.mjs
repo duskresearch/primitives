@@ -55,13 +55,13 @@ export default {
     { say: "The sail travels folded in a box. Out in space, four long arms unroll and pull it open.", set: { tilt: 12, f: 0.72, open: 0.42 }, frame: [-82, -84, 164, 168], tall: [-62, -84, 124, 168], at: "r" },
     { say: "Open, it is a mirror 20 meters (66 feet) across, wider than most houses, and many times thinner than a hair.", set: { tilt: 16, crew: 1 }, frame: [-150, -150, 324, 300], tall: [-84, -128, 246, 300], at: "l" },
     { say: "Light weighs nothing, yet every bounce gives the sail a tiny push.", size: "l", set: { tilt: 9, f: 0.2, rays: 1, near: 0 }, frame: [-136, -54, 170, 108], tall: [-80, -76, 118, 152], at: "bl" },
-    { say: "The whole push is less than the weight of a paperclip. But no air slows the ship, and the Sun keeps shining. In a day it is as fast as a bicycle, in a month as an airliner.", set: { tilt: 0, f: 0.24, near: 0, day: 30 }, frame: [-90, -165, 1190, 370], tall: [-112, 120, 340, 965], at: "bl" },
+    { say: "The whole push is less than the weight of a paperclip. But no air slows the ship, and the Sun keeps shining. In a day the push alone adds the speed of a bicycle, in a month the speed of an airliner.", set: { tilt: 0, f: 0.24, near: 0, day: 30 }, frame: [-90, -165, 1190, 370], tall: [-112, 120, 340, 965], at: "bl" },
     { say: "Tilt the sail and the light bounces off to one side. The push swings too. It always points straight out behind the sail.", set: { tilt: 35, f: 0.24, near: 0, rays: 1, push: 1 }, frame: [-150, -150, 330, 290], tall: [-125, -165, 260, 320], at: "r" },
     { say: "The ship is already circling the Sun, as the Earth does. Pushed forward along its path, it winds outward. In six years it is almost at the path of Mars. (The ship and planets are drawn far too big.)", set: { tilt: 35, f: 0.3, near: 0, size: 7.5, orb: 1, go: 1 }, frame: [-7750, -4500, 9000, 9000], tall: [-5600, -4900, 6900, 9400], at: "r" },
-    { say: "Tilted the other way, the push holds it back. The ship slows down and falls inward, toward Mercury. Light gives the push, and the sail aims it.", set: { tilt: -35, f: 0.3, near: 0, size: 6, orb: 1, go: 1, mars: 0 }, frame: [-6250, -3200, 7200, 6400], tall: [-5300, -3700, 6300, 7200], at: "l" },
+    { say: "Tilted the other way, the push holds it back. The ship slows a little, drops inward, toward Mercury, and picks up speed as it falls. Light gives the push, and the sail aims it.", set: { tilt: -35, f: 0.3, near: 0, size: 6, orb: 1, go: 1, mars: 0 }, frame: [-6250, -3200, 7200, 6400], tall: [-5300, -3700, 6300, 7200], at: "l" },
   ],
   play: { say: "Swing the sail and find the tilt that carries the ship farthest from the Sun in six years. Then find the one that takes it closest.", at: "r", set: { tilt: 18, f: 0.3, near: 0, size: 8, orb: 1, go: 1, mars: 1 }, frame: [-7750, -4500, 9000, 9000], tall: [-7650, -4600, 8900, 9200] },
-  handles: [{ key: "tilt", min: -90, max: 90, label: "Tilt of the sail, in degrees", from: 8, at: (s) => { const n = dirOf(s.tilt); return [n[1] * L * s.size, -n[0] * L * s.size]; }, drag: (p) => { let a = Math.atan2(p[0], -p[1]) / deg; return clamp(a, -90, 90); }, value: (s) => `Tilted ${Math.abs(Math.round(s.tilt))} degrees ${s.tilt < 0 ? "to hold the ship back" : "to push it forward"}. After six years it is ${farOff(s.tilt)} million kilometers from the Sun` }],
+  handles: [{ key: "tilt", min: -90, max: 90, label: "Tilt of the sail, in degrees", from: 8, at: (s) => { const n = dirOf(s.tilt); return [n[1] * L * s.size, -n[0] * L * s.size]; }, drag: (p) => { let a = Math.atan2(p[0], -p[1]) / deg; return clamp(a, -90, 90); }, value: (s) => `${Math.abs(s.tilt) < 0.5 ? "Facing the Sun, so the light pushes it straight outward" : Math.abs(s.tilt) > 89.5 ? "Edge on to the Sun, so no light pushes it" : `Tilted ${Math.abs(Math.round(s.tilt))} degrees ${s.tilt < 0 ? "to hold the ship back" : "to push it forward"}`}. After six years it is ${farOff(s.tilt)} million kilometers from the Sun` }],
   draw(g, s, env) {
     const { look, view, t } = env, px = g.px, far = phase(s.orb, 0.15, 0.9), S = L * s.size;
     stars(g, look, { t, n: 170, seed: 5 });
@@ -90,7 +90,7 @@ export default {
     });
   },
   notes: {
-    answer: "The sail is a huge, very thin mirror. Light has no weight, but it carries a push, and each time it bounces off the mirror it gives a tiny shove. In space nothing slows the ship, so the shoves add up. Tilting the sail aims the push, which makes the ship climb away from the Sun or fall toward it.",
+    answer: "The sail is a huge, very thin mirror. Light has no weight, but it carries a push, and each time it bounces off the mirror it gives a tiny shove. No air slows the ship, so the shoves add up. Tilting the sail aims the push, which makes the ship climb away from the Sun or fall toward it.",
     meet: [
       ["IKAROS, 2010", "This Japanese ship was the first to sail between planets. Its square sail was 14 meters across, thinner than a hair, and it flew past Venus."],
       ["Comet tails", "The wide, dusty tail of a comet points away from the Sun because sunlight pushes the dust out."],

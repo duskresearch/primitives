@@ -68,8 +68,8 @@ export default {
       ["Wooden houses", "Before the outside goes on, builders nail big sheets of plywood to the frame. That is what stops wind from pushing the house over."],
       ["Cardboard boxes", "A box with both ends open folds flat. Close one end and it holds its shape."],
     ],
-    number: ["3 mm", "How thick the back of a bookcase often is. You could bend it with your fingers. Held along its edges, it keeps a case full of books upright."],
-    wrong: ["A shear wall is there to hold the floors up.", "Columns can do that without help. The wall is there to stop each floor from sliding sideways over the one below. It works only if it carries on down to the ground."],
+    number: ["3 mm", "How thick the back of a bookcase often is. You could bend it with your fingers. Held along its edges, it keeps a case full of books square."],
+    wrong: ["A shear wall is there only to hold the floors up.", "It often helps with that, but columns could do it alone. Its own job is to stop each floor from sliding sideways over the one below. It works only if it carries on down to the ground."],
     about: { name: "Shear wall", wiki: "https://en.wikipedia.org/wiki/Shear_wall" }, see: ["architecture/triangulation", "geology/fault", "music/resonance"],
   },
 };

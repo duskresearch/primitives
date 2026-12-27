@@ -93,14 +93,14 @@ export default {
   },
 
   notes: {
-    answer: "Interest is paid on everything in the bank, including earlier interest. At 7.2% a year, one coin earns a second in ten years, and then both earn. The savings double every ten years: 64 coins after 60 years. Counted that way, the first coin earned only six of them. The rest is interest on interest, or compound interest.",
+    answer: "Interest is paid on everything in the bank, including earlier interest. At about 7.2% a year, one coin earns a second in ten years, and then both earn. The savings double every ten years: 64 coins after 60 years. Counted that way, the first coin earned only six of them. The rest is interest on interest, or compound interest.",
     meet: [
       ["Boston and Philadelphia", "Benjamin Franklin left each city £1,000 in his will, to be lent out for 200 years. After the first 100, three quarters could be spent on public works. In 1990 there was still about $2 million in Philadelphia and about $4.5 million in Boston."],
       ["A credit card", "The same rule works against you when you owe. At 20% a year, a debt nobody pays down doubles in less than four years."],
       ["A yearly fee on savings", "A fee of 1% a year sounds small. If it cuts the growth of your savings from 7.2% to 6.2%, it takes away 43% of what you would have had after 60 years."],
     ],
     number: ["72", "Divide 72 by the yearly interest rate and you get roughly the number of years it takes money to double. At 6% that is 12 years. At 2% it is 36."],
-    wrong: ["Half the interest rate gives you half the money in the end.", "It gives you far less. In 60 years one coin grows to 64 at 7.2% a year, but only to 8 at 3.6%. The rate works on the savings again every year, so a small difference counts sixty times over."],
+    wrong: ["Half the interest rate gives you half the money in the end.", "Over a long time it gives you far less. In 60 years one coin grows to more than 60 at 7.2% a year, but only to about 8 at 3.6%. The rate works on the savings again every year, so a small difference counts sixty times over."],
     about: { name: "Compound interest", wiki: "https://en.wikipedia.org/wiki/Compound_interest" },
     see: ["economics/inflation", "economics/bank-loan", "cells/cell-division", "computing/growth"],
   },

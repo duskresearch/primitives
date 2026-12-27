@@ -68,7 +68,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Glue alone makes a weak corner where the end of one board meets the side of another. The glued patch is small, open fiber ends soak up glue, and the two boards swell in different directions. Glue holds side to side very well. A finger joint cuts both ends into fingers, so that side meets side many times over, and the glue has a large surface to grip.",
+    answer: "Glue alone makes a weak corner where the end of one board meets the side of another. The glued patch is small, and the open fiber ends soak up the glue. Glue holds side to side very well. A finger joint cuts both ends into fingers, so that side meets side many times over, and the glue has a large surface to grip.",
     meet: [
       ["Wooden crates and boxes", "Machines cut all the fingers of a box corner in one pass. Factories used it for cheap packing boxes, so it is also called a box joint."],
       ["Long boards", "Look closely at the trim or the studs in a new house. A zigzag line across the wood is a finger joint, gluing short scraps into one long board."],

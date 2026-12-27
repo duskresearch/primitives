@@ -57,7 +57,7 @@ export default {
   beats: [
     { say: "Twelve children stand in line. Each stands at the mark for the length of their own feet, in centimeters.", at: "l", set: {} },
     { say: "Bigger feet mostly come with a taller child, so the heads climb. A rod laid through them climbs too.", at: "tl", room: [0, 0.09, 1, 0.89], set: { rod: 1 }, frame: [-214, -261, 428, 215], tall: [-176, -498, 352, 530] },
-    { say: "Up close, hardly any head touches the rod. One is above it, the next is below.", at: "tl", room: [0, 0.14, 1, 1], set: { rod: 1, gaps: 1 }, frame: [-164, -217, 196, 105], tall: [-62, -434, 150, 240] },
+    { say: "Up close, no head sits right on the rod. One is above it, the next is below.", at: "tl", room: [0, 0.14, 1, 1], set: { rod: 1, gaps: 1 }, frame: [-164, -217, 196, 105], tall: [-62, -434, 150, 240] },
     { say: "How tightly the heads follow the rod is called their correlation. If every head sat on it, the number would be 1. These children score 0.89.", at: "l", set: { rod: 1, num: 1 }, frame: [-240, -366, 480, 392], tall: [-176, -560, 352, 592] },
     { say: "The strings mark the average height and the average foot. Red is above average on both, or below on both, and pushes the number up. Blue is above on one and below on the other, and pulls it down.", at: "l", set: { rod: 1, num: 1, tint: 1 } },
     { say: "Line them up by birthday, and the number drops to 0.", size: "l", at: "r", room: [0.02, 0.08, 0.61, 0.96], set: { rod: 1, num: 1, tint: 1, day: 1 } },

@@ -101,7 +101,7 @@ export default {
       g.label(words, tall ? inside([e[0] - 20 * px, e[1] - (f === "gone" ? 70 : 22) * px], 150) : inside([e[0] + 14 * px, e[1] - 6 * px], 170), { size: 16, color: look.ink, anchor: "start", halo: look.ground, alpha: s.push }); }
   },
   notes: {
-    answer: "It fires its engine twice, both times forward along its path. The first burn stretches the circle into an oval whose far side touches the higher orbit. The ship coasts up to that point and slows on the way. The second burn there lifts the low side, and the oval becomes a circle.",
+    answer: "With a strong engine, a ship does it in two burns, both forward along its path. The first burn stretches the circle into an oval whose far side touches the higher orbit. The ship coasts up to that point and slows on the way. The second burn there lifts the low side, and the oval becomes a circle.",
     meet: [
       ["TV satellites", "Many are dropped off on a long oval by their rocket and fire their own engine at the top to round it into a circle 35,786 kilometers up."],
       ["Trips to Mars", "The same half oval, drawn around the Sun, takes about nine months. The planets line up for it every 26 months."],

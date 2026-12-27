@@ -76,7 +76,7 @@ export default {
       ["Weddings", "A white dress beside a black suit is a hard test. Many photographers set the light for the dress, because white that has spilled over cannot be brought back."],
     ],
     number: ["14 stops", "What a good modern camera can hold, from a full well down to light so faint that it is no bigger than the camera's own counting mistake. That is about 16,000 to one."],
-    wrong: ["A sky that came out pure white can be darkened again later.", "Those wells all wrote down the same number. Darken it and you get flat gray, because the clouds were never recorded."],
+    wrong: ["A sky that came out pure white can be darkened again later.", "If the wells were full, they all wrote down the same number. Darken it and you get flat gray, because the clouds were never recorded."],
     about: { name: "Dynamic range", wiki: "https://en.wikipedia.org/wiki/Dynamic_range" }, see: ["photography/photosite", "photography/tone-curve", "optics/eye", "photography/exposure-triangle"],
   },
 };

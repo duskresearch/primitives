@@ -131,7 +131,7 @@ export default {
       ["Saying check", "Players at home often say it aloud. The rules don't ask for it, and in tournaments most people attack the king in silence."],
       ["Castling", "Once in a game the king may move two squares, toward a rook that jumps over him to the other side. It takes him away from the open middle."],
       ["Endgames", "With the queens gone he is in less danger, and he walks up the board to fight. Then he is a strong piece."],
-      ["The word checkmate", "It comes through Arabic from the Persian shah mat, which means the king is helpless."],
+      ["The word checkmate", "It comes through Arabic from the Persian shah mat, usually taken to mean the king is helpless."],
     ],
     number: ["8", "The most squares a king can ever step to. At the edge of the board he has five, and in a corner three."],
     wrong: ["Two kings can stand side by side.", "Each would be on a square the other one attacks, and a king may never step there. At least one square always stays between them."],

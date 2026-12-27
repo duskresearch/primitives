@@ -102,8 +102,8 @@ export default {
   title: { set: { lift: 1, tilt: 1 }, frame: [-800, -240, 1600, 1000], tall: [-75, -232, 570, 900], room: [0, 0, 1, 1], at: "bl" },
   beats: [
     { say: "Say tsunami slowly. The breath swells three times, once for each syllable.", at: "tl", set: { voice: 1 }, frame: [-100, -1360, 1240, 450], tall: [-96, -930, 608, 1090] },
-    { say: "Japanese writes one mark for each swell.", at: "tl", set: { voice: 1, fly: 1 }, frame: [-150, -1350, 1340, 760], tall: [-96, -930, 608, 1090] },
-    { say: "Na, ni, nu, ne and no all begin with n, but no part of the marks says so. Each mark is one whole syllable.", at: "tl", set: { col: 1 }, frame: [-150, -590, 1340, 730], tall: [-90, -720, 596, 820] },
+    { say: "Japanese can write one mark for each swell.", at: "tl", set: { voice: 1, fly: 1 }, frame: [-150, -1350, 1340, 760], tall: [-96, -930, 608, 1090] },
+    { say: "Na, ni, nu, ne and no all begin with n, but no part of the marks says so. Each of these marks is one whole syllable.", at: "tl", set: { col: 1 }, frame: [-150, -590, 1340, 730], tall: [-90, -720, 596, 820] },
     { say: "Nearly every Japanese syllable is a vowel with one consonant in front, or none. There are so few that 46 marks and some small extras write them all.", at: "bl", set: {}, frame: [-170, -170, 1380, 830], tall: [-150, -150, 716, 1400] },
     { say: "English packs more into one swell of breath. Sprint is a single syllable with six sounds, and each sound gets a letter.", at: "tl", set: { spell: 1 }, frame: [1140, -922, 1360, 1030], tall: [718, -790, 620, 980] },
     { say: "English syllables would need thousands of blocks. Spelling by sound takes only 26.", size: "l", at: "bl", set: { sea: 1, c: 1, r: 1 }, frame: [-1200, -1250, 4740, 3340], tall: [-420, -1560, 2060, 3260] },
@@ -133,7 +133,7 @@ export default {
     });
   },
   notes: {
-    answer: "Each Japanese mark stands for a whole syllable, such as ka or mi, and Japanese has few different syllables, because most are one consonant and one vowel. Forty-six basic marks and some small additions cover them all. A long syllable takes an extra mark. English has thousands of different syllables, so it writes single sounds with letters. A set of marks for syllables is a syllabary.",
+    answer: "Nearly every one of these marks, called hiragana, stands for a whole syllable, such as ka or mi. Japanese has few different syllables, because most are one consonant and one vowel. Forty-six basic marks and some small additions cover them all. A long syllable takes an extra mark. English has thousands of different syllables, so letters for sounds suit it better. A set of marks for syllables is a syllabary.",
     meet: [
       ["Karaoke", "Four syllables in Japanese, ka ra o ke, so four marks. English speakers often say it with an ee in the middle, but there is none in the word."],
       ["Cherokee", "Around 1821 Sequoyah, who could not read any other language, finished a syllabary for Cherokee. It has 85 marks today and is still in use."],
@@ -141,7 +141,7 @@ export default {
       ["Two sets", "Japanese has a second set of 46 marks for the same syllables, katakana, used mostly for words from other languages. Most sentences mix in kanji, marks from China. Kanji write main words such as moon, and hiragana the endings and small words."],
     ],
     number: ["46", "Basic marks in the hiragana. Two strokes added at the corner turn ka into ga, ta into da."],
-    wrong: ["Japanese hiragana is an alphabet.", "An alphabet has a letter for each sound. In hiragana the smallest piece is a whole syllable, and only one mark, n, is a consonant on its own."],
+    wrong: ["Japanese hiragana is an alphabet.", "An alphabet has letters for single sounds. In hiragana nearly every mark is a whole syllable. Only one, n, is a consonant on its own, and it takes a beat to itself."],
     about: { name: "Syllabary", wiki: "https://en.wikipedia.org/wiki/Syllabary" }, see: ["language/syllable", "language/logogram", "language/alphabet", "language/vowel"],
   },
 };

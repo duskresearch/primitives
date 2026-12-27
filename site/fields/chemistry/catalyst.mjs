@@ -62,7 +62,7 @@ export default {
     answer: "The metal is platinum or its close cousin palladium, and it works by holding molecules. Oxygen that lands on it is pulled apart into single atoms. Carbon monoxide lands beside them, takes one, and leaves as carbon dioxide. The metal is bare again and ready for more, so a few grams last for the life of the car.",
     meet: [
       ["A cold engine", "The converter does very little until it is hot, so a car gives off much of its pollution in the first minutes of a trip."],
-      ["Your blood", "Hydrogen peroxide foams on a cut because of catalase, a catalyst in your cells. One molecule of it can break up millions of peroxide molecules a second."],
+      ["Your blood", "Hydrogen peroxide foams on a cut because of catalase, a catalyst in your cells. One molecule of it can break up millions of peroxide molecules a second. (Doctors no longer advise peroxide for cuts.)"],
       ["Fertilizer", "Iron pulls nitrogen molecules apart so that they can be made into ammonia. Food for billions of people is grown with it."],
       ["A Nobel Prize", "Gerhard Ertl worked out these steps on platinum, one by one, and won the 2007 prize in chemistry."],
     ],

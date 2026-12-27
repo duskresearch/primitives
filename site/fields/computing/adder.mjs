@@ -121,7 +121,7 @@ export default {
       ["Inside a chip", "A computer adds all the time, from the score in a game to finding the place of each letter on the screen."],
     ],
     number: ["64", "How many columns the adders in most phones and laptops have. Extra gates work out the carries ahead of time, so the last column doesn't have to wait for all the others."],
-    wrong: ["A computer remembers that 1 + 1 = 2.", "It works out every sum again from the start, even that one. The gates answer in less than a billionth of a second, so nobody notices."],
+    wrong: ["A computer remembers that 1 + 1 = 2.", "Its adder works out every sum again from the start, even that one. The gates answer in less than a billionth of a second, so nobody notices."],
     about: { name: "Adder", wiki: "https://en.wikipedia.org/wiki/Adder_(electronics)" }, see: ["computing/logic-gate", "computing/bit", "electricity/transistor"],
   },
 };

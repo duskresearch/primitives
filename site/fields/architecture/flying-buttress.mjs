@@ -70,7 +70,7 @@ export default {
       ["Washington National Cathedral", "Its flying buttresses do their old job in a building finished in 1990."],
     ],
     number: ["48 m", "The height of the stone ceiling at Beauvais in France, the tallest of any Gothic cathedral. Part of it fell in 1284, about twelve years after it was finished."],
-    wrong: ["Flying buttresses hold the walls up.", "They hold the walls in. A wall can carry its own weight with ease. What it can't take is a steady push from the side, high up."],
+    wrong: ["Flying buttresses hold the walls up.", "They hold the walls in. A wall can carry its own weight with ease. What a tall, thin wall can't take is a steady push from the side, high up."],
     about: { name: "Flying buttress", wiki: "https://en.wikipedia.org/wiki/Flying_buttress" }, see: ["architecture/arch", "architecture/barrel-vault", "mechanics/leverage"],
   },
 };

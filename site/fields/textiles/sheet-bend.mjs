@@ -69,7 +69,7 @@ export default {
     { say: "On the back, one blue turn holds both legs together.", at: "tl", set: { roll: 180 }, frame: [-130, -92, 260, 200], tall: [-76, -116, 150, 226] },
     { say: "Pull, and the turn closes like a belt. The legs can't get apart.", at: "tl", set: { roll: 180, pull: 1 }, frame: [-96, -70, 192, 146], tall: [-52, -82, 116, 168] },
     { say: "The thin rope pins its own end, here in red. Pull harder and it pins harder.", at: "r", size: "l", set: { pull: 1, red: 1 }, frame: [-44, -76, 88, 84], tall: [-32, -62, 64, 92] },
-    { say: "This fishing net is tied with the same knot at every crossing. The pull itself does the pinning, so a heavier catch only makes it hold harder.", at: "bl", set: { pull: 1, net: 1 }, frame: [-512, -352, 1190, 580], tall: [-270, -500, 540, 720] },
+    { say: "This fishing net is tied with the same knot at every crossing. The pull itself does the pinning, so a heavier catch makes it hold harder.", at: "bl", set: { pull: 1, net: 1 }, frame: [-512, -352, 1190, 580], tall: [-270, -500, 540, 720] },
   ],
   play: { say: "Lead the blue end through, then pull. If you pull too soon, it slides back out.", at: "bl", set: { tie: 1, pull: 0, net: 0 }, frame: [-150, -118, 330, 210], tall: [-78, -150, 218, 276] },
   handles: [
@@ -83,7 +83,7 @@ export default {
     if (s.net > 0.5) shuttle(g, env, V, turn);
   },
   notes: {
-    answer: "The thick rope only bends back like a hairpin. The thin rope comes up through that bend, goes around behind both legs and tucks under itself. When you pull, the thin rope closes around the legs and presses its own end against the thick rope, so the harder the pull, the better it holds.",
+    answer: "The thick rope only bends back like a hairpin. The thin rope comes up through that bend, goes around behind both legs and tucks under itself. When you pull, the thin rope closes around the legs and presses its own end against the thick rope, so the harder the pull, the better it holds. But a slack knot can shake loose, and a much thicker rope needs a second turn.",
     meet: [["On a sailboat", "A sheet is the rope that sets the angle of a sail, and a bend is a knot that joins two ropes. The rope is named after the corner of the sail it pulls on."], ["At the loom", "Weavers mend a broken thread with it, because it makes a small knot. They call it the weaver's knot."], ["In fishing nets", "People were already tying nets with this knot in the Stone Age."]],
     number: ["1", "Its number in the Ashley Book of Knots, a sailor's catalog with more than 3,800 entries."],
     wrong: ["Once it is tied, it stays tied.", "It holds while something pulls. A slack sheet bend can shake loose, and if one rope is much thicker than the other, sailors take the thin one around twice."],

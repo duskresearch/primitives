@@ -14,7 +14,7 @@ export default {
   beats: [
     { say: "Gas whirls around a black hole, so hot that it glows. From the middle comes no light at all.", at: "bl", frame: [-330, -330, 900, 500], tall: [-300, -480, 640, 900] },
     { say: "Go in past the gas and look down from above. Space itself falls into the hole, like a river toward a waterfall, faster and faster.", at: "tl", set: { top: 1 }, frame: [-520, -290, 860, 500], tall: [-300, -450, 600, 870] },
-    { say: "Set off a flash far out, where the river is slow. The light grows into a ring and drifts a little as it goes. Nearly all of it gets away.", at: "bl", set: { top: 1, lamp: 1 }, frame: [-180, -300, 1220, 560], tall: [-190, -1000, 700, 1150] },
+    { say: "Set off a flash far out, where the river is slow. The light grows into a ring and drifts a little as it goes. Most of it gets away.", at: "bl", set: { top: 1, lamp: 1 }, frame: [-180, -300, 1220, 560], tall: [-190, -1000, 700, 1150] },
     { say: "Closer in, the river runs faster and drags the ring along. The red part of the light will never get out.", at: "r", set: { top: 1, lamp: 1, lx: 190, calm: 1 }, frame: [-60, -150, 370, 300], tall: [-140, -262, 340, 440] },
     { say: "At this line, the river runs as fast as light.", size: "l", at: "r", set: { top: 1, lx: 100, line: 1, calm: 1, broad: 1 }, frame: [-56, -92, 210, 184], tall: [-122, -160, 244, 330] },
     { say: "Set off a flash right on it. The light sent straight out stays where it is. All the rest is swept in.", at: "l", set: { top: 1, lamp: 1, lx: 100, line: 1, calm: -1 }, frame: [3, -44, 124, 88], tall: [-44, -124, 124, 170] },

@@ -109,7 +109,7 @@ const lines = (a, b, far = HOME, z = 0) => [[X(a) - 16, Y0 - 34, 0], [X(b) + 16,
 const ALL = [...lines(1, 10), ...crown(TX)], BOTH = [...lines(1, 10), ...crown(-92), ...crown(136)];
 
 export default {
-  ask: "Why does each extra worker add less than the one before?",
+  ask: "Why does each extra worker end up adding less than the one before?",
   opening: { yaw: 0, pitch: 24, tip: 0, n: 0, two: 0, fresh: 0, park: 680, coin: 0 },
   frame: [-190, -350, 380, 420], tall: [-190, -350, 380, 420],
   title: { ...shot({ yaw: -7, pitch: 27, tip: 20 }, { n: 9.62 }, ALL, [6, 6, 4, 6], ALL, [6, 4, 4, 4]), at: "tl", room: [0.35, 0.095, 0.98, 0.98], tallRoom: [0, 0.24, 1, 0.95] },
@@ -152,7 +152,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Extra workers add less when they all share one thing that does not grow, such as a tree, a field or an oven. The first takes the best chances. Everyone after that works on what is left, which takes more time for less. The total keeps rising, but each new worker raises it by less. These are diminishing returns.",
+    answer: "Sooner or later, extra workers add less when they all share one thing that does not grow, such as a tree, a field or an oven. The first takes the best chances. Everyone after that works on what is left, which takes more time for less. The total keeps rising, but each new worker raises it by less. These are diminishing returns.",
     meet: [
       ["Farming", "The first bag of fertilizer on poor soil can lift a harvest a lot. The next bag on the same field lifts it less, and too much can harm the crop."],
       ["Studying", "The first hour before a test teaches you the most. By the fifth hour you are looking for the few things you still don’t know."],

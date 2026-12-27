@@ -50,7 +50,7 @@ const page = {
   frame: [-60, -52, 120, 104], tall: [-52, -66, 104, 132],
   title: { set: { p: 0.85, lit: 0.85, reach: 620, sun: 0.35, veil: 1 }, frame: [-40, -55, 80, 110], tall: [-46, -60, 92, 118], room: [0.4, 0.05, 1, 0.96] },
   beats: [
-    { say: "Wax seals the skin of a leaf, drawn here hundreds of times larger than life. Every small oval is a pore. In the dark, every pore is shut.", set: { lit: 0.16, reach: 640, veil: 1, west: 0 }, frame: [-290, -235, 600, 470], tall: [-220, -260, 440, 520], at: "r" },
+    { say: "Wax seals the skin of a leaf, drawn here hundreds of times larger than life. Every small oval is a pore. In the dark, these pores are shut.", set: { lit: 0.16, reach: 640, veil: 1, west: 0 }, frame: [-290, -235, 600, 470], tall: [-220, -260, 440, 520], at: "r" },
     { say: "Up close, each pore is two long cells, lying side by side with no gap between them.", set: { lit: 0.42 }, frame: [-62, -54, 124, 108], tall: [-50, -64, 100, 128], at: "bl" },
     { say: "When light falls on them, the two cells pull in salts from their neighbors. Water follows the salts.", set: { p: 0, lit: 0.8, pour: 1, sun: 0.4, salt: 1 }, frame: [-54, -46, 108, 92], tall: [-46, -58, 92, 116], at: "bl" },
     { say: "The cells swell, and instead of closing, the gap opens.", size: "l", set: { p: 1, lit: 0.9, pour: 1, sun: 0.3, veil: 1, west: 0 }, frame: [-45, -34, 96, 68], tall: [-40, -52, 80, 104], at: "r" },

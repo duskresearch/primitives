@@ -55,13 +55,13 @@ export class Stage {
     this.canvas = canvas; this.ctx = canvas.getContext("2d", { alpha: true }); this.study = study; this.look = look; this.poses = poses(study).map((p) => (study.flow && p.kind === "beat" ? { ...p, kind: "stop" } : p));
     this.thumb = !!o.thumb; this.over = {}; this.since = {}; this.o = o;
   }
-  resize(w, h, safeH = h, dpr = sharp(w, h), tall = w < safeH * 0.86) {
+  resize(w, h, safeH = h, dpr = sharp(w, h), tall = w < safeH * 0.86, edge = 0) { // edge: how much of the page the camera of a phone held sideways takes on both sides, on top of the margin
     this.w = w; this.h = h; this.safeH = safeH; this.dpr = dpr; this.m = clamp(w * 0.034, 20, 52);
     const W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
     this.tall = tall;
     this.fits = this.poses.map((p, i) => {
-      const [x, y, fw, fh] = this.tall ? p.tall : p.frame, S = this.thumb ? [w * 0.05, h * 0.05, w * 0.9, h * 0.9] : room(p, w, safeH, this.m, tall, this.reach?.[i]), k = Math.min(S[2] / fw, S[3] / fh);
+      const [x, y, fw, fh] = this.tall ? p.tall : p.frame, S = this.thumb ? [w * 0.05, h * 0.05, w * 0.9, h * 0.9] : room(p, w - 2 * edge, safeH, this.m, tall, this.reach?.[i]).map((v, n) => (n ? v : v + edge)), k = Math.min(S[2] / fw, S[3] / fh);
       // the world point at the middle of the screen, and the scale
       return { k, x: x + fw / 2 + (w / 2 - (S[0] + S[2] / 2)) / k, y: y + fh / 2 + (h / 2 - (S[1] + S[3] / 2)) / k };
     });
@@ -81,7 +81,7 @@ export class Stage {
   }
   render(pos, t = 0, extra = {}) {
     const { ctx, w, h, dpr } = this, { s, cam } = this.at(pos, extra.lean), px = 1 / cam.k;
-    const env = this.env = { ctx, look: this.look, px, w, h, tall: this.tall, view: [cam.x - (w / 2) * px, cam.y - (h / 2) * px, cam.x + (w / 2) * px, cam.y + (h / 2) * px], t, pos, thumb: this.thumb, since: { ...this.since }, hands: extra.hands ?? false, still: !!extra.still, type: 1 };
+    const env = this.env = { ctx, look: this.look, px, w, h, tall: this.tall, view: [cam.x - (w / 2) * px, cam.y - (h / 2) * px, cam.x + (w / 2) * px, cam.y + (h / 2) * px], t, pos, thumb: this.thumb, since: { ...this.since }, hands: extra.hands ?? false, still: !!extra.still, moving: !!extra.moving, weak: !!extra.weak, type: 1 };
     for (const b of this.study.buttons ?? []) env.since[b.name] ??= Infinity;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.setTransform(dpr * cam.k, 0, 0, dpr * cam.k, dpr * (w / 2 - cam.x * cam.k), dpr * (h / 2 - cam.y * cam.k));

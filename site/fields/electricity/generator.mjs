@@ -40,7 +40,7 @@ export default {
   title: { set: { drop: 1 }, frame: [-430, -409, 1108, 692], room: [0, 0, 1, 1], tall: [-394, -600, 738, 900], tallRoom: [0.02, 0.25, 0.98, 0.95], at: "tl" },
   beats: [
     { say: "Turn the crank, and the lamp lights.", set: { yaw: -22 }, frame: [-385, -300, 1035, 640], tall: [-405, -600, 760, 1100], at: "tl", room: [0.02, 0.14, 0.98, 0.98] },
-    { say: "The loop has no battery, but its copper is already full of electrons that can move. Hold the wire still in front of a magnet, and they stay where they are.", set: { yaw: 0, spin: 0, near: 1 }, frame: [-212, -4, 86, 53], tall: [-187, 1, 38, 58], at: "tl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], flood: RED },
+    { say: "The loop has no battery, but its copper is already full of electrons that can move. Hold the wire still in front of a magnet, and none of them drift along it.", set: { yaw: 0, spin: 0, near: 1 }, frame: [-212, -4, 86, 53], tall: [-187, 1, 38, 58], at: "tl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], flood: RED },
     { say: "Move the wire down, and the magnet pushes them along. Up, and they come back.", size: "l", set: { yaw: 0, spin: 0, near: 1, bob: 1 }, at: "tl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], flood: RED },
     { say: "Bend the wire into a loop and turn it. One side goes up while the other goes down, so the two pushes send charge the same way around.", set: { yaw: -9, move: 1, crank: -0.05 }, frame: [-222, -165, 440, 330], tall: [-190, -215, 380, 430], at: "l" },
     { say: "Two copper rings turn\nwith the loop. Still blocks\nrub on them, and the charge\npasses to the wires outside.", set: { yaw: 48, crank: 0.25, clear: 1 }, frame: [-44, -55, 360, 225], tall: [36, -165, 190, 300], at: "tr", room: [0, 0, 1, 1] },

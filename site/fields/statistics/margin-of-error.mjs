@@ -23,7 +23,7 @@ export default {
   title: { set: {}, frame: [-24, 68, 590, 372], tall: [70, 62, 360, 540] },
   beats: [
     { say: "Half of a huge crowd is red. Ask 25 people picked by chance, and thread their answers on a wire, reds first. Luck gave this poll 15 reds, a little past the brass rod that marks the true half.", at: "tl", set: { polls: 0 }, frame: [-50, -62, 600, 268], tall: [-34, -40, 568, 780], tallRoom: [0, 0.26, 1, 1] },
-    { say: "Ask another 25, and another. Every row is a new poll of the same crowd, and each lands in a different place.", at: "l", set: {}, frame: [-52, 14, 404, 330], tall: [110, 40, 290, 480], tallRoom: [0, 0.08, 1, 0.88] },
+    { say: "Ask another 25, and another. Every row is a new poll of the same crowd, and they do not all land in the same place.", at: "l", set: {}, frame: [-52, 14, 404, 330], tall: [110, 40, 290, 480], tallRoom: [0, 0.08, 1, 0.88] },
     { say: "Nearly all of them land between 30 and 70 percent red. That reach, 20 points either way, is the margin of error.", at: "r", set: { jaw: 1 }, frame: [-50, -110, 600, 540], tall: [-54, -102, 608, 975], tallRoom: [0, 0.085, 1, 0.86] },
     { say: "Now ask four times as many, and every bead becomes four.", at: "bl", set: { jaw: 0, fine: 0.42 }, frame: [146, 316, 176, 94], tall: [196, 150, 120, 200], tallRoom: [0, 0.08, 1, 0.9] },
     { say: "Ask four times as many people, and the margin shrinks only by half.", size: "l", at: "r", room: [0.02, 0.08, 0.6, 0.96], set: { jaw: 1, fine: 1 }, frame: [-50, -110, 600, 540], tall: [-54, -102, 608, 975], tallRoom: [0, 0.075, 1, 0.815] },

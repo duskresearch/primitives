@@ -30,7 +30,7 @@ const BEAT = 0.17, SOS = (() => { let u = 0; const out = []; for (const c of [".
 /** Where everything is: key and lever, each 0 (up) to 1 (down). The magnet needs the key; the lever can also be pushed by hand. */
 function state(s, since = Infinity) {
   let key = s.key; if (since < SOS.lasts) key = Math.max(0, ...SOS.out.map(([a, b]) => smooth(part(since, a - 0.03, a + 0.03)) * (1 - smooth(part(since, b, b + 0.05)))));
-  const tip = clamp(key / 0.6), mag = smooth(part(key, 0.6, 0.76)), down = Math.max(smooth(part(key, 0.7, 1)) * (1 - s.hold) ** 2, s.push); // the nearer the iron, the harder the pull
+  const tip = clamp(key / 0.82), mag = smooth(part(key, 0.82, 0.89)), down = Math.max(smooth(part(key, 0.86, 0.98)) * (1 - s.hold) ** 2, s.push); // the nearer the iron, the harder the pull
   return { key, tip, mag, down, lift: 1 - down, on: smooth(part(down, 0.9, 1)) };
 }
 const lever = (down) => { const a = REST * (1 - down); return ([x, z]) => { const [u, v] = turn([x, z], a); return [HX + u, HZ + v]; }; };
@@ -47,7 +47,7 @@ export default {
     { say: "The magnet pulls the\niron lever down with a click.", size: "l", set: { key: 1, sky: 1, off: 1 }, at: "tl", room: [0, 0, 1, 1], frame: [-375, -365, 702, 439], tall: [-197, -350, 380, 400] },
     { say: "At its far end the lever pushes a copper bridge down onto two contacts. Now the white loop is closed too, and its electrons run.", set: { key: 1, sky: 1, off: 1 }, at: "br", frame: [140, -276, 370, 336], tall: [214, -330, 272, 410] },
     { say: "Let go of the key and the magnet dies. The spring at the short end pulls the lever back up, the bridge lifts, and the white loop is open again.", set: { sky: 1 }, at: "br", frame: [-426, -330, 986, 610], tall: [-352, -345, 770, 860], room: [0.02, 0.05, 0.98, 0.98], tallRoom: [0, 0.09, 1, 0.78] },
-    { say: "The first current makes a magnet, and the magnet moves the lever that closes the second loop. Only that push crosses over. So a weak current, safe to touch, can switch one strong enough to start a truck.", set: { key: 1, cross: 1 }, at: "r", frame: [-352, -690, 1068, 960], tall: [-362, -1100, 1088, 1620] },
+    { say: "The first current makes a magnet, and the magnet moves the lever that closes the second loop. Only that push crosses over. So a weak current can switch one strong enough to start a truck.", set: { key: 1, cross: 1 }, at: "r", frame: [-352, -690, 1068, 960], tall: [-362, -1100, 1088, 1620] },
   ],
   play: { say: "Press the key to light the lamp. Then find a way to light it without the key.", at: "l", set: { key: 0, hold: 0, push: 0, bench: 1, sky: 0, cross: 0 }, frame: [-352, -690, 1068, 960], tall: [-362, -1100, 1088, 1620] },
   handles: [

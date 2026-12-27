@@ -62,7 +62,7 @@ export default {
     answer: "Once she leaves the ground, the middle of her weight has to follow one curve. By bending backward she hangs her head and legs low on both sides, which lifts her hips above that point. In a perfect Fosbury flop the point would even pass under the bar. When some of the world's best men were measured in 2018, it passed about 8 centimeters above.",
     meet: [
       ["Mexico City, 1968", "Dick Fosbury won Olympic gold by going over backward. Most of the jumpers he beat rolled over the bar face down."],
-      ["Landing mats", "The flop ends on the neck and shoulders. It became possible when thick foam took the place of sawdust and sand."],
+      ["Landing mats", "The jumper lands on the upper back. Never try it without a proper high-jump mat and a coach. The flop became possible when foam took the place of sawdust and sand."],
       ["A boomerang", "Try to balance one flat on a fingertip. The point you are looking for is in the air between its arms, as it is with a doughnut or a bent spoon."],
       ["The run-up", "Floppers run in along a curve. Leaning into it and then springing upright starts the turn that lays them over the bar."],
     ],

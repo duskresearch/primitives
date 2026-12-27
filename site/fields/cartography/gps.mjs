@@ -72,7 +72,7 @@ export default {
       ["Cell towers and power grids", "They use GPS as a clock. A small antenna on the roof picks up the time from the satellites, so they stay in step without an atomic clock of their own."],
     ],
     number: ["30 cm", "How far light goes in a billionth of a second. A clock that is wrong by a millionth of a second puts you 300 meters off, so every GPS satellite carries atomic clocks."],
-    wrong: ["GPS satellites know where you are.", "They only send. Your phone listens and works out the answer by itself, even with no phone signal. If an app knows exactly where you are, it is because your phone told it."],
+    wrong: ["GPS satellites know where you are.", "They never hear from you. Your phone listens and works out the answer by itself, even with no phone signal. If an app knows exactly where you are, it is because your phone told it."],
     about: { name: "GPS", wiki: "https://en.wikipedia.org/wiki/Global_Positioning_System" }, see: ["cartography/dead-reckoning", "spacetime/slow-clocks", "spaceflight/orbit"],
   },
 };

@@ -102,7 +102,7 @@ export default {
     const shown = part(s.watch, 0.45, 1); if (shown > 0) { lens(g, look, env, shown, (f) => { g.circle([0, R], R - 26, { fill: look.jelly }); wall(range(P.length).filter((i) => dist(P[i], f) < 80), stay, false, g.px); knobs(g, look, { P, N, K: shape, px: g.px, piece, seen: (c) => dist(c, f) < 60, stay }); virus(g, look, { ...lander, bare: true }); }); watch(g, look, env, s.T, shown); }
   },
   notes: {
-    answer: "A virus gets a living cell to do the work. It is a coat with instructions inside, and it has no machines to carry them out. It puts the instructions into a cell, and the cell's own machines follow them. They copy the instructions and build new coats around them, until new viruses spill out, often by the hundred.",
+    answer: "A virus gets a living cell to do the work. It is a coat with instructions inside, and it has no machines to carry them out. It puts the instructions into a cell, and the cell's own machines follow them. Copies of the instructions pile up, and so do new coats to hold them, until new viruses spill out, often by the hundred.",
     meet: [
       ["A kitchen blender, 1952", "Alfred Hershey and Martha Chase let viruses land on bacteria, then shook the empty coats off in a blender. The cells made new viruses all the same. So the instructions had to be in the thread, the DNA."],
       ["In seawater", "A milliliter of seawater, about 20 drops, holds around ten million viruses. Most of them attack bacteria and leave people alone, as this one does."],
@@ -110,7 +110,7 @@ export default {
       ["The H in H1N1", "It stands for hemagglutinin, the part a flu virus uses to grip the cells in your nose and throat."],
     ],
     number: ["57,000", "Nanometers of thread, packed into a head 120 nanometers long. The motor that winds it in can pull in 2,000 letters of DNA a second."],
-    wrong: ["Antibiotics will clear up a cold.", "Colds are caused by viruses. Antibiotics jam the machines that bacteria live by, and a virus has no machines of its own to jam."],
+    wrong: ["Antibiotics will clear up a cold.", "Colds are caused by viruses. Antibiotics jam machines that bacteria live by, and a virus has none of those."],
     about: { name: "Virus", wiki: "https://en.wikipedia.org/wiki/Virus" }, see: ["body/vaccine", "cells/dna", "cells/protein-folding"],
   },
 };

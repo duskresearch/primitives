@@ -57,7 +57,7 @@ export default {
     keys(g, look, { ...KEYS, down, paint: Object.fromEntries([...LEFT.map((n) => [n, look.cobalt]), ...RIGHT.map((n) => [n, look.string])]) });
   },
   notes: {
-    answer: "Because you were expecting it somewhere else. After a few steady beats your ear knows when the next one is due. A note that comes early lands where you expected nothing and leaves the beat itself empty. This is syncopation. Without a steady beat to miss, the same note would sound ordinary.",
+    answer: "Because you were expecting it somewhere else. After a few steady beats your ear knows when the next one is due. A note that comes early lands where you expected nothing, and leaves its own place on the beat empty. This is syncopation. Without a steady beat to miss, the same note would sound ordinary.",
     meet: [["Ragtime", "The left hand marches along on the beat while the right hand plays around it. Scott Joplin's Maple Leaf Rag of 1899 works this way, and rolls of his music sold for player pianos."], ["Reggae", "The guitar leaves the beat alone and plays short chords in the gaps."], ["The dance floor", "In a 2014 study, listeners most wanted to dance to drum patterns with a medium amount of syncopation. With too little or too much, the urge faded."], ["The Charleston", "Black dancers knew the steps years before. Then a Broadway show of 1923, Runnin' Wild, gave them a song, and the whole country took up the dance."]],
     number: ["1/2", "How far the red notes move, in beats. That puts them as far from a beat as a note can get."],
     wrong: ["A syncopated player has lost the beat.", "The player has to feel the beat exactly in order to miss it by the same amount every time."],

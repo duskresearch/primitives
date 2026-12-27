@@ -114,7 +114,7 @@ export default {
       ["The wall anchor", "Plaster crumbles between the turns of a screw. A plastic plug gives the thread something tougher to cut into, and the screw forces it tight against the hole."],
     ],
     number: ["500 kg", "about what it takes to tear a 6 millimeter screw out of cherry, with 3 centimeters of thread in the wood"],
-    wrong: ["The thread should grip every board it goes through.", "It should grip only the last one. The head holds the others."],
+    wrong: ["The thread should grip every board it goes through.", "To pull boards together, it should grip only the last one. The head holds the others."],
     about: { name: "Screw", wiki: "https://en.wikipedia.org/wiki/Screw" }, see: ["mechanics/screw", "mechanics/inclined-plane", "objects/corkscrew", "objects/hook-and-loop"],
   },
 };

@@ -67,7 +67,7 @@ export default {
     { say: "The test says you are ill.\nFive times in six, you are fine.", size: "l", at: "tl", set: { flags: 1, six: 1 }, frame: [-146, AWAY - 146, 304, 168], tall: [-72, AWAY - 256, 164, 282] },
     { say: "The five wrong flags are false positives. Put a rope between the healthy and the ill. One mistake in 20 sounds rare, but 99 people are healthy, and that makes about five.", at: "tl", set: { flags: 1, mix: 0, rope: 1, apart: 1 }, frame: [-326, -272, 730, 310], tall: [-170, -506, 402, 540], tallRoom: [0.03, 0.23, 0.97, 0.96] },
     { say: "Now let 20 of the 100 be ill. The test has not changed, but 20 flags are true and only four are false. The rarer the illness, the less a flag can tell you.", at: "bl", set: { flags: 1, mix: 0, rope: 1, n: 20 }, frame: [-324, -280, 676, 328], tall: [-176, -500, 366, 536] },
-    { say: "When an illness is rare, a flag is a reason to test again, in a different way. The one who is ill is caught again. Each of the others has only one chance in 20 of a second mistake.", at: "bl", set: { flags: 1, six: 1, again: 1 }, frame: [-90, AWAY - 122, 190, 140], tall: [-72, AWAY - 256, 164, 282] },
+    { say: "When an illness is rare, a flag is a reason to test again, in another way. If that test is as good and errs for its own reasons, it catches the one who is ill again. Each of the others has one chance in 20 of a second mistake.", at: "bl", set: { flags: 1, six: 1, again: 1 }, frame: [-90, AWAY - 122, 190, 140], tall: [-72, AWAY - 256, 164, 282] },
   ],
   play: { say: "Drag the rope to make more people ill. Find how many it takes before half of the flags are right. Then try for nine in ten.", at: "tl", set: { six: 0, again: 0, flags: 1, mix: 0, rope: 1, n: 3, sign: 1 }, frame: [-336, -272, 700, 378], tall: [-172, -506, 396, 656], tallRoom: [0.02, 0.15, 0.98, 0.985] },
   handles: [{ key: "n", min: 1, max: 50, step: 1, label: "How many of the 100 people are ill", value: (s) => { const { right, all } = count(s.n), k = right / all; return `${right} of the 100 ${right === 1 ? "is" : "are"} ill, and ${right} of the ${all} flags ${right === 1 ? "is" : "are"} right${k === 0.5 ? ", which is half" : k >= 0.9 ? ", more than nine in ten" : k > 0.5 ? ", more than half" : ""}`; }, from: 8, at: (s, { tall }) => { const S = shape(tall); return [rope(s.n, -0.7, S), 0.7 * S.row - 50]; } }],
@@ -87,14 +87,14 @@ export default {
     if (s.sign > 0) sign(g, look, tall ? [-80, 140] : [-236, 100], tall ? 1.35 : 1.2, s.n, s.sign);
   },
   notes: {
-    answer: "It depends on how common the illness is. If one person in 100 is ill, a test that is wrong for one healthy person in 20 raises about five false alarms for every true one. A positive result then means about one chance in six. A second, different test usually settles it.",
+    answer: "It depends on how common the illness is among people like you. Symptoms that fit it raise the chance. If one person in 100 is ill, a test that misses nobody but is wrong for one healthy person in 20 raises about five false alarms for every true one. A positive result then means about one chance in six. A second, different test usually settles it.",
     meet: [
       ["Harvard hospitals, 1978", "Sixty doctors and students were asked about an illness that one person in 1,000 has and a test that is wrong for one healthy person in 20. Eleven gave the right chance, about two percent."],
-      ["[Smoke alarms](/objects/smoke-alarm)", "Toast and steam set them off far more often than fires do, because there is toast on most mornings and almost never a fire."],
+      ["[Smoke alarms](/objects/smoke-alarm)", "Toast and steam set them off far more often than fires do, because there is toast on most mornings and almost never a fire. When one sounds, go outside all the same, and leave the battery in."],
       ["Airport gates", "Nearly everyone who walks through is carrying nothing dangerous, so nearly every beep is a belt or a set of keys."],
     ],
-    number: ["1 in 6", "The chance that a flag is right when one person in 100 is ill and the test is wrong for one healthy person in 20."],
-    wrong: ["A test that is 95 percent right means you are 95 percent likely to be ill.", "That number says how often it clears a healthy person. What a positive result means also depends on how many people have the illness."],
+    number: ["1 in 6", "The chance that a flag is right when one person in 100 is ill and the test misses nobody but is wrong for one healthy person in 20."],
+    wrong: ["A test that is 95 percent right means you are 95 percent likely to be ill.", "This test clears 95 of every 100 healthy people. That is a different question. What a flag means also depends on how many people have the illness."],
     about: { name: "Base rate fallacy", wiki: "https://en.wikipedia.org/wiki/Base_rate_fallacy" }, see: ["statistics/bayes-theorem", "statistics/p-value"],
   },
 };

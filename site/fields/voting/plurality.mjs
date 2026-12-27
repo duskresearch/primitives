@@ -82,7 +82,7 @@ export default {
       ["Choosing a film with friends", "Three want the comedy, two the thriller, two the western. The comedy wins, though four of the seven asked for something else."],
     ],
     number: ["23.6%", "The share of the vote that made Fidel Ramos president of the Philippines in 1992. About three in four voters had picked somebody else."],
-    wrong: ["The winner of an election is the person most people voted for.", "The winner is the person with more votes than any other single candidate. With three or more names, that can be far less than half."],
+    wrong: ["The winner of an election is the person most people voted for.", "Under plurality voting, the winner is the person with more votes than any other single candidate. With three or more names, that can be far less than half."],
     about: { name: "Plurality voting", wiki: "https://en.wikipedia.org/wiki/Plurality_voting" }, see: ["voting/spoiler-effect", "voting/ranked-choice", "voting/approval-voting"],
   },
 };

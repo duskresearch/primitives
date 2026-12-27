@@ -148,7 +148,7 @@ export default {
     if (s.size > 0 && slip > 0.05) { const off = ([x, y]) => [x + 24, y - 12], a = off(pg(-1, FENCE, 0, -1)), b = off(pg(1, FENCE, 0, 1)), L = [[[a[0] - 6, a[1]], [a[0] + 6, a[1]]], [[b[0] - 6, b[1]], [b[0] + 6, b[1]]], [a, b]]; g.with({ alpha: phase(s.size, 0.4, 1) }, () => g.line(L, { stroke: look.cream, width: 6 }).line(L, { stroke: look.ink, width: 2.2 }).label(`${(slip * METERS).toFixed(1)} m`, [(a[0] + b[0]) / 2 + 12, (a[1] + b[1]) / 2], { size: env.tall ? 17 : 23, bold: true, anchor: "start", color: look.ink, halo: look.cream })); } // along the fault, the way it slipped
   },
   notes: {
-    answer: "Slow movement deep below carries the two sides of a fault past each other, but rough rock keeps the fault itself stuck. So the land beside it bends and stores the push, like a drawn bow. When the pull beats the grip, the fault slips in seconds and the land springs straight. That jolt is an earthquake.",
+    answer: "Slow movement deep below carries the two sides of a fault past each other, but rough rock usually keeps the fault itself stuck. So the land beside it bends and stores the push, like a drawn bow. When the pull beats the grip, the fault slips in seconds and the land springs straight. That jolt is an earthquake.",
     meet: [
       ["San Francisco, 1906", "Fences and roads north of the city were cut and shifted. By comparing old land surveys with new ones, Harry Fielding Reid worked out that the land had been bending for years before it broke."],
       ["A sticking door", "Push gently and nothing happens. Push harder and it flies open. Your arm bent a little first, and that stored push is what throws the door."],

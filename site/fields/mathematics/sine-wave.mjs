@@ -64,7 +64,7 @@ export default {
     meet: [
       ["A tuning fork", "A fork for the note A swings its prongs in this pattern 440 times a second."],
       ["The wall socket", "A generator is a magnet going around, so the voltage it makes rises and falls as a sine wave, 50 or 60 times a second."],
-      ["Daylight", "Through the year the days get longer and shorter in nearly this shape. They change fastest in March and September, and hardly at all in June and December."],
+      ["Daylight", "In most places the days get longer and shorter through the year in nearly this shape. They change fastest in March and September, and hardly at all in June and December."],
       ["A swinging weight", "Tie a pen to a slow, gentle pendulum and pull paper underneath it. The pen draws very nearly a sine wave, with no wheel in sight."],
     ],
     number: ["1/3", "The share of the time the point needs for the first half of its climb from the middle to the top. The second half takes the other two thirds."],

@@ -45,7 +45,7 @@ export default {
     meet: [
       ["On the back of a watch", "The words “17 jewels” count the rubies inside. They were a promise that every fast-moving part ran on stone."],
       ["In a London patent of 1704", "Nicolas Fatio de Duillier, a friend of Isaac Newton, and two watchmaking brothers named Debaufre patented a way to run watch parts in pierced rubies."],
-      ["In a flame in Paris", "In 1902 the chemist Auguste Verneuil announced a way to grow ruby from powder in a flame. Almost all watch rubies are made this way, and none need to be dug up."],
+      ["In a flame in Paris", "In 1902 the chemist Auguste Verneuil announced a way to grow ruby from powder in a flame. Most watch rubies are now made by people, and none need to be dug up."],
       ["In a compass", "The needle of a good compass often turns on a steel point under a small jewel cup, so the weak pull of the Earth is enough to swing it."],
     ],
     number: ["17", "Rubies in a classic hand-wound watch: eight for four wheels, four for the fork that ticks and five for the balance that swings."],

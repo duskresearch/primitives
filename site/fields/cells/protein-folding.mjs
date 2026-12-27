@@ -128,7 +128,7 @@ export default {
     show.sort((a, b) => a[0] - b[0]).forEach((q) => q[1]());
   },
   notes: {
-    answer: "A protein is a chain of links. Some links hold on to water and some are oily. In the shaking water of a cell the oily links get shut in together, and the chain packs into a ball around them. The order of the links decides which ones meet, so nearly every copy of a chain folds into the same shape.",
+    answer: "A protein is a chain of links. Some links hold on to water and some are oily. In the shaking water of a cell the oily links get shut in together, and most chains pack into a ball around them. The order of the links decides which ones meet, so nearly every copy of a chain folds into the same shape.",
     meet: [
       ["A boiled egg", "Heat shakes the proteins of the egg white until they come open. Their oily links then grab the nearest neighbor, and the whole egg sets into a solid web."],
       ["Cystic fibrosis", "Most people with this illness are missing one link out of 1,480 in one protein. It folds badly, and the cell throws it away before it can do its job."],

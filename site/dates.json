@@ -1,18 +1,18 @@
 {
  "ai": {
-  "key": "0964f32db5",
+  "key": "3ea8e7d31c",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "ai/attention": {
-  "key": "6ae9d87941",
+  "key": "5dc0c69b39",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "ai/backpropagation": {
-  "key": "b90b76cae7",
+  "key": "9417803409",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "ai/beam-search": {
   "key": "f7225de270",
@@ -20,19 +20,19 @@
   "last": "2026-12-25"
  },
  "ai/context-window": {
-  "key": "021d2a759a",
+  "key": "302e998abd",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "ai/convolution": {
-  "key": "7b201bbe86",
+  "key": "1729326497",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "ai/diffusion": {
-  "key": "5fa7e02841",
+  "key": "3e2ea75042",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "ai/embedding": {
   "key": "55157a9c2e",
@@ -50,24 +50,24 @@
   "last": "2026-12-25"
  },
  "ai/loss": {
-  "key": "719666e546",
+  "key": "02e39e79a0",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "ai/next-word": {
-  "key": "0fa5c6c730",
+  "key": "53f8b8a6dc",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "ai/overfitting": {
-  "key": "0b83af4a26",
+  "key": "a858a5cd57",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "ai/temperature": {
-  "key": "ccf895a33e",
+  "key": "ebf0e8277e",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "ai/token": {
   "key": "e1434b3e73",
@@ -75,29 +75,29 @@
   "last": "2026-12-26"
  },
  "animals": {
-  "key": "faea42c2df",
+  "key": "7f4587368a",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
+ },
+ "animals/ant-trail": {
+  "key": "43a3d8ae12",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
- "animals/ant-trail": {
-  "key": "c62d0fa415",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
  "animals/compound-eye": {
-  "key": "0422e66a6a",
+  "key": "747d5ec761",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "animals/echolocation": {
-  "key": "b2a5ba81f7",
+  "key": "40926e9810",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "animals/flocking": {
-  "key": "40096b0130",
+  "key": "da0b77abdc",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "animals/gaits": {
   "key": "3412e2e54b",
@@ -105,37 +105,37 @@
   "last": "2026-12-25"
  },
  "animals/gecko-foot": {
-  "key": "c4bc9bb960",
+  "key": "2aea55e5cd",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "animals/honeycomb": {
-  "key": "d183397863",
+  "key": "ee41782971",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "animals/metamorphosis": {
-  "key": "31781c77f6",
+  "key": "141b9dad88",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "animals/night-eyes": {
-  "key": "98d5e4022e",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "animals/owl-hearing": {
-  "key": "af29bd5c5d",
+  "key": "ba1a666258",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
- "animals/predators-and-prey": {
-  "key": "e46b54e3fe",
+ "animals/owl-hearing": {
+  "key": "47d551059f",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
+ },
+ "animals/predators-and-prey": {
+  "key": "5b23aff366",
+  "first": "2026-12-25",
+  "last": "2026-12-26"
  },
  "animals/slithering": {
-  "key": "f50fc92105",
+  "key": "9a54b833c4",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -145,44 +145,44 @@
   "last": "2026-12-26"
  },
  "animals/swimming": {
-  "key": "8384a24134",
+  "key": "6cdd5f3ebc",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "animals/waggle-dance": {
-  "key": "e681c7c815",
+  "key": "f92142e065",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "animals/wingbeat": {
-  "key": "ef2ed3436a",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "architecture": {
-  "key": "63ab392d55",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "architecture/arch": {
-  "key": "c629af0cbf",
+  "key": "bab0e017da",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
- "architecture/barrel-vault": {
-  "key": "ae50e489c6",
+ "architecture": {
+  "key": "86493c7dd2",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
+ },
+ "architecture/arch": {
+  "key": "74b044f74c",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
+ },
+ "architecture/barrel-vault": {
+  "key": "c83c425220",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
  },
  "architecture/cantilever": {
-  "key": "1f9e79a2f3",
+  "key": "3e0502f37f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "architecture/catenary": {
-  "key": "ffae47f60c",
+  "key": "87d3850f14",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "architecture/corbelling": {
   "key": "e21d94fce4",
@@ -190,19 +190,19 @@
   "last": "2026-12-26"
  },
  "architecture/dome": {
-  "key": "a0ea324fd7",
+  "key": "e6a707fff8",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "architecture/flying-buttress": {
-  "key": "23782f150f",
+  "key": "7227fe30a1",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "architecture/i-beam": {
-  "key": "42fd390932",
+  "key": "f1657da9a0",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "architecture/post-and-lintel": {
   "key": "d717d1107f",
@@ -210,22 +210,22 @@
   "last": "2026-12-26"
  },
  "architecture/shear-wall": {
-  "key": "867d41294f",
+  "key": "1adcee67c8",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "architecture/suspension-bridge": {
-  "key": "f7bb0688d4",
+  "key": "0fb7311f81",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
+ },
+ "architecture/tension-roof": {
+  "key": "cea2b2b9de",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
- "architecture/tension-roof": {
-  "key": "7087618fe0",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
  "architecture/triangulation": {
-  "key": "c05c0a6db3",
+  "key": "de5990b887",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -235,7 +235,7 @@
   "last": "2026-12-26"
  },
  "astronomy": {
-  "key": "1473e71079",
+  "key": "df88827f35",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -250,12 +250,12 @@
   "last": "2026-12-26"
  },
  "astronomy/eccentricity": {
-  "key": "dc9e832b69",
+  "key": "bfce68d8fc",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "astronomy/eclipses": {
-  "key": "db9eceb700",
+  "key": "12035e7146",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -265,24 +265,24 @@
   "last": "2026-12-26"
  },
  "astronomy/fusion": {
-  "key": "f983d62a9e",
+  "key": "55f5a721dd",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "astronomy/life-of-a-star": {
-  "key": "b6ffb2acaa",
+  "key": "4cfe6cadba",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "astronomy/light-year": {
-  "key": "df8a74233d",
+  "key": "c73032fd1c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "astronomy/lunar-phases": {
-  "key": "9aa730373f",
+  "key": "90485f24ae",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "astronomy/magnitude": {
   "key": "3ffb1a0b75",
@@ -295,7 +295,7 @@
   "last": "2026-12-26"
  },
  "astronomy/parallax": {
-  "key": "1daecb62f5",
+  "key": "0a58b16c7b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -310,14 +310,14 @@
   "last": "2026-12-26"
  },
  "astronomy/tidal-locking": {
-  "key": "56bb3662f8",
+  "key": "1f11f6c3c8",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "astronomy/tides": {
-  "key": "cfa4cf1b60",
+  "key": "9ba5603db5",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "body": {
   "key": "bfba86464e",
@@ -325,14 +325,14 @@
   "last": "2026-12-26"
  },
  "body/alveolus": {
-  "key": "9af0622d35",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "body/antibody": {
-  "key": "f8bb7a3dd8",
+  "key": "32d1e0ad79",
   "first": "2026-12-25",
   "last": "2026-12-26"
+ },
+ "body/antibody": {
+  "key": "5f317169a1",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
  },
  "body/blood-pressure": {
   "key": "af00876483",
@@ -340,12 +340,12 @@
   "last": "2026-12-25"
  },
  "body/diaphragm": {
-  "key": "e662d613d6",
+  "key": "81c716ba92",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "body/digestion": {
-  "key": "b4fb704041",
+  "key": "ae7c45a892",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
@@ -355,29 +355,29 @@
   "last": "2026-12-25"
  },
  "body/hearing": {
-  "key": "db2e23942a",
+  "key": "5349b6051e",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "body/heart-valves": {
-  "key": "c8da9a3b47",
+  "key": "4693bc1e6f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "body/heartbeat": {
-  "key": "da1a6e201d",
+  "key": "4df2fdd3ab",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "body/herd-immunity": {
-  "key": "517923e222",
+  "key": "05c1c612bc",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "body/joints": {
-  "key": "1c12686a6f",
+  "key": "705de59526",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "body/lungs": {
   "key": "3b42311904",
@@ -400,19 +400,19 @@
   "last": "2026-12-25"
  },
  "body/reflex": {
-  "key": "27c3bcb1ab",
+  "key": "9c8b6c3eb6",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "body/synapse": {
-  "key": "e90ace36c9",
+  "key": "c36318c47e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "body/vaccine": {
-  "key": "bb85aeb1cc",
+  "key": "77c307a5e0",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "bookbinding": {
   "key": "1ce3d9673c",
@@ -440,19 +440,19 @@
   "last": "2026-12-25"
  },
  "bookbinding/hinge": {
-  "key": "0a1c6248fe",
+  "key": "5fdaebe4c0",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "bookbinding/imposition": {
-  "key": "b1565c425d",
+  "key": "c437b6a74a",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "bookbinding/kettle-stitch": {
-  "key": "835a2d7d93",
+  "key": "0117a63dc8",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "bookbinding/miura-fold": {
   "key": "631759c656",
@@ -465,24 +465,24 @@
   "last": "2026-12-25"
  },
  "bookbinding/perfect-binding": {
-  "key": "8ef6be2c5d",
+  "key": "1b5f7e67c6",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "bookbinding/saddle-stitch": {
-  "key": "f36a90f3f0",
+  "key": "81420e4445",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cartography": {
-  "key": "57c75cbddb",
+  "key": "931fec765e",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cartography/azimuth": {
-  "key": "2cb916423e",
+  "key": "32aaeea12f",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cartography/contours": {
   "key": "dd54ba9f06",
@@ -490,9 +490,9 @@
   "last": "2026-12-25"
  },
  "cartography/dead-reckoning": {
-  "key": "332b323213",
+  "key": "87a171b5e2",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "cartography/equal-area-projections": {
   "key": "cf88803bea",
@@ -500,19 +500,19 @@
   "last": "2026-12-25"
  },
  "cartography/gps": {
-  "key": "fb84f7a9b7",
+  "key": "7e95bc0a5e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cartography/great-circle": {
-  "key": "c3abcfaab0",
+  "key": "5cbcd32c4a",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cartography/hillshading": {
-  "key": "9a361bc959",
+  "key": "faa1c4077f",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cartography/latitude-and-longitude": {
   "key": "6e234d131f",
@@ -525,32 +525,32 @@
   "last": "2026-12-25"
  },
  "cartography/map-scale": {
-  "key": "94fc409439",
+  "key": "e8b13b6b83",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cartography/mercator-projection": {
-  "key": "3b163690a9",
+  "key": "b15c8ca5e3",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cartography/profile": {
-  "key": "1a30f52723",
+  "key": "56524b3ad1",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cartography/triangulation": {
-  "key": "2eb044e73f",
+  "key": "bc114aa936",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cells": {
-  "key": "3a7d5965ad",
+  "key": "d23273e0b4",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cells/camouflage": {
-  "key": "13465dc31c",
+  "key": "dc759e9f3f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -560,44 +560,44 @@
   "last": "2026-12-26"
  },
  "cells/cell-membrane": {
-  "key": "e0474ea896",
+  "key": "1445d73266",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cells/dna": {
-  "key": "54ab3249c8",
+  "key": "db09a80816",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "cells/enzyme": {
-  "key": "41b1831db5",
+  "key": "a056a62b47",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cells/genetic-drift": {
-  "key": "412e420fab",
+  "key": "83213aec8d",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cells/mutation": {
-  "key": "8739f2477b",
+  "key": "accdc42234",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cells/natural-selection": {
-  "key": "fd56526f39",
+  "key": "4168b3ee04",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cells/protein-folding": {
-  "key": "2fa58b8833",
+  "key": "fdf01aed62",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "cells/virus": {
-  "key": "69e85bbe14",
+  "key": "408ce30ff0",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "chemistry": {
   "key": "4511366b13",
@@ -610,34 +610,34 @@
   "last": "2026-12-25"
  },
  "chemistry/catalyst": {
-  "key": "a35dc98d70",
+  "key": "68aab87b35",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "chemistry/combustion": {
-  "key": "db24d7f311",
+  "key": "ec33754a60",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "chemistry/covalent-bond": {
-  "key": "aa63c10e4d",
+  "key": "8674586045",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "chemistry/crystal-lattice": {
-  "key": "5323bcdd24",
+  "key": "a08cb0a6e1",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chemistry/crystallization": {
-  "key": "c2618c6d07",
+  "key": "915aa92eed",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chemistry/electron-shell": {
-  "key": "e86dd5bfaf",
+  "key": "346c62e5ae",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chemistry/hydrogen-bond": {
   "key": "d851f342f9",
@@ -645,47 +645,47 @@
   "last": "2026-12-25"
  },
  "chemistry/ionic-bond": {
-  "key": "8508acff56",
+  "key": "e4ffc1a3b7",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chemistry/melting": {
-  "key": "e2e0e43fae",
+  "key": "c2fb06c2a6",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chemistry/osmosis": {
-  "key": "2fa0b603aa",
+  "key": "29f86ecf79",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chemistry/ph": {
-  "key": "e67147dfee",
+  "key": "fbc20e2594",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "chemistry/pressure-and-boiling": {
-  "key": "5d7f04c3cb",
+  "key": "6bc5837f1d",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chemistry/reaction-rate": {
-  "key": "08bf2256e7",
+  "key": "191accb4c0",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chemistry/refrigerator": {
-  "key": "18e3492f7f",
+  "key": "7c816d7be1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "chemistry/solubility": {
-  "key": "5f18d6caf8",
+  "key": "31113169c7",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chess": {
-  "key": "15c783bb8c",
+  "key": "01bb2dc2ef",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -700,14 +700,14 @@
   "last": "2026-12-25"
  },
  "chess/castling": {
-  "key": "d46af573ca",
+  "key": "dac7397497",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "chess/checkmate": {
-  "key": "53d3ea9fa0",
+  "key": "5ee45c813b",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chess/discovered-attack": {
   "key": "39a40382dc",
@@ -715,14 +715,14 @@
   "last": "2026-12-25"
  },
  "chess/fork": {
-  "key": "16d5a67fbf",
+  "key": "2576f89ec1",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "chess/king": {
-  "key": "55674071fa",
+  "key": "93d2aed9da",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chess/knight": {
   "key": "6eee13a351",
@@ -740,24 +740,24 @@
   "last": "2026-12-25"
  },
  "chess/queen": {
-  "key": "cb654a1058",
+  "key": "6e9971751e",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chess/rook": {
-  "key": "ac45f23476",
+  "key": "51eb60c19c",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chess/rule-of-the-square": {
-  "key": "5b0701060a",
+  "key": "44910a8080",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chess/skewer": {
-  "key": "7d491e5c60",
+  "key": "8e7f7cda39",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "chess/stalemate": {
   "key": "01667f58e0",
@@ -765,9 +765,9 @@
   "last": "2026-12-25"
  },
  "cinema": {
-  "key": "13e78efd6f",
+  "key": "21ac71309f",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "cinema/180-degree-rule": {
   "key": "ab1352afa3",
@@ -785,14 +785,14 @@
   "last": "2026-12-25"
  },
  "cinema/forced-perspective": {
-  "key": "400285883f",
+  "key": "596699cb82",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cinema/frame-rate": {
-  "key": "630597b00e",
+  "key": "2cd706d422",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "cinema/geneva-drive": {
   "key": "f0ec737fe4",
@@ -800,7 +800,7 @@
   "last": "2026-12-26"
  },
  "cinema/green-screen": {
-  "key": "aa657a31b4",
+  "key": "b8346916d1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -820,9 +820,9 @@
   "last": "2026-12-25"
  },
  "cinema/pan-and-dolly": {
-  "key": "5d93ef587e",
+  "key": "c2a99e85ec",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "cinema/rack-focus": {
   "key": "960b21352e",
@@ -830,24 +830,24 @@
   "last": "2026-12-25"
  },
  "cinema/shutter-angle": {
-  "key": "c0db003340",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "cinema/slow-motion": {
-  "key": "cf1d4dedc1",
+  "key": "a538648277",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
- "cinema/three-point-lighting": {
-  "key": "34392e54ab",
+ "cinema/slow-motion": {
+  "key": "a1331c8111",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
+ },
+ "cinema/three-point-lighting": {
+  "key": "2545d01c8d",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
  },
  "color": {
-  "key": "28f535b0e2",
+  "key": "3fd56cedbe",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "color/additive-color": {
   "key": "6724d9e2f7",
@@ -855,7 +855,7 @@
   "last": "2026-12-25"
  },
  "color/color-blindness": {
-  "key": "aabfedefda",
+  "key": "035c3e8b5b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -865,9 +865,9 @@
   "last": "2026-12-25"
  },
  "color/complementary-colors": {
-  "key": "ed79035998",
+  "key": "e304044200",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "color/fluorescence": {
   "key": "058e28fa52",
@@ -875,9 +875,9 @@
   "last": "2026-12-25"
  },
  "color/glowing-heat": {
-  "key": "296b40bed3",
+  "key": "21b7fd279a",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "color/metamers": {
   "key": "d291b288af",
@@ -885,7 +885,7 @@
   "last": "2026-12-25"
  },
  "color/pigment": {
-  "key": "eb8b15c35c",
+  "key": "39357cfb3b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -895,7 +895,7 @@
   "last": "2026-12-26"
  },
  "color/structural-color": {
-  "key": "4c259c448e",
+  "key": "8a2f1a3fc9",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -905,9 +905,9 @@
   "last": "2026-12-26"
  },
  "color/three-dials": {
-  "key": "266c28ae65",
+  "key": "c21dc2c326",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "computing": {
   "key": "bb90e54a84",
@@ -915,12 +915,12 @@
   "last": "2026-12-26"
  },
  "computing/adder": {
-  "key": "36cd8b6fba",
+  "key": "f0dbf4ad21",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "computing/binary-search": {
-  "key": "e7b2cd0d4b",
+  "key": "1b3dc99776",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -930,14 +930,14 @@
   "last": "2026-12-26"
  },
  "computing/data-compression": {
-  "key": "7aa5064cda",
+  "key": "25a3a36238",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "computing/gradient-descent": {
-  "key": "23d9515b19",
+  "key": "b82eeb868e",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "computing/growth": {
   "key": "b04782e2e7",
@@ -945,9 +945,9 @@
   "last": "2026-12-26"
  },
  "computing/hash-table": {
-  "key": "81d5277ed7",
+  "key": "08308c68e4",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "computing/logic-gate": {
   "key": "457936a1e1",
@@ -955,67 +955,67 @@
   "last": "2026-12-26"
  },
  "computing/memory": {
-  "key": "fd698da08b",
+  "key": "2194ac5624",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "computing/merge-sort": {
-  "key": "07caedea15",
+  "key": "afac0586f6",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "computing/neural-network": {
-  "key": "251b6f36ed",
+  "key": "816ec74ebc",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "computing/neuron": {
-  "key": "4cb36a395e",
+  "key": "8f42188e71",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "computing/packet": {
-  "key": "c15bc9cb92",
+  "key": "bc96ea546e",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "computing/parity-bit": {
-  "key": "c127a53443",
+  "key": "b0d6fd98db",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "computing/prefix-tree": {
-  "key": "0b08ecb0e1",
+  "key": "2941d277e4",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "computing/public-key": {
-  "key": "f8b552af62",
+  "key": "bbe93c0bf3",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "computing/queue": {
-  "key": "60f02ed1ad",
+  "key": "41f288c206",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "computing/stack": {
-  "key": "93da0fef16",
+  "key": "83b2717178",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cooking": {
-  "key": "bbdf818e1d",
+  "key": "5cb6bd7a9d",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cooking/caramelization": {
-  "key": "a68807a3b8",
+  "key": "13d859ec12",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cooking/conduction": {
-  "key": "9b1c6fa821",
+  "key": "13f15bb656",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1025,12 +1025,12 @@
   "last": "2026-12-26"
  },
  "cooking/emulsion": {
-  "key": "960a49de9e",
+  "key": "e4e81d4e14",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cooking/fermentation": {
-  "key": "f4e1ae6296",
+  "key": "0c05d72c85",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1045,34 +1045,34 @@
   "last": "2026-12-26"
  },
  "cooking/gluten": {
-  "key": "c986c5ed30",
+  "key": "012c66030e",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "cooking/leavening": {
-  "key": "5cb3eea3b1",
+  "key": "81b55b74bf",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cooking/maillard-reaction": {
-  "key": "d0bd941997",
+  "key": "2658e01e7a",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cooking/pickling": {
-  "key": "b4c706bd8b",
+  "key": "96581b8f9c",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cooking/protein-setting": {
-  "key": "1456d877a3",
+  "key": "56db6b9fe6",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "cooking/salting": {
-  "key": "02ddab3925",
+  "key": "1d5fe659a9",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "cooking/starch-swelling": {
   "key": "37e46028c1",
@@ -1085,12 +1085,12 @@
   "last": "2026-12-26"
  },
  "design/alignment": {
-  "key": "b042ecee24",
+  "key": "f004d7cfde",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "design/anti-aliasing": {
-  "key": "0df6557d38",
+  "key": "b1c7b16726",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1100,29 +1100,29 @@
   "last": "2026-12-26"
  },
  "design/cmyk": {
-  "key": "d18f3e519f",
+  "key": "46406b0d99",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "design/easing": {
-  "key": "2e16746532",
+  "key": "9fb62c3194",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "design/foreshortening": {
-  "key": "d4725dfcf9",
+  "key": "9f50f2a621",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "design/frame-rate": {
-  "key": "3cb68725dc",
+  "key": "52007c72aa",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "design/grid": {
-  "key": "b02ff14570",
+  "key": "41b0dcd2b9",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "design/halftone": {
   "key": "266c49d982",
@@ -1130,19 +1130,19 @@
   "last": "2026-12-26"
  },
  "design/overprint": {
-  "key": "8466beecf4",
+  "key": "a834dc053c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "design/pen-tool": {
-  "key": "e09fd4040f",
+  "key": "f199f084ef",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "design/registration": {
-  "key": "074bd895e0",
+  "key": "d588e996dd",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "design/squash-and-stretch": {
   "key": "54d66bd11b",
@@ -1155,22 +1155,22 @@
   "last": "2026-12-26"
  },
  "design/vanishing-point": {
-  "key": "18038c29f5",
+  "key": "aa8a55183c",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "design/vector-and-pixel": {
-  "key": "974053419e",
+  "key": "7937b1094e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "design/visual-weight": {
-  "key": "e95059fb90",
+  "key": "4630770b7e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "design/zoetrope": {
-  "key": "bf997e70f5",
+  "key": "355f80a90e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1185,54 +1185,54 @@
   "last": "2026-12-26"
  },
  "devices/antenna": {
-  "key": "62780c4bf1",
+  "key": "c8d95e9be8",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "devices/contactless-card": {
-  "key": "658b7bdbf1",
+  "key": "dcff62402d",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "devices/digital-sound": {
-  "key": "9b098b9a90",
+  "key": "7f13e6c842",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "devices/fingerprint-sensor": {
-  "key": "9b03d6b025",
+  "key": "26a563cdd7",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "devices/flash-memory": {
-  "key": "03dbc60112",
+  "key": "050171f7d5",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "devices/loudspeaker": {
-  "key": "5a00439acd",
+  "key": "4d52464e4d",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "devices/microphone": {
-  "key": "186e66bd99",
+  "key": "a597fe3d4f",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "devices/microwave-oven": {
-  "key": "c3ee19d6ed",
+  "key": "6f702a2305",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "devices/motion-sensor": {
-  "key": "29d04f49e1",
+  "key": "dd53d25055",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "devices/noise-canceling": {
-  "key": "77b8993f59",
+  "key": "ec4f6635a6",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "devices/qr-code": {
   "key": "3bc33c3eb1",
@@ -1240,7 +1240,7 @@
   "last": "2026-12-26"
  },
  "devices/quartz-crystal": {
-  "key": "f60443a77e",
+  "key": "2e10dd39bd",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
@@ -1250,47 +1250,47 @@
   "last": "2026-12-26"
  },
  "devices/touchscreen": {
-  "key": "2266c091c4",
+  "key": "8bbda0dc29",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "devices/wireless-charging": {
-  "key": "373279a87e",
+  "key": "20b190ca74",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "economics": {
-  "key": "5a5fd7d3f7",
+  "key": "53aac8a08b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "economics/auction": {
-  "key": "547cd8af70",
+  "key": "bc8881d00a",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "economics/bank-loan": {
-  "key": "4934b6f5db",
+  "key": "103023d529",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "economics/bond": {
-  "key": "faea798894",
+  "key": "ab85d07c5c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "economics/comparative-advantage": {
-  "key": "d17b16069d",
+  "key": "c824f9e52f",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "economics/compound-interest": {
-  "key": "2ca06101f1",
+  "key": "2c2184b993",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "economics/diminishing-returns": {
-  "key": "1ebd546ed1",
+  "key": "692f1a4140",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1300,7 +1300,7 @@
   "last": "2026-12-26"
  },
  "economics/elasticity": {
-  "key": "bc276dedc2",
+  "key": "2b36ee8e8f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1310,7 +1310,7 @@
   "last": "2026-12-26"
  },
  "economics/inflation": {
-  "key": "e0f8024e30",
+  "key": "1cf4875acd",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1320,7 +1320,7 @@
   "last": "2026-12-26"
  },
  "economics/price-floor": {
-  "key": "c2fc1fdc81",
+  "key": "ae24bcc858",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1330,44 +1330,44 @@
   "last": "2026-12-26"
  },
  "economics/stock": {
-  "key": "df66f69e56",
+  "key": "324a80ef9e",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "economics/supply-and-demand": {
-  "key": "940dab5d9b",
+  "key": "21ea92a05e",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "economics/tragedy-of-the-commons": {
-  "key": "006c3e6c3f",
+  "key": "e26523cbde",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "electricity": {
-  "key": "ee5e2c010f",
+  "key": "6f7edee363",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "electricity/ac-and-dc": {
-  "key": "a06dfc2054",
+  "key": "a9b683e9b7",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "electricity/battery": {
-  "key": "a829e4178f",
+  "key": "f3f90b0e3e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "electricity/capacitor": {
-  "key": "8a885de339",
+  "key": "337930a8c5",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "electricity/circuit": {
-  "key": "bc065dd341",
+  "key": "6dde822eb8",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "electricity/diode": {
   "key": "aa236af92f",
@@ -1375,17 +1375,17 @@
   "last": "2026-12-25"
  },
  "electricity/electromagnet": {
-  "key": "bbe49b5253",
+  "key": "437b259b45",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "electricity/generator": {
-  "key": "50acff820b",
+  "key": "fc4a36c98d",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "electricity/led": {
-  "key": "2960d2c506",
+  "key": "f8af5f02ee",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
@@ -1395,19 +1395,19 @@
   "last": "2026-12-26"
  },
  "electricity/relay": {
-  "key": "0ec08d96e2",
+  "key": "f20e4603cf",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "electricity/resistance": {
-  "key": "3610230e82",
+  "key": "0da071f70e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "electricity/series-and-parallel": {
-  "key": "5c25816a67",
+  "key": "647828ad5c",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "electricity/static-charge": {
   "key": "8023fc09e8",
@@ -1420,34 +1420,34 @@
   "last": "2026-12-25"
  },
  "electricity/transistor": {
-  "key": "937719190e",
+  "key": "0c1e55df7e",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "flight": {
-  "key": "360d76a758",
+  "key": "daab4f1963",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "flight/airfoil": {
-  "key": "8ebb185c92",
+  "key": "fc91169e2a",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "flight/angle-of-attack": {
-  "key": "81f8d16401",
+  "key": "1df93f8ddf",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "flight/glide-ratio": {
-  "key": "e9b20362d5",
+  "key": "6fcdb410d2",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "flight/heeling-and-righting": {
-  "key": "4d23e28a44",
+  "key": "adb82919d4",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "flight/helicopter-rotor": {
   "key": "6b9e56024d",
@@ -1465,14 +1465,14 @@
   "last": "2026-12-25"
  },
  "flight/pitch": {
-  "key": "e171a9502f",
+  "key": "fcd947435a",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "flight/points-of-sail": {
-  "key": "bf5ae7c2ba",
+  "key": "6b9f4806c8",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "flight/propeller": {
   "key": "cff7377c9d",
@@ -1480,9 +1480,9 @@
   "last": "2026-12-26"
  },
  "flight/ridge-lift": {
-  "key": "845c7fc25e",
+  "key": "171a348802",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "flight/roll": {
   "key": "559cb6eb6f",
@@ -1495,14 +1495,14 @@
   "last": "2026-12-25"
  },
  "flight/tacking": {
-  "key": "8a70c0d33f",
+  "key": "7cc3015d43",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "flight/thermal": {
-  "key": "cebad67abe",
+  "key": "7d02bf3add",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "flight/yaw": {
   "key": "156aa2ead9",
@@ -1510,32 +1510,32 @@
   "last": "2026-12-26"
  },
  "geology": {
-  "key": "502ea98cf9",
+  "key": "e833562e32",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "geology/delta": {
-  "key": "0bb29a7405",
+  "key": "566dd0bdd7",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "geology/earthquake": {
-  "key": "9deebf2b80",
+  "key": "3e506d6102",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "geology/fault": {
-  "key": "7aa18f17a5",
+  "key": "9cf0def00a",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "geology/fold": {
-  "key": "0a33b5c70e",
+  "key": "2ea9639e71",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "geology/glacier": {
-  "key": "2a60d97d5a",
+  "key": "e1a2768c69",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1545,7 +1545,7 @@
   "last": "2026-12-26"
  },
  "geology/meander": {
-  "key": "72816b0b08",
+  "key": "8c9b3da100",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1555,7 +1555,7 @@
   "last": "2026-12-26"
  },
  "geology/plate-tectonics": {
-  "key": "81a98032dc",
+  "key": "11fe8d6441",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1565,44 +1565,44 @@
   "last": "2026-12-26"
  },
  "geology/strata": {
-  "key": "2ef35ef9c4",
+  "key": "18d171c066",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "geology/subduction": {
-  "key": "248d944603",
+  "key": "50980c719b",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "geology/unconformity": {
-  "key": "b5c02f9c43",
+  "key": "fb3f4e99b0",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "geology/volcano": {
-  "key": "24f9ea0cd1",
+  "key": "31d58bc9cd",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet": {
-  "key": "7dc6ebd61a",
+  "key": "b715465ca1",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/cache": {
-  "key": "5d1f89c2cd",
+  "key": "17c226f220",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/certificate": {
-  "key": "3b8208c88e",
+  "key": "78f747fddb",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/congestion-control": {
-  "key": "6bf70032cd",
+  "key": "0fb459becb",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/domain-name": {
   "key": "7386ad6104",
@@ -1610,34 +1610,34 @@
   "last": "2026-12-26"
  },
  "internet/encryption": {
-  "key": "7752a8df61",
+  "key": "20b109d5e6",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "internet/fiber": {
-  "key": "7816601a34",
+  "key": "5f2ab11421",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/handshake": {
-  "key": "36457e7cc4",
+  "key": "ea709f1500",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/hash": {
-  "key": "e851642ce6",
+  "key": "f8e1178f41",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "internet/key-exchange": {
-  "key": "d3aeede3f2",
+  "key": "9fd79345bd",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/load-balancer": {
-  "key": "fe7b51cb7e",
+  "key": "3bd381c156",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/packets": {
   "key": "67460e770e",
@@ -1655,12 +1655,12 @@
   "last": "2026-12-26"
  },
  "internet/routing": {
-  "key": "f0c013530f",
+  "key": "1d8e18ae0d",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "internet/wi-fi": {
-  "key": "a00e8c61ea",
+  "key": "bd0ee199ab",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1670,14 +1670,14 @@
   "last": "2026-12-25"
  },
  "joinery/breadboard-end": {
-  "key": "94ab176de9",
+  "key": "1fbf4ce64b",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "joinery/dovetail": {
-  "key": "4917177b93",
+  "key": "7ec0f95eef",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "joinery/dowel": {
   "key": "91f2f491b9",
@@ -1685,14 +1685,14 @@
   "last": "2026-12-26"
  },
  "joinery/finger-joint": {
-  "key": "5210931733",
+  "key": "1a89ba0614",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "joinery/frame-and-panel": {
-  "key": "664d1697b1",
+  "key": "665777be16",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "joinery/glue-line": {
   "key": "fc5afe38b0",
@@ -1705,24 +1705,24 @@
   "last": "2026-12-26"
  },
  "joinery/half-lap": {
-  "key": "d98691af5e",
+  "key": "5afb50bc36",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "joinery/mortise-and-tenon": {
-  "key": "6ab402f58e",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "joinery/sawing-a-log": {
-  "key": "a5281242cd",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "joinery/screw": {
-  "key": "944ec3dfbd",
+  "key": "610f56b270",
   "first": "2026-12-25",
   "last": "2026-12-26"
+ },
+ "joinery/sawing-a-log": {
+  "key": "4eaf326c5b",
+  "first": "2026-12-25",
+  "last": "2026-12-26"
+ },
+ "joinery/screw": {
+  "key": "4f0e08df2f",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
  },
  "joinery/wood-movement": {
   "key": "6b9a780a9c",
@@ -1730,32 +1730,32 @@
   "last": "2026-12-25"
  },
  "language": {
-  "key": "75edd069b6",
+  "key": "cb996c146b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "language/abjad": {
-  "key": "f59fc85175",
+  "key": "898b6ab880",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "language/agreement": {
-  "key": "8601d42062",
+  "key": "df32587231",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "language/alphabet": {
-  "key": "67820f0710",
+  "key": "4de0958591",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "language/compound": {
-  "key": "c33f3f0e25",
+  "key": "06ed61fe82",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "language/consonant": {
-  "key": "fe44d782d0",
+  "key": "2b0ecb0ee3",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1775,49 +1775,49 @@
   "last": "2026-12-26"
  },
  "language/stress": {
-  "key": "fc835dfffe",
+  "key": "985c60bdbf",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "language/syllabary": {
-  "key": "534aee3c48",
+  "key": "5c740096d3",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "language/syllable": {
-  "key": "184355328d",
+  "key": "c82548c196",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "language/voicing": {
-  "key": "2b1213fedd",
+  "key": "beee0bf0b1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "language/vowel": {
-  "key": "e504c684cc",
+  "key": "7bc80cefc5",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "language/word-order": {
-  "key": "a870b40295",
+  "key": "eaf17b9938",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "materials": {
-  "key": "f653569129",
+  "key": "408edfda04",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/alloy": {
-  "key": "6f56c88ea8",
+  "key": "8bb5853a28",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/ceramic": {
-  "key": "8982060640",
+  "key": "497078949a",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "materials/composite": {
   "key": "6a2d482681",
@@ -1825,49 +1825,49 @@
   "last": "2026-12-26"
  },
  "materials/concrete": {
-  "key": "4302dec336",
+  "key": "60942445e8",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/crack": {
-  "key": "ad49bd5040",
+  "key": "622c31554d",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/diamond-and-graphite": {
-  "key": "f44201c128",
+  "key": "14ad367920",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/glass": {
-  "key": "04abaf3da4",
+  "key": "bae39233b8",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/metal-fatigue": {
-  "key": "0015f95da8",
+  "key": "7bfce9efbb",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/paper": {
-  "key": "07fa8050d6",
+  "key": "f301ae0a9a",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/plastic": {
-  "key": "7fd6edc72a",
+  "key": "4f296c488c",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "materials/reinforced-concrete": {
-  "key": "9047aed216",
+  "key": "016921135b",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "materials/rubber": {
-  "key": "3b8d532e97",
+  "key": "336e0205e2",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "materials/rust": {
   "key": "e365c268a6",
@@ -1875,27 +1875,27 @@
   "last": "2026-12-26"
  },
  "materials/slip": {
-  "key": "e286aefc17",
+  "key": "5ed1a158e2",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/steel": {
-  "key": "be5f76935a",
+  "key": "6e606792f0",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "materials/tempered-glass": {
-  "key": "276f2a3385",
+  "key": "b935a4230c",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "mathematics": {
-  "key": "4a5501f824",
+  "key": "09c1ca2d32",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "mathematics/bezier-curve": {
-  "key": "35f1a17480",
+  "key": "53e3f58d7e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -1910,19 +1910,19 @@
   "last": "2026-12-26"
  },
  "mathematics/galton-board": {
-  "key": "7fb4d25051",
+  "key": "6a44b4b13b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "mathematics/independence": {
-  "key": "556641b5e1",
+  "key": "10f5dee728",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "mathematics/infinity": {
-  "key": "70f37ba917",
+  "key": "38e1282706",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mathematics/mobius-strip": {
   "key": "553da7a1f9",
@@ -1930,14 +1930,14 @@
   "last": "2026-12-26"
  },
  "mathematics/monty-hall-problem": {
-  "key": "f099903fa6",
+  "key": "4b85c157ec",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "mathematics/parabola": {
-  "key": "10e4643118",
+  "key": "29cddd56d0",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mathematics/pascals-triangle": {
   "key": "e7d5bd5982",
@@ -1945,9 +1945,9 @@
   "last": "2026-12-26"
  },
  "mathematics/pi": {
-  "key": "744429837d",
+  "key": "dabd31aba5",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mathematics/pigeonhole-principle": {
   "key": "481f425eab",
@@ -1955,29 +1955,29 @@
   "last": "2026-12-26"
  },
  "mathematics/prime-numbers": {
-  "key": "1ab0a63d4c",
+  "key": "81e1e92357",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mathematics/pythagorean-theorem": {
-  "key": "ccc56c6f69",
+  "key": "3b7575eeec",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "mathematics/regular-polygon": {
-  "key": "afb01aad77",
+  "key": "7affe91fbd",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "mathematics/riffle-shuffle": {
-  "key": "f2fae10b9a",
+  "key": "a76c42e586",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mathematics/sine-wave": {
-  "key": "129a9c5c1e",
+  "key": "fa6340edec",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mathematics/sphere": {
   "key": "515ebaef97",
@@ -1985,24 +1985,24 @@
   "last": "2026-12-26"
  },
  "mathematics/spiral": {
-  "key": "7d1b0d217d",
+  "key": "2d12e1011f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "mathematics/tessellation": {
-  "key": "e3819bc178",
+  "key": "0eb18a1b98",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mathematics/torus": {
-  "key": "ed568fcf6e",
+  "key": "4cad4df0d9",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mechanics": {
-  "key": "db8c83be0f",
+  "key": "38e6ab79fc",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "mechanics/bearing": {
   "key": "397302f475",
@@ -2010,34 +2010,34 @@
   "last": "2026-12-26"
  },
  "mechanics/belt-drive": {
-  "key": "c0b4aacbb3",
+  "key": "54edf4445b",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "mechanics/cam": {
-  "key": "56d7eaa00a",
+  "key": "b02d2bae9a",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "mechanics/capstan": {
-  "key": "5b27d32303",
+  "key": "ea43c8962b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "mechanics/combination-lock": {
-  "key": "c33ed2a481",
+  "key": "822d703d6c",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "mechanics/crank": {
-  "key": "29b889a500",
+  "key": "5a201df212",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "mechanics/flywheel": {
-  "key": "e9d715b78f",
+  "key": "b36cc320d5",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "mechanics/gear-ratio": {
   "key": "adb0929f62",
@@ -2050,7 +2050,7 @@
   "last": "2026-12-26"
  },
  "mechanics/lever-lock": {
-  "key": "fe17ed17b8",
+  "key": "7c0c8259dc",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2060,27 +2060,27 @@
   "last": "2026-12-25"
  },
  "mechanics/master-key": {
-  "key": "cabb1bdc60",
+  "key": "16e8189874",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "mechanics/pendulum": {
-  "key": "fe9bb6bfe9",
+  "key": "580c90859e",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "mechanics/pin-tumbler-lock": {
-  "key": "573621eee4",
+  "key": "a88b8f011f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "mechanics/pulley": {
-  "key": "e4d253e209",
+  "key": "0cb94c4fe5",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "mechanics/screw": {
-  "key": "20b0653f2a",
+  "key": "e9b2a5d9b6",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2090,12 +2090,12 @@
   "last": "2026-12-26"
  },
  "mechanics/static-friction": {
-  "key": "45cbfaa084",
+  "key": "ce133f38ec",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "mechanics/wafer-lock": {
-  "key": "eb9406292d",
+  "key": "c0754743b3",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2110,9 +2110,9 @@
   "last": "2026-12-25"
  },
  "motion": {
-  "key": "4469975cb8",
+  "key": "e1807da6d0",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "motion/action-and-reaction": {
   "key": "1ecf33fe9f",
@@ -2120,12 +2120,12 @@
   "last": "2026-12-25"
  },
  "motion/angular-momentum": {
-  "key": "3b8b459e4a",
+  "key": "a93e7b55cd",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "motion/brachistochrone": {
-  "key": "5d06b5c2d7",
+  "key": "963dbf78df",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2140,14 +2140,14 @@
   "last": "2026-12-25"
  },
  "motion/energy": {
-  "key": "647f041fec",
+  "key": "f38de08e22",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "motion/force-and-acceleration": {
-  "key": "c95bcc92dd",
+  "key": "4c41aec322",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "motion/free-fall": {
   "key": "ee352c5366",
@@ -2155,14 +2155,14 @@
   "last": "2026-12-25"
  },
  "motion/gyroscope": {
-  "key": "4cbf788f8c",
+  "key": "7214c58a42",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "motion/inertia": {
-  "key": "26acc68b88",
+  "key": "4c13096584",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "motion/moment-of-inertia": {
   "key": "49d9dbe53d",
@@ -2170,24 +2170,24 @@
   "last": "2026-12-25"
  },
  "motion/momentum": {
-  "key": "8395fe8cc4",
+  "key": "0c426a30de",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "motion/newtons-cradle": {
-  "key": "ff7c2488fd",
+  "key": "2ef5a07861",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "motion/reference-frames": {
-  "key": "7a416e5ca8",
+  "key": "50af92be32",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "motion/terminal-velocity": {
-  "key": "d50b31850e",
+  "key": "d9e7010399",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "music": {
   "key": "01a1973ef5",
@@ -2205,19 +2205,19 @@
   "last": "2026-12-26"
  },
  "music/brass-valve": {
-  "key": "d091ec0ce1",
+  "key": "5e49d1c976",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "music/circle-of-fifths": {
-  "key": "01ecbe5b85",
+  "key": "f3865e1bba",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/consonance": {
-  "key": "5aab3af7bd",
+  "key": "d2d0b6f300",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "music/doppler-shift": {
   "key": "3978c34542",
@@ -2225,22 +2225,22 @@
   "last": "2026-12-26"
  },
  "music/echo": {
-  "key": "be426611b2",
+  "key": "e747131c80",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/equal-temperament": {
-  "key": "a5c5a90102",
+  "key": "8910cfd9fe",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/fret": {
-  "key": "35831bfd3b",
+  "key": "3ac2228118",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/harmonics": {
-  "key": "a547f4610a",
+  "key": "b2ea3bf239",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2250,22 +2250,22 @@
   "last": "2026-12-26"
  },
  "music/meter": {
-  "key": "5682c171db",
+  "key": "e375bd98d7",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "music/minor-triad": {
-  "key": "fdc551be49",
+  "key": "fa9fef4057",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/octave": {
-  "key": "4bd5ede262",
+  "key": "9a929f9f22",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/piano-action": {
-  "key": "eecb31370f",
+  "key": "e283d1cbb3",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2275,17 +2275,17 @@
   "last": "2026-12-26"
  },
  "music/pulse": {
-  "key": "d1b119a1b6",
+  "key": "cf7425a441",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "music/reed": {
-  "key": "ced2ea57ce",
+  "key": "6df6c56e24",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/resonance": {
-  "key": "03124ed0e7",
+  "key": "5bb7ef8e23",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2295,32 +2295,32 @@
   "last": "2026-12-26"
  },
  "music/standing-wave": {
-  "key": "701190eda4",
+  "key": "aad8a46a2f",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "music/syncopation": {
-  "key": "77f481e477",
+  "key": "db73fcbc1e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/timbre": {
-  "key": "cba70d3664",
+  "key": "bc1bd9cfb5",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "music/tritone": {
-  "key": "149779aa34",
+  "key": "58bac302c2",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "objects": {
-  "key": "675efb8bce",
+  "key": "ddb0011ec0",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "objects/ballpoint-pen": {
-  "key": "d03fd17650",
+  "key": "df68ebc1e5",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2330,19 +2330,19 @@
   "last": "2026-12-26"
  },
  "objects/corkscrew": {
-  "key": "cad9d2abf4",
+  "key": "a73ad689a3",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "objects/door-latch": {
-  "key": "8415f8e8fc",
+  "key": "6d46afb5f3",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "objects/faucet": {
-  "key": "71c36cbdce",
+  "key": "1b57f44436",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "objects/hook-and-loop": {
   "key": "05e82f27d4",
@@ -2350,14 +2350,14 @@
   "last": "2026-12-26"
  },
  "objects/kettle-switch": {
-  "key": "5beca6fbf2",
+  "key": "fe2847e248",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "objects/lighter": {
-  "key": "cba4eccc32",
+  "key": "f6f8f94250",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "objects/mixer-tap": {
   "key": "bf3fe78e8db3a6da",
@@ -2365,7 +2365,7 @@
   "last": "2026-12-25"
  },
  "objects/safety-pin": {
-  "key": "5d6a28867c",
+  "key": "9fd11a597f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2375,9 +2375,9 @@
   "last": "2026-12-26"
  },
  "objects/smoke-alarm": {
-  "key": "3b30b4ccf7",
+  "key": "0d4c27f20a",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "objects/snow-globe": {
   "key": "deb1e40937",
@@ -2385,9 +2385,9 @@
   "last": "2026-12-26"
  },
  "objects/spray-can": {
-  "key": "c6d1171121",
+  "key": "afb99a00ca",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "objects/stapler": {
   "key": "16bfdc7aac",
@@ -2395,14 +2395,14 @@
   "last": "2026-12-26"
  },
  "objects/toaster": {
-  "key": "4612768231",
+  "key": "c0f5f792e4",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "objects/toilet": {
-  "key": "f9d14b20d3",
+  "key": "1c1a4832ad",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "objects/umbrella": {
   "key": "145dbe13c9",
@@ -2410,34 +2410,34 @@
   "last": "2026-12-26"
  },
  "objects/zipper": {
-  "key": "b2ae0ffffd",
+  "key": "89581f7741",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "optics": {
-  "key": "6da482343c",
+  "key": "b44b9dc9e9",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "optics/additive-color": {
-  "key": "c1fe35d571",
+  "key": "be5ec76be8",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "optics/afterimage": {
-  "key": "d8f109c07b",
+  "key": "ed3d463d71",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "optics/blind-spot": {
-  "key": "3481605a34",
+  "key": "bdc55ded5a",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "optics/concave-mirror": {
-  "key": "48aceeded5",
+  "key": "b7c1254302",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "optics/cone-cells": {
   "key": "3b17a18a24",
@@ -2455,19 +2455,19 @@
   "last": "2026-12-25"
  },
  "optics/dispersion": {
-  "key": "98eea9c40a",
+  "key": "f7903a59f8",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "optics/eye": {
-  "key": "05fbd714f0",
+  "key": "62824cdbec",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "optics/focus": {
-  "key": "0d2723d0fc",
+  "key": "a14fcff807",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "optics/interference": {
   "key": "0edf6cf056",
@@ -2475,14 +2475,14 @@
   "last": "2026-12-26"
  },
  "optics/iris-diaphragm": {
-  "key": "f0c6d2bfa9",
+  "key": "1ccea96389",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "optics/laser": {
-  "key": "2fc72463ca",
+  "key": "82ef9fd16b",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "optics/magnifier": {
   "key": "924ae5b4f8",
@@ -2510,7 +2510,7 @@
   "last": "2026-12-25"
  },
  "optics/rainbow": {
-  "key": "11e2de9fa8",
+  "key": "1b1437c88d",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2525,9 +2525,9 @@
   "last": "2026-12-25"
  },
  "optics/retroreflector": {
-  "key": "98ef2ee19c",
+  "key": "c545facc5d",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "optics/simultaneous-contrast": {
   "key": "24a1c31a08",
@@ -2540,29 +2540,29 @@
   "last": "2026-12-26"
  },
  "optics/total-internal-reflection": {
-  "key": "ebb2cf0a76",
+  "key": "2920c1d94e",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "perception": {
-  "key": "c3a600e116",
+  "key": "8fab0eb6ce",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "perception/apparent-motion": {
-  "key": "d04ff1470a",
+  "key": "318b69cd94",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "perception/cafe-wall": {
-  "key": "131b9e5fbe",
+  "key": "629f50a434",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "perception/checker-shadow": {
-  "key": "8d67994130",
+  "key": "6ddd4bed2a",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "perception/ebbinghaus-illusion": {
   "key": "b0762005a0",
@@ -2570,9 +2570,9 @@
   "last": "2026-12-26"
  },
  "perception/figure-and-ground": {
-  "key": "db970320aa",
+  "key": "069a290e15",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "perception/hermann-grid": {
   "key": "3892f0848f",
@@ -2590,12 +2590,12 @@
   "last": "2026-12-26"
  },
  "perception/moon-illusion": {
-  "key": "c61765ea4f",
+  "key": "8b92632c7e",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "perception/motion-aftereffect": {
-  "key": "ffa2ce4b13",
+  "key": "4b6aa1a3c7",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2610,9 +2610,9 @@
   "last": "2026-12-25"
  },
  "perception/penrose-triangle": {
-  "key": "360890fbc0",
+  "key": "f6ac1a7b30",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "perception/ponzo-illusion": {
   "key": "46db6f7b16",
@@ -2620,9 +2620,9 @@
   "last": "2026-12-25"
  },
  "perception/wagon-wheel-effect": {
-  "key": "cfb96a50ef",
+  "key": "3765a16214",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "photography": {
   "key": "ed158406d4",
@@ -2630,7 +2630,7 @@
   "last": "2026-12-26"
  },
  "photography/bayer-filter": {
-  "key": "12d6cf23d1",
+  "key": "6e33f1a545",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2640,12 +2640,12 @@
   "last": "2026-12-26"
  },
  "photography/dynamic-range": {
-  "key": "ad4c74d7cd",
+  "key": "a07ffa2fb4",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "photography/exposure-triangle": {
-  "key": "27c5635809",
+  "key": "bdd839b27e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2655,34 +2655,34 @@
   "last": "2026-12-26"
  },
  "photography/focal-plane-shutter": {
-  "key": "337d4b8d4f",
+  "key": "ac248d8fba",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "photography/latent-image": {
-  "key": "172cf9cb0d",
+  "key": "0041be517a",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "photography/leading-lines": {
-  "key": "5282b6d8d4",
+  "key": "5c110fe123",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "photography/motion-blur": {
-  "key": "f1e9f5f2c7",
+  "key": "c0abde8a1d",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "photography/negative": {
-  "key": "58c1fb530a",
+  "key": "95f3e1977f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "photography/negative-space": {
-  "key": "2aa94373a9",
+  "key": "fc0e4ec08c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "photography/noise": {
   "key": "66ef3693dd",
@@ -2705,42 +2705,42 @@
   "last": "2026-12-26"
  },
  "photography/rule-of-thirds": {
-  "key": "bf5cdedb1d",
+  "key": "18d3121aa7",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "photography/shutter": {
-  "key": "415caf5583",
+  "key": "219d92fd92",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "photography/tone-curve": {
-  "key": "9c4d1710c6",
+  "key": "6cb63a508f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "plants": {
-  "key": "0d207de6b1",
+  "key": "7cc4f3e3b9",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "plants/branching": {
-  "key": "f6fa0c4302",
+  "key": "26bd3a73ed",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "plants/germination": {
-  "key": "6289153691",
+  "key": "1e6f345228",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "plants/gravitropism": {
-  "key": "2d72ee9529",
+  "key": "26d5368465",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "plants/leaf-veins": {
-  "key": "5690d04ebb",
+  "key": "1d797178f7",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2755,57 +2755,57 @@
   "last": "2026-12-26"
  },
  "plants/phyllotaxis": {
-  "key": "916fa31cb2",
+  "key": "eefc9c7b23",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "plants/pollination": {
-  "key": "19f957ce08",
+  "key": "be58aa871a",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "plants/stoma": {
-  "key": "51f00de2bc",
+  "key": "effb94682e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "plants/transpiration": {
-  "key": "d76b78ddd6",
+  "key": "45cd9b4e60",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spaceflight": {
-  "key": "798dfc8115",
+  "key": "8dfd2641d6",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spaceflight/booster-landing": {
-  "key": "0dea042a03",
+  "key": "3ec67b14d2",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spaceflight/gravity-assist": {
-  "key": "7eb90a212b",
+  "key": "32a59386f1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spaceflight/gravity-turn": {
-  "key": "45f75f8694",
+  "key": "e4d2433cd2",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "spaceflight/heat-shield": {
-  "key": "24d5af0e51",
+  "key": "bc9bf413d8",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "spaceflight/lagrange-points": {
-  "key": "5f7ec9155f",
+  "key": "7b5665f656",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "spaceflight/orbit": {
-  "key": "a33d6db78d",
+  "key": "9737ba4bbd",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2815,17 +2815,17 @@
   "last": "2026-12-26"
  },
  "spaceflight/reaction-wheel": {
-  "key": "7237473ffd",
+  "key": "1884ff42ee",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spaceflight/rendezvous": {
-  "key": "7cb80be056",
+  "key": "32e18fbdaf",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "spaceflight/rocket-equation": {
-  "key": "ca2a65999d",
+  "key": "dd570bf01b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2835,7 +2835,7 @@
   "last": "2026-12-26"
  },
  "spaceflight/solar-sail": {
-  "key": "cea61aea87",
+  "key": "8d24679fa1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2845,22 +2845,22 @@
   "last": "2026-12-26"
  },
  "spaceflight/transfer-orbit": {
-  "key": "534c1c95dc",
+  "key": "149001f885",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "spaceflight/weightlessness": {
-  "key": "5cffb8dcae",
+  "key": "fb6deae4a6",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spacetime": {
-  "key": "33b4967158",
+  "key": "2c8d23d90e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spacetime/black-hole": {
-  "key": "3b6290ce65",
+  "key": "3998868fa2",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2870,19 +2870,19 @@
   "last": "2026-12-26"
  },
  "spacetime/equivalence-principle": {
-  "key": "9ddec38fae",
+  "key": "1d01344d6d",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spacetime/expanding-universe": {
-  "key": "263d29df61",
+  "key": "4fbb8dd49f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spacetime/gravitational-lensing": {
-  "key": "0ffd6dbcc5",
+  "key": "9d086bdf4b",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "spacetime/gravitational-waves": {
   "key": "755db93f38",
@@ -2895,12 +2895,12 @@
   "last": "2026-12-26"
  },
  "spacetime/light-clock": {
-  "key": "f03a487562",
+  "key": "0aee6d6978",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "spacetime/redshift": {
-  "key": "260dc957fa",
+  "key": "24c67a9b3c",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2915,12 +2915,12 @@
   "last": "2026-12-26"
  },
  "spacetime/speed-of-light": {
-  "key": "f457d0a93b",
+  "key": "d11ba956bf",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "spacetime/twin-paradox": {
-  "key": "f44b518635",
+  "key": "db5cc2e78b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2930,47 +2930,47 @@
   "last": "2026-12-26"
  },
  "sports/dimples": {
-  "key": "6d6ce95361",
+  "key": "7bef9d4d46",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "sports/fosbury-flop": {
-  "key": "becbf6c3a5",
+  "key": "6a8923ddbe",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "sports/knuckleball": {
-  "key": "9b4b24aba9",
+  "key": "a081058d93",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "sports/magnus-effect": {
-  "key": "a9cf89f3de",
+  "key": "a41068902b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "sports/projectile-arc": {
-  "key": "ff6bf8ad7c",
+  "key": "369c1386c2",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "sports/pumping-a-swing": {
-  "key": "7c96336438",
+  "key": "71f071610e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "sports/restitution": {
-  "key": "8d12711869",
+  "key": "c204606d57",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "sports/spin": {
-  "key": "0dd5b075f4",
+  "key": "48d1a68e9b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "sports/sweet-spot": {
-  "key": "4a9190b04f",
+  "key": "2ff5730aa1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -2985,47 +2985,47 @@
   "last": "2026-12-25"
  },
  "statistics/bayes-theorem": {
-  "key": "020c90a6df",
+  "key": "da3f8003f4",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
+ },
+ "statistics/benfords-law": {
+  "key": "998a7349c2",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
+ },
+ "statistics/central-limit-theorem": {
+  "key": "4577968ea6",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
+ },
+ "statistics/confounding": {
+  "key": "10ded7e3ce",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
- "statistics/benfords-law": {
-  "key": "65eb107b8b",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "statistics/central-limit-theorem": {
-  "key": "dcb8d01589",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "statistics/confounding": {
-  "key": "0ae73d8e7e",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
  "statistics/correlation": {
-  "key": "8dd4dee9bc",
+  "key": "46ed705f94",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "statistics/false-positives": {
-  "key": "de037f5ce0",
+  "key": "c5e1b626e2",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "statistics/margin-of-error": {
-  "key": "30a9cefcad",
+  "key": "9a553380f0",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "statistics/mean-and-median": {
-  "key": "da85ed0512",
+  "key": "c9eb851df8",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "statistics/normal-distribution": {
-  "key": "d869bdf422",
+  "key": "8da0d6bee1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3045,9 +3045,9 @@
   "last": "2026-12-25"
  },
  "statistics/sampling": {
-  "key": "57ff0a16f7",
+  "key": "f31757e679",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "statistics/simpsons-paradox": {
   "key": "f87fdadd85",
@@ -3060,14 +3060,14 @@
   "last": "2026-12-25"
  },
  "statistics/survivorship-bias": {
-  "key": "635a8ba1f8",
+  "key": "41f1c6ede8",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles": {
-  "key": "a370de11c9",
+  "key": "3a504da5a6",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "textiles/backstitch": {
   "key": "a53e9aae2f",
@@ -3075,54 +3075,54 @@
   "last": "2026-12-26"
  },
  "textiles/basket-weave": {
-  "key": "182df6565f",
+  "key": "2194c7f3ef",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "textiles/bias": {
-  "key": "eed4d6098d",
+  "key": "664bd9d38e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/bowline": {
-  "key": "72934b27a9",
+  "key": "9325695485",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "textiles/chain-stitch": {
-  "key": "600f14cba0",
+  "key": "15db9cdc19",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/clove-hitch": {
-  "key": "c1e5d9d82d",
+  "key": "a91e2cd4af",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "textiles/dart": {
-  "key": "7db18b110b",
+  "key": "d7b0cd1330",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/felting": {
-  "key": "ad2dcb4484",
+  "key": "e6cbc91efc",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/grain": {
-  "key": "412e30c0fc",
+  "key": "5183f684be",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "textiles/gusset": {
-  "key": "0fff46fbde",
+  "key": "b85882646b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/heddle": {
-  "key": "ebaa392ef0",
+  "key": "c7bf23db96",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "textiles/knit-stitch": {
   "key": "23a592ba04",
@@ -3130,24 +3130,24 @@
   "last": "2026-12-26"
  },
  "textiles/ladder": {
-  "key": "483bf18393",
+  "key": "3d5e249163",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/leno": {
-  "key": "86a3ed6353",
+  "key": "7f53337a4f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/lockstitch": {
-  "key": "8b4fbc6a37",
+  "key": "1540e17b8e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/overhand-knot": {
-  "key": "c78699215d",
+  "key": "578ad11b6a",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "textiles/plain-weave": {
   "key": "b6e3a37e40",
@@ -3160,22 +3160,22 @@
   "last": "2026-12-26"
  },
  "textiles/purl-stitch": {
-  "key": "79cae127e4",
+  "key": "7cbda5c60e",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/reef-knot": {
-  "key": "c8ed735280",
+  "key": "f4206effd2",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/rib": {
-  "key": "a2db96f716",
+  "key": "0244424c50",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/running-stitch": {
-  "key": "d4593da454",
+  "key": "eb1165f459",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3185,24 +3185,24 @@
   "last": "2026-12-26"
  },
  "textiles/sheet-bend": {
-  "key": "34ebb82d4c",
+  "key": "559a8d4c0c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "textiles/spinning": {
-  "key": "da940bcafd",
+  "key": "bb11c60760",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "textiles/twill": {
-  "key": "9e9f9185f3",
+  "key": "75dfcf00be",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "typography": {
-  "key": "bd1e211fef",
+  "key": "f9d12bbe55",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "typography/baseline-grid": {
   "key": "bf0da2a1fa",
@@ -3210,39 +3210,39 @@
   "last": "2026-12-26"
  },
  "typography/justification": {
-  "key": "497bc77235",
+  "key": "b6c4dcfcd2",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "typography/kerning": {
-  "key": "7fd9321b09",
+  "key": "2c5a4d9b70",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "typography/leading": {
-  "key": "442698a6b3",
+  "key": "7ad7005906",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "typography/measure": {
-  "key": "7aa811ac81",
+  "key": "752911f062",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "typography/serif": {
-  "key": "675c7cb5bb",
+  "key": "1e3ce3b4bc",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "typography/stroke-contrast": {
-  "key": "c970d504c1",
+  "key": "b97fe14eef",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "typography/tracking": {
-  "key": "da3d0c19f5",
+  "key": "dcb9a6327f",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "typography/x-height": {
   "key": "c323223310",
@@ -3260,22 +3260,22 @@
   "last": "2026-12-26"
  },
  "voting/borda-count": {
-  "key": "17f433d3d5",
+  "key": "b847a60bbc",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "voting/condorcet-paradox": {
-  "key": "680dd7f252",
+  "key": "dd52ad729c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "voting/electoral-college": {
-  "key": "29cacc9172",
+  "key": "11890cf723",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "voting/gerrymandering": {
-  "key": "58b5ebed6c",
+  "key": "9d209fd814",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3285,9 +3285,9 @@
   "last": "2026-12-26"
  },
  "voting/plurality": {
-  "key": "773494120a",
+  "key": "f7029f33d4",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "voting/proportional-seats": {
   "key": "f70aa76096",
@@ -3295,7 +3295,7 @@
   "last": "2026-12-26"
  },
  "voting/ranked-choice": {
-  "key": "ffe00ec3f9",
+  "key": "3fe19b65f0",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3305,19 +3305,19 @@
   "last": "2026-12-26"
  },
  "watches": {
-  "key": "46da760a3f",
+  "key": "2adf34ec55",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "watches/automatic-rotor": {
-  "key": "c9fb71e6f9",
+  "key": "edb095443c",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "watches/balance-wheel": {
-  "key": "788925c1fe",
+  "key": "667dfce2dc",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "watches/barrel": {
   "key": "cd06435cce",
@@ -3325,9 +3325,9 @@
   "last": "2026-12-25"
  },
  "watches/beat-rate": {
-  "key": "8b16afa2c0",
+  "key": "d8303cd404",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "watches/date-wheel": {
   "key": "21cfca4033",
@@ -3335,7 +3335,7 @@
   "last": "2026-12-25"
  },
  "watches/escapement": {
-  "key": "3adf4c88c5",
+  "key": "bc70e6fe38",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3345,14 +3345,14 @@
   "last": "2026-12-25"
  },
  "watches/isochronism": {
-  "key": "911a4f2f0f",
+  "key": "5da2242e61",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "watches/jewel-bearing": {
-  "key": "26d8706ce7",
+  "key": "aa9e186782",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "watches/mainspring": {
   "key": "46de508a1c",
@@ -3370,27 +3370,27 @@
   "last": "2026-12-25"
  },
  "watches/slipping-spring": {
-  "key": "0e921cb7a4",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "watches/sweep-second-hand": {
-  "key": "53bc86c45a",
-  "first": "2026-12-25",
-  "last": "2026-12-25"
- },
- "watches/tourbillon": {
-  "key": "e07a6d377a",
+  "key": "1601800b9a",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
- "water": {
-  "key": "08983c7c0c",
+ "watches/sweep-second-hand": {
+  "key": "c0640cd456",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
+ },
+ "watches/tourbillon": {
+  "key": "222470b3f4",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
+ },
+ "water": {
+  "key": "4bca09b374",
+  "first": "2026-12-25",
+  "last": "2026-12-27"
  },
  "water/archimedes-screw": {
-  "key": "f731eda7b6",
+  "key": "c461c798c1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3405,19 +3405,19 @@
   "last": "2026-12-25"
  },
  "water/communicating-vessels": {
-  "key": "277e8987bc",
+  "key": "69c19d48c5",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "water/float-valve": {
-  "key": "d3251e794a",
+  "key": "7802347c8c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "water/hull": {
-  "key": "c1da3c06d0",
+  "key": "8df850e5db",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "water/hydraulic-press": {
   "key": "f27060ccaf",
@@ -3425,9 +3425,9 @@
   "last": "2026-12-25"
  },
  "water/hydraulic-ram": {
-  "key": "6410462e28",
+  "key": "5ce09e385d",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "water/lift-pump": {
   "key": "90114d866a",
@@ -3435,19 +3435,19 @@
   "last": "2026-12-25"
  },
  "water/siphon": {
-  "key": "3a687db9e3",
+  "key": "0a5c67381a",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "water/stability": {
-  "key": "f1ced8ef2a",
+  "key": "6aaf8ea812",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "water/u-bend": {
-  "key": "b0f009f580",
+  "key": "a0808c67b9",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "water/water-tower": {
   "key": "8045849b1d",
@@ -3455,17 +3455,17 @@
   "last": "2026-12-25"
  },
  "weather": {
-  "key": "208dda739a",
+  "key": "bd99f03e4f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "weather/blue-sky": {
-  "key": "91c84ba64c",
+  "key": "7a17811a92",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "weather/cloud": {
-  "key": "a4001049b6",
+  "key": "9bea05a7f3",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3475,27 +3475,27 @@
   "last": "2026-12-26"
  },
  "weather/dew-point": {
-  "key": "5bc348eb5e",
+  "key": "3eb44d56c3",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "weather/front": {
-  "key": "b2df714ce3",
+  "key": "8fcd9b493f",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "weather/greenhouse-effect": {
-  "key": "5068868ae1",
+  "key": "2dde211000",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "weather/hurricane": {
-  "key": "f3e6642075",
+  "key": "3e5530d89c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "weather/lightning": {
-  "key": "fc75745a70",
+  "key": "1b4e880d03",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3505,17 +3505,17 @@
   "last": "2026-12-26"
  },
  "weather/rain": {
-  "key": "500c2339fa",
+  "key": "99fce772cf",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "weather/sea-breeze": {
-  "key": "c856d786b3",
+  "key": "759d737501",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "weather/snowflake": {
-  "key": "03ff4580bb",
+  "key": "464c9b00b3",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
@@ -3525,32 +3525,32 @@
   "last": "2026-12-26"
  },
  "weather/tornado": {
-  "key": "987c2519a8",
+  "key": "1d7fb5a234",
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
  "wheels": {
-  "key": "752ec9dd0c",
+  "key": "b3db91864b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/ackermann-steering": {
-  "key": "c489a3779f",
+  "key": "ef070448de",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/anti-lock-brakes": {
-  "key": "be7faf5de5",
+  "key": "d41bb87e34",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "wheels/clutch": {
-  "key": "c1a816d851",
+  "key": "f84dcb3fc1",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/contact-patch": {
-  "key": "c7d1cb3e51",
+  "key": "04ccf6246b",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3560,29 +3560,29 @@
   "last": "2026-12-26"
  },
  "wheels/derailleur": {
-  "key": "3a40010c5e",
+  "key": "c848654ad6",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/differential": {
-  "key": "e548a40f27",
+  "key": "f496e731a5",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/disc-brake": {
-  "key": "1f8ec14b73",
+  "key": "da27a48781",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/firing-order": {
-  "key": "c06147ab59",
+  "key": "48a6ae7705",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/four-stroke-cycle": {
-  "key": "33769bdc57",
+  "key": "ba9c5e38bd",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "wheels/freewheel": {
   "key": "d3d5432d57",
@@ -3590,17 +3590,17 @@
   "last": "2026-12-26"
  },
  "wheels/gearbox": {
-  "key": "95b77f1549",
+  "key": "b9df712c6c",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/regenerative-braking": {
-  "key": "0ac3a64c1d",
+  "key": "2012198139",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "wheels/spoked-wheel": {
-  "key": "98aeeae13f",
+  "key": "71ffea7d99",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
@@ -3610,13 +3610,13 @@
   "last": "2026-12-26"
  },
  "wheels/suspension": {
-  "key": "9d59bb3de6",
+  "key": "0548e6a878",
   "first": "2026-12-25",
   "last": "2026-12-26"
  },
  "wheels/trail": {
-  "key": "f03c45f316",
+  "key": "ba1003b224",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  }
 }

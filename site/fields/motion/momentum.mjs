@@ -70,7 +70,7 @@ export default {
   notes: {
     answer: "It goes into whatever was hit. While two things touch, each pushes the other equally hard in opposite directions for the same moment, so one gains exactly what the other loses. Count how much is moving, times how fast, and in which direction. That total is momentum, and a crash cannot change it.",
     meet: [["Pool", "A cue ball that slides without rolling stops dead when it hits another ball full on. The other ball leaves at nearly the speed the cue ball had."], ["Crash investigators", "Skid marks show how two cars moved off after they hit. Adding up both momentums helps show how fast each one was going before."], ["Stepping off a boat", "Step toward the dock and the boat slides the other way. You gain some momentum one way, and the boat gains the same amount the other way."]],
-    number: ["0", "What the sideways arrows add up to after two protons meet head on at CERN. When they do not add up to zero, something unseen has flown off with the rest."],
+    number: ["0", "What the sideways arrows add up to after two protons meet head on at CERN. When the measured ones do not, something unseen may have flown off with the rest."],
     wrong: ["When two cars crash and stop, their motion is destroyed.", "Meeting head on at the same speed, two equal cars have momentums that point opposite ways. The total was zero before the crash, and it is zero after."],
     about: { name: "Momentum", wiki: "https://en.wikipedia.org/wiki/Momentum" }, see: ["spaceflight/rocket-equation", "sports/restitution", "spaceflight/gravity-assist"],
   },

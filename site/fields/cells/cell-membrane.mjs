@@ -105,10 +105,10 @@ export default {
     { say: "Salt in water comes apart into pieces with an electric charge. Water clings to each one like a coat. Oil can't hold it that tightly, so the coat stays on and the piece stays out.", at: "r", on: "jelly", set: { bow: 0.34, cell: 1, salt: 1, turn: -1.5708, dr: 0.36 }, frame: [-142, -74, 200, 148], tall: [-142, -100, 210, 230], room: [0, 0, 0.62, 1] },
     { say: "The cell needs those pieces, so it builds gates.", size: "l", at: "r", on: "jelly", set: { bow: 0.34, cell: 1, salt: 1, gates: 1, turn: -1.5708, dr: 0.36 }, frame: [-112, -84, 200, 168], tall: [-142, -100, 210, 230], room: [0, 0, 0.62, 1] },
     { say: "A gate is a protein, and this one is for potassium. Its walls hold potassium as closely as water does, so the coat comes off and the piece goes through.", at: "tl", set: { bow: 0.34, cell: 1, gates: 1, pot: 1 }, frame: [-90, -138, 180, 214], tall: [-74, -118, 148, 210], room: [0.38, 0, 1, 1] },
-    { say: "Sodium, from table salt, is smaller, yet it can't pass. It is too small to touch the walls all around. Its coat of water holds it better, so the coat stays on.", at: "tr", set: { bow: 0.34, cell: 1, gates: 1, sod: 1 }, frame: [-84, -130, 142, 120], tall: [-50, -122, 100, 120], room: [0, 0.04, 0.72, 1] },
-    { say: "Oil stops what water holds on to tightly, such as salt and sugar. Each of those the cell needs gets a gate of its own. By building gates, opening them and shutting them, the cell chooses.", at: "tl", set: { bow: 0.34, cell: 1, gates: 1 }, frame: [-480, -110, 960, 560], tall: [-250, -200, 640, 620], room: [0, 0.18, 1, 1] },
+    { say: "Sodium, from table salt, is smaller, yet it hardly ever passes. It is too small to touch the walls all around. Its coat of water holds it better, so the coat stays on.", at: "tr", set: { bow: 0.34, cell: 1, gates: 1, sod: 1 }, frame: [-84, -130, 142, 120], tall: [-50, -122, 100, 120], room: [0, 0.04, 0.72, 1] },
+    { say: "Oil stops what water holds on to tightly, such as salt and sugar. Those the cell needs get gates of their own. By building gates, opening them and shutting them, the cell chooses.", at: "tl", set: { bow: 0.34, cell: 1, gates: 1 }, frame: [-480, -110, 960, 560], tall: [-250, -200, 640, 620], room: [0, 0.18, 1, 1] },
   ],
-  play: { say: "Push the oxygen, the purple sodium, the yellow potassium and the sugar ring through the skin. One of them never gets in. Find out which.", at: "bl", on: "jelly", set: { bow: 0.34, cell: 1, gates: 1, hold: 1 }, ...VIEW, room: [0, 0, 1, 0.86] },
+  play: { say: "Push the oxygen, the purple sodium, the yellow potassium and the sugar ring through the skin. One of them finds no gate here and stays out. Find out which.", at: "bl", on: "jelly", set: { bow: 0.34, cell: 1, gates: 1, hold: 1 }, ...VIEW, room: [0, 0, 1, 0.86] },
   handles: HELD.map(([n, free, door, r], i) => ({ keys: [n + "d", n + "h"], ranges: [[-112, 226], [-104, 112]], key: n + "d", min: -112, max: 226, label: ["through the membrane", "along the membrane"].map((way) => `${["The oxygen", "The sodium", "The potassium", "The sugar"][i]}, ${way}`), from: 11, keeps: true, value: (s) => where(["oxygen", "sodium", "potassium", "sugar"][i], s[n + "h"]), at: (s, env) => { TURN = lean(s, env); return spot(curl(s), s[n + "d"], s[n + "h"]).slice(0, 2); }, drag: (p, s, env) => push(p, s, env, n + "d", n + "h", free, door, r) })),
   thumb: 0, strip: [2, 3, 6, 8],
   draw(g, s0, page) {
@@ -116,7 +116,7 @@ export default {
     g.with({ at: T }, () => paint(g, s, env));
   },
   notes: {
-    answer: "The skin of a cell, its membrane, is a film of fat molecules two deep, with oil in the middle. Things that mix with oil, such as oxygen, slip straight through. Things that water holds on to tightly, such as salt and sugar, are stopped. For those the cell builds gates out of protein, each for one kind of thing.",
+    answer: "The skin of a cell, its membrane, is a film of fat molecules two deep, with oil in the middle. Things that mix with oil, such as oxygen, slip straight through. Things that water holds on to tightly, such as salt and sugar, are stopped. For those the cell builds gates out of protein, most of them for one kind of thing.",
     meet: [
       ["Soap on your hands", "Soap molecules have a head and an oily tail too. They push into the film around many germs, including the flu virus, and pull it apart."],
       ["Numb at the dentist", "The injection slips through the skin of a nerve cell, then blocks its sodium gates from the inside. With those shut, no pain signal gets sent."],
@@ -124,7 +124,7 @@ export default {
       ["A nerve at work", "Every thought runs on sodium and potassium passing through gates like these. A single one can pass tens of millions of pieces in a second."],
     ],
     number: ["5 nm", "thickness of a cell's skin. Twenty thousand of them stacked up would be as thick as a sheet of paper."],
-    wrong: ["It is a sieve, and small things get through.", "Size is not what decides. A piece of sodium is smaller than oxygen, and the skin stops it. What counts is whether a thing will leave water for oil."],
+    wrong: ["It is a sieve, and small things get through.", "Size alone does not decide. A piece of sodium is smaller than oxygen, and the skin stops it. What counts most is whether a thing will leave water for oil."],
     about: { name: "Cell membrane", wiki: "https://en.wikipedia.org/wiki/Cell_membrane" }, see: ["chemistry/osmosis", "body/nerve-impulse", "cooking/emulsion", "cells/protein-folding"],
   },
 };

@@ -62,7 +62,7 @@ export default {
   notes: {
     answer: "Near the surface rock is cold and brittle, so a hard push snaps it. Kilometers down it is hot and squeezed from every side. If the push is slow, the layers slide over one another and the rock itself creeps, crystal by crystal. Over millions of years a flat stack bends into arches and troughs.",
     meet: [["A road cut", "Where a highway slices through hills, look for stripes that climb, turn over and come back down."], ["The Appalachians", "Seen from space, the long curving ridges of Pennsylvania are the worn edges of folded layers. The hard layers still stand up."], ["Oil and gas", "They float up through wet rock and collect under the top of an arch, if a layer there is tight enough to hold them."], ["A phone book", "Curl one and its edge turns into a slope, because every page has slid past the next."]],
-    number: ["25 °C", "About how much warmer rock gets with every kilometer you go down. Ten kilometers down it is roughly 250 °C hotter than at the surface."],
+    number: ["25 °C", "About how much warmer rock gets with every kilometer you go down in the upper part of the crust. Ten kilometers down it is roughly 250 °C hotter than at the surface."],
     wrong: ["Rock has to melt before it can bend.", "Folded rock stayed solid the whole time. Heat, pressure and time let it creep, the way ice in a glacier does."],
     about: { name: "Fold (geology)", wiki: "https://en.wikipedia.org/wiki/Fold_(geology)" }, see: ["geology/fault", "geology/metamorphic-rock", "geology/plate-tectonics"],
   },

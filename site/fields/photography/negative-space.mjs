@@ -27,8 +27,8 @@ export default {
     { flood: "sea", say: "Same boat, same size, and\nnow you find her at once.", size: "l", at: "bl", room: full, frame: [-23, -11.4, 34, 21.25], tall: [-8.5, -11, 17, 20.5] },
     { flood: "sea", say: "Go in close and you see how she rows, with her back to where she is going and the dog as lookout. You can't see how alone she is.", at: "r", frame: [-2.7, -2.1, 5.4, 4.3], tall: [-2.4, -2.9, 4.9, 6] },
     { say: "Give her room, and the boat fills less than a hundredth of the picture. Photographers call all that water negative space.", at: "l", set: { fw: 48, bx: -0.16, by: 0.14, tag: 1 }, frame: [-17.3, -21.5, 50, 35.5], tall: [-11.1, -33, 31.8, 53.5] },
-    { say: "Where the room lies tells a story too. Ahead of her, it is somewhere to go.", at: "l", set: { fw: 18, bx: -0.33, by: -0.03 }, frame: [-3.7, -6.5, 19.2, 13.8], tall: [-3.2, -9.6, 12, 20] },
-    { say: "Slide the frame until the room lies behind her, and she is on her way out.", at: "r", set: { fw: 18, bx: 0.33, by: 0.03 }, frame: [-15.5, -7.2, 19.2, 13.8], tall: [-8.8, -10.6, 12, 20] },
+    { say: "Where the room lies tells a story too. Ahead of the boat, it is somewhere to go.", at: "l", set: { fw: 18, bx: -0.33, by: -0.03 }, frame: [-3.7, -6.5, 19.2, 13.8], tall: [-3.2, -9.6, 12, 20] },
+    { say: "Slide the frame until the room lies behind the boat, and she is on her way out.", at: "r", set: { fw: 18, bx: 0.33, by: 0.03 }, frame: [-15.5, -7.2, 19.2, 13.8], tall: [-8.8, -10.6, 12, 20] },
     { flood: "sea", say: "Water looks much the same everywhere, so nothing in it holds the eye. The boat is the one thing that is different, and the eye has nowhere else to stop.", at: "tl", room: full, frame: [-37, -21, 58, 36.25], tall: [-15, -20, 30, 38] },
   ],
   play: { say: "Make her look as lonely as you can. Drag her boat, and drag the corner of the picture.", at: "l", set: { fw: 22, bx: -0.24, by: -0.1, tag: 1, free: 1 }, frame: [-14.2, -10.2, 28.4, 21], tall: [-8.9, -15, 17.8, 31] },
@@ -56,7 +56,7 @@ export default {
     if (s.tag > 0.01) { const part = share(s, env); g.label(`boat ${part.toFixed(1)}%   water ${(100 - part).toFixed(1)}%`, [B[0], B[1] + B[3] + 27 * env.px], { size: 14, anchor: "start", color: look.ink, alpha: phase(s.tag, 0.5, 1) }); }
   },
   notes: {
-    answer: "The eye jumps around a picture and stops at whatever is different. In a crowd many things compete, and it has to try them one by one. Clear the space around a subject and there is only one place left to stop, so even a very small thing gets all the attention. Photographers call the cleared part negative space.",
+    answer: "The eye jumps around a picture and stops at whatever is different. In a crowd many things compete, and it often has to try them one by one. Clear the space around a subject and there is only one place left to stop, so even a very small thing gets all the attention. Photographers call the cleared part negative space.",
     meet: [
       ["Think Small", "In 1959 Volkswagen advertised the Beetle with a tiny car on a nearly blank page. The bare background sends every eye to the car."],
       ["Pine trees in mist", "More than 400 years ago the Japanese painter Hasegawa Tohaku put a few pines on two folding screens and left most of the paper bare. The bare paper is the mist."],

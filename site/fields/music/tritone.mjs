@@ -82,7 +82,7 @@ export default {
     if (s.tell > 0.01) { const n6 = gap(s), p = add(tall ? [63, -196] : [view[0] + 0.033 * (view[2] - view[0]), -122], tall ? [240 * (1 - smooth(s.tell)), 0] : [-520 * (1 - smooth(s.tell)), 0]), o = { fill: n6 === 6 ? look.string : look.ink, anchor: "start" }; g.type(String(n6), p, tall ? 56 : 66, o).type("semitones", add(p, tall ? [1, 36] : [40, 10]), tall ? 13.5 : 30, o); }
   },
   notes: {
-    answer: "Two notes six semitones apart make a tritone, half of an octave. Their swings never settle into step, and each note is one small step from a pair that sounds settled. Composers have followed the tritone with that small step for hundreds of years, so the ear waits for it.",
+    answer: "Two notes six semitones apart make a tritone, half of an octave. On a guitar their swings never settle into step, and each note is one small step from a pair that sounds settled. Composers have followed the tritone with that small step for hundreds of years, so the ear waits for it.",
     meet: [
       ["The end of a blues verse", "The last chord before the return home is usually a seventh chord. It has a tritone inside, and it slides to the next chord by the small step."],
       ["Maria, from West Side Story", "The first two notes of the name are a tritone. The third moves up one semitone and rests."],

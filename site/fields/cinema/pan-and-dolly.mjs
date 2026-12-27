@@ -42,7 +42,7 @@ export default {
     { say: "The camera turned, but its lens stayed in the same spot. It is still one line, and nothing comes apart.", at: "r", set: { ...PAN, ...HIGH, line: 1, wedge: 1 }, frame: fit(HIGH, [...body(HOME), [-60, 1050, 0], [560, 1050, 0], [205, 1200, 330]], 10), tall: fit(HIGH, [...body(HOME), [0, 1050, 0], [460, 1050, 0], [205, 1200, 330]], 6, true) },
     { say: "Now roll it sideways, and the post leaves the moon behind.", size: "l", at: "bl", set: { ...ROLL, line: 1 }, frame: fit(LOW, [...corners(ROLL), [60, 450, 190]], 4), tall: fit(LOW, corners(ROLL), 6, true) },
     { say: "This is a dolly. The lens has moved, so the one line has split in two. The line to the near post swung a lot, the line to the far moon half as much.", at: "l", set: { ...ROLL, ...HIGH, line: 1, wedge: 1, was: 1 }, frame: fit(HIGH, [...body(250), [-60, 1050, 0], [560, 1050, 0], [205, 1200, 330]], 10), tall: fit(HIGH, [...body(250), [0, 1050, 0], [460, 1050, 0], [205, 1200, 330]], 6, true) },
-    { say: "Near things slide past far ones only when the lens itself travels. A dolly feels like walking. A pan feels like turning your head.", at: "r", set: { ...WALK, ...SIDE, line: 1 }, frame: fit(SIDE, [...corners(WALK), [SHE, 450, 190], [170, 600, 200]], 4), tall: fit(SIDE, [...corners(WALK), [SHE, 450, 190]], 0, true) },
+    { say: "In a still scene, near things slide past far ones only when the lens itself travels. A dolly feels like walking. A pan feels like turning your head.", at: "r", set: { ...WALK, ...SIDE, line: 1 }, frame: fit(SIDE, [...corners(WALK), [SHE, 450, 190], [170, 600, 200]], 4), tall: fit(SIDE, [...corners(WALK), [SHE, 450, 190]], 0, true) },
   ],
   play: { say: "Swing the window to turn the camera, or roll the cart along its rails. Only one of them can pull the post off the moon.", at: "bl", room: [0.13, 0.03, 1, 0.95], set: { side: 200, pan: 4, ...HANDS, line: 1, wedge: 1 }, frame: fit(HANDS, [...body(40), ...body(300), [205, 1200, 335]], 4), tall: fit(HANDS, [...body(80), ...body(290), [205, 1200, 340]], 4, true) },
   handles: [
@@ -95,7 +95,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Watch something near against something far. If they slide across the picture together, the camera turned on the spot, which is a pan. If the near one slides past the far one, the camera itself moved, which is a dolly. Only a lens in a new place can see things line up in a new way.",
+    answer: "Watch something near against something far, both standing still. If they slide across the picture together, the camera turned on the spot, which is a pan. If the near one slides past the far one, the camera itself moved, as it does in a dolly shot. Only a lens in a new place can see things line up in a new way.",
     meet: [
       ["A car window", "Fence posts whip past, a barn drifts and the hills hardly move. That is a dolly shot, and you are the camera."],
       ["Old cartoons", "Animators painted trees, houses and hills on separate sheets of glass and slid them at different speeds, so a flat drawing seemed to be filmed by a moving camera."],

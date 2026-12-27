@@ -78,7 +78,7 @@ export default {
     if (a < 1) slices(g, look, list); if (a > 0 && b < 1) g.with({ alpha: a }, () => round(g, look, list, true)); if (b > 0) g.with({ alpha: b }, () => round(g, look, list, false));
   },
   notes: {
-    answer: "Both sides show the same loops. When a loop is pushed through the one below it from front to back, its top and feet stay in front as a bump, called a purl. From behind, that loop comes toward you and shows its two sides as a V, called a knit stitch.",
+    answer: "Both sides show the same loops. When a loop is pushed through the one below it from front to back, the old loop's top stays in front, with the new yarn below it. Together they make a bump, called a purl. From behind, the new loop comes toward you and shows its two sides as a V, called a knit stitch.",
     meet: [
       ["Inside a T-shirt", "T-shirt cloth is knitted too. With a magnifying glass you can see tiny Vs on the outside and rows of purl bumps on the inside."],
       ["A beginner's scarf", "Knit every row and both sides come out in ridges. The work is turned around after each row, so every second row shows its back."],

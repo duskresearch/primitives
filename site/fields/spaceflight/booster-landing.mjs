@@ -70,7 +70,7 @@ export default {
     });
   },
   notes: {
-    answer: "A booster, the bottom part of a rocket, lights one engine at exactly the right height. Nearly empty, it weighs less than that engine's push, so it can slow down for a landing but cannot hover. The engine must start so that the speed runs out at the deck. Too early and the rocket stops in the air and climbs again. Too late and it crashes.",
+    answer: "This booster, the bottom part of a rocket, lights one engine at the right height. Nearly empty, it weighs less than that engine's push, so it can slow down for a landing but cannot hover. The engine must start so that the speed runs out at the deck. Too early and the rocket stops in the air and climbs again. Too late and it crashes.",
     meet: [
       ["Falcon 9", "Its first stage first landed on 21 December 2015, about ten minutes after launch. It uses one of its nine engines for the last part, and even that one is too strong to let it hover."],
       ["The barges", "SpaceX names the ones it lands on after starships in Iain M. Banks's novels. One is called Of Course I Still Love You."],

@@ -42,7 +42,7 @@ export default {
     { say: "Cut a slice out of the lock. A flat strip of metal, called a wafer, sits in a slot across the plug. A spring pushes its end into a groove in the iron, so the plug can't turn.", at: "l", ...cam(2, [76, 10, [116, 0, 0], 220, 196], [76, 12, [116, 0, 0], 162, 230]) },
     { say: "The key goes through a hole in the wafer and lifts it. But a high part of the key lifts it too far, and now its other end sticks out.", at: "br", ...cam(3, [54, 14, [30, 0, 6], 340, 228], [64, 28, [50, 0, 0], 176, 280]) },
     { say: "A notch lets it down again. The wafer is exactly as long as the plug is wide. So at one height both ends are in, and the plug turns.", at: "r", ...cam(4, [60, 14, [66, 0, 6], 244, 206], [68, 22, [70, 0, 0], 170, 260]) },
-    { say: "Wafers are punched from thin sheet metal, like cookies from dough. That makes the lock cheap. But the hole is at a different height in each one.", at: "bl", ...cam(5, [82, 8, [60, 0, 66], 370, 290], [84, 8, [60, 0, 66], 296, 330]) },
+    { say: "Wafers are punched from thin sheet metal, like cookies from dough. That makes the lock cheap. But the hole can be at a different height in each one.", at: "bl", ...cam(5, [82, 8, [60, 0, 66], 370, 290], [84, 8, [60, 0, 66], 296, 330]) },
     { say: "The right key squares them up like a deck of cards.", size: "l", at: "l", ...cam(6, [56, 22, [30, 0, 0], 210, 190], [66, 32, [30, 0, 0], 150, 250]), room: [0.44, 0.06, 0.97, 0.94] },
     { say: "With any other key, some ends stick out above the plug and some below. It can't turn.", at: "br", ...cam(7, [44, 12, [66, 0, 0], 270, 160], [62, 22, [60, 0, 0], 176, 280]) },
     { say: "But cheap parts fit loosely. Twist the wrong key gently and wiggle it. A wafer that comes level slips a corner under the iron and stays there. Soon all five are caught, and the plug turns.", at: "tl", ...cam(8, [82, 6, [CUT, 35, 63], 146, 91], [82, 8, [CUT, -6, 46], 66, 143], { wrong: 1 }), room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1] },
@@ -91,7 +91,7 @@ export default {
     if (gone > -890) show(g, view, (w) => key(w, look, { cuts, out: out - gone, aside, turn, to: out }));
   },
   notes: {
-    answer: "Each wafer in the lock is a flat strip of metal, exactly as long as the plug is wide, with a hole for the key. The hole is at a different height in every wafer. Only the notches of the right key hold all of them level at once. Then no end sticks out, and the plug can turn.",
+    answer: "Each wafer in the lock is a flat strip of metal, exactly as long as the plug is wide, with a hole for the key. The hole can be at a different height in each wafer. Only the notches of the right key hold all of them level at once. Then no end sticks out, and the plug can turn.",
     meet: [
       ["A filing cabinet", "The small number on the face of the lock is its key code. A locksmith can cut a new key from that number without ever seeing the old one."],
       ["Older cars", "By 1915 Briggs & Stratton was putting wafer locks in its ignition switches. Car makers used them for decades, often with keys cut along both edges."],

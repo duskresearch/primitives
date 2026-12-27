@@ -57,7 +57,7 @@ export default {
     const [x, y, z] = hold(s); hand(g, look, { at: w.p([x + 1100 * (1 - phase(q, 0.6, 0.8)) ** 1.5, y, z]), pose: "grip", sleeve: 1400 });
   },
   notes: {
-    answer: "The rope runs back and forth over the wheels, so four strands of it hold up the anvil and each strand carries a quarter. The pull is equal all along a rope, so the hand carries a quarter too. In return, it must pull in four times as much rope.",
+    answer: "The rope runs back and forth over the wheels, so four strands of it hold up the anvil and each strand carries a quarter. The wheels turn freely, so the pull is equal all along the rope, and the hand carries a quarter too. In return, it must pull in four times as much rope.",
     meet: [
       ["Cranes", "The hook hangs from several strands of the same steel cable. Count the strands above the hook and you know how many times lighter the pull on the cable is."],
       ["Sailboats", "The rope that pulls in the big sail runs back and forth between two sets of wheels, so one person can hold it against the wind."],

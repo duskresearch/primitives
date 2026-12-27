@@ -20,9 +20,9 @@ export default {
   title: { at: "tl", frame: [-400, -3100, 8600, 5375], tall: [3700, -2800, 4600, 5400], room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 0.95] },
   beats: [
     { say: "A road laid straight across would have to carry all its own weight by bending. Long before it got this far, it would snap.", at: "tl", room: [0, 0.25, 1, 1], tallRoom: [0, 0.14, 1, 0.94], set: { tower: 0, rope: 0, back: 0, snap: 1 }, frame: [-4700, -500, 9400, 2900], tall: [-3400, -900, 4000, 3600] },
-    { say: "So hang it from a steel cable between two towers. Then nothing has to bend. But a tight cable pulls at both its ends, and it drags the towers in.", at: "tc", room: [0, 0.22, 1, 1], tallRoom: [0, 0.2, 1, 0.9], set: { back: 0, lean: 7, pull: 1, both: 0.5 }, frame: [-7300, -2600, 14600, 5000], tall: [1700, -2750, 5200, 5200] },
+    { say: "So hang it from a steel cable between two towers. Then the road hardly has to bend. But a tight cable pulls at both its ends, and it drags the towers in.", at: "tc", room: [0, 0.22, 1, 1], tallRoom: [0, 0.2, 1, 0.9], set: { back: 0, lean: 7, pull: 1, both: 0.5 }, frame: [-7300, -2600, 14600, 5000], tall: [1700, -2750, 5200, 5200] },
     { say: "Start again. Carry the cable over the top and on down to a block of concrete buried in the shore. Now each tower is pulled both ways at once, and it stands straight.", at: "tr", room: [0, 0.1, 1, 1], tallRoom: [0, 0.14, 1, 0.92], set: { deck: 0, both: 1 }, frame: [3700, -2700, 8200, 4300], tall: [4450, -2700, 7200, 4500] },
-    { say: "The road goes up a piece at a time, from the middle out. The cable finds a new curve for every piece, and pulls a little harder.", at: "tc", room: [0, 0.16, 1, 1], tallRoom: [0, 0.14, 1, 0.92], set: { deck: 0.46, pull: 1 }, frame: [-3700, -1300, 7400, 2700], tall: [-600, -1500, 4300, 3100] },
+    { say: "The road goes up a piece at a time, here from the middle out. The cable finds a new curve for every piece, and pulls a little harder.", at: "tc", room: [0, 0.16, 1, 1], tallRoom: [0, 0.14, 1, 0.92], set: { deck: 0.46, pull: 1 }, frame: [-3700, -1300, 7400, 2700], tall: [-600, -1500, 4300, 3100] },
     { say: "At the top of a tower the two pulls add up to one push, straight down. Stone is good at being pushed.", at: "tl", room: [0.354, 0.02, 1, 1], tallRoom: [0, 0.16, 1, 1], set: { pull: 1, push: 1 }, frame: [3600, -2980, 5200, 5160], tall: [4500, -2750, 3000, 4900] },
     { say: "Walk out to the middle. Your weight and the weight of the road go up the rods and into the cable, and the cable can only pull.", at: "l", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], set: { pull: 1, fat: 0.08, walk: 1 }, frame: [195, -396.5, 655, 409], tall: [427.5, -337, 255, 492] },
     { say: "The block weighs twice what the cables pull, so it stays.", at: "tr", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], set: { pull: 1, hold: 1 }, frame: [7160, -1479, 4500, 2812], tall: [9140, -2380, 2420, 4800] },
@@ -108,7 +108,7 @@ export default {
     if (gap > 0) g.with({ alpha: phase(s.cut, 0.45, 0.5) }, () => section(g, look, c, fall, open, phase(s.cut, 0.7, 1)));
   },
   notes: {
-    answer: "The road hangs from the cables, and the cables pull. The two towers only prop them up in the air. At each end the cable runs over a tower and down to a heavy block in the shore. The blocks keep the cables tight, and tight cables are what hold the road up.",
+    answer: "The road hangs from the cables, and the cables pull. The two towers only prop them up in the air. At each end the cable runs over a tower and down to a heavy block or solid rock in the shore. These anchors keep the cables tight, and tight cables are what hold the road up.",
     meet: [
       ["The Golden Gate Bridge, San Francisco", "Each of its two main cables is a bundle of 27,572 wires."],
       ["The Brooklyn Bridge, New York", "At each shore the cables end inside a block of stone that weighs 54,000 tons. The rooms in the block stay cool all year, and they were once rented out to store wine."],

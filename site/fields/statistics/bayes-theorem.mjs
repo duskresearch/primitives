@@ -63,7 +63,7 @@ export default {
       ["A doctor's questions", "Every answer you give removes some illnesses and leaves others standing. The common ones start ahead."],
     ],
     number: ["0", "No clue can raise a belief that starts here. Any share of nothing is still nothing, so leave a little room for whatever might be true."],
-    wrong: ["Strong evidence tells you the answer by itself.", "Evidence only moves a starting point. The same clue leaves two rooms with different chances if they began with different chances."],
+    wrong: ["Strong evidence tells you the answer by itself.", "Evidence only moves a starting point. Two rooms can fit the same clue equally well and still end with different chances, because they began with different chances."],
     about: { name: "Bayes' theorem", wiki: "https://en.wikipedia.org/wiki/Bayes%27_theorem" }, see: ["statistics/false-positives", "statistics/p-value"],
   },
 };

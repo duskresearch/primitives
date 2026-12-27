@@ -77,7 +77,7 @@ export default {
     if (s.fy < 2200) hawk(g, look, falcon, -TAU / 4 - 0.85 * clamp(s.fx / 900, -1, 1), t);
   },
   notes: {
-    answer: "Each bird follows a few habits: keep from bumping its neighbors, fly the way they fly, and stay near them. It watches only about seven birds. When one turns, those beside it copy it, then the birds beside them do. The turn passes through the flock so fast that a thousand birds seem to move as one.",
+    answer: "Each starling follows a few habits: keep from bumping its neighbors, fly the way they fly, and stay near them. It watches only about seven birds. When one turns, those beside it copy it, then the birds beside them do. The turn passes through the flock so fast that a thousand birds seem to move as one.",
     meet: [
       ["Starlings at dusk", "On winter evenings starlings gather over the place where they will sleep. The largest flocks hold hundreds of thousands of birds."],
       ["Crowds in films", "In 1986 Craig Reynolds gave these three rules to simple birds inside a computer and they flocked. The bats in Batman Returns were made this way."],
@@ -85,7 +85,7 @@ export default {
       ["Walking through a station", "People in a busy hall also steer by whoever is nearest. Lanes going each way appear without anyone planning them."],
     ],
     number: ["7", "About how many neighbors each starling pays attention to, however big the flock is."],
-    wrong: ["A leader steers the flock.", "Any bird can start a turn, often one near the edge. The others only copy the birds beside them."],
+    wrong: ["A leader steers the flock.", "Among starlings any bird can start a turn, often one near the edge. The others only copy the birds beside them."],
     about: { name: "Flocking", wiki: "https://en.wikipedia.org/wiki/Flocking" }, see: ["animals/ant-trail", "animals/waggle-dance", "animals/predators-and-prey"],
   },
 };

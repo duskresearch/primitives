@@ -104,7 +104,7 @@ export default {
       const c = looks(st); w.decal([0, -BAR - 34, 0], [1, 0, 0], [0, -1, 0], () => g.type(`${c[0]} words, ${c[1].toLocaleString("en-US")} looks`, [0, 0], env.tall ? 44 : 36, { fill: look.spark, alpha: phase(s.web, 0.5, 1) })); w.done(); }
   },
   notes: {
-    answer: "A model has no memory of the chat itself. For every word it writes, it looks back over the text so far, and it can only take in a fixed amount, its context window, and no more. When a chat grows past that limit, the oldest lines fall outside, and whatever was said there is gone for the model.",
+    answer: "A model has no memory of the chat itself. For every word it writes, it looks back over the text so far, and it can only take in a fixed amount, its context window, and no more. When a chat grows past that limit, the oldest lines usually fall outside, and the model loses what was said there unless a note of it is put back in.",
     meet: [
       ["Long chats", "When a chatbot loses track of a rule you set an hour ago, the rule may have slid out. Say it again and it is back inside."],
       ["Apps that remember you", "Many keep a short list of notes about you and slip it into the text before every chat. The model reads those notes as if they were new."],
@@ -112,7 +112,7 @@ export default {
       ["Whole books", "Some models since 2024 take in a million tokens. That is roughly 750,000 English words, more than War and Peace."],
     ],
     number: ["2,048", "How many tokens GPT-3 could take in at once in 2020, about 1,500 words. A token is a word or a piece of one."],
-    wrong: ["The model learns about you as you talk.", "Its settings stay the same during a chat. All it knows about you is in the text it is given each time."],
+    wrong: ["The model learns about you as you talk.", "Its settings stay the same during a chat. What you told it is only in the text it is given each time."],
     about: { name: "Context window", wiki: "https://en.wikipedia.org/wiki/Context_window" }, see: ["ai/attention", "ai/token", "internet/cache", "computing/memory"],
   },
 };

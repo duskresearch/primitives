@@ -94,7 +94,7 @@ export default {
       ["At the doctor", "Doctors ask for ah because it lays the tongue flat, out of the way. Say ee and the tongue climbs up and hides the throat."],
       ["An X-ray in 1917", "The phonetician Daniel Jones laid a chain of small pieces of lead along his tongue and had it X-rayed while he held four vowels. A dot on each picture marks the highest point."],
     ],
-    number: ["3 cm", "About the farthest the top of the tongue moves between any two vowels."],
+    number: ["3 cm", "About the farthest the top of the tongue moves between any two vowels in the mouth drawn here."],
     wrong: ["English has five vowels.", "It has five vowel letters, with y helping out. In many accents beet, bit, bet, bat, spa, law, go, book and moon hold nine different vowel sounds, and there are more."],
     about: { name: "Vowel", wiki: "https://en.wikipedia.org/wiki/Vowel" }, see: ["music/resonance", "music/timbre", "music/harmonics", "body/lungs"],
   },

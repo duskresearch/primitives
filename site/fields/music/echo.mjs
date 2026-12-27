@@ -20,12 +20,12 @@ export default {
   title: { set: { quiet: 1 }, frame: [-56, -205, 545, 440], tall: [-172, -440, 344, 590] },
   beats: [
     { say: "Strike a drum in front of a stone wall. The skin shoves the air, and the shove runs outward as a ring of squeezed air.", at: "r", set: { q1: 385 } },
-    { say: "The wall does not budge, and the air piles up against it.", at: "r", set: { q0: 215, q1: 321, linger: 1 }, frame: [196, -105, 230, 190], tall: [-85, -436, 170, 215] },
+    { say: "The wall hardly budges, and the air piles up against it.", at: "r", set: { q0: 215, q1: 321, linger: 1 }, frame: [196, -105, 230, 190], tall: [-85, -436, 170, 215] },
     { say: "Squeezed twice as hard, the air pushes back the only way it can. The ring runs home in blue, and that is the echo.", at: "r", set: { q0: 318, q1: 600 }, frame: [-200, -230, 730, 460], tall: [-190, -440, 380, 610] },
     { say: "The echo grows as if a second drum stood behind the wall, equally far back.", size: "l", at: "br", set: { q1: 800, twin: 1, end: 172 }, frame: [-150, -205, 960, 420], room: [0, 0, 1, 0.8], tall: [-225, -850, 450, 1010] },
     { say: "The sound has to go there and back, so it comes late. Each stroke puts a red bead on the string, and its echo puts a blue one.", at: "r", set: { q1: 1500, beads: 1 }, frame: [-130, -128, 560, 440], tall: [-190, -455, 380, 735] },
     { say: "Sound covers 343 meters in a second, so from a wall 17 meters away the echo is a tenth of a second late. The drum is drawn far too large here.", at: "r", set: { d: TENTH, q1: 2300, beads: 1, size: 1, late: 1 }, frame: [-200, -190, 830, 600], tall: [-225, -640, 450, 1010] },
-    { say: "The walls of a room don't budge either, so the squeezed air pushes every sound back. It comes home so soon that your ear hears one sound.", at: "r", set: { d: 6, q1: 1500, beads: 1, size: 1, late: 1 }, frame: [-220, -210, 510, 510], tall: [-200, -310, 400, 620] },
+    { say: "The walls of a room hardly budge either, so the squeezed air pushes most of the sound back. It comes home so soon that your ear hears one sound.", at: "r", set: { d: 6, q1: 1500, beads: 1, size: 1, late: 1 }, frame: [-220, -210, 510, 510], tall: [-200, -310, 400, 620] },
   ],
   play: { say: "The drum now beats six times a second. Slide the wall until every echo lands on the next stroke.", at: "br", set: { d: 20, q1: BEAT, beads: 1, size: 1, late: 1, roll: 1, end: 285 }, frame: [-230, -215, 1330, 640], room: [0, 0, 1, 0.92], tall: [-250, -1040, 500, 1370] },
   handles: [{ key: "d", min: 5.5, max: 31, label: "Distance to the wall, in meters", from: 8, at: (s, env) => place(env.tall)([s.d * U + 23, 60]), drag: (p, s, env) => ((env.tall ? -p[1] : p[0]) - 23) / U,
@@ -64,7 +64,7 @@ export default {
     if (s.size > 0.01) { const b = tall ? R + 38 : -(R + 38); g.dim(pt([0, b]), pt([D, b]), `${Math.round(s.d)} m`, { stroke: look.ink, size: 16, above: true, halo: true, alpha: s.size }); }
   },
   notes: {
-    answer: "A hard wall does not move when sound hits it. The air bunches up against the wall, and that squeezed air pushes back, so the sound sets off the other way. It comes late because it has to travel to the wall and home again. From a wall 17 meters away or more, you easily hear it as a separate sound.",
+    answer: "A hard wall hardly moves when sound hits it. The air bunches up against the wall, and that squeezed air pushes back, so the sound sets off the other way. It comes late because it has to travel to the wall and home again. From a wall 17 meters away or more, you easily hear it as a separate sound.",
     meet: [
       ["Lake Königssee, Bavaria", "Tour boats stop beside a cliff while a crew member plays a trumpet or flugelhorn. The rock answers each phrase."],
       ["Concert halls", "Hundreds of echoes reach your seat too soon to hear one by one. They run together and make each note last. That is reverberation."],

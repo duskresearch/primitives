@@ -59,7 +59,7 @@ export default {
     for (const c of cols) { const k = c.own ? s.side : 0, to = tall ? [0, -400] : [405, 0]; g.with({ at: [lerp(c.seat[0], to[0], k), lerp(c.seat[1] + c.rise - 2 * R * c.a, to[1], k)], scale: T.size }, () => c.mark(g, look, c.a)); }
   },
   notes: {
-    answer: "People from Canaan living in Egypt and Sinai used a drawing of an ox head for the first sound of their word for ox. The Phoenicians wrote it on its side. The Greeks gave it to a vowel and stood it upright. A set of marks like these, one for each sound, is an alphabet.",
+    answer: "People from Canaan living in Egypt and Sinai used a drawing of an ox head for the first sound of their word for ox. The Phoenicians wrote it on its side. The Greeks gave it to a vowel and stood it upright. A set of marks like these, for single sounds, is an alphabet.",
     meet: [["The word alphabet", "It is the first two Greek letters, alpha and beta. Behind them stand the older words for ox and house."], ["Phone keypads", "A Greek, a Russian and an English keyboard look different, but most of their letters go back to the same Phoenician signs."], ["Korean", "Hangul was made on purpose in the 1440s. The shapes of its basic consonants show what the tongue, lips and throat do."]],
     number: ["22", "Letters in the Phoenician alphabet, every one a consonant. The Greeks turned a few they had no use for into vowels."],
     wrong: ["Every letter in English stands for one sound.", "English has 26 letters for about 44 sounds, so some letters do several jobs and some sounds need two, such as sh. Spanish and Finnish come much closer to one mark for each sound."],

@@ -89,7 +89,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Write the numbers down from 2. The first one still standing is prime, so strike out all its multiples, then move to the next one standing and do it again. Whatever is never struck is prime. Up to 121 you only need the multiples of 2, 3, 5, 7 and 11.",
+    answer: "Write the numbers down from 2. The first one still standing is prime, so strike out all its other multiples, then move to the next one standing and do it again. Whatever is never struck is prime. Up to 121 you only need the multiples of 2, 3, 5, 7 and 11.",
     meet: [
       ["Ancient Greece", "The method is called the sieve of Eratosthenes, after the librarian of Alexandria who also measured the size of the Earth."],
       ["Cicadas", "Some American cicadas come out of the ground every 13 or 17 years. Both are primes, and one idea is that this helps them dodge predators with shorter cycles."],

@@ -16,10 +16,10 @@ export default {
     { say: "A sweater is loops of yarn, and the loops are mostly air. That is what makes it soft and warm.", at: "r", set: { zoom: 1, mat: 0, tilt: -0.42 }, frame: [-40, -104, 224, 206], tall: [-60, -118, 120, 212] },
     { say: "Go closer, to one hair of that yarn. It is covered in scales, like a pine cone, and they all point to the tip.", at: "tl", set: { mat: 0, tilt: -0.42 }, frame: [-104, -62, 208, 130], tall: [-62, -84, 124, 190] },
     { say: "Here the blue hair is squeezed between other hairs, cut across. Push it root first and it slips through, because they ride up each scale and drop off its edge.", at: "bl", set: { crept: 2.6 * P, push: 1 }, frame: [-170, -104, 340, 208], tall: [-84, -130, 168, 260] },
-    { say: "Push it tip first and every edge catches. So it can travel one way, and never back.", at: "bl", set: { crept: 2 * P, push: -1, hook: 1 }, frame: [-110, -70, 220, 140], tall: [-62, -100, 124, 200] },
+    { say: "Push it tip first and every edge catches. So it creeps one way, and hardly ever back.", at: "bl", set: { crept: 2 * P, push: -1, hook: 1 }, frame: [-110, -70, 220, 140], tall: [-62, -100, 124, 200] },
     { say: "Washing rubs the wool back and forth, and soapy water helps the hairs slide. With every rub, each hair creeps a little deeper.", at: "tl", set: { crept: 2 * P, strokes: 3, soap: 1, roof: 0 }, frame: [-170, -128, 340, 214], tall: [-84, -110, 168, 260] },
-    { say: "Each hair drags its yarn along. The loops are pulled tight and the air is squeezed out.", at: "l", set: { zoom: 1, shut: 1, soap: 1 }, frame: [-182, -150, 372, 300], room: [0.36, 0, 1, 1], tall: [-120, -165, 240, 330] },
-    { say: "The sweater kept its wool\nand lost its air.", at: "tl", size: "l", set: { zoom: 0, shut: 1, soap: 1 }, frame: [-196, -152, 392, 330], room: [0.4, 0, 1, 1], tall: [-190, -180, 380, 400] },
+    { say: "Each hair drags its yarn along. The loops are pulled tight and much of the air is squeezed out.", at: "l", set: { zoom: 1, shut: 1, soap: 1 }, frame: [-182, -150, 372, 300], room: [0.36, 0, 1, 1], tall: [-120, -165, 240, 330] },
+    { say: "The sweater kept its wool\nand lost much of its air.", at: "tl", size: "l", set: { zoom: 0, shut: 1, soap: 1 }, frame: [-196, -152, 392, 330], room: [0.4, 0, 1, 1], tall: [-190, -180, 380, 400] },
   ],
   play: { say: "Rub the top hairs back and forth as long as you like. Try to get the blue hair to go back to the right.", at: "bl", set: { zoom: 2, shut: 0, crept: 2 * P, soap: 1 }, frame: [-170, -110, 340, 220], tall: [-90, -130, 180, 260] },
   handles: [{ keys: ["rub", "crept"], ranges: { rub: [-70, 70], crept: [0, 6000] }, key: "rub", min: -70, max: 70, label: ["Rub the hairs above", null], from: 8, value: (s) => { const n = Math.max(0, Math.round((s.crept - 2 * P) / P)); return n ? `The blue hair has crept ${n} ${n > 1 ? "scales" : "scale"} to the left, root first` : "The blue hair has not moved yet"; }, at: (s) => above(caught(step(s.lift)), where(s)), drag: (p, s) => { const to = clamp(p[0] - caught(step(s.lift)), -70, 70); return { rub: to, crept: rubbed(s.rub, to, s.crept) }; } }],
@@ -51,7 +51,7 @@ export default {
     for (const [m, word] of [[-1, "root"], [1, "tip"]]) g.label(word, tall ? [m * end * Math.cos(rot), m * end * Math.sin(rot)] : [m * end, Math.tan(rot) * m * end], { color: look.wool, size: 19, alpha: said });
   },
   notes: {
-    answer: "Wool hairs are covered in scales that all point to the tip. Rubbed together, a hair can slide root first but not back, so every rub drives it deeper into its neighbors. Hot soapy water makes that easier. Millions of hairs creep, pull the loops tight and push out the air. This is called felting.",
+    answer: "Wool hairs are covered in scales that all point to the tip. Rubbed together, a hair slides root first far more easily than back, so rubbing drives it deeper into its neighbors. Hot soapy water makes that easier. Millions of hairs creep, pull the loops tight and push out much of the air. This is called felting.",
     meet: [
       ["A hair from your head", "Slide it between finger and thumb. From root to tip it feels smooth. From tip to root it drags. Your hair has scales too."],
       ["Piano hammers", "They are covered in thick wool felt, so they can hit steel strings without a clang."],

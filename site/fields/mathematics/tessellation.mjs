@@ -46,7 +46,7 @@ const HEXES = grid(6).map(([i, j]) => { const c = hexAt(i, j); return { q: [c], 
 const BEND = { ax: 10, ay: 26, bx: 18, by: -22, cx: -26, cy: -5 }, NONE = { ax: 0, ay: 0, bx: 0, by: 0, cx: 0, cy: 0 };
 
 export default {
-  ask: "Why can hexagons cover a whole floor by themselves when pentagons cannot?",
+  ask: "Why can regular hexagons cover a whole floor by themselves when regular pentagons cannot?",
   opening: { yaw: -18, pitch: 58, up: 6, fl: 0.36, fr: 1.3, fb: 1.4, floor: 0, four: 0, go: 0, nums: 0, one: 0, balls: 0, from: 0, ...NONE },
   frame: [-110, -100, 220, 200], tall: [-110, -140, 220, 280],
   title: { set: { ...BEND, yaw: -24, pitch: 52, fl: 0.417 }, frame: [-220, -170, 440, 340], tall: [-170, -238, 340, 400], room: [0.3, 0, 1, 1] },
@@ -93,9 +93,9 @@ export default {
     if (s.balls > 0.01) { for (const k of [0, 1, 2]) point(w, look, [...middle(s, k), H + R], { alpha: s.balls, floor: H }); w.done(); }
   },
   notes: {
-    answer: "Where tiles meet at a point, their corners must add up to one full turn. Four squares do it, and so do six triangles or three hexagons. Pentagons leave a gap, and wider shapes cannot fit three to a point. Bend a side and both neighbors change together, so a bent floor stays closed.",
+    answer: "Where tiles meet corner to corner, the corners must add up to one full turn. Four squares do it, and so do six triangles or three hexagons. Regular pentagons leave a gap, and regular shapes with more than six sides cannot fit three to a point. Bend a side and both neighbors change together, so a bent floor stays closed.",
     meet: [
-      ["Honeycomb", "Bees build cells with six sides. They fill the comb with no gaps, and take less wax than squares or triangles holding the same honey."],
+      ["Honeycomb", "Honeybees build cells with six sides. They fill the comb with no gaps, and take less wax than squares or triangles holding the same honey."],
       ["Octagon floors", "Many old bathroom and hallway floors pair octagons with small squares, because octagons alone would leave square holes."],
       ["Soccer balls", "In the classic ball, a pentagon meets two hexagons at every corner. They fall short of a full turn, so the sheet curls up and closes into a ball."],
       ["The Alhambra", "Walls in this palace in Granada, Spain, carry tiles with bent sides that lock together. M. C. Escher copied them in 1936, then drew fish and birds that fit the same way."],

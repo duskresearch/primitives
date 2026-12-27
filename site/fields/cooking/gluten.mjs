@@ -71,7 +71,7 @@ export default {
   frame: TITLE.frame, tall: TITLE.tall,
   title: { set: { knead: 1, pull: 0.86 }, flood: "edge", ...TITLE, room: [0.02, 0.05, 0.98, 0.7] },
   beats: [
-    { say: "Pull on a lump of plain wet flour,\nand it tears.", at: "tl", flood: "edge", set: { pull: 0.32 }, frame: [-370, -190, 740, 390], tall: [-204, -222, 408, 444] },
+    { say: "Pull on flour and water, freshly mixed,\nand it tears.", at: "tl", flood: "edge", set: { pull: 0.32 }, frame: [-370, -190, 740, 390], tall: [-204, -222, 408, 444] },
     { say: "Up close, most of it is starch, in smooth grains. Between them lie the proteins, long chains wound up in balls and small clumps. No clump is joined to the next.", at: "bl", flood: "dough", frame: [-50, -32, 100, 58], tall: [-34, -42, 68, 84] },
     { say: "Kneading drags the chains out long. Where the orange spots of two chains meet, they stick.", at: "br", flood: "dough", set: { knead: 0.66 }, frame: [kx - 25, ky - 16, 50, 29], tall: [tx - 17, ty - 22, 34, 44] },
     { say: "After about ten minutes of kneading, every chain is tied to others. They make one net that runs through the whole dough. This net is gluten.", at: "bl", flood: "dough", set: { knead: 1 }, frame: [-60, -38, 120, 70], tall: [-42, -53, 84, 106] },
@@ -105,12 +105,12 @@ export default {
     });
   },
   notes: {
-    answer: "Wheat flour holds proteins wound up in balls and small clumps, with no net between them. Water loosens them, and kneading pulls them into long chains that stick to one another. The result is gluten, one springy net through the whole dough. It shares every pull among many links, so the dough stretches where plain wet flour tears.",
+    answer: "Wheat flour holds proteins wound up in balls and small clumps, with no net between them. Water loosens them, and kneading pulls them into long chains that stick to one another. The result is gluten, one springy net through the whole dough. It shares every pull among many links, so the dough stretches where a fresh lump tears. Left to rest, wet flour makes the net too, only slower.",
     meet: [
       ["Rested pizza dough", "Fresh from kneading, the net is tight and the dough shrinks back. After half an hour some of the links have let go and settled, and it rolls out easily."],
       ["Pie crust", "Here nobody wants a net. Butter coats the flour before the water goes in, so the proteins cannot reach each other, and the crust crumbles."],
       ["Seitan", "Knead dough under running water and the starch washes away. What stays in your hands is the net itself, and it can be cooked like meat."],
-      ["Rice flour", "It has other proteins, which do not link up this way. That is why bread without wheat needs something else to hold the bubbles."],
+      ["Rice flour", "It has other proteins, which do not link up this way. That is why bread made from rice flour needs something else to hold the bubbles."],
     ],
     number: ["2", "The kinds of protein that make gluten. Glutenin links into long chains and gives the spring. Gliadin slips between them and lets the dough flow."],
     wrong: ["Dry flour is full of gluten.", "Dry flour holds the two proteins that make it, in separate balls and clumps. They have to be wet and brought together before they form a net."],

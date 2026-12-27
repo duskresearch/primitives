@@ -13,7 +13,7 @@ export default {
   frame: [-370, -748, 740, 938], tall: [-310, -712, 620, 861],
   title: { set: MINOR, flood: "ebony", room: [0.45, 0, 1.02, 1], tallRoom: [-0.05, 0.05, 1.05, 0.75], frame: [-346, -640, 692, 905], tall: [-290, -622, 580, 790] },
   beats: [
-    { say: "This harp has a string for every key of a piano, black and white. Red, amber and blue sound together as a major chord, and most people call it bright.", at: "l", room: [0.4, 0, 1.02, 1], tallRoom: TALL, set: { blocks: 0 }, frame: [-346, -640, 692, 905] },
+    { say: "This harp has a string for each piano key from C up to G, black and white. Red, amber and blue sound together as a major chord, and most people call it bright.", at: "l", room: [0.4, 0, 1.02, 1], tallRoom: TALL, set: { blocks: 0 }, frame: [-346, -640, 692, 905] },
     { say: "Red to amber is four steps, and amber to blue is three.", at: "bl", tallRoom: TALL, set: {}, frame: [-330, -160, 660, 372], tall: [-282, -606, 564, 780] },
     { say: "Swap the blocks.\nThe middle note\ndrops one string,\nand the chord\nturns dark.", size: "l", at: "r", room: [0.06, 0, 0.68, 1], tallRoom: [-0.05, 0.06, 1.05, 0.7], flood: "ebony", set: MINOR, frame: [-350, -430, 700, 620], tall: [-310, -688, 620, 861] },
     { say: "Look closer at the major chord. The red string also swings in five small parts, and the amber one in four. The parts are nearly the same length, so the two notes blend.", at: "l", tallRoom: CLOSE, set: { parts: 1 }, frame: [-312, -600, 400, 480], tall: [-268, -590, 370, 760] },

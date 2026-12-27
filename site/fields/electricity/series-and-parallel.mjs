@@ -33,7 +33,7 @@ export default {
   title: { frame: [-540, -450, 1080, 645], tall: [-372, -385, 744, 1115], room: [0.22, 0.05, 1.02, 0.78], tallRoom: [0, 0.06, 1, 0.82] },
   beats: [
     { say: "One lamp on a battery. Electrons leave by the teal wire, cross the lamp and come home by the red one. The lamp gets the whole push, 1.5 volts.", set: { ...ONE, volts: 1 }, frame: [-170, -470, 690, 670], tall: [-160, -385, 530, 1125], at: "l" },
-    { say: "Put a second lamp in the same path, one after the other. Now both are dim.", set: { ...ROW, volts: 1 }, frame: [-540, -470, 1080, 675], tall: [-362, -490, 724, 1225], at: "bl" },
+    { say: "Put a second lamp of the same kind in the same path, one after the other. Now both are dim.", set: { ...ROW, volts: 1 }, frame: [-540, -470, 1080, 675], tall: [-362, -490, 724, 1225], at: "bl" },
     { say: "Every electron has to get through both lamps, so the two share one push. Each gets half, and its filament barely glows.", set: ROW, frame: [-450, -302, 240, 112], tall: [-248, -318, 116, 130], at: "l", room: [0, 0, 1.333, 1], tallRoom: [0, 0.08, 1, 0.84] },
     { say: "Lift one lamp out of the only path, and both go dark.", size: "l", set: { ...ROW, upA: 1 }, frame: [-540, -500, 1080, 640], tall: [-362, -490, 724, 1225], at: "bl", room: [0.03, 0.07, 0.97, 0.73] },
     { say: "Give each lamp its own way out from the battery and its own way home. Each one gets the whole push, and both shine.", set: { volts: 1 }, frame: [-540, -470, 1080, 675], tall: [-362, -450, 724, 1185], at: "tr" },
@@ -85,10 +85,10 @@ export default {
     }
   },
   notes: {
-    answer: "In a row, or in series, there is one path, so every electron has to get through both lamps. They share the battery's push, and each gets half. Side by side, or in parallel, each lamp has its own path to the battery and gets the whole push. Both shine as if the other weren't there, and the battery sends out twice the current.",
-    meet: [["Outlets at home", "Everything in a house is wired side by side. That is why you can switch off the kettle and the refrigerator keeps running."], ["Holiday lights", "In old strings one dead lamp put out the whole row. Many newer lamps hide a tiny shunt that closes the gap when the filament breaks."], ["A TV remote", "Its two batteries sit in a row, so their pushes add up: 1.5 volts and 1.5 volts make 3."], ["A power strip", "Each thing you plug in opens another path, and all their currents add up in one cord. Too many heaters and the breaker trips."]],
-    number: ["2.4 V", "What each lamp gets when 50 of them share one path across a 120-volt outlet. Old strings of small holiday lights were wired that way."],
-    wrong: ["A battery sends out a fixed current, and the lamps divide it among themselves.", "A battery gives a fixed push. Every new path draws a current of its own, so two lamps side by side drain it twice as fast."],
+    answer: "In a row, or in series, there is one path, so every electron has to get through both lamps. They share the battery's push, and two equal lamps get half each. Side by side, or in parallel, each lamp has its own path to the battery and gets the whole push. Both shine as if the other weren't there, and the battery sends out twice the current.",
+    meet: [["Outlets at home", "The outlets and lamps in a house are wired side by side. That is why you can switch off the kettle and the refrigerator keeps running."], ["Holiday lights", "In old strings one dead lamp put out the whole row. Many newer lamps hide a tiny shunt that closes the gap when the filament breaks."], ["A TV remote", "Its two batteries sit in a row, so their pushes add up: 1.5 volts and 1.5 volts make 3."], ["A power strip", "Each thing you plug in opens another path, and all their currents add up in one cord. Too much, and the cord can overheat and start a fire. A heater belongs straight in the wall outlet."]],
+    number: ["2.4 V", "What each lamp gets when 50 of the same kind share one path across a 120-volt outlet. Old strings of small holiday lights were wired that way."],
+    wrong: ["A battery sends out a fixed current, and the lamps divide it among themselves.", "A battery gives a nearly fixed push. Every new path draws a current of its own, so two lamps side by side drain it about twice as fast."],
     about: { name: "Series and parallel circuits", wiki: "https://en.wikipedia.org/wiki/Series_and_parallel_circuits" }, see: ["electricity/circuit", "electricity/resistance", "electricity/battery"],
   },
 };

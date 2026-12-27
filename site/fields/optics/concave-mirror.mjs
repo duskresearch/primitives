@@ -48,13 +48,13 @@ export default {
   frame: [-262, -300, 524, 400], tall: [-250, -470, 500, 640],
   title: { set: { home: 1, match: 1, row: 1, solo: 1, wedge: 1 }, frame: west([-250, -290, 500, 390]), tall: west([-242, -490, 484, 612], NEAR) },
   beats: [
-    { say: "Sunlight comes down in rays that run side by side. This bowl is a mirror, and it sends all of them through one point.", at: "l", set: { home: 1, row: 1, solo: 1, wedge: 1 }, frame: west([-268, -330, 536, 440]), tall: west([-250, -680, 500, 800], NEAR) },
+    { say: "Rays from one point on the Sun come down side by side. This bowl is a mirror, and it sends all of them through one point.", at: "l", set: { home: 1, row: 1, solo: 1, wedge: 1 }, frame: west([-268, -330, 536, 440]), tall: west([-250, -680, 500, 800], NEAR) },
     { say: "Start with one small flat mirror. Light leaves it at the angle it came in, so the tilt decides where the light goes.", at: "l", set: { row: 1, solo: 1, wedge: 1 }, frame: [-196, -196, 190, 268], tall: [-206, -262, 210, 340] },
     { say: "Lay eight of them flat, and the light goes straight back up.", at: "r", set: { row: 1, bend: 0 }, frame: [-262, -290, 536, 380], tall: [-250, -720, 510, 800] },
     { say: rows("Tilt each one toward the", "middle, and all eight rays  ", "meet at one point."), size: "l", at: "r", set: { row: 1, spot: 1 } },
     { say: "The farther out a mirror stands, the more it has to tilt. Cut each one in two, and in two again, and the row becomes a smooth curve.", at: "br", room: [0, 0, 1, 1], set: { row: 1, split: 2, spot: 1 }, frame: [-8, -152, 254, 152], tall: [-14, -300, 252, 330] },
     { say: "It has to be the right curve. This bowl is part of a ball. It is too steep at the rim, so the outer rays miss.", at: "l", set: { bowl: 1, split: 2, q: 0, miss: 1 }, frame: [-262, -330, 524, 430], tall: [-250, -680, 500, 800] },
-    { say: "The right one is called a parabola. Every part of it has the right tilt, so all the light that fell on the bowl lands on the head of a match.", at: "bl", set: { bowl: 1, split: 2, match: 1 }, frame: [-75, -206, 200, 116], tall: [-62, -236, 130, 200] },
+    { say: "The right one is called a parabola. Every part of it has the right tilt, so all the sunlight that fell on the bowl lands in a small bright spot on the head of a match.", at: "bl", set: { bowl: 1, split: 2, match: 1 }, frame: [-75, -206, 200, 116], tall: [-62, -236, 130, 200] },
     { say: "It works in reverse too. Take the Sun away, and every part of the bowl is tilted to send the flame's light straight up. Many flashlights make their beam this way.", at: "l", set: { bowl: 1, split: 2, sun: 0, back: 1, match: 1, my: -FAR + 21 }, frame: [-268, -440, 536, 560], tall: [-250, -680, 500, 800] },
   ],
   play: { say: "Slide the match until it catches fire. Then bend the rim of the bowl, and find the point again.", at: "l", set: { sun: 1, back: 0, match: 1, mx: 96, my: -196 }, frame: [-268, -330, 536, 440], tall: [-250, -680, 500, 800] },
@@ -69,7 +69,7 @@ export default {
     if (u > 0) bowl(g, look, { X: 0, f: s.f, q: phase(s.q + 1, 0.55, 1) - 1, u, sun: s.sun, back: s.back, match: s.match, m: headAt(s), miss: phase(s.miss, 0.6, 1) }, t);
   },
   notes: {
-    answer: "Light leaves a mirror at the angle it arrived, so the tilt of the mirror decides where the light goes. A concave mirror, one shaped like a bowl, tilts a little more at every step away from its middle. Shaped as a parabola, it tilts by the right amount to send every ray of sunlight through one point, the focus.",
+    answer: "Light leaves a mirror at the angle it arrived, so the tilt of the mirror decides where the light goes. A concave mirror, one shaped like a bowl, tilts more at every step from its middle. Shaped as a parabola, it sends all rays that come straight down, side by side, through one point, the focus. The Sun is not a point, so its light makes a small spot there.",
     meet: [
       ["The Olympic flame", "At Olympia in Greece, a torch is held at the focus of a curved mirror until the Sun lights it. In case of clouds, a spare flame is lit on a sunny day before the ceremony."],
       ["Flashlights", "In many flashlights and car headlights, the lamp sits at the focus of a curved mirror, and the light that spreads from it leaves as a beam."],

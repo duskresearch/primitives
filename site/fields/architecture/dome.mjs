@@ -20,7 +20,7 @@ export default {
     { say: "The stones lean in and jam against each other. An arch has two feet that push outward. A ring has none. The push goes all the way around and meets itself.", at: "l", set: { pitch: 90, yaw: 0, push: 1, cut: 1, sun: 1 }, room: [0.37, 0, 1, 1], frame: [-700, -640 - FAR, 1080, 1080], tall: [-300, -760 - NEAR, 900, 1050] },
     { say: "A finished ring holds itself up. The middle can stay open.", size: "l", at: "tl", room: [0.03, 0.225, 0.97, 0.99], set: { pitch: 7, yaw: 10, dist: 3600, cut: 1, sun: 1 }, frame: [-1150, -1150, 2300, 1330], tall: [-640, -1190, 1180, 1760] },
     { say: "Lower down, the stones carry everything above them, and that weight tries to push the rings wider. The red rings are squeezed. The blue ones are pulled apart.", at: "r", set: { pitch: 30, yaw: 14, bands: 1 }, room: [-0.12, 0.06, 0.66, 1.04], frame: [-1150, -1150, 2300, 1700], tall: [-850, -1300, 1700, 2100] },
-    { say: "Stone cracks when you pull it. So a dome splits from the bottom up, like the peel of an orange.", at: "tl", set: { pitch: 34, yaw: 14, split: 1 }, room: [0.1, 0.16, 1, 1], frame: [-1350, -1050, 2700, 2060], tall: [-900, -1200, 1800, 2500] },
+    { say: "Stone cracks when you pull it. So this dome splits from the bottom up, like the peel of an orange.", at: "tl", set: { pitch: 34, yaw: 14, split: 1 }, room: [0.1, 0.16, 1, 1], frame: [-1350, -1050, 2700, 2060], tall: [-900, -1200, 1800, 2500] },
     { say: "An iron chain around the bottom takes the pull, and the cracks stay shut.", at: "bl", set: { pitch: 14, yaw: 14, dist: 3000, tie: 1, split: 0.05, haze: 0 }, room: [0, 0, 1, 0.72], frame: [-560, -330, 1120, 690], tall: [-330, -30, 660, 850] },
     { say: "The stones around the hole all try to fall in at once. They jam against each other, and none of them can. Around the bottom, the chain holds them together.", at: "l", set: { yaw: 0, pitch: -90, dist: 1050, bands: 1, tie: 1, pave: 0 }, frame: [-1000, -1000, 2000, 2000], tall: [-820, -1100, 1640, 2250] },
   ],
@@ -50,14 +50,14 @@ export default {
     tie?.front();
   },
   notes: {
-    answer: "A dome is built in rings. The stones in the top rings lean inward and jam against each other, like an arch bent into a circle, so none can fall and the middle can stay open. Lower rings are pulled apart instead, so a chain or thick walls hold the bottom together.",
+    answer: "A dome is built in rings. The stones in the top rings lean inward and jam against each other, like an arch bent into a circle, so none can fall and the middle can stay open. In a half ball the lower rings are pulled apart instead, so a chain or thick walls hold the bottom together.",
     meet: [
       ["The Pantheon, Rome", "Its concrete dome is almost 2,000 years old and 43 meters across. The hole in the top has no glass, so rain falls on the floor."],
       ["St. Peter's Basilica, Rome", "The dome was built with iron rings inside it, and it still cracked. In the 1740s Giovanni Poleni checked its shape with a hanging chain, and workers put more rings around it, like the rings on a barrel."],
       ["Igloos", "The builder needs no frame to hold up the roof. The blocks of snow lean on each other while the igloo is still being built."],
       ["Florence Cathedral, Italy", "There was not enough timber nearby to build a frame for its huge dome. It went up without one, with chains of stone and iron built inside it."],
     ],
-    number: ["54°", "How far down from the top this dome stops squeezing and starts to pull apart. A dome with no hole turns at 52 degrees."],
+    number: ["54°", "How far down from the top this dome stops squeezing and starts to pull apart. A half ball with no hole turns at 52 degrees."],
     wrong: ["A dome needs a stone in the middle to lock it.", "Any finished ring locks itself. The middle of the Pantheon has been open for about 1,900 years."],
     about: { name: "Dome", wiki: "https://en.wikipedia.org/wiki/Dome" }, see: ["architecture/arch", "architecture/catenary", "mechanics/wedge"],
   },

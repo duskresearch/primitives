@@ -117,7 +117,7 @@ export default {
     group(+(reach < 2399), (w) => crank(w, look, { at: [0, -40 - reach, 0], r: 112, angle: a + 0.9, bore: 17, layer: 5 }).cylinder({ at: [0, -40 - reach, 0], axis: "y", r: 14, h: 30, n: 28, color: look.steel, layer: 4 }));
   },
   notes: {
-    answer: "By having a wheel that isn't round. A cam is a wheel with a shaped edge, and a rod rests on it. Where the edge sticks out, the rod is pushed up. Where the edge comes in, the rod sinks. The shape of the edge decides exactly how the rod moves.",
+    answer: "With a wheel whose edge is farther from its shaft in some places than in others. Such a wheel is called a cam, and a rod rests on it. Where the edge sticks out, the rod is pushed up. Where the edge comes in, the rod sinks. The shape of the edge decides how the rod moves.",
     meet: [
       ["Car engines", "A turning shaft lined with cams opens and closes the valves that let air in and burned gas out."],
       ["Sewing machines", "In many older machines a cam swings the needle from side to side. A different cam makes a different stitch."],
