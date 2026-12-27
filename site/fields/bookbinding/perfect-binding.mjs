@@ -25,8 +25,7 @@ export default {
   ],
   play: { say: "This glue is old. Swing the cover open, and stop before it cracks.", at: "tl", set: { ...GLUED, th: 96, w: 6, crack: 0, yaw: 0, pitch: 13, tp: 24 }, frame: [-122, -134, 244, 144], tall: [-68, -132, 178, 168] },
   handles: [{ key: "th", min: 0, max: 180, label: "How far the book is open", value: (s) => `${Math.round(s.th)} degrees, and the glue ${s.th > 150 ? "has cracked" : s.th > 146 ? "starts to crack" : "holds"}`, from: 9,
-    at: (s, env) => { const w = space({ px: 1, look: env.look }, { yaw: s.yaw, pitch: s.pitch + (env.tall ? s.tp : 0) }), k = spine(s), e = cover(k, s).at(-1); return w.p([e[0], 0, e[1]]); },
-    drag: (p) => (2 * Math.atan2(p[0] - 6, Math.max(0, -p[1])) * 180) / Math.PI }],
+    at: (s, env) => { const w = space({ px: 1, look: env.look }, { yaw: s.yaw, pitch: s.pitch + (env.tall ? s.tp : 0) }), k = spine(s), e = cover(k, s).at(-1); return w.p([e[0], 0, e[1]]); } }],
   thumb: 0, strip: [2, 3, 5, 8],
   draw(g, s0, env) {
     const { look } = env, s = env.hands ? { ...s0, crack: Math.max(s0.crack, phase(s0.th, 146, 176)) } : s0, w = space(g, { yaw: s.yaw, pitch: s.pitch + (env.tall ? s.tp : 0) });

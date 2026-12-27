@@ -58,7 +58,7 @@ export default {
     { say: "Half an hour after one thread went in, a hundred viruses come out.", size: "l", at: "l", set: { coat: 1, cut: 1, T: 30 }, frame: [-385, -330, 1430, 1470], tall: [-385, -330, 1500, 2100], room: [0.33, 0, 1, 1] },
     { say: "None of them can build anything alone. A virus brings the instructions, and only a living cell has the machines to carry them out.", at: "r", set: { coat: 1, cut: 1, T: 30, calm: 1 }, frame: box(hero(false), 250, 284, 2, 10), tall: box(hero(true), 226, 320, 4, 4), room: [0.02, 0, 0.7, 1] },
   ],
-  play: { say: "Turn the watch through half an hour. Then change the knobs, so the virus can't hold on, and find out what the cell does with the same time.", at: "l", buttons: "left", set: { T: 0, calm: 0, watch: 1 }, frame: [-385, -250, 2065, 1440], tall: [-440, -330, 1430, 2250], room: [0.37, 0, 0.985, 0.97] },
+  play: { say: "Turn the watch through half an hour. Then change the knobs, so the virus can't hold on, and find out what the cell does with the same time.", at: "l", set: { T: 0, calm: 0, watch: 1 }, frame: [-385, -250, 2065, 1440], tall: [-440, -330, 1430, 2250], room: [0.37, 0, 0.985, 0.97] },
   buttons: [
     { name: "other", label: "Change the knobs", from: 11, lasts: 2.8, set: { knob: 1 }, says: (s) => `The knobs turn black and pointed. The virus loses its grip and drifts off. ${tells({ ...s, knob: 1 })}` },
     { name: "same", label: "Put them back", from: 11, lasts: 2.8, set: { knob: 0 }, says: (s) => `The knobs are round again, and the virus holds on. ${tells({ ...s, knob: 0 })}` },
@@ -117,7 +117,7 @@ export default {
 /** The state of things in one sentence, for somebody who can't see the drawing. */
 function tells(s) {
   const m = Math.round(s.T), at = `${m} ${m === 1 ? "minute" : "minutes"} after landing.`; if (s.knob > 0.5) return `${at} ${m < 15 ? "The cell is whole, and the virus drifts beside it" : m < 28 ? "The cell is pinching in the middle" : "The cell has split into two healthy cells"}`;
-  const n = world(false).pop.filter((o) => o.t < s.T).length; return `${at} ${m < 1 ? "The virus stands on the cell" : m < 10 ? "The thread is in the cell, and there is no new virus yet" : n === 0 ? "The thread is being copied, and there is no new virus yet" : m < 29 ? `${n} new viruses are finished inside the cell` : "The cell has burst, and a hundred viruses are drifting out"}`;
+  const n = world(false).pop.filter((o) => o.t < s.T).length; return `${at} ${m < 1 ? "The virus stands on the cell" : m < 10 ? "The thread is in the cell, and there is no new virus yet" : n === 0 ? "The thread is being copied, and there is no new virus yet" : m < 29 ? `${n} new ${n === 1 ? "virus is" : "viruses are"} finished inside the cell` : "The cell has burst, and a hundred viruses are drifting out"}`;
 }
 /** The virus's own thread at work in the cell: poured in, read, and copied. */
 function guest(g, look, env, X, T, t) {
@@ -176,7 +176,7 @@ function tails(g, look, W, girth, t, view) {
   for (const [u, v, a, i] of [[420, 0.97, 1.05, 0], [980, 0.97, 0.62, 1], [1545, 0.8, 0.2, 2]]) { const e = [Math.cos(a), Math.sin(a)], p = W(u, girth(u) * v), d = sub(W(e[0], e[1]), W(0, 0)), n = [-d[1], d[0]], pts = range(70, (k) => { const s = k * 30; return add(add(p, d, s - 20), n, 105 * S(s / 420) * Math.sin(s * 0.0062 - t * 1.1 + i * 2)); }).filter(([x, y]) => x < view[2] + 80 && y < view[3] + 80 && y > view[1] - 80); if (pts.length > 1) g.line(pts, { stroke: look.edge, thick: 19 + 2 * g.px }).line(pts, { stroke: mix(look.skin, look.bark, 0.35), thick: 19 }).line(pts.map(([x, y]) => [x - 3, y - 4]), { stroke: mix(look.skin, look.cream, 0.45), thick: 4.5, alpha: 0.8 }); }
 }
 // ---- the stopwatch. One turn is half an hour
-const dial = (env) => (env.tall ? { c: [-150, 1545], r: 200 } : spotOn(env, 0.75, 0.089));
+const dial = (env) => (env.tall ? { c: [-150, 1545], r: 200 } : spotOn(env, env.low ? 0.6 : 0.75, 0.089));
 const spotOn = ({ view: [x0, y0, x1, y1] }, y, r) => ({ c: [lerp(x0, x1, 0.175), lerp(y0, y1, y)], r: r * (y1 - y0) });
 /** A lens over one foot, in the same brass. It shows what the foot holds, and what it can't. */
 function lens(g, look, env, on, inside) {

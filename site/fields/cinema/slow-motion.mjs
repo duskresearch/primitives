@@ -92,7 +92,7 @@ export default {
     { say: "That is 240 pictures a second, so the splash fills 120. From one to the next, the water hardly moves.", at: "l", set: { strobe: 1, film: 1, away: 1, wall: 1 }, frame: [112, -262, 330, 200], tall: [110, -262, 222, 300] },
     { say: "The projector doesn't hurry. It shows 24 pictures a second, as always. Ten times as many pictures take ten times as long, so half a second lasts five.", at: "bl", set: { strobe: 1, film: 1, away: 1, wall: 1, run: 1 }, frame: [96, -284, 1050, 574], tall: [98, -290, 670, 950] },
   ],
-  play: { say: "The red drop is the fifth picture. Close to the boots, many pictures fit in and the splash plays slowly. Pull it away until the splash plays faster than life.", at: "bl", set: { strobe: 1, one: 0, many: 1, fps: 60, play: 1, free: 1, film: 1, away: 0, wall: 1, run: 0 }, frame: [-70, -48, 146, 74], tall: [-22, -112, 91, 121] },
+  play: { say: "The red drop is the fifth picture. Close to the boots, many pictures fit in and the splash plays slowly. Pull it away until the splash plays faster than life.", at: "bl", set: { strobe: 1, one: 0, many: 1, fps: 60, play: 1, free: 1, film: 1, away: 0, wall: 1, run: 0 }, frame: [-70, -48, 146, 74], tall: [-22, -112, 91, 134] },
   handles: [{ key: "fps", min: 12, max: 240, label: "Pictures the camera takes each second", from: 8, value: (s) => `${Math.round(s.fps)} pictures a second, ${pace(s.fps)}`, at: (s) => where(HERO, FIFTH / s.fps),
     drag: (p) => { let best = 1e9, at = 0.1; for (let e = FIFTH / 240; e <= FIFTH / 12; e += 0.0008) { const q = where(HERO, e), d = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2; if (d < best) { best = d; at = e; } } return clamp(FIFTH / at, 12, 240); } }],
   thumb: 0, strip: [0, 2, 3, 7],
@@ -108,7 +108,7 @@ export default {
         const u = mod(t / 10, 0.56), told = lerp(Math.floor(u * 24) / 24, Math.floor(u * 240) / 240, s.many), n = Math.ceil(s.fps * 0.5) + 10, mine = mod(Math.floor(t * 24), n) / s.fps, now = s.free > 0.5 ? mine : told;
         for (const d of DROPS) { const l = flight(d); if (now > 0 && now < l) { const p = where(d, now), r = d.r * 1.25 * s.play * phase(l - now, 0, 0.02); g.glow(p, r * 4, look.light, 0.5 * s.play); drop(g, look, p, r, look.light); } }
       }
-      if (s.free > 0) { drop(g, look, where(HERO, FIFTH / s.fps), 2.1 * phase(s.free, 0.4, 1), look.coat); const say = pace(s.fps); g.label(`${Math.round(s.fps)} pictures a second`, [tall ? 38 : 50, tall ? 11 : 13], { size: tall ? 16 : 23, serif: true, alpha: s.free, color: look.ink }); g.label(say, [tall ? 38 : 50, tall ? 16 : 17], { size: tall ? 13 : 16, alpha: s.free, color: look.ink }); }
+      if (s.free > 0) { drop(g, look, where(HERO, FIFTH / s.fps), 2.1 * phase(s.free, 0.4, 1), look.coat); const say = pace(s.fps); g.label(`${Math.round(s.fps)} pictures a second`, [tall ? 38 : 50, tall ? 11 : 13], { size: tall ? 16 : 23, serif: true, alpha: s.free, color: look.ink }); g.label(say, [tall ? 38 : 50, tall ? 11 + Math.max(5, 18 * g.px) : 13 + Math.max(4, 21 * g.px)], { size: tall ? 13 : 16, alpha: s.free, color: look.ink }); }
     });
     // ---- the film
     const rows = LEN(tall), cols = 120 / rows, clock = Math.floor((mod(t + 0.9, 6.6) - 0.5) * 24);

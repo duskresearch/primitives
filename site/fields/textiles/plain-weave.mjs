@@ -35,7 +35,7 @@ export default {
   play: { say: "Pull the blue thread. Then give every row the same path, and pull again.", at: "l", set: { yaw: -64, pitch: 42, turn: -14, rise: 8, tail: 60, pull: 20, sail: 0, back: 1 }, frame: [-212, -160, 424, 400], tall: [-128, -148, 256, 350], room: [0.36, 0.06, 0.97, 0.94], tallRoom: [0.05, 0.08, 0.95, 0.64] },
   handles: [{ key: "pull", min: 0, max: 120, label: "Pull the blue thread", from: HANDS, value: (s) => (s.same > 0.5 ? (s.pull > 60 ? "The blue thread slides out. Nothing holds it" : "The blue thread lies loose between two layers") : s.pull < 15 ? "The blue thread hangs loose" : "The blue thread holds. Every white thread it bends around takes a share of the pull"), at: (s, env) => tip(seen(s, env)),
     drag: (p, s, env) => { const v = seen(s, env), a = tip({ ...v, pull: 30, same: 1 }), d = along(v); return 30 + ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] * d[0] + d[1] * d[1]); } }],
-  buttons: [
+  choices: true, buttons: [
     { name: "same", label: "Every row the same path", from: HANDS, set: { same: 1, wavy: 0, open: 12 }, says: "The cloth comes apart. Half the white threads lie on top, half underneath, and the rows are loose between them" },
     { name: "turns", label: "Every other row opposite", from: HANDS, set: { same: 0, wavy: 0.5, open: 0 }, says: "The rows are woven again, and the white threads pinch every one of them" },
   ],

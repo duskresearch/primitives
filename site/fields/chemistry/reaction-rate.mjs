@@ -42,7 +42,7 @@ export default {
     for (const [x, b] of within ? [[xa, ba]] : [[xa, ba], [xb, bb]]) g.glow([x, -10], 330, tone(look, b), 0.5 * b * b).glow([x - 40, -230], 420, tone(look, b), halo(b));
     tumbler(g, look, xa, { T: s.T, b: ba, n: FLASHES * rate(s.T) * (1 - phase(s.lateA, 0, 1)), t }, () => crowd(g, look, s, env, t));
     if (!within) tumbler(g, look, xb, { T: s.T2, b: bb, n: FLASHES * rate(s.T2) * (1 - phase(s.lateB, 0, 1)), t: t + 11 });
-    if (s.time > 0.01) { g.label("glows for about", [xb + 72, -446], { size: 14, anchor: "middle", color: look.cream, alpha: s.time }).label(lasting(s.T2), [xb + 72, -416], { size: env.tall ? 25 : 32, serif: true, anchor: "middle", color: tone(look, Math.max(0.45, bb)), alpha: s.time }); }
+    if (s.time > 0.01) { g.label("glows for about", [xb + 72, -416 - Math.max(30, 27 * g.px)], { size: 14, anchor: "middle", color: look.cream, alpha: s.time }).label(lasting(s.T2), [xb + 72, -416], { size: env.tall ? 25 : 32, serif: true, anchor: "middle", color: tone(look, Math.max(0.45, bb)), alpha: s.time }); }
   },
   notes: {
     answer: "A glow stick makes light when two kinds of molecule in it hit hard enough to break their bonds, and pass the energy on to a dye. In the cold, hard hits are rare. The stick glows dimly but uses up its molecules slowly, so its light lasts for days. How fast molecules react is called the reaction rate.",

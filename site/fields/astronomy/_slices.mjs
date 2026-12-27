@@ -37,7 +37,7 @@ export function pulls(g, look, two, k, px, tall) {
     g.line([tip, foot], { stroke: look.cream, width: 1.4, dash: [3, 5], alpha: 0.85 * k }).arrow(p, tip, { stroke: look.rust, thick: 8, head: 30, alpha: k });
     g.arrow(p, foot, { stroke: shade(look.rust, 0.34), thick: 12, head: 36, alpha: k });
     g.label("pull", add(add(p, d, F * 0.6), n, 26 * px * out), { size: 17, bold: true, color: shade(look.rust, 0.36), alpha: k, halo: mix(look.ground, look.sea, 0.24) });
-    g.label(falling ? "speeding up" : "slowing down", tall ? add(p, [-Math.sign(off[0]) * 94 * px, 58 * px]) : add(p, [24 * px, Math.sign(off[1]) * 56 * px]), { size: 18, bold: true, color: look.light, alpha: k, halo: true, anchor: tall ? "middle" : "start" });
+    g.label(falling ? "speeding up" : "slowing down", tall ? [Math.sign(off[0]) * Math.max(Math.abs(p[0]) - 94 * px, 62 * px), p[1] + 58 * px] : add(p, [24 * px, Math.sign(off[1]) * (g.env.low ? 26 : 56) * px]), { size: 18, bold: true, color: look.light, alpha: k, halo: true, anchor: tall ? "middle" : "start" });
   }
 }
 /** Two slices lifted out of the orbit and hung from a brass beam. The beam turns by the difference in area, which is nothing, so all it does is tremble. */

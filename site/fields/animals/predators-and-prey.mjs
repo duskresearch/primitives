@@ -80,7 +80,7 @@ export default {
     { say: "With hares everywhere, each lynx catches about one a day. Their kittens live, and the lynx multiply too.", at: "bl", on: "bone", set: { leap: 1 }, frame: [112, -34, 206, 166], tall: [105, -100, 140, 280] },
     { say: "Now there are so many lynx that they catch hares faster than hares are born. The hares crash.", at: "tr", set: { leap: 1, sun: 1 }, frame: [150, -285, 330, 400], tall: [90, -400, 230, 570] },
     { say: "Then it is the lynx who go hungry. Few kittens live, and the lynx crash too.", at: "br", on: "bone", set: { leap: 1, sun: 1 }, frame: [290, -22, 280, 152], tall: [190, -90, 170, 270] },
-    { say: "With few lynx left, the hares fill the snow again. One round takes about ten years.", at: "tl", set: { leap: 1, sun: 1, round: 1 }, frame: [40, -330, 1150, 460], tall: [70, -400, 560, 580] },
+    { say: "With few lynx left, the hares fill the snow again. One round takes about ten years.", at: "tl", set: { leap: 1, sun: 1, round: 1 }, frame: [40, -330, 1150, 460], tall: [70, -440, 560, 640] },
     { say: "The red beads are old records, and most of them count furs sold by trappers. Real hares and lynx rose and fell like this too.", at: "tl", set: { leap: 1, sun: 1, furs: 1 }, frame: [-34, -330, 1348, 494], tall: [-24, -425, 520, 630] },
     { size: "l", say: "The lynx are always late.", at: "tr", room: [0, 0.1, 0.86, 1], set: { leap: 1, sun: 1, lag: 1 }, frame: [20, -290, 460, 424], tall: [40, -385, 260, 560] },
     { say: "They keep multiplying while there is enough to eat. By the time they stop, half the hares are gone, and there are too many lynx to feed. First the hares crash, then the lynx.", at: "r", room: [0, 0, 1, 1], set: { leap: 1, sun: 1, lag: 1, half: 1 }, frame: [66, -300, 368, 230], tall: [70, -385, 180, 330] },
@@ -90,7 +90,7 @@ export default {
     { key: "h0", min: 12, max: 75, label: "Hares at the start, in thousands", value: (s) => startsWith(s), from: 9, at: (s, env) => at0(s, 0, env.tall) },
     { key: "l0", min: 5, max: 50, label: "Lynx at the start, in thousands", value: (s) => startsWith(s), from: 9, at: (s, env) => at0(s, 1, env.tall) },
   ],
-  draw(g, s, { look, view, t, tall, px }) {
+  draw(g, s, { look, view, t, tall, low, px }) {
     const { K, LOW, YEAR } = scale(tall), Y = years(s.h0, s.l0), [x0, y0, x1, y1] = view, near = px < 0.55, snow = look.bone, blue = mix(look.bone, look.river, 0.22), first = 69 * K, peak = CREST * YEAR, valley = (CREST + ROUND * 0.52) * YEAR;
     // the low sun, and spruce at the edge of the forest
     const sun = [lerp(peak + 26, valley, s.sun), lerp(-first - 40, -34 * K, s.sun)]; g.glow(sun, 130, look.ember, 0.32).circle(sun, 52, { fill: look.ember }).circle([sun[0] - 5, sun[1] - 5], 44, { fill: shade(look.ember, 0.1) });
@@ -136,7 +136,7 @@ export default {
     // what they lost while the lynx were still multiplying
     if (s.half > 0) { const b = LATE * YEAR, ya = -Y.at(CREST, 0) * K - 1, yb = -Y.at(LATE, 0) * K - 5, k = phase(s.half, 0.25, 0.85) * leave, y = lerp(ya, yb, k), T = 10, H = 16, arrow = (e) => [[b - 3.4 - e, ya - e], [b + 3.4 + e, ya - e], [b + 3.4 + e, y - H], [b + T + e * 1.8, y - H - e], [b, y + e * 1.6], [b - T - e * 1.8, y - H - e], [b - 3.4 - e, y - H]]; if (k > 0.12) { g.poly(arrow(2), { fill: snow }).poly(arrow(0), { fill: look.carmine }); g.label(tall ? "half the\nhares" : "half the hares", [b + 18, lerp(ya, yb, tall ? 0.36 : 0.14)], { size: 18, bold: true, anchor: "start", alpha: phase(s.half, 0.7, 1) * leave }); } }
     // one whole round, crest to crest
-    if (s.round > 0) { const a = CREST * YEAR, b = (CREST + ROUND) * YEAR, y = -first - 30 * px - 14, e = lerp(a, b, phase(s.round, 0.84, 0.99)), red = (p) => { g.line(p, { stroke: snow, width: 6, cap: "round", join: "round" }).line(p, { stroke: look.carmine, width: 3.2, cap: "round", join: "round" }); }; const k = phase(s.round, 0.78, 0.88); if (k > 0) { red([[a, y + 16 * px * k], [a, y], [e, y], ...(e > b - 1 ? [[e, y + 16 * px]] : [])]); g.label(`${Math.round(ROUND)} years`, [(a + b) / 2, y - 17 * px], { size: 18, bold: true, anchor: "middle", alpha: phase(s.round, 0.93, 1) }); } }
+    if (s.round > 0) { const a = CREST * YEAR, b = (CREST + ROUND) * YEAR, y = -first - 30 * px - 14, e = lerp(a, b, phase(s.round, 0.84, 0.99)), red = (p) => { g.line(p, { stroke: snow, width: 6, cap: "round", join: "round" }).line(p, { stroke: look.carmine, width: 3.2, cap: "round", join: "round" }); }; const k = phase(s.round, 0.78, 0.88); if (k > 0) { red([[a, y + 16 * px * k], [a, y], [e, y], ...(e > b - 1 ? [[e, y + 16 * px]] : [])]); g.label(`${Math.round(ROUND)} years`, [(a + b) / 2, low ? y + 18 * px : y - 17 * px], { size: 18, bold: true, anchor: "middle", alpha: phase(s.round, 0.93, 1) }); } }
     // light snow
     g.poly(range(70, (i) => { const w = x1 - x0, h = y1 - y0, v = 0.02 + 0.025 * hash(i, 3), y = y0 + mod(hash(i, 1) + t * v, 1) * h, x = x0 + mod(hash(i, 2) + 0.012 * Math.sin(t * 0.6 + i), 1) * w, r = px * (1 + 1.6 * hash(i, 4)); return range(6, (k) => [x + r * Math.cos(k * 1.047), y + r * Math.sin(k * 1.047)]); }), { fill: snow, alpha: 0.85 });
   },

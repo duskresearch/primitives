@@ -38,8 +38,8 @@ export default {
   play: { say: "Turn the key until it stops. Then turn the drum until the spring has nothing left to give.", at: "l", set: { yaw: -16, pitch: 60, rise: 6, fx: 0, fy: 0, fz: 20, post: 5, drum: 2, next: 1, run: 0, hand: 0, key: 1, tooth: 0 }, frame: [-126, -126, 262, 250], tall: [-112, -124, 236, 330] },
   handles: [
     // the click lets the post go forward only, and the spring stops both when it is full or empty
-    { ...KEY, label: "The post", value: (s) => `The post has turned ${(turned(s, 0).post / TAU - HOOK / TAU - N0).toFixed(1)} times. ${held(s)}`, drag: (p, s, env) => clamp(KEY.by(p, s, env), s.post, s.drum + FULL) },
-    { ...DRUM, label: "The drum", value: (s) => `The drum has turned ${s.drum.toFixed(1)} times. ${held(s)}`, drag: (p, s, env) => clamp(DRUM.by(p, s, env), s.post - FULL, s.post) },
+    { ...KEY, label: "The post", asHand: true, fine: 200, onward: true, value: (s) => `The post has turned ${(turned(s, 0).post / TAU - HOOK / TAU - N0).toFixed(1)} times. ${held(s)}`, drag: (p, s, env) => clamp(KEY.by(p, s, env), s.post, s.drum + FULL) },
+    { ...DRUM, label: "The drum", asHand: true, fine: 200, value: (s) => `The drum has turned ${s.drum.toFixed(1)} times. ${held(s)}`, drag: (p, s, env) => clamp(DRUM.by(p, s, env), s.post - FULL, s.post) },
   ],
   thumb: 2, strip: [2, 3, 4, 6],
   draw(g, s, env) {

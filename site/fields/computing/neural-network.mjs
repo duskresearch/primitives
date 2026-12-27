@@ -46,9 +46,9 @@ export default {
     { at: "l", size: "l", say: "The next layer never sees the ink, only the strokes.", ...shot({ yaw: -28 }, TWELVE, [0.63, 1014, 630], [0.47, 195, 470]) },
     { at: "r", say: "Up here is one neuron for each digit. Gold cords pull for yes, and blue cords pull for no. All four strokes in this ink pull for 7. Every other digit gets at least one no.", ...shot({ yaw: -14, pitch: 12, pick: 1 }, SEVEN, [1.02, 496, 424], [0.6, 270, 250]) },
     { at: "l", say: "Change the ink to a 3. The upper right stroke is still there, so our neuron stays on. Others join it, and the 3 gets the highest total.", ...shot({ ...inked(3), yaw: -22, pitch: 20, veil: 0.2 }, TWELVE, [0.565, 985, 430], [0.41, 195, 350]) },
-    { at: "r", say: "No disc is a 3, and no stroke is a 3 either. Each neuron adds up what is below it and turns on or stays off. Ink makes strokes, and strokes make a digit.", ...shot({ ...inked(3), yaw: -6, pitch: 28, veil: 0.15, names: 1 }, TWELVE, [0.54, 486, 440], [0.4, 195, 324]) },
+    { at: "r", say: "No disc is a 3, and no stroke is a 3 either. Each neuron adds up what is below it and turns on or stays off. Ink makes strokes, and strokes make a digit.", ...shot({ ...inked(3), yaw: -6, pitch: 28, veil: 0.15, names: 1 }, TWELVE, [0.54, 486, 440], [0.37, 195, 280]) },
   ],
-  play: { at: "l", say: "Clear the board and write a digit with the pencil. Then write one that you can read and the machine can't.", ...shot({ ...inked(3), yaw: -8, pitch: 38, red: 0, pen: 1, veil: 0.1 }, TWELVE, [0.55, 960, 416], [0.41, 195, 298]) },
+  play: { at: "l", say: "Clear the board and write a digit with the pencil. Then write one that you can read and the machine can't.", ...shot({ ...inked(3), yaw: -8, pitch: 38, red: 0, pen: 1, veil: 0.1 }, TWELVE, [0.55, 960, 416], [0.35, 195, 244]) },
   handles: [{
     keys: ["bx", "by"], ranges: [[0.3, 7.7], [0.3, 9.7]], label: ["Pencil, left and right", "Pencil, up and down"], from: 9, keeps: true, value: (s) => { const { x, best } = run(s); return x.some((v) => v > 0.5) ? `The machine reads ${best}` : "The board is empty"; }, at: (s, env) => view(s).p(grip(s, of(env.tall))),
     drag(p, s, env) { // where the pencil touches the board, and every disc between there and where it was

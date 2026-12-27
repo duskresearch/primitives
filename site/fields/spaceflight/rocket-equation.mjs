@@ -34,7 +34,7 @@ function lifter(g, look, { at, rot = 0, m, dry = 0, burn = 0, t = 0, ticks = 0, 
     g.poly([outer, inner], { fill: metal, rule: "evenodd", stroke: look.edge, width: 1.2 }).hatch([outer, inner], { stroke: shade(look.hull, -0.65), gap: 4, width: 0.6, alpha: 0.75, rule: "evenodd" });
     g.poly([[-W, -z - 2], [W, -z - 2], [25, -z - 9], [-25, -z - 9]], { fill: g.linear([-W, 0], [W, 0], [[0, shade(look.steel, 0.2)], [1, shade(look.steel, -0.45)]]), stroke: look.edge, width: 1 });
     if (ticks > 0) { // the speed reached when each tank runs dry, on the side of the tank it was in
-      let q = z0; const n = tanksOf(m); for (let j = 0; j <= n.length; j++) { const a = clamp(ticks * 7 - j); if (a > 0) { const end = j === n.length, far = end ? 46 : 16; g.line([[W + 3, -q], [W + 3 + far * a, -q]], { stroke: look.ink, width: 1.3, alpha: a }); const u = rad(-rot), L = [W + far + 18 + (end && rot < 45 ? -10 : 0), -q]; g.with({ at: L, rot: u }, () => g.label(end ? "10 km/s" : `${j * 2}`, [0, 0], { size: 15, bold: true, anchor: end && rot < 45 ? "start" : "middle", alpha: a })); } q += (n[j]?.[0] ?? 0) * U; }
+      let q = z0, said = -1e9; const n = tanksOf(m), top = z0 + n.reduce((v, x) => v + x[0] * U, 0); for (let j = 0; j <= n.length; j++) { const a = clamp(ticks * 7 - j); if (a > 0) { const end = j === n.length, far = end ? 46 : 16; g.line([[W + 3, -q], [W + 3 + far * a, -q]], { stroke: look.ink, width: 1.3, alpha: a }); const u = rad(-rot), L = [W + far + 18 + (end && rot < 45 ? -10 : 0), -q]; if (!end && (q - said < 17 * g.px || top - q < 32 * g.px)) { q += n[j][0] * U; continue; } said = q; g.with({ at: L, rot: u }, () => g.label(end ? "10 km/s" : `${j * 2}`, [0, 0], { size: 15, bold: true, anchor: end && rot < 45 ? "start" : "middle", alpha: a })); } q += (n[j]?.[0] ?? 0) * U; }
     }
   });
   craft(g, O, (w) => ship(w, look, { at: [0, 0, z0 + H + 9 - 22], wings: 0, bell: false }));
@@ -52,15 +52,15 @@ export default {
   frame: [-430, -700, 1250, 800], tall: [65, -740, 455, 800],
   title: { set: {}, at: "l", frame: [-400, -745, 1230, 825], tall: [65, -740, 455, 800], room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 0.76] },
   beats: [
-    { say: "One tank of fuel and oxygen gets this ship moving at 2 kilometers (1.2 miles) a second. The ship weighs 25 tons, and so does what is in the tank.", at: "r", set: { n: 1 }, frame: [50, -142, 200, 176], tall: [16, -240, 160, 270] },
-    { say: "To go 2 faster, it needs another tank. That tank has to push the first one too, so it must weigh as much as everything above it.", at: "l", set: { n: 2, pair: 1 }, frame: [90, -192, 400, 222], tall: [46, -330, 262, 350] },
-    { say: "Each extra 2 kilometers a second doubles the whole rocket.", size: "l", at: "l", set: { n: 4, tot: 1 }, frame: [100, -430, 570, 500], tall: [50, -520, 380, 540] },
+    { say: "One tank of fuel and oxygen gets this ship moving at 2 kilometers (1.2 miles) a second. The ship weighs 25 tons, and so does what is in the tank.", at: "r", set: { n: 1 }, frame: [50, -142, 200, 176], tall: [16, -240, 160, 316] },
+    { say: "To go 2 faster, it needs another tank. That tank has to push the first one too, so it must weigh as much as everything above it.", at: "l", set: { n: 2, pair: 1 }, frame: [90, -192, 400, 222], tall: [46, -330, 262, 396] },
+    { say: "Each extra 2 kilometers a second doubles the whole rocket.", size: "l", at: "l", set: { n: 4, tot: 1 }, frame: [100, -430, 570, 500], tall: [50, -520, 380, 586] },
     { say: "The next one weighs 800 tons. Its lowest tank holds 400, and nearly all of that is spent pushing the other tanks. When it is empty, the speed is only 2 kilometers a second.", at: "r", set: { f: 0.3, dry: 0.55 }, frame: [F4.at[0] - 130, F4.at[1] - 300, 390, 470], tall: [T4.at[0] - 170, T4.at[1] - 330, 300, 470] },
     { say: "Every tank adds the same 2 kilometers a second. The last one can be tiny, because by then there is almost nothing left to push.", at: "bl", set: { f: 1, dry: 4.45, ticks: 1 }, frame: [F5.at[0] - 130, F5.at[1] - 250, 860, 400], tall: [T5.at[0] - 130, T5.at[1] - 650, 400, 760] },
     { say: "A low orbit takes almost 8 kilometers a second, and the climb through air and gravity costs about 1.5 more. So 96 of every 100 kilograms must be fuel and oxygen. Only 4 are left for the tanks, the engine and the crew.", at: "l", set: { n: 4, f: 2, dry: 5, me: 1, rest: 1 }, frame: [330, -590, 640, 700], tall: [310, -640, 370, 700] },
   ],
-  play: { say: "Slide the rocket along until it holds 300 tons of fuel and oxygen. Then find how much faster 600 tons makes it.", at: "l", set: { n: 0, f: 2, dry: 5, me: 1, rest: 0, v: 7 }, frame: [40, -735, 980, 830], tall: [16, -850, 520, 930] },
-  handles: [{ key: "v", min: 1, max: 10.5, label: "Speed, in kilometers a second", value: (s) => `${s.v.toFixed(1)} kilometers a second takes ${Math.round(fuelFor(s.v) * SHIP)} tons of fuel and oxygen for a ship of 25 tons`, from: 7, at: (s, env) => [s.v * wide(env.tall), 2], drag: (p, s, env) => p[0] / wide(env.tall) }],
+  play: { say: "Slide the rocket along until it holds 300 tons of fuel and oxygen. Then find how much faster 600 tons makes it.", at: "l", set: { n: 0, f: 2, dry: 5, me: 1, rest: 0, v: 7 }, frame: [40, -735, 980, 830], tall: [16, -940, 520, 1020] },
+  handles: [{ key: "v", min: 1, max: 10.5, fine: 400, label: "Speed, in kilometers a second", value: (s) => `${s.v.toFixed(1)} kilometers a second takes ${Math.round(fuelFor(s.v) * SHIP)} tons of fuel and oxygen for a ship of 25 tons`, from: 7, at: (s, env) => [s.v * wide(env.tall), 2], drag: (p, s, env) => p[0] / wide(env.tall) }],
   strip: [1, 2, 3, 5],
   draw(g, s, env) {
     const { look, t, view, tall } = env, [x0, , x1, y1] = view, X = wide(tall);
@@ -102,7 +102,7 @@ function pad(g, look, s, x0, x1, y1, X, tall) {
   g.rect(x0, 0, x1 - x0, y1, { fill: g.linear([0, 0], [0, 130], [[0, shade(look.char, 0.06)], [0.35, shade(look.char, -0.35)], [1, look.ground]]) }).rect(x0, 0, x1 - x0, 5, { fill: shade(look.steel, -0.12) }).line([[x0, 0], [x1, 0]], { stroke: shade(look.steel, 0.45), width: 1.2 });
   for (let v = 1; v <= 11; v++) g.line([[v * X, 7], [v * X, v % 2 ? 11 : 16]], { stroke: look.hull, thick: 1.6, alpha: 0.8 });
   for (let v = 2; v <= 10; v += 2) g.type(`${v}`, [v * X, 36], 22, { weight: 600, anchor: "middle", fill: look.hull });
-  const unit = (tall ? 4 : 6) * X; g.type("kilometers a second", [unit, 57], 13, { anchor: "middle", fill: look.soft, alpha: clamp((x1 - unit - 50) / 8) * (tall ? clamp(5 - s.n) : 1) }); // only where the whole line fits
+  const unit = (tall ? 4 : 6) * X; g.type("kilometers a second", [unit, 57], 13, { anchor: "middle", fill: look.soft, alpha: clamp((x1 - unit - 50) / 8) * (tall ? clamp(5 - s.n) * clamp((unit - 52 - g.env.view[0]) / 8) : 1) }); // only where the whole line fits
   if (s.me > 0) g.line([[9.4 * X, 7], [9.4 * X, 7 + (tall ? 33 : 13) * s.me]], { stroke: look.flame, thick: 3 }).type("orbit", [9.4 * X - 3, tall ? 54 : 33], 13, { weight: 600, anchor: "middle", fill: look.flame, alpha: s.me });
   // the ring each one stands on
   const ring = (x, a, r, y = -7) => g.rect(x - r, y, 2 * r, 7, { r: 1.5, fill: g.linear([x - r, 0], [x + r, 0], [[0, shade(look.steel, 0.2)], [1, shade(look.steel, -0.5)]]), stroke: look.edge, width: 1, alpha: a });

@@ -152,7 +152,7 @@ export default {
     at: (s, env) => { const w = s.wood > 0.5 ? 1 : 0, x = Math.min(X1 - 2, frontAt(w, s.min)), C = view(env.tall ? s.yawT : s.yaw, s.pitch); return C.p(x, 19, ZT + 1); },
     drag: (p, s, env) => { const w = s.wood > 0.5 ? 1 : 0, C = view(env.tall ? s.yawT : s.yaw, s.pitch), a = C.p(X0, 19, ZT), b = C.p(X1, 19, ZT), d = [b[0] - a[0], b[1] - a[1]], u = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2), x = lerp(X0, X1, u), F = FRONTS[w], end = X1 - 14;
       if (!w && x > end) { const t = (F.findIndex((v) => v >= end) * EVERY) / 60; return lerp(t, LAST, clamp((x - end) / 44)); } const i = F.findIndex((v) => v >= x); return i < 0 ? LAST : (i * EVERY) / 60; } }],
-  buttons: [{ name: "iron", label: "Iron handle", says: "The iron handle is on. The butter melts pat by pat, from the pan outward", from: 9, lasts: 1.4, set: { wood: 0 } }, { name: "wood", label: "Wooden handle", says: "The wooden handle is on. The butter stays firm, except for the pat nearest the pan", from: 9, lasts: 1.4, set: { wood: 1 } }],
+  choices: true, buttons: [{ name: "iron", label: "Iron handle", says: "The iron handle is on. The butter melts pat by pat, from the pan outward", from: 9, lasts: 1.4, set: { wood: 0 } }, { name: "wood", label: "Wooden handle", says: "The wooden handle is on. The butter stays firm, except for the pat nearest the pan", from: 9, lasts: 1.4, set: { wood: 1 } }],
   strip: [2, 4, 6, 7],
   draw(g, s, env) {
     const { look } = env, t = env.t, C = view(env.tall ? s.yawT : s.yaw, s.pitch), v = env.view, W = Math.sqrt((v[2] - v[0]) * (v[3] - v[1])), sliced = s.cut > 0.5 && s.pitch < 1 && s.dive > 0, near = s.dive > 0 && !sliced ? smooth(part(W, 70, 36)) : 0;

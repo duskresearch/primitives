@@ -123,7 +123,7 @@ export default {
       set: { air: 2, pitch: 50, curve: 1 }, tallRoom: [0, 0.08, 1, 0.8], frame: [-1400, -1480, 3120, 2720], tall: [-1430, -1750, 2860, 3150] },
   ],
   play: { say: "Drag the boat around the buoy and find its fastest course. The yellow line shows how far each course takes it in eight seconds.", at: "r", flood: "sea",
-    set: { air: 2, b: 125, pitch: 56, curve: 1, solo: 1 }, tallRoom: [0, 0.08, 1, 0.84], frame: [-1400, -1560, 3220, 2860], tall: [-1380, -1650, 2760, 3050] },
+    set: { air: 2, b: 125, pitch: 56, curve: 1, solo: 1 }, tallRoom: [0, 0.08, 1, 0.78], frame: [-1400, -1560, 3220, 2860], tall: [-1380, -1650, 2760, 3050] },
   handles: [{ key: "b", min: -180, max: 180, label: "Course, in degrees away from the wind", from: 10, value: (s) => `${name(s.b)}, ${Math.round(Math.abs(s.b))} degrees from the wind, ${(course(s.b).v * 1.852).toFixed(1)} kilometers an hour`, at: (s, env) => { const r = reach(s.b), n = course(s.b).nose; return eye(s, env).p([n[0] * r, n[1] * r, 0]); },
     drag: (p, s, env) => { const w = eye(s, env), b = deg(Math.atan2(-p[1] / (Math.abs(w.p([0, 1, 0])[1]) || 1), -p[0])); return Math.abs(b - s.b) > 200 ? 180 * Math.sign(s.b || 1) : b; } }],
   draw(g, s, env) {

@@ -90,17 +90,17 @@ export default {
     { say: "The tag says where to find the missing piece. Go back 120 letters along the ribbon, and copy 14.", at: "tl", room: [0, 0, 1, 1], set: { one: 1, reach: 1 }, frame: [-430, -503, 1300, 812], tall: high },
     { say: "The program that does this knows no words. It looks for letters that match, so the \"hat\" in \"what\" will do for the \"hat\" in \"that.\"", at: "tr", room: [0, 0, 1, 1], set: { one: 1, long: 0.112, hat: 1 }, frame: [-560, -500, 1010, 631], tall: [-360, -412, 640, 700] },
     { say: "All eight repeats now lie on the amber letters, and tags stand in their places. The rhyme needs the room of only 87 letters, and that is what the computer saves.", at: "bl", set: { one: 1, long: 1, n: 150 }, frame: wide, tall: high },
-    { say: "To read it, start at the front.\nThe first tag says go back 5 letters and copy 11.", at: "tl", room: [0, 0, 1, 1], set: { one: 1, long: 1, n: 150, tint: 1, m: 22.75, trail: 1 }, frame: [-400, -545, 1230, 769], tall: [-420, -490, 640, 560] },
+    { say: "To read it, start at the front.\nThe first tag says go back 5 letters and copy 11.", at: "tl", room: [0, 0, 1, 1], set: { one: 1, long: 1, n: 150, tint: 1, m: 22.75, trail: 1 }, frame: [-400, -545, 1230, 769], tall: [-420, -490, 740, 640] },
     { say: "Only 5 letters are there to copy. The copy runs on into itself, and one sea becomes three.", at: "tl", room: [0, 0, 1, 1], set: { one: 1, long: 1, n: 150, tint: 1, m: 26.5, trail: 1 }, frame: [-150, -505, 960, 600], tall: [-290, -480, 720, 600] },
     { say: "The last letters drop into place, and nothing is missing. Every piece that was cut had been said before, and its tag points to letters already written.", set: { one: 1, long: 1, n: 150, tint: 1, m: 144 }, frame: wide, tall: high },
   ],
-  play: { say: "Drag the copper slide to the end of the rhyme. Then find the ribbon that will not shrink.", set: { free: 1, p: 34.7, tint: 0 }, frame: wide, tall: high },
+  play: { say: "Drag the copper slide to the end of the rhyme. Then find the ribbon that will not shrink.", set: { free: 1, p: 34.7, tint: 0 }, frame: wide, tall: [high[0], high[1] - 24, high[2], high[3] + 110] },
   handles: [{
     key: "p", min: 0, max: N, keeps: true, label: "How far the ribbon has been read, in letters", from: 11, at: (s, { tall }) => slideAt(s, tall),
     value: (s, { tall }) => `Read up to letter ${Math.round(s.p)} of 150. The ribbon takes the room of ${Math.round(scene(s, tall).len)} letters.`,
     drag: (at, s, { tall }) => { const G = grid(tall), r = clamp(Math.round((at[1] + KNOB) / (P * C) + (G.rows - 1) / 2), 0, G.rows - 1), want = r * G.cols + clamp((at[0] - 12 + G.xe) / W, 0, G.cols); let lo = 0, hi = N; for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (scene({ ...s, p: mid }, tall).slide < want) lo = mid; else hi = mid; } return (lo + hi) / 2; },
   }],
-  buttons: [
+  choices: true, buttons: [
     { name: "rhyme", label: "The rhyme", from: 11, lasts: 2, set: { rand: 0, la: 0, p: N }, says: "The rhyme takes the room of 87 letters." },
     { name: "song", label: "La la la", from: 11, lasts: 2, set: { rand: 0, la: 1, p: N }, says: "Fifty times la takes the room of 5 letters: l, a, a gap and one tag." },
     { name: "any", label: "Random letters", from: 11, lasts: 2, set: { rand: 1, la: 0, p: N }, says: "Random letters still take the room of 150. No tag was made." },

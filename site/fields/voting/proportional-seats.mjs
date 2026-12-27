@@ -64,7 +64,7 @@ export default {
     { say: "Sun has the most stacks, so it gets the most votes back, five. With the four it had left, that makes nine, and nine buys the tenth seat.", at: "bl", set: { yaw: -20, pitch: 34, p: 9 }, ...shot(-20, 34, [S0[0] + 400, S0[1] - 110, 0, S0[0] + 870, S0[1] + 80, 185], [S0T[0] - 80, S0T[1] + 820, 0, S0T[0] + 90, S0T[1] + 1000, 185], 30) },
     { say: "Same votes, another rule, and the last seat goes to Sun.", size: "l", at: "r", room: WHOLE, set: { p: 9, tally: 1, yaw: 15, pitch: 41 }, ...shot(15, 41, ALL, ALLT, 6) },
   ],
-  play: { say: "At eleven votes a seat, three chairs stay empty. Push the stack down until all ten are sold. Then go one lower.", at: "br", room: BELOW, set: { p: 11, tally: 1, yaw: 10, pitch: 37 }, ...shot(10, 37, [-590, -330, 0, 600, 340, 130], [-275, -780, 0, 275, 530, 130], 8) },
+  play: { say: "At eleven votes a seat, three chairs stay empty. Push the stack down until all ten are sold. Then go one lower.", at: "br", room: BELOW, set: { p: 11, tally: 1, yaw: 10, pitch: 37 }, ...shot(10, 37, [-590, -330, 0, 600, 340, 130], [-275, -900, 0, 275, 530, 130], 8) },
   handles: [{ key: "p", min: CHEAP, max: DEAR, step: 1, glide: true, label: "Price of a seat, in votes", from: 9,
     value: (s) => { const p = Math.round(s.p), n = WHO.map((k) => Math.floor(VOTES[k] / p)), all = n.reduce((a, b) => a + b); return `${p} votes a seat. Sun pays for ${n[0]}, Fish for ${n[1]} and Tulip for ${n[2]}. ${all < TOTAL ? `${["One chair stays", "Two chairs stay", "Three chairs stay"][TOTAL - all - 1]} empty` : all > TOTAL ? "One stack has no chair" : "All ten chairs are sold"}`; },
     at: (s, env) => { const [x, y] = slot(0, 0, env.tall); return page(s.yaw * (env.tall ? TALL : 1), s.pitch + (env.tall ? LEAN : 0), [x, y + SIT, DECK + s.p * COUNTER]); },
@@ -109,9 +109,9 @@ export default {
       if (at[2] < 60) w.shadow([at[0] + 4, at[1] - 4, 0], 40, 40, 0.5 * (1 - at[2] / 60));
       candidate(w, look, { name: n, at, k: 1.15 });
       if (s.fill < 1) w.label(String(VOTES[n]), [tx, ty - 38, 0], { shift: [0, 20], size: 26, bold: true, serif: true, alpha: phase(1 - s.fill, 0.7, 1) * phase(1 - s.gather, 0.72, 1) });
-      if (s.tally > 0) { const p = Math.round(s.p), many = SALE.filter((q) => q.r === r && q.price >= p - 1e-6).length + (s.rule > 0.5 && r === LUCKY ? 1 : 0); w.label(`${many} seat${many === 1 ? "" : "s"}`, [h[0] - 34 * lean, h[1] - 34, 0], { shift: [0, 16], size: tall ? 13 : 16, bold: true, alpha: phase(s.tally, 0.6, 1) }); }
+      if (s.tally > 0) { const p = Math.round(s.p), many = SALE.filter((q) => q.r === r && q.price >= p - 1e-6).length + (s.rule > 0.5 && r === LUCKY ? 1 : 0); w.label(`${many} seat${many === 1 ? "" : "s"}`, [h[0] - 34 * lean, h[1] - 34, 0], { shift: [0, env.low ? 11 : 16], size: tall || env.low ? 13 : 16, bold: true, alpha: phase(s.tally, 0.6, 1) }); }
     });
-    if (env.hands) { const [x, y] = tall ? slot(1, -1, true) : slot(0, 0); w.label(`${Math.round(s.p)} votes a seat`, tall ? [x - 34 * lean, y - 34, 0] : [x, y + 60, 200], { shift: [0, tall ? 48 : 0], size: tall ? 15 : 17, bold: true }); }
+    if (env.hands) { const [x, y] = tall ? slot(1, -1, true) : slot(0, 0); w.label(`${Math.round(s.p)} votes a seat`, tall ? [x - 34 * lean, y - 34, 0] : [x, y + 60, 200], { shift: [0, tall ? 48 : env.low ? -16 : 0], size: tall || env.low ? 15 : 17, bold: true }); }
     w.done();
   },
   notes: {

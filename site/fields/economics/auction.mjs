@@ -49,7 +49,7 @@ export default {
     { say: "Under this rule the truth is safe. Your number decides only whether you win. The next one down sets the price. Writing less can lose you the jug, but it can never make it cheaper.", at: "bl", set: { ...HIGH, n: 16, cards: 1 }, ...see(HIGH, RINGED, [-6, 0, -10, 0], RINGED_T, [0, 27, 0, 14]), tallRoom: [0, 0.09, 1, 0.78] },
   ],
   play: { say: "The coins above the gold line are your gain. Under one of the two rules, one number is never a mistake. Find it.", at: "tl", set: { ...BENCH, ...SHUT, mine: 18, rival: 15, n: 0, rule: 1, cards: 0 }, ...see(BENCH, span(-150, 180, 186), NONE, BOTH_T), room: [0, 0.13, 1, 0.91], tallRoom: [0, 0.15, 1, 0.75] },
-  buttons: [["first", "Pay the highest number", 1], ["second", "Pay the second highest", 2]].map(([name, label, rule]) => ({ name, label, from: 10, lasts: 1, set: { rule }, says: (s) => `${rule === 1 ? "The winner now pays the highest number" : "The winner now pays the second highest number"}. ${told({ ...s, rule })}` })),
+  choices: true, buttons: [["first", "Pay the highest number", 1], ["second", "Pay the second highest", 2]].map(([name, label, rule]) => ({ name, label, from: 10, lasts: 1, set: { rule }, says: (s) => `${rule === 1 ? "The winner now pays the highest number" : "The winner now pays the second highest number"}. ${told({ ...s, rule })}` })),
   handles: [
     { key: "mine", min: 4, max: 24, step: 1, label: "The number on your paper", from: 10, value: (s) => `You write ${Math.round(s.mine)}. ${told(s)}`, at: (s, env) => pull(s, env, s.mine, -1) },
     { key: "rival", min: 15, max: 24, step: 1, label: "The highest number of the others", from: 10, value: (s) => `The best rival writes ${Math.round(s.rival)}. ${told(s)}`, at: (s, env) => pull(s, env, s.rival, 1) },

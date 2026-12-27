@@ -34,7 +34,7 @@ export default {
     { say: "Lower the middle note by one key, and all three meet only once in ten red swings. This is a minor triad, and many people hear it as darker.", at: "l", room: [0, 0, 1, 1], set: { mid: 3, count: 1 }, frame: [-811, -880, 1776, 1110], tall: [-90, -880, 420, 1110] },
     { say: "Raise it again, and they meet as often as a low C swings, two octaves down. That deep string already has all three ringing inside it, so your ear puts them back together.", at: "r", room: [0, 0, 1, 1], set: { low: 1, nums: 1 }, frame: [-800, -858, 2080, 1300], tall: [-690, -760, 1010, 1220] },
   ],
-  play: { say: "Slide the amber key and find the spot where the brass lines crowd closest. Slide the red key to start somewhere new.", at: "r", room: [0, 0, 1, 1], set: { low: 0, mid: 5, big: 1 }, frame: [-300, -880, 2080, 1300], tall: [-90, -640, 480, 1080] },
+  play: { say: "Slide the amber key and find the spot where the brass lines crowd closest. Slide the red key to start somewhere new.", at: "r", room: [0, 0, 1, 1], set: { low: 0, mid: 5, big: 1 }, frame: [-300, -880, 2080, 1300], tall: [-90, -620, 480, 1140], low: { frame: [-70, -390, 900, 780] } },
   handles: [
     { key: "root", min: 0, max: 5, step: 1, label: "The lowest note", from: 7, at: (s) => spot(s.root), value: (s) => names(s).map(say).join(", ") },
     { key: "mid", min: 1, max: 5, step: 1, label: "Keys from the lowest note up to the middle one", from: 7, at: (s) => spot(s.root + s.mid), value: (s) => { const M = near(s.mid); return `${M} up from ${say(names(s)[0])}, on ${say(names(s)[1])}. All three meet once in ${MID[M][1]} red swings`; } },
@@ -66,7 +66,7 @@ export default {
     const xs = tone.map(([n]) => spot(n)[0]); for (const i of [0, 1]) { const push = (F * 1.2 - (xs[i + 1] - xs[i])) / 2; if (push > 0) { xs[i] -= push; xs[i + 1] += push; } } // neighbors step aside for each other
     tone.forEach(([, c], i) => { const x = xs[i]; note(g, called[i], [x, y1], F, { fill: dark(c) }); if (few > 0.01) g.type(String(meet[i + 1]), [x, y2], N, { fill: dark(c), alpha: few }); });
     // the count itself, set large over the words. It slides in from the side of the page
-    if (big > 0.01) { let x = 1064 + (1 - smooth(big)) * 1500; const size = 152, y = -560; [[meet[1], look.string], [":", look.ink], [meet[2], dark(look.amber)], [":", look.ink], [meet[3], look.cobalt]].forEach(([q, c]) => { const word = String(q), o = { fill: c, anchor: "start" }; g.type(word, [x, q === ":" ? y - 12 : y], size, o); x += g.measure(word, size, o) + 20; }); }
+    if (big > 0.01) { let x = (env.low ? 450 : 1064) + (1 - smooth(big)) * 1500; const size = env.low ? 100 : 152, y = env.low ? -330 : -560; [[meet[1], look.string], [":", look.ink], [meet[2], dark(look.amber)], [":", look.ink], [meet[3], look.cobalt]].forEach(([q, c]) => { const word = String(q), o = { fill: c, anchor: "start" }; g.type(word, [x, q === ":" ? y - 12 : y], size, o); x += g.measure(word, size, o) + 20; }); }
     const deep = clamp((s.low - 0.88) * 9); if (deep > 0.01) { const x = spot(-24)[0], o = { fill: shade(look.brass, -0.42), alpha: deep }; note(g, "C", [x, y1], F, o); g.type("1", [x, y2], N, o); }
   },
   notes: {

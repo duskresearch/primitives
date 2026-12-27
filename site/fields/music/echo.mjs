@@ -27,7 +27,7 @@ export default {
     { say: "Sound covers 343 meters in a second, so from a wall 17 meters away the echo is a tenth of a second late. The drum is drawn far too large here.", at: "r", set: { d: TENTH, q1: 2300, beads: 1, size: 1, late: 1 }, frame: [-200, -190, 830, 600], tall: [-225, -640, 450, 1010] },
     { say: "The walls of a room hardly budge either, so the squeezed air pushes most of the sound back. It comes home so soon that your ear hears one sound.", at: "r", set: { d: 6, q1: 1500, beads: 1, size: 1, late: 1 }, frame: [-220, -210, 510, 510], tall: [-200, -310, 400, 620] },
   ],
-  play: { say: "The drum now beats six times a second. Slide the wall until every echo lands on the next stroke.", at: "br", set: { d: 20, q1: BEAT, beads: 1, size: 1, late: 1, roll: 1, end: 285 }, frame: [-230, -215, 1330, 640], room: [0, 0, 1, 0.92], tall: [-250, -1040, 500, 1370] },
+  play: { say: "The drum now beats six times a second. Slide the wall until every echo lands on the next stroke.", at: "br", set: { d: 20, q1: BEAT, beads: 1, size: 1, late: 1, roll: 1, end: 285 }, frame: [-230, -215, 1330, 640], room: [0, 0, 1, 0.92], tall: [-250, -1040, 500, 1450], low: { at: "r" } },
   handles: [{ key: "d", min: 5.5, max: 31, label: "Distance to the wall, in meters", from: 8, at: (s, env) => place(env.tall)([s.d * U + 23, 60]), drag: (p, s, env) => ((env.tall ? -p[1] : p[0]) - 23) / U,
     value: (s) => { const late = (2 * s.d) / C; return `${Math.round(s.d)} meters away, the echo is ${late.toFixed(2)} seconds late${Math.abs(late - 1 / ROLL) < 0.004 ? " and lands on the next stroke" : ""}`; } }],
   audioLabel: "Hear the echo",

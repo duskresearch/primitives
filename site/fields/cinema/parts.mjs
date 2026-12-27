@@ -86,7 +86,7 @@ export function ribbon(w, look, way, { from = 0, to = way.length, moved = 0, pic
       const e0 = way.at(s0, shift).t, e1 = way.at(s0 + f, shift).t, bend = 1 - (e0[0] * e1[0] + e0[2] * e1[2]), n = bend < 0.0008 ? 1 : bend < 0.012 ? 2 : 4, whole = a1 - a0 > f * 0.99;
       for (let i = 0; i < n; i++) {
         const b0 = s0 + (i * f) / n, b1 = b0 + f / n, c0 = Math.max(b0, a0), c1 = Math.min(b1, a1); if (c1 - c0 < 0.2) continue;
-        const A = way.at(b0, shift).p, B = way.at(b1, shift).p, mid = add3(A, add3(B, A, -1), 0.5), d = add3(B, A, -1).map((x) => (x * n) / f), o = w.p(mid), u = w.p(add3(mid, Y)), t = w.p(add3(mid, d)), M = [u[0] - o[0], u[1] - o[1], t[0] - o[0], t[1] - o[1]], area = Math.abs(M[0] * M[3] - M[1] * M[2]); if (area < 0.03) continue;
+        const A = way.at(b0, shift).p, B = way.at(b1, shift).p, mid = add3(A, add3(B, A, -1), 0.5), d = add3(B, A, -1).map((x) => (x * n) / f), o = w.p(mid), u = w.p(add3(mid, Y)), t = w.p(add3(mid, d)), M = [u[0] - o[0], u[1] - o[1], t[0] - o[0], t[1] - o[1]], area = Math.abs(M[0] * M[3] - M[1] * M[2]); if (area < 0.03 || a < 0.005) continue;
         const c2 = g.ctx, px = g.px, y0 = b0 - s0 - f / 2; c2.save(); c2.globalAlpha *= a; c2.transform(...M, o[0], o[1]); c2.translate(0, -y0 - f / n / 2);
         if (n > 1 || !whole) { c2.beginPath(); c2.rect(-W2 - 1, c0 - s0 - f / 2 - (c0 > a0 ? 0.35 : 0), STRIP.wide + 2, c1 - c0 + (c0 > a0 ? 0.35 : 0) + (c1 < a1 ? 0.35 : 0)); c2.clip(); }
         g.px = px / Math.sqrt(area); const slot = Math.floor(s0 / f + 0.5); content(g, look, j, { picture: picture && ((gg) => picture(gg, j, slot)), lit: (lit?.(slot, s0 / f) ?? 1) * (front ? 1 : 0.86), sound, number: mod(j, 1000) }); c2.restore(); g.px = px;

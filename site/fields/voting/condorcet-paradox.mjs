@@ -57,7 +57,7 @@ export default {
     answer: "Each voter's order runs from a top name to a bottom name. When a crowd compares names two at a time, a different majority can win each round. With three voters, two can prefer Sun to Tulip, two Tulip to Fish, and two Fish to Sun. The crowd's order then goes in a circle, with no winner.",
     meet: [
       ["Rock, paper, scissors", "Each one beats the next and none is best. Three ordinary ballots can add up to the same thing."],
-      ["Minneapolis, 2021", "A city council race in Ward 2 ran in a circle among its three leading candidates. Of 538 ranked elections checked in the United States, only two had no clear winner this way."],
+      ["Minneapolis, 2021", "A city council race in Ward 2 ran in a circle among its three leading candidates. Very few ranked elections in the United States are known to have ended this way."],
       ["Committees", "If a group votes on two options at a time and the order is a circle, whoever sets the agenda can pick the winner. With three options, the one that enters last wins."],
       ["Paris, 1785", "The Marquis de Condorcet described the circle in a book on the mathematics of voting. Ramon Llull had compared candidates two at a time as early as the 1200s."],
     ],

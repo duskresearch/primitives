@@ -46,7 +46,7 @@ export default {
     { say: "With three sheep each, going back alone is worse. If the red herder takes one away, he drops to 8 and the others rise to 12. Nobody wants to go first.", at: "tl", ...shot(BACKED, { pay: 1, a: 2, b: 3, c: 3 }, ALL, [0, 0, 0, 0], ALL_T) },
     { say: "The owner of one more sheep keeps all its wool, but everyone loses the grass it eats. Each adds one, and all three end up poorer. The grass comes back when they agree on two each.", at: "bl", ...shot(GREEN, { pay: 1 }, [[-274, 0, LOW], [274, 0, LOW], [-186, -172, LOW], [0, 194, 74]], [0, 0, 0, 0], ALL_T, [34, 0, 0, 0]), room: [0, 0.06, 1, 0.78] },
   ],
-  play: { say: "Push a herder toward the meadow to add a sheep, or pull him back. Find the new sheep that makes even its own owner poorer.", at: "bl", ...shot(WIDE, { pay: 1, a: 3, b: 2, c: 3 }, ALL, [6, 6, 0, 6], ALL_T, [8, 4, 6, 4]), room: [0, 0.05, 1, 0.77] },
+  play: { say: "Push a herder toward the meadow to add a sheep, or pull him back. Find the new sheep that makes even its own owner poorer.", at: "bl", ...shot(WIDE, { pay: 1, a: 3, b: 2, c: 3 }, ALL, [6, 6, 0, 6], ALL_T, [34, 4, 6, 4]), room: [0, 0.05, 1, 0.77] },
   handles: HERDERS.map((h, i) => ({ key: h.key, min: 0, max: 4, step: 1, glide: true, from: 9, label: `Sheep of the ${["red", "blue", "yellow"][i]} herder`, value: (s) => { const N = s.a + s.b + s.c; return `${s[h.key]} sheep, ${earns(s[h.key], N)} coins. All three together have ${earns(N, N)}`; }, at: (s, env) => space({ look: {} }, sight(s, env.tall)).p([...h.at(s[h.key], env.tall), LOW + 46]) })),
   thumb: 0, strip: [1, 3, 4, 6],
   draw(g, s, env) {

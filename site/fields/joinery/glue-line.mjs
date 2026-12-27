@@ -89,7 +89,7 @@ export default {
   ],
   play: { say: "Pull the cherry board away. Then pick thick glue, pull again, and find where it breaks now.", at: "bl", set: { u: 6, pull: 9, film: 0.1 }, frame: on(6, [142, -18, 0], 350, 250, 0, 7), tall: on(6, [98, -18, 0], 190, 280) },
   handles: [{ key: "pull", min: 0, max: 14, label: "How far the cherry board is pulled away, in degrees", from: 6, keeps: true, value: (s) => (s.pull < 0.3 ? "The two boards are together" : `${Math.round(s.pull)} degrees apart. The crack runs through the ${s.film > 1.3 ? "thick glue" : "cherry, beside the glue"}`), at: (s) => { const n = now(s), q = turned([8, -W * 0.55, T], n.turn); return see(n.u).p([q[0] + n.at[0], q[1] + n.at[1], T]); } }],
-  buttons: [{ name: "thin", label: "Thin glue", from: 6, lasts: 1.6, set: { film: 0.1 } }, { name: "thicker", label: "Thick glue", from: 6, lasts: 1.6, set: { film: 5 } }],
+  choices: true, buttons: [{ name: "thin", label: "Thin glue", from: 6, lasts: 1.6, set: { film: 0.1 } }, { name: "thicker", label: "Thick glue", from: 6, lasts: 1.6, set: { film: 5 } }],
   draw(g, s, env) {
     const { look } = env, n = now(s), { u } = n, w = see(u, g);
     {

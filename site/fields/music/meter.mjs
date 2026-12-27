@@ -26,7 +26,7 @@ export default {
     { say: "All three strings run at the same speed. The strong beat comes back after two beats, and your feet march. It comes back after three, and they waltz.", at: "bl", room: [0, 0, 1, 1], set: { n: 4, pitch: 85, trio: 1 }, frame: [-714, -429, 1029, 643], tall: [-165, -468, 330, 556] },
   ],
   play: { say: "Choose a count and clap on every red bead. Five is the hard one.", at: "l", set: { n: 3, pitch: 46, trio: 0 }, frame: [-220, -385, 420, 470], tall: [-165, -395, 330, 480] },
-  buttons: [2, 3, 4, 5].map((n) => ({ name: "in" + n, label: ["Two", "Three", "Four", "Five"][n - 2], from: 8, lasts: 1, set: { n }, says: `The post has ${["two", "three", "four", "five"][n - 2]} sides now. A red bead comes to the front every ${["second", "third", "fourth", "fifth"][n - 2]} beat.` })),
+  choices: true, buttons: [2, 3, 4, 5].map((n) => ({ name: "in" + n, label: ["Two", "Three", "Four", "Five"][n - 2], from: 8, lasts: 1, set: { n }, says: `The post has ${["two", "three", "four", "five"][n - 2]} sides now. A red bead comes to the front every ${["second", "third", "fourth", "fifth"][n - 2]} beat.` })),
   // one knock to a beat, at the moment the bead stops under the mallet or on the front corner. Red beads knock harder
   audioLabel: "Hear the beat",
   audio(ac, out) {

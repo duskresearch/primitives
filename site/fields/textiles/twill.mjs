@@ -24,7 +24,7 @@ export default {
   play: { say: "Drag the end of the line until the stripes stand straight up. No white thread changes sides there, so that cloth would fall apart.", at: "r", set: { legs: 1, open: 0, line: 1 }, frame: [RIGHT - 590, 300, 640, 560], tall: [LINE[0] - 165, 340, 330, 480] },
   thumb: 8, strip: [2, 4, 5, 8],
   handles: [{ key: "k", min: -1, max: 1, step: 0.5, from: 9, keeps: true, label: "How far each row steps over", value: (s) => STEP[Math.round(s.k * 2) + 2], at: (s) => tip(s.k), drag: (p) => (p[0] - LINE[0]) / (ARM * G) }],
-  buttons: [{ name: "one", label: "One way", from: 9, lasts: 0.8, set: { zig: 0 }, says: "Every line in the cloth leans the same way" }, { name: "zigzag", label: "Zigzag", from: 9, lasts: 0.8, set: { zig: 1 }, says: "The lines change direction every 16 threads and meet in points" }],
+  choices: true, buttons: [{ name: "one", label: "One way", from: 9, lasts: 0.8, set: { zig: 0 }, says: "Every line in the cloth leans the same way" }, { name: "zigzag", label: "Zigzag", from: 9, lasts: 0.8, set: { zig: 1 }, says: "The lines change direction every 16 threads and meet in points" }],
   draw(g, s, env) {
     const { look, view: v } = env, ink = (p, w = 2.6) => g.line(p, { stroke: look.wool, width: w + 4.6, alpha: 0.9 }).line(p, { stroke: look.ink, width: w });
     // Things that come and go do it while they are off the page. As the camera starts back, the thick rows close up into the wide cloth, one slanted line after another.

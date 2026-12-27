@@ -75,7 +75,7 @@ export default {
   notes: {
     answer: "The number of swings a second is the beat rate, and each maker chooses it. A faster wheel cuts the second into smaller steps, so the second hand moves more smoothly and a knock costs less time. But every swing uses a little of the push stored in the mainspring and wears the parts. A fast watch runs down sooner, or needs a bigger spring.",
     meet: [
-      ["An advert for a watch", "28,800 is the number of swings in an hour, which makes eight a second. 18,000 makes five, and 36,000 makes ten."],
+      ["An ad for a watch", "28,800 is the number of swings in an hour, which makes eight a second. 18,000 makes five, and 36,000 makes ten."],
       ["The watch repairer's bench", "A timing machine listens to a watch and makes a mark for every tick. The old ones printed the marks on a paper strip. A level row means the watch is right, and a sloping one means it runs fast or slow."],
       ["An American bomber in the 1940s", "Navigators timed their speed over the ground with a stopwatch that ticked forty times a second. They called it the jitterbug."],
       ["Your own wrist", "Clapping, running and hammering all jolt a watch. Some jolts make the next tick late and some make it early, so part of the damage cancels out."],

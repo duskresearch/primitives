@@ -32,7 +32,7 @@ export default {
     { say: "Put all four together. Blues left over in one poll cancel reds left over in another. Ten remain here, and that is typical. Twice the leftovers among four times the people is half the miss.", at: "r", set: { fine: 1, more: 1, join: 1 }, frame: [20, 1192, 440, 350], tall: [66, 1196, 290, 440], tallRoom: [0, 0.085, 1, 0.83] },
     { say: "To halve the margin again, from 10 points to 5, takes 400 people. Many polls stop near 1,000, with a margin of 3 points, because the next halving would take 4,000.", at: "tl", set: { jaw: 1, fine: 2 }, frame: [172, -96, 200, 170], tall: [160, -80, 190, 300], tallRoom: [0, 0.24, 1, 1] },
   ],
-  play: { say: "Close the jaws to 5 points either way, and count the people it takes. Then ask again until one poll lands outside the jaws.", at: "r", set: { jaw: 1, fine: 0 }, frame: [-50, -110, 600, 540], tall: [-54, -102, 608, 975], tallRoom: [0, 0.075, 1, 0.785] },
+  play: { say: "Close the jaws to 5 points either way, and count the people it takes. Then ask again until one poll lands outside the jaws.", at: "r", set: { jaw: 1, fine: 0 }, frame: [-50, -110, 600, 540], tall: [-54, -102, 608, 975], tallRoom: [0, 0.075, 1, 0.765] },
   buttons: [{ name: "again", label: "Ask again", from: 10, lasts: 2.6 }],
   handles: [{ key: "fine", min: 0, max: 2, step: 1, keeps: true, label: "People in each poll: 25, 100 or 400", from: 10, value: (s) => `${25 * 4 ** Math.round(s.fine)} people in each poll, and a margin of ${20 / 2 ** Math.round(s.fine)} points either way`, at: (s) => [LONG / 2 + jaws(s) + 3, -80], drag: (p) => clamp(Math.log2(LONG * margin(0) / Math.max(8, p[0] - LONG / 2 - 3)), 0, 2) }],
   thumb: 3, strip: [2, 3, 5, 8],

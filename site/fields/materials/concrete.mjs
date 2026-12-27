@@ -84,7 +84,7 @@ export default {
   draw(g, s, env) {
     const { look, view } = env, tall = view[3] - view[1], up = phase(s.play, 0.05, 0.75), come = 1 - phase(s.play, 0.1, 0.75);
     if (up < 1) g.with({ at: [0, 1.5 * tall * up] }, () => pier(g, look, [view[0], view[1] - 1.5 * tall * up, view[2], view[3] - 1.5 * tall * up], clamp(s.cut * 1.6), s.day));
-    if (s.play > 0) g.with({ at: [0, -1.4 * tall * come] }, () => { const r = cube(g, look, s), d = r.day; g.label(r.over > 0 ? "crushed" : d < 0.95 ? `${Math.max(6, Math.round(d * 24))} hours` : `day ${Math.round(d)}`, [-270, 300], { size: 28, serif: true, anchor: "start" }).label(`${Math.floor(s.load)} cars`, [270, 300], { size: 28, serif: true, anchor: "end" }); });
+    if (s.play > 0) g.with({ at: [0, -1.4 * tall * come] }, () => { const r = cube(g, look, s), d = r.day; g.label(r.over > 0 ? "crushed" : d < 0.95 ? `${Math.max(6, Math.round(d * 24))} hours` : `day ${Math.round(d)}`, [-270, 300], { size: 28, serif: true, anchor: "start" }).label(`${Math.floor(s.load)} car${Math.floor(s.load) === 1 ? "" : "s"}`, [270, 300], { size: 28, serif: true, anchor: "end" }); });
   },
   notes: {
     answer: "Concrete doesn't harden by drying. Cement powder joins with water and grows tiny needles and crumpled sheets of new mineral, which reach from grain to grain and lock the sand and stones together. The water becomes part of them, so being under water helps. Keeping concrete wet while it hardens is called curing.",

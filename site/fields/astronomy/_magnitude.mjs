@@ -50,8 +50,8 @@ export function rain(g, look, s, env, from) {
       const many = 1 + (more / N) * (n === 6 ? 1 : 1), r = starSize(n, lerp(1.05, tall ? 1.7 : 2.3, out)) * sqrt(many);
       star(g, look, S, { size: Math.max(r, 0.8), glow: 0.55 + 0.45 * force, rays: [0, 30, 20, 11, 0, 0, 0][n] * out, color: C }); if (n === 6 && more > 0) g.glow(S, 26 * px, C, 0.5 * more);
       if (thumb) return;
-      const label = phase(a, 0.85, 1), unit = tall && n > 1 && n < 6 ? "" : n === 6 ? " grain" : " grains", over = [S[0], S[1] - lerp(37, 25, s.near) * px];
-      g.label(COUNT[n - 1] + unit, over, { size: tall ? 14 : 16, alpha: label * (1 - clamp(more * 2)) }); if (more > 0) g.label(COUNT[n - 1] + " + 1" + (tall ? "" : " grains"), over, { size: tall ? 14 : 16, color: mix(look.rust, C, 0.45), alpha: label * clamp(more * 2 - 1) });
+      const label = phase(a, 0.85, 1), unit = (tall || env.low) && n > 1 && n < 6 ? "" : n === 6 ? " grain" : " grains", over = [S[0] - (env.low && n === 1 ? 13 * px : 0), S[1] - (env.low ? 23 : lerp(37, 25, s.near)) * px];
+      g.label(COUNT[n - 1] + unit, over, { size: tall || env.low ? 14 : 16, alpha: label * (1 - clamp(more * 2)) }); if (more > 0) g.label(COUNT[n - 1] + " + 1" + (tall || env.low ? "" : " grains"), over, { size: tall || env.low ? 14 : 16, color: mix(look.rust, C, 0.45), alpha: label * clamp(more * 2 - 1) });
       // its number, standing in its light
       const f = (tall ? 21 : lerp(20, 16, s.near)) * (1 + 0.16 * s.place), at = [x, y + (tall ? 25 : 20)], shift = f * 0.3 * s.place, ink = g.linear([0, -f / 2], [0, f / 2], [[0, mix(C, white, 0.4)], [1, mix(C, look.sun, 0.35)]]);
       g.type(String(n), add(at, [-shift, 0]), f, { fill: ink, alpha: label * (0.74 + 0.26 * force) }).type(ORDER[n - 1], add(at, [f * 0.27 - shift, -f * 0.14]), f * 0.5, { fill: ink, anchor: "left", alpha: s.place * label * (0.74 + 0.26 * force) });

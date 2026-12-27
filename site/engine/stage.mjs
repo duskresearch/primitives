@@ -9,7 +9,7 @@ export function poses(study) {
   let frame = study.frame ?? [-100, -100, 200, 200], tall = study.tall ?? study.frame ?? frame;
   const add = (b, kind, at) => {
     if (b.frame) { frame = b.frame; tall = b.tall ?? b.frame; } else if (b.tall) tall = b.tall;
-    list.push({ kind, say: b.say, hint: b.hint, size: b.size, tone: b.tone, room: b.room, tallRoom: b.tallRoom, on: b.on, flood: b.flood, at: b.at ?? at, push: !!study.buttons?.length, buttons: b.buttons, frame, tall, state: { ...open, ...(b.set ?? {}) } });
+    list.push({ kind, say: b.say, hint: b.hint, size: b.size, tone: b.tone, room: b.room, tallRoom: b.tallRoom, on: b.on, flood: b.flood, at: b.at ?? at, push: !!study.buttons?.length, buttons: b.buttons, low: b.low, frame, tall, state: { ...open, ...(b.set ?? {}) } });
   };
   add({ ...(study.title ?? {}) }, "title", "bl");
   // the title may use its own framing without passing it on
@@ -19,11 +19,13 @@ export function poses(study) {
   return list;
 }
 
-/** Where the drawing may sit, in pixels, given where the words are. words: how far they reach in from their edge of a phone, as measured on the page. */
-export function room(pose, w, h, m, tall = w < h * 0.86, words = 0) {
+/** Where the drawing may sit, in pixels, given where the words are. words: how far they reach in from their edge of a phone, as measured on the page. low: a phone held sideways, see reader.mjs. A step can say low: { at, frame } where it needs another place or framing there. */
+export function room(pose, w, h, m, tall = w < h * 0.86, words = 0, low = false) {
   const head = Math.min(64, m * 1.4 + 20);
   const r = tall ? pose.tallRoom : pose.room;
-  if (!tall && pose.push && pose.kind === "play") h -= h < 480 ? 34 : !r && (pose.at ?? "bl")[0] !== "b" ? 52 : 0; // the buttons get a strip of their own, unless the words have already made one
+  if (!tall && pose.push && pose.kind === "play") h -= low ? 46 : h < 480 ? 34 : !r && (pose.at ?? "bl")[0] !== "b" ? 52 : 0; // the buttons get a strip of their own, unless the words have already made one
+  // A phone held sideways has 290 to 400 pixels of height. A strip for the words would take half of that, so there words and drawing stand side by side
+  if (low && pose.kind !== "title") { const col = m + w * 0.42, right = (pose.at ?? "bl").endsWith("r"); return [right ? m : col, 64, w - col - m, h - 64 - 26]; } // room for a label above the drawing and one below
   // Pages are composed on a phone 844 high. A browser's own bars often leave a fifth less, and words and header need as many pixels as before, so there the margins above and below the drawing stay as they were and the drawing gives way
   if (r && tall && h < 844) { const y = r[1] * 844, end = h - (1 - r[3]) * 844, least = h * 0.34; return [r[0] * w, end - y < least ? Math.max(0, end - least) : y, (r[2] - r[0]) * w, Math.max(least, end - y)]; }
   if (r) return [r[0] * w, r[1] * h, (r[2] - r[0]) * w, (r[3] - r[1]) * h];
@@ -56,12 +58,13 @@ export class Stage {
     this.thumb = !!o.thumb; this.over = {}; this.since = {}; this.o = o;
   }
   resize(w, h, safeH = h, dpr = sharp(w, h), tall = w < safeH * 0.86, edge = 0) { // edge: how much of the page the camera of a phone held sideways takes on both sides, on top of the margin
+    this.edge = edge;
     this.w = w; this.h = h; this.safeH = safeH; this.dpr = dpr; this.m = clamp(w * 0.034, 20, 52);
     const W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
     this.tall = tall;
     this.fits = this.poses.map((p, i) => {
-      const [x, y, fw, fh] = this.tall ? p.tall : p.frame, S = this.thumb ? [w * 0.05, h * 0.05, w * 0.9, h * 0.9] : room(p, w - 2 * edge, safeH, this.m, tall, this.reach?.[i]).map((v, n) => (n ? v : v + edge)), k = Math.min(S[2] / fw, S[3] / fh);
+      const [x, y, fw, fh] = this.tall ? p.tall : (this.low && p.low?.frame) || p.frame, S = this.thumb ? [w * 0.05, h * 0.05, w * 0.9, h * 0.9] : room(p, w - 2 * edge, safeH, this.m, tall, this.reach?.[i], this.low).map((v, n) => (n ? v : v + edge)), k = Math.min(S[2] / fw, S[3] / fh);
       // the world point at the middle of the screen, and the scale
       return { k, x: x + fw / 2 + (w / 2 - (S[0] + S[2] / 2)) / k, y: y + fh / 2 + (h / 2 - (S[1] + S[3] / 2)) / k };
     });
@@ -81,7 +84,7 @@ export class Stage {
   }
   render(pos, t = 0, extra = {}) {
     const { ctx, w, h, dpr } = this, { s, cam } = this.at(pos, extra.lean), px = 1 / cam.k;
-    const env = this.env = { ctx, look: this.look, px, w, h, tall: this.tall, view: [cam.x - (w / 2) * px, cam.y - (h / 2) * px, cam.x + (w / 2) * px, cam.y + (h / 2) * px], t, pos, thumb: this.thumb, since: { ...this.since }, hands: extra.hands ?? false, still: !!extra.still, moving: !!extra.moving, weak: !!extra.weak, type: 1 };
+    const env = this.env = { ctx, look: this.look, px, w, h, safe: this.safeH, tall: this.tall, low: this.low ? this.m + this.edge : 0, view: [cam.x - (w / 2) * px, cam.y - (h / 2) * px, cam.x + (w / 2) * px, cam.y + (h / 2) * px], t, pos, thumb: this.thumb, since: { ...this.since }, hands: extra.hands ?? false, still: !!extra.still, moving: !!extra.moving, weak: !!extra.weak, type: 1 };
     for (const b of this.study.buttons ?? []) env.since[b.name] ??= Infinity;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.setTransform(dpr * cam.k, 0, 0, dpr * cam.k, dpr * (w / 2 - cam.x * cam.k), dpr * (h / 2 - cam.y * cam.k));

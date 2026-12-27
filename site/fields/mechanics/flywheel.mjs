@@ -43,7 +43,7 @@ export default {
     { say: "A kick doesn't vanish when the foot lifts. It stays in the stone, as motion. The thin stone is so light that it holds only one, and the fingers use that up before the next.", at: "l", set: { h: THIN, pitch: 90, yaw: 0, kick: 1, store: 1, dots: 1, hand: 0, foot: 0, sole: 1, frame: 0 }, frame: [-235, -235, 470, 470], tall: [-160, -284, 320, 512] },
     { say: "Getting the thick stone up to speed took many kicks, and it still holds eight. The fingers use one, the next kick puts it back, and the other seven keep the pot turning.", at: "l", set: { pitch: 90, yaw: 0, kick: 1, store: 1, dots: 1, hand: 0, foot: 0, sole: 1, frame: 0 } },
   ],
-  play: { say: "Drag the lower edge of the stone up. Find how thin it can get before the dots bunch up.", at: "r", set: { pitch: 40, yaw: -14, kick: 1, store: 1, dots: 1, foot: 1, sole: 0, hand: 0, frame: 1 }, frame: [-330, -410, 580, 580], tall: [-192, -418, 386, 610] },
+  play: { say: "Drag the lower edge of the stone up. Find how thin it can get before the dots bunch up.", at: "r", set: { pitch: 40, yaw: -14, kick: 1, store: 1, dots: 1, foot: 1, sole: 0, hand: 0, frame: 1 }, frame: [-330, -410, 580, 580], tall: [-192, -418, 386, 610], low: { frame: [-330, -410, 580, 650] } },
   handles: [{ key: "h", min: THIN, max: THICK, label: "Thickness of the stone", from: 8, at: (s) => edge(s), value: (s) => { const n = Math.round(stored(s.h) * (1 + swing(s.h)) ** 2); return `The stone holds ${n} ${n === 1 ? "kick" : "kicks"}, and the speed of the pot strays ${Math.round(100 * swing(s.h))} percent to either side`; } }],
   thumb: 0, strip: [1, 3, 5, 7],
   draw(g, s, env) {

@@ -52,7 +52,7 @@ export default {
   ],
   play: { say: "The small words make a sentence, but only in the right order. Fold the sheet by its corner, then read it.", at: "l", set: { c2: 0.36, pitch: 52, yaw: -18 }, frame: [-140, -172, 284, 296], tall: [-132, -172, 268, 310] },
   handles: [{ key: "c2", min: 0, max: 3, label: "How far the sheet is folded", value: says, from: 8, at: (s, env) => space({ look: {} }, eyeOf(s)).p(corner(s, readFor(env))) }],
-  buttons: [{ name: "read", label: "Read it", from: 8, lasts: 9, set: { c2: 2 } }],
+  buttons: [{ name: "read", label: "Read it", from: 8, lasts: 9, shown: [1.4, 3.7, 5.4, 7.1], set: { c2: 2 } }],
   thumb: 0, strip: [0, 2, 4, 6],
   draw(g, s, env) {
     const { look } = env, r = s.c2 > 1.995 ? readFor(env) : 0, w = space(g, eyeOf(s)), ink = 8 * clamp((s.ink / 8 - 0.5) / 0.5), over = phase(s.over, 0.55, 1);
@@ -83,7 +83,7 @@ function sheet(w, look, { x, c, r = 0, over, color, art, leafArt }) {
   if (c >= 2) {
     const o = c - 2, dx = x + (r > 0 ? lerp(-50, 0, phase(r, 1.9, 2.7)) + lerp(0, 50, phase(r, 7.2, 8)) : lerp(-50, 0, phase(c, 2, 2.45))), A = r > 0 ? reading(r) : leaves(o), l = Math.min(0, 100 * Math.cos(rad(A[0][1])));
     soft(w, look, [dx + l, -70.5, dx + Math.max(0, 100 * Math.cos(rad(A[3][1]))), 70.5], 0, { strength: 0.5 });
-    gathering(w, look, { sheets: 2, angles: A, color, print: leafArt, at: [dx, 0, 2.2] });
+    gathering(w, look, { sheets: 2, angles: A, color, print: leafArt, at: [dx, 0, 2.2], lying: r > 0 });
     return;
   }
   const f = folds(c), m = packet(f).c, half = 100 * Math.abs(Math.cos(Math.PI * over)), y1 = lerp(141, 0, phase(f[0], 0.2, 0.9)), x0 = lerp(-half, 0, phase(f[1], 0.2, 0.9));

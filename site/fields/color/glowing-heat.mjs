@@ -111,7 +111,7 @@ export default {
     }));
     coals(g, look, s, env, true);
     sparks(g, look, s, env, z);
-    if (s.marks > 0) PLACES.forEach((x, i) => g.label((Math.round((T(x) - 273) / 10) * 10).toLocaleString("en-US") + " °C", page(s, tall, [x, tall ? 54 : 66]), { size: tall ? 13 : 15, anchor: tall ? "end" : "middle", color: look.ground, alpha: phase(s.marks, 0.35 + i * 0.1, 0.6 + i * 0.1) }));
+    if (s.marks > 0) PLACES.forEach((x, i) => g.label((Math.round((T(x) - 273) / 10) * 10).toLocaleString("en-US") + (env.low && i ? "" : " °C"), page(s, tall, [x, tall ? 54 : 66]), { size: tall || env.low ? 13 : 15, anchor: tall ? "end" : "middle", color: look.ground, alpha: phase(s.marks, 0.35 + i * 0.1, 0.6 + i * 0.1) }));
     if (env.hands) { const p = page(s, tall, [tall ? -190 : -205, tall ? 48 : 60]); g.label(Math.round(s.tip / 10) * 10 >= 1000 ? (Math.round(s.tip / 10) * 10).toLocaleString("en-US") + " °C" : Math.round(s.tip / 10) * 10 + " °C", p, { size: 18, anchor: tall ? "end" : "middle", color: look.ground }); }
   },
   notes: {

@@ -15,7 +15,7 @@ export function caught(h) { let d = 1; for (let i = 0; i < 40; i++) d = Math.sqr
 /** Rub the neighbors above to `to`. Moving toward the root they hook the edges and take the hair along. Moving back they ride over, and the neighbors below hold the hair. */
 export function rubbed(from, to, crept) {
   const d = to - from; if (d > 0) return Math.max(Math.floor(crept / P + 1e-6) * P, crept - Math.min(d, 6));
-  const slack = mod(from + crept - 1e-4, P); return crept + Math.max(0, -d - slack);
+  const m = mod(from + crept, P), slack = m < 1e-3 || P - m < 1e-3 ? 0 : m; /* right at an edge there is none, on whichever side of it the sum falls */ return crept + Math.max(0, -d - slack);
 }
 const STROKES = (() => { const out = [[0, 0]]; let u = 0, c = 0; for (let i = 1; i <= 360; i++) { const v = -62 * Math.sin((i / 120) * TAU); c = rubbed(u, v, c); u = v; out.push([u, c]); } return out; })();
 /** After n strokes: where the neighbors above are, and how far the hair has gone. */

@@ -53,7 +53,7 @@ export default {
   live: true, still: 0.7,
   opening: { yaw: -20, tip: 12, pull: 5, fly: 0, level: 1, nose: 0, flap: 0, rock: 0, cut: 1, cutTail: 1, air: 0, tailAir: 0, wag: 0, mark: 0, arcs: 0, down: 0, lift: 0, trail: 0, pulls: 0, high: 0, sky: 0 },
   frame: [-190, -120, 420, 240], tall: [-150, -190, 360, 360],
-  title: { set: { fly: 6.05, trail: 14000, level: 0, tip: 7 }, frame: [-1490, -2250, 2130, 2540], tall: [-1310, -2700, 1660, 3200], at: "c", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1] },
+  title: { set: { fly: 6.05, trail: 14000, level: 0, tip: 7 }, frame: [-1490, -2250, 2130, 2540], tall: [-1310, -2700, 1660, 3200], at: "c", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], low: { at: "tl", frame: [-2700, -2250, 2130, 2540] } },
   beats: [
     { say: "In the air, an airplane balances around one point, close to its wings. It can tip around that point like a seesaw.", set: { mark: 1, rock: 1, sky: 1, high: 20 }, frame: [-178, -98, 380, 194], tall: [-160, -190, 346, 350] },
     { say: "The tail is a small wing, far out behind that point. Along its back edge runs a flap on a hinge, called the elevator.", set: { yaw: -38, tip: 44, wag: 1 }, frame: [45, 0, 185, 120], tall: [62, -20, 140, 200], at: "br" },
@@ -63,7 +63,7 @@ export default {
     { say: "That bigger push bends the whole path upward, and the airplane climbs.", set: { level: 0, fly: 1.42, trail: 14000, air: 2, tailAir: 2, lift: 1, pulls: 1 }, frame: [-1420, -1150, 2000, 1380], tall: [-1340, -1420, 1500, 1800], at: "tr" },
     { say: "In a fast stunt plane, keep the elevator up and the climb goes over the top and all the way around. The small push on the tail tips the wing, and the big push on the wing bends the path.", set: { level: 0, fly: 6.05, trail: 14000, air: 2, tailAir: 2, lift: 1, pulls: 1 }, frame: [-1420, -2190, 1800, 2440], tall: [-1390, -2150, 1740, 2330], at: "l" },
   ],
-  play: { say: "Pull up on the second airplane, or push it down, and the rest of the flight follows. Close the loop, then make it as small as you can.", at: "br", set: { level: 0, pull: 4.7, fly: 6.05, trail: 14000, lift: 1, pulls: 1, air: 2, tailAir: 2 }, frame: [-1900, -2290, 2500, 2780], tall: [-1500, -2500, 1800, 2900] },
+  play: { say: "Pull up on the second airplane, or push it down, and the rest of the flight follows. Close the loop, then make it as small as you can.", at: "br", set: { level: 0, pull: 3.9, fly: 6.05, trail: 14000, lift: 1, pulls: 1, air: 2, tailAir: 2 }, frame: [-1900, -2290, 2500, 2780], tall: [-1500, -2500, 1800, 2900] },
   handles: [{ key: "pull", min: -0.4, max: 5.6, label: "How hard the wing pushes, in airplane weights", from: 8, value: (s) => `The wing pushes with ${s.pull.toFixed(1)} times the weight of the airplane, and ${s.pull < 0.9 ? "it dives" : s.pull < 1.15 ? "it flies level" : when(s.pull, s.fly).a < TAU - 0.01 ? "it climbs, but does not get all the way around" : `it flies a loop ${Math.round(top(s.pull) / 40)} meters high`}`, at: (s, env) => eye(s, null, env).p(craft(s.pull, 2 * STEP).at) }],
   draw(g, s, env) {
     const { look, t = 0 } = env, w = eye(s, g, env), n = s.pull, P = ([x, z]) => w.p([x, 0, z]);

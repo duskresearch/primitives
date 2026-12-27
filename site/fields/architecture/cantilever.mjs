@@ -52,8 +52,8 @@ export default {
   ],
   play: { say: "Walk out along the plank until it tips. Then slide the weight along the tail to win it back.", at: "tl", room: FULL, tallRoom: FULL, set: { push: 0, low: 1, walk: 150, tail: 170, box: 1 }, frame: PLANK[0], tall: PLANK[1] },
   handles: [
-    { key: "walk", min: 20, max: 300, label: "How far out you stand, in centimeters", from: 8, value: (s) => told(s), at: (s) => on(s, [s.walk, 100]) },
-    { key: "tail", min: 20, max: 300, label: "How far back the weight sits, in centimeters", from: 8, value: (s) => told(s), at: (s, env) => on(s, [-s.tail, env?.tall ? 56 : 14]) },
+    { key: "walk", min: 20, max: 300, label: "How far out you stand", from: 8, value: (s) => told(s), at: (s) => on(s, [s.walk, 100]) },
+    { key: "tail", min: 20, max: 300, label: "How far back the weight sits", from: 8, value: (s) => told(s), at: (s, env) => on(s, [-s.tail, env?.tall ? 56 : 14]) },
   ],
   draw(g, s, env) {
     const i = env.tall ? 1 : 0, all = () => harbor(g, s, env);

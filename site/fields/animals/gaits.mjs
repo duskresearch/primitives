@@ -84,7 +84,7 @@ export default {
   ],
   play: { say: "Pull the paper until all four hooves are off the ground. Then try it in the other gaits. One of them can't do it.", at: "l", set: { gait: 2, ph: 0.45, hold: 1, all: 1, paper: 1, tiers: 0, air: 0, lift: 0 }, frame: [-195, -205, 390, 372], tall: [-112, -200, 262, 400] },
   handles: [{ key: "ph", min: 0.1, max: 1.3, from: 9, keeps: true, label: "How far through the stride", value: (s) => { const n = range(4, (j) => press(s.gait, j, s.ph) > 0.01).filter(Boolean).length; return `${["Walk", "Trot", "Gallop"][Math.round(s.gait)]}: ${n ? `${n} ${n > 1 ? "hooves" : "hoof"} on the ground` : "all four hooves in the air"}`; }, at: (s, env) => [gripAt(s.ph), PAPER + 13 + rowOf(env) * 2] }],
-  buttons: [{ name: "walk", label: "Walk", from: 9, lasts: 0.9, set: { gait: 0 } }, { name: "trot", label: "Trot", from: 9, lasts: 0.9, set: { gait: 1 } }, { name: "gallop", label: "Gallop", from: 9, lasts: 0.9, set: { gait: 2 } }],
+  choices: true, buttons: [{ name: "walk", label: "Walk", from: 9, lasts: 0.9, set: { gait: 0 } }, { name: "trot", label: "Trot", from: 9, lasts: 0.9, set: { gait: 1 } }, { name: "gallop", label: "Gallop", from: 9, lasts: 0.9, set: { gait: 2 } }],
   thumb: 0, strip: [2, 4, 5, 7],
   draw(g, s, env) {
     const { look } = env, ph = now(s, env.t ?? 0), v = env.view;

@@ -80,7 +80,7 @@ export default {
   ],
   play: { say: "Pull the screwdriver down until the gap is gone. Then switch to the narrow top hole and try to close it again.", at: "l", set: { u: 8, h: 42, wide: 1 }, frame: on(8, [-4, 17], 106, 122), tall: on(8, [-4, 13], 68, 112) },
   handles: [{ key: "h", min: 18, max: 58, label: "Height of the screw's head, in millimeters", from: 8, keeps: true, value: (s) => { const n = now(s), up = Math.round(n.h - TOP - n.gap); return `${n.gap < 0.1 ? "The gap is closed" : `The gap is ${n.gap.toFixed(n.gap % 1 > 0.05 && n.gap % 1 < 0.95 ? 1 : 0)} millimeters`}, and the head ${up ? `is ${up} millimeters above the wood` : "is all the way in"}`; }, at: (s) => { const n = now(s); return see(n.u).p([0, 0, n.h + 14]); } }],
-  buttons: [{ name: "narrow", label: "Narrow top hole", from: 8, lasts: 1, set: { wide: 0 }, says: "The top hole is narrow now, and the thread bites into both boards" }, { name: "wider", label: "Wide top hole", from: 8, lasts: 1, set: { wide: 1 }, says: "The top hole is wide now, and the thread bites into the lower board alone" }],
+  choices: true, buttons: [{ name: "narrow", label: "Narrow top hole", from: 8, lasts: 1, set: { wide: 0 }, says: "The top hole is narrow now, and the thread bites into both boards" }, { name: "wider", label: "Wide top hole", from: 8, lasts: 1, set: { wide: 1 }, says: "The top hole is wide now, and the thread bites into the lower board alone" }],
   draw(g, s, env) {
     const { look } = env, n = now(s), { u, h, gap, spin } = n, w = see(u, g), tip = h - LEN, top = gap + TOP;
     const upper = { blocks: UPPER, wood: "maple", rings: PALE, at: [0, 0, gap] }, list = [{ blocks: LOWER, wood: "cherry", rings: RED }, upper];

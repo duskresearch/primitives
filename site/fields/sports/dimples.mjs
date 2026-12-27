@@ -30,7 +30,7 @@ export default {
     { say: "A narrow wake pulls back half as hard. The red arrows show the pull on each ball at 250 kilometers an hour. The dimpled one keeps its speed, and flies farther.", at: "r", flood: "coal", set: { pair: 1, drag: 1 }, frame: [-11, -21.4, 17, 21.4], tall: [-9, -25.4, 13.6, 26] },
   ],
   play: { say: "Drag the lower ball to change the speed of both. Find the speed where the dimples start to help, and the one where the smooth ball wins.", at: "bl", flood: "coal", set: { pair: 1, cut: 0, drag: 1, far: 1, v: 100 }, frame: [-13.5, -21.9, 25, 21.5], tall: [-10.2, -25.6, 17, 26.4] },
-  handles: [{ key: "v", min: 5, max: 150, label: "Speed, in meters a second", from: 7, at: (s) => [(s.v - HIT) / PACE, HERO[1]], drag: (p) => p[0] * PACE + HIT, value: (s) => `${Math.round((s.v * 3.6) / 5) * 5} kilometers an hour. The air pulls with ${drag("smooth", s.v).toFixed(1)} newtons on the smooth ball and ${drag("dented", s.v).toFixed(1)} on the dimpled one` }],
+  handles: [{ key: "v", min: 5, max: 150, label: "Speed of the air", from: 7, at: (s) => [(s.v - HIT) / PACE, HERO[1]], drag: (p) => p[0] * PACE + HIT, value: (s) => `${Math.round((s.v * 3.6) / 5) * 5} kilometers an hour. The air pulls with ${drag("smooth", s.v).toFixed(1)} newtons on the smooth ball and ${drag("dented", s.v).toFixed(1)} on the dimpled one` }],
   draw(g, s, env) {
     const { look, px, t } = env, slip = SPLASH * (1 - dive(s.wet)), w = space(g, { ...VIEW, at: [slip - LAND[0], HERO[1] + LAND[2] * Math.cos(rad(30))] }), x = (s.v - HIT) / PACE - SPLASH * dive(s.wet), lost = Math.max(R, 9 * px); // lost: from far away the balls are drawn too big, or you would not see them
     if (s.dark < 0.02 || px > 0.035) {

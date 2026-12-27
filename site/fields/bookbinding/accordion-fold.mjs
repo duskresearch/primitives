@@ -114,7 +114,7 @@ export default {
   ],
   play: { say: "Pull the end until eight suns line up into one day. Then find the boat at night.", set: { ...opening, open: 0.72, yaw: -30, pitch: 32, yt: -62, pt: 46 }, frame: fit({ open: 1, yaw: -30, pitch: 32 }, false, 10), tall: fit({ open: 1, yt: -62, pt: 46 }, true, 4), at: "bl" },
   handles: [{ key: "open", min: 0.04, max: 1, label: "How far the strip is pulled out, from 0 to 1", value: (s) => `${s.open < 0.06 ? "Shut, with eight pages in one stack" : s.open > 0.99 ? "Pulled out flat, with all eight pages in one row" : `Pulled out to ${Math.round(s.open * 100)} percent of its length`}, ${s.turn > 90 ? "on the night side, where the boat is on page 13" : "on the day side"}`, from: 9, keeps: true, at: (s, env) => view(s, env?.tall).p([...strip(s)[N], H / 2]) }],
-  buttons: [{ name: "back", label: "Show the night", from: 9, lasts: 1.8, set: { turn: 180 } }, { name: "front", label: "Show the day", from: 9, lasts: 1.8, set: { turn: 0 } }],
+  choices: true, buttons: [{ name: "back", label: "Show the night", from: 9, lasts: 1.8, set: { turn: 180 } }, { name: "front", label: "Show the day", from: 9, lasts: 1.8, set: { turn: 0 } }],
   strip: [2, 3, 4, 8],
   draw: scene,
   notes: {

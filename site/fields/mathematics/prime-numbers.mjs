@@ -40,7 +40,7 @@ export default {
     { say: "Next would be 13. Its first new peg is 13 times 13, or 169, and this board ends at 121. So the 30 pegs still up are all primes.", at: "tr", room: [0, 0.07, 0.93, 1], set: { fold: 1, turn: 12, yaw: 58, pitch: 46, u: 5, arcs: 0 }, frame: [-414, -262, 828, 520], tall: [-206, -312, 412, 620] },
     { say: "Back in one line, you never tested a number. The jumps pressed down every multiple of something smaller, so a peg no jump lands on can only be prime.", at: "br", room: [0, 0, 1, 1], set: { u: 5 }, frame: [-290, -524, 720, 450], tall: [-408, -500, 370, 480] },
   ],
-  play: { say: "Roll the ball from peg to peg. Every number it passes drops its multiples. Find the last one that changes anything.", at: "tr", room: [0, 0.07, 0.93, 1], set: { fold: 1, turn: 12, yaw: 58, pitch: 46, u: 5, arcs: 0, hand: 1, at: 3 }, frame: [-414, -262, 828, 520], tall: [-206, -312, 412, 620] },
+  play: { say: "Roll the ball from peg to peg. Every number it passes drops its multiples. Find the last one that changes anything.", at: "tr", room: [0, 0.07, 0.93, 1], set: { fold: 1, turn: 12, yaw: 58, pitch: 46, u: 5, arcs: 0, hand: 1, at: 3 }, low: { frame: [-470, -262, 940, 520] }, frame: [-414, -262, 828, 520], tall: [-206, -312, 412, 620] },
   handles: [{ key: "at", min: 2, max: 19, label: "Number the ball stands on", value: (s) => `The ball is on ${Math.round(s.at)}, and ${NUM.filter((n) => rolled(n, s.at) < 0.5).length} pegs are still up`, from: 10, at: (s, env) => { const w = view(s, env); return w.p(behind(ballAt(s), w)); }, drag: (p, s, env) => nearest(p, s, env) }],
   draw(g, s, env) {
     if (s.perch > 0 && !env.tall) s = { ...s, fold: s.fold ** 3 }; // leaving the title, the board opens early so it never slides under the words
@@ -122,7 +122,7 @@ function ballAt(s) {
   return q;
 }
 /** The number nearest the pointer, sliding smoothly along each bar. */
-function nearest(p, s, env) { const w = view(s, env); let best = 2, bd = Infinity; for (let v = 2; v <= 19; v += 0.1) { const n = Math.floor(v + 1e-9), f = v - n; if ((n - 2) % 6 === 5 && f > 0.05) continue; const a = spot(n, 1), b = spot(n + 1, 1), q = w.p([lerp(a[0], b[0], f), lerp(a[1], b[1], f), 12]), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = v; } } return best; }
+function nearest(p, s, env) { const w = view(s, env); let best = 2, bd = Infinity; for (let v = 2; v <= 19; v += 0.1) { const n = Math.floor(v + 1e-9), f = v - n; if ((n - 2) % 6 === 5 && f > 0.05) continue; const q = w.p(behind(ballAt({ ...s, at: v }), w)), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = v; } } return best; }
 
 function peg(g, look, k, w, face, se, ce, color) {
   const [x, y] = k.c, r = PEG, top = y - k.h * ce, c = mix(look.plaster, color, k.d), px = r / g.px;

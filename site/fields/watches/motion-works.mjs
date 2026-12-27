@@ -179,7 +179,7 @@ function detour(w, K, s, t, H) {
   const go = (a, b, pts, k, l) => { const q = part(p, a, b); if (q > 0.01) push(w, K, walk(rounded3(pts, 4), q), { thick: 2.1 * Math.min(1, q * 8), run: t * 30 * k, gap: 44, glow: 0.6, layer: 300 + l }); }, m = polar(150, clockwise(H)), h = polar(96, clockwise(H / 12));
   go(0, 0.6, [[0, 0, -62], [0, 0, 40], [-7, 0, 40], [-7, 0, 76], [...m, 76]], 1, 1);
   go(0.3, 0.5, [[0, 0, 40], [7, 0, 40], [7, 0, 5], [SIDE - 54, 0, 5]], 1, 2); go(0.5, 0.72, [[SIDE - 54, 0, 5], [SIDE, 0, 5], [SIDE, 0, 23], [57, 0, 23]], 1 / 3, 3); go(0.72, 1, [[57, 0, 23], [12, 0, 23], [12, 0, 58], [...h, 58]], 1 / 12, 4);
-  const notes = g.env.tall || g.px > 0.5 ? [["1 hour", [-20, 0, -2], -6, 11], ["12 hours", [-40, 0, 18], 0, 14], ["3 hours", [SIDE + 27, 0, 0], 0, 14]] : [["turns in 1 hour", [-20, 0, 2], -8, 0], ["turns in 12 hours", [-34, 0, 17], -8, 12], ["turns in 3 hours", [SIDE + 28, 0, -1], 8, 12]];
+  const notes = g.env.tall || g.px > 0.5 ? [["1 hour", [-20, 0, -2], -6, g.env.tall ? 11 : 27], ["12 hours", [-40, 0, 18], 0, 14], ["3 hours", [SIDE + 27, 0, 0], 0, 14]] : [["turns in 1 hour", [-20, 0, 2], -8, 0], ["turns in 12 hours", [-34, 0, 17], -8, 12], ["turns in 3 hours", [SIDE + 28, 0, -1], 8, 12]];
   for (const [text, q, dx, dy] of notes) w.paint(q, () => g.label(text, add(w.p(q), [dx, dy], g.px), { size: 15, anchor: dx < 0 ? "end" : dx ? "start" : "middle", alpha: part(p, 0.8, 1) }), { layer: 400 });
 }
 /** Round the corners of a path in space. */

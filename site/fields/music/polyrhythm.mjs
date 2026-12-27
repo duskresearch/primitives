@@ -21,11 +21,11 @@ export default {
     { say: "This one has two pegs, so a turn leaves two blue marks. They are even as well, only farther apart.", at: "bl", set: { red: 0, yaw: -26, tallYaw: -52, pitch: 30 }, frame: [-556, -232, 720, 320], tall: [-286, -328, 402, 470], room: [0, 0.04, 1, 0.84] },
     { say: "Now lock both drums to one axle, so they have to turn together. At the start of every turn, a red peg and a blue peg land side by side.", at: "tl", set: {}, frame: [-300, -240, 500, 390], tall: [-190, -280, 350, 440] },
     { say: "Look straight down at the paper and cut one turn into six equal steps. Red lands on every second step. Blue lands on every third.", at: "bl", set: { yaw: 0, tallYaw: 90, pitch: 90, steps: 1 }, frame: [-720, -190, 850, 380], tall: [-185, -160, 370, 780] },
-    { say: "Together the hands play one pattern: “nice cup of tea”.", size: "l", at: "tl", set: { yaw: 0, tallYaw: 90, pitch: 90, steps: 1, join: 1 }, frame: [-690, -166, 712, 332], tall: [-170, -106, 340, 660], room: [0, 0.37, 1, 0.98] },
+    { say: "Together the hands play one pattern: “nice cup of tea”.", size: "l", at: "tl", set: { yaw: 0, tallYaw: 90, pitch: 90, steps: 1, join: 1 }, frame: [-690, -166, 712, 332], tall: [-170, -106, 340, 660], room: [0, 0.37, 1, 0.98], low: { frame: [-952, -386, 923, 593] } },
     { say: "Neither hand speeds up or slows down. Both split the same turn into even parts, one into three and one into two, so they meet again at every start.", at: "tr", set: { yaw: -50, tallYaw: -58, pitch: 24 }, frame: [-250, -255, 470, 360], tall: [-200, -300, 370, 470], room: [0, 0.31, 0.9, 1] },
   ],
   play: { say: "Change the pegs. In one of these pairs the blue drum never lands on its own, and the two rhythms melt into one. Find it.", at: "tl", set: { yaw: 24, tallYaw: 52, pitch: 48, steps: 1, join: 0 }, frame: [-460, -250, 680, 470], tall: [-210, -270, 390, 520], tallRoom: [0, 0.16, 1, 0.82] },
-  buttons: [
+  choices: true, buttons: [
     { name: "p32", label: "3 and 2", from: 7, says: "Three red marks and two blue ones in six steps. They land together once a turn", set: { three: 3, two: 2 } }, { name: "p43", label: "4 and 3", from: 7, says: "Four red marks and three blue ones in twelve steps. They land together once a turn", set: { three: 4, two: 3 } },
     { name: "p42", label: "4 and 2", from: 7, says: "Four red marks and two blue ones in four steps. Every blue mark lands beside a red one", set: { three: 4, two: 2 } }, { name: "p54", label: "5 and 4", from: 7, says: "Five red marks and four blue ones in twenty steps. They land together once a turn", set: { three: 5, two: 4 } },
   ],

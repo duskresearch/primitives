@@ -135,5 +135,5 @@ function flying(g, look, env, p, i, t, dx, climb) {
   g.poly([q(R * 0.86, Math.PI), ...range(9, (n) => q(R * 1.25, lerp(Math.PI, up, n / 8))), q(R * 0.86, up)], { fill: look.cream, stroke: look.ink, width: 1.2 }).line([q(R * 0.86, Math.PI), q(R * far, Math.PI)], { stroke: look.ink, width: 1.8, dash: [7, 5] }).line([q(R * 0.86, up), q(R * far, up)], { stroke: look.ink, width: 1.8 });
   const m = q(R * (far + 0.06), Math.PI + rad(p.tilt / 2)); g.label(`${Math.round(p.tilt)}°`, [m[0] - 8 * g.px, m[1] + 6 * g.px], { size: 18, bold: true, anchor: "end", halo: look.ground });
   const n = w.p([12, 0, 53 * S]), L = liftAt(p.tilt) * p.v ** 2 * 270; push(g, look, n, [0, -L], { thick: 20, color: mix(look.steel, look.ink, 0.1) }); g.label("Lift", [n[0] + 32, n[1] - L * 0.5], { size: 15, bold: true, anchor: "start" });
-  const b = w.p([100, 0, -46 * S]); g.label(p.name, [b[0], b[1] + 14 * g.px], { size: 17, bold: true, anchor: "start", halo: look.ground });
+  const b = w.p([100, 0, -46 * S]); g.label(p.name, env.low ? [b[0] - 48 * g.px, b[1] + 29 * g.px] : [b[0] - 9 * g.px, b[1] + 15 * g.px], { size: env.low ? 15 : 17, bold: true, anchor: "start", halo: look.ground });
 }

@@ -70,7 +70,7 @@ export default {
     { say: "Hold the flame above, and nothing turns. The top can boil while the bottom stays cold.", size: "l", at: "l", set: { u: 8, trip: 1 }, frame: [-262, -500, 524, 520], tall: [-250, -500, 500, 540] },
     { say: "Cool water is heavier, so it keeps sinking under the hot water and pushing it up. The hot water carries its heat to the top.", at: "r", set: { trip: 0.235 }, frame: [-70, -330, 330, 330], tall: [-120, -330, 250, 400] },
   ],
-  play: { say: "Carry the flame around the pot. Make the water turn the other way, then find the place where it stops turning.", at: "l", set: { u: 1.9, ring: 0 }, frame: [-268, -470, 738, 670], tall: [-262, -450, 640, 660] },
+  play: { say: "Carry the flame around the pot. Make the water turn the other way, then find the place where it stops turning.", at: "l", set: { u: 1.9, ring: 0 }, frame: [-268, -470, 738, 670], tall: [-262, -450, 640, 660], low: { frame: [-268, -470, 738, 725] } },
   handles: [{ key: "u", min: -3, max: 8, label: "Where the flame is, from under the left side to above the water", from: 7, at: (s, env) => gripAt(s.u, env.tall ? 52 : 138),
     value: (s) => { const a = Math.abs(s.u), side = s.u < 0 ? "left" : "right"; return a < 0.5 ? "The flame is under the middle. The water rises there and turns in two loops" : a < 3.5 ? `The flame is under the ${side} side. The water rises on the ${side} and sinks on the other side` : a < 5.7 ? `The flame is beside the pot. Hot water climbs the ${side} wall` : "The flame is above the water. The top is hot, the bottom is cold and nothing turns"; } }],
   thumb: 0, strip: [2, 3, 4, 5],

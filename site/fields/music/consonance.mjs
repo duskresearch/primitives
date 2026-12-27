@@ -41,7 +41,7 @@ export default {
     { say: "The air brings your ear both swings added together. C and G, on top, repeat one short shape about 130 times a second. C and F sharp need 16 times as long, so the push on your ear keeps changing, and sounds restless.", at: "bl", set: { web: 1, ratio: 1.5422, cards: 1, duo: 1, air: 1 }, frame: [SHEET(0) - 390, AIR(0) - 245, 780, 500], tall: [SHEET(1) - 160, AIR(1) - 285, 320, 560] },
   ],
   play: { say: "Turn the lever until the tangle snaps shut into a clean figure. Find all ten.", at: "bl", flood: "ivory", room: [0, 0, 1, 1], set: { web: 1, ratio: 1.45, air: 0, cards: 0, duo: 0, name: 1, high: 0 }, frame: [-272, -211, 924, 430], tall: [-193, -215, 600, 500] },
-  handles: [{ key: "ratio", min: 1, max: 2, label: "Swings of the blue string for each swing of the red one", from: 8, value: (s) => { const { fit } = settle(s.ratio); return fit ? `${fit[0]} blue swings to ${fit[1]} red. The line closes.` : `${settle(s.ratio).R.toFixed(2)} blue swings to 1 red. The line stays a tangle.`; }, at: (s, env) => lever(s, env.tall).tip }],
+  handles: [{ key: "ratio", min: 1, max: 2, label: "Swings of the blue string for each swing of the red one", from: 8, value: (s) => { const { fit } = settle(s.ratio); return fit ? `${fit[0]} blue ${fit[0] === 1 ? "swing" : "swings"} to ${fit[1]} red. The line closes.` : `${settle(s.ratio).R.toFixed(2)} blue swings to 1 red. The line stays a tangle.`; }, at: (s, env) => lever(s, env.tall).tip }],
   audioLabel: "Hear both strings",
   audio(ac, out) {
     const v = voices(ac, out, 2, "string"), LOW = hertz(-9); // middle C, and the blue string above it. The drawing swings some 600 times slower.

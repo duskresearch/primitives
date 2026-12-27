@@ -44,8 +44,8 @@ export default {
     { say: "The next touch comes in crooked and catches only 36 of the points, all turned and shifted.", flood: "edge", set: { sweep: 1400, turn: 0, stars: 1, gone: 1, web: 1, second: 1, dx: 96, dy: -34, rot: 34 }, frame: frame(0.52, 0.5, 700, 437), tall: frame(0.38, 0.52, 430, 540), at: "l", room: [0, 0, 1, 1] },
     { say: "The phone turns the new map and slides it over the old one. When enough points land, it opens. Another finger hardly ever puts them in these places.", flood: "edge", set: { sweep: 1400, turn: 0, stars: 1, gone: 1, web: 1, second: 1, count: 1 }, frame: frame(0.35, 0.49, 720, 450), tall: frame(0.5, 0.5, 330, 420), at: "r", room: [0, 0, 1, 1] },
   ],
-  play: { say: "Slide and turn the new map until the phone opens. Then try to make the twin's finger fit.", flood: "edge", set: { dx: 74, dy: 26, rot: -31 }, frame: frame(0.56, 0.49, 720, 450), tall: frame(0.46, 0.5, 400, 500), at: "l", room: [0, 0, 1, 1] },
-  buttons: [
+  play: { say: "Slide and turn the new map until the phone opens. Then try to make the twin's finger fit.", flood: "edge", set: { dx: 74, dy: 26, rot: -31 }, frame: frame(0.56, 0.49, 720, 450), tall: frame(0.46, 0.5, 440, 540), at: "l", room: [0, 0, 1, 1] },
+  choices: true, buttons: [
     { name: "twin", label: "The twin's finger", from: 8, set: { who: 1, dx: 70, dy: -20, rot: 26 }, says: (s) => "The twin's map lies over yours, turned and shifted. At best, about 11 of its 36 points land" },
     { name: "mine", label: "Your finger", from: 8, set: { who: 0, dx: 74, dy: 26, rot: -31 }, says: "Your own second touch lies over the old map, turned and shifted" },
   ],

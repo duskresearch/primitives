@@ -106,7 +106,7 @@ export default {
     at: (s, env) => { const q = polar(R * 0.7, (place(timeOf(s, env.t), rateOf(s)) / 60) * TAU - TAU / 4); return [q[0], q[1] * Math.sin(tilt(s)) - (FACE + 16) * Math.cos(tilt(s))]; },
     drag: ([x, y], s, env) => mod(((Math.atan2(y, x) + TAU / 4) / TAU) * 60 - env.t - START, 60),
   }],
-  buttons: [1, 5, 8, 10].map((r) => ({ name: `r${r}`, label: r === 1 ? "1 step" : r === 10 ? "10 steps" : String(r), from: 8, lasts: 1, set: { rate: r } })),
+  choices: true, buttons: [1, 5, 8, 10].map((r) => ({ name: `r${r}`, label: r === 1 ? "1 step" : r === 10 ? "10 steps" : String(r), from: 8, lasts: 1, set: { rate: r } })),
   thumb: 0, strip: [2, 3, 5, 7],
   draw(g, s, env) {
     const { look, t, tall } = env, w = space(g, { yaw: s.yaw, pitch: s.pitch }), T = timeOf(s, t);

@@ -27,7 +27,7 @@ export default {
     { say: "Make both bigger still. The compass goes around again and leaves a fresh, sharp edge. The photograph has no new numbers to offer, so its pixels grow.", at: "l", flood: "red", set: { nums: 1, stand: 1, turn: 2, way: 1 }, room: ALL, tallRoom: ALL, frame: [-28.4, 79, 51.6, 32.25], tall: [-10, 78, 22.8, 49.3] },
     { say: "Your screen is made of pixels too. The drawing is cut into them last, to fit the size you asked for. The photograph was cut into its own on the day it was taken.", at: "r", set: { turn: 2, glass: 1 }, room: ALL, tallRoom: ALL, frame: [-273, -182, 820, 512], tall: [-150, -222, 300, 650] },
   ],
-  play: { say: "Pull the marked pixel smaller until the photograph looks as sharp as the drawing. Now open the compass wide, and see which one keeps its edge.", at: "l", set: { glass: 0, stand: 1, turn: 3, k: 1, n: 20, mark: 1 }, room: ALL, tallRoom: [0, 0.12, 1, 0.85], frame: [-474, -178, 750, 469], tall: [-210, -236, 400, 530] },
+  play: { say: "Pull the marked pixel smaller until the photograph looks as sharp as the drawing. Now open the compass wide, and see which one keeps its edge.", at: "l", set: { glass: 0, stand: 1, turn: 3, k: 1, n: 20, mark: 1 }, room: ALL, tallRoom: [0, 0.12, 1, 0.81], frame: [-474, -178, 750, 469], tall: [-210, -236, 400, 530] },
   handles: [
     { key: "k", min: 0.4, max: 1.25, label: "How wide the compass is open", from: 8, at: (s) => pen(s), drag: (p) => ((p[0] - C0[0]) * Math.cos(rad(-14)) + (p[1] - C0[1]) * Math.sin(rad(-14))) / R,
       value: (s) => `Both cherries at ${Math.round(s.k * 100)} percent. The drawing still takes five orders, the photograph ${thousands(2 * even(s.n) ** 2)} pixels` },

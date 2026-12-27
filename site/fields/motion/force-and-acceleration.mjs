@@ -48,7 +48,7 @@ export default {
     { say: "Stretch the spring twice as far, and it pulls twice as hard. On the blue tape every red part is twice as long.", at: "tl", ...whole, set: { t: T, up: 1, words: 1, b: 1, arrow: 1 } },
     { say: "Go back to the first pull, and set a kilogram of brass on the one-kilogram cart. There is twice as much to move, and on the yellow tape the red parts are half as long.", at: "tl", ...near, set: { t: T, up: 1, words: 1, b: 1, bx: 1, c: 1, arrow: 1 } },
     { say: "Pull twice as hard on twice the load, and the first staircase is back. Without air, a heavy stone falls no faster than a light one for the same reason. It is pulled harder, but there is more of it to move.", at: "tl", ...near, set: { t: T, up: 1, words: 1, b: 1, bx: 1, c: 1, cx: 1, d: 1, arrow: 1 } },
-    { say: "Any push or pull is called a force. This one keeps adding speed for as long as it lasts. Pull harder, and it adds more. Load the cart, and there is more to move, so it adds less.", at: "l", set: { t: T, up: 1, words: 1, b: 1, c: 1, d: 1, arrow: 1 }, frame: [36.6, -48.9, 38, 43.5], tall: [-5, -60, 40, 62] },
+    { say: "Any push or pull is called a force. This one keeps adding speed for as long as it lasts. Pull harder, and it adds more. Load the cart, and there is more to move, so it adds less.", at: "l", set: { t: T, up: 1, words: 1, b: 1, c: 1, d: 1, arrow: 1 }, frame: [36.6, -48.9, 38, 43.5], tall: [-5, -60, 40, 67] },
   ],
   play: { say: "Drag the ring, load the cart with the weights, then let go. Find two ways to make the new stairs touch the brass rod.", at: "tl", room: whole.room, frame: [-11, -50.5, 84, 62], tall: [-9, -63, 46, 72], tallRoom: [0.05, 0.245, 0.95, 0.815], set: { hand: 1, words: 1, pull: 1.6 } },
   handles: [

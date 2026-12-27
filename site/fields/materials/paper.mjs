@@ -80,9 +80,9 @@ export default {
     { say: "The wet bottom of the bag can't carry anything now, and the oranges go through it.", set: { stain: 1, burst: 1, rain: 1, soak: 1, wet: 1, apart: 0.8 }, frame: [-470, -520, 940, 1120], tall: [-400, -560, 800, 1160], at: "r" },
     { say: "Water took the holds and left the fibers whole. Press them flat and dry them, and they take hold of each other again, as a new sheet.", set: { stain: 1, burst: 1, soak: 0.25, wet: 0, apart: 0, press: 1 }, frame: near(-420, -240, 840, 770), tall: near(-250, -240, 500, 770), at: "bl" },
   ],
-  play: { say: "Pull the fiber with the blue arrow while it is dry. Then let in water, and find how little it takes to make the fiber slip.", set: { press: 0, soak: 0, wet: 0, pull: 0.25, play: 1 }, frame: near(-130, -8, 320, 210), tall: near(-122, 0, 312, 290), at: "tc" },
+  play: { say: "Pull the fiber with the blue arrow while it is dry. Then let in water, and find how little it takes to make the fiber slip.", set: { press: 0, soak: 0, wet: 0, pull: 0.25, play: 1 }, frame: near(-130, -11, 320, 210), tall: near(-122, 0, 312, 290), at: "tc" },
   handles: [
-    { key: "pull", min: 0, max: 1, label: "How hard the fiber with the blue arrow is pulled", value: (s) => (s.pull > hold(s.wet) ? "The fiber slides off" : `The holds take the whole pull. They could take ${Math.round((hold(s.wet) / Math.max(0.01, s.pull)) * 10) / 10} times as much`), from: 9, at: (s) => [(150 + 3 * s.pull + Math.max(0, s.pull - hold(s.wet)) * 120) * K, ROW(1) * K] },
+    { key: "pull", min: 0, max: 1, label: "How hard the fiber with the blue arrow is pulled", value: (s) => (s.pull > hold(s.wet) ? "The fiber slides off" : `The holds take the whole pull. ${((n) => (n > 1 ? `They could take ${n} times as much` : "They can take no more"))(Math.round((hold(s.wet) / Math.max(0.01, s.pull)) * 10) / 10)}`), from: 9, at: (s) => [(150 + 3 * s.pull + Math.max(0, s.pull - hold(s.wet)) * 120) * K, ROW(1) * K] },
     { key: "wet", min: 0, max: 1, label: "How far the water has come in", value: (s) => (taken(s.wet) <= 0 ? "The contact is dry and all of its holds are whole" : `Water has taken ${Math.round(taken(s.wet) * 100)} percent of the holds`), from: 9, at: (s) => [edgeAt(s.wet) * K, (ROW(2) - FH / 2 - 6) * K] },
   ],
   draw(g, s, env) {

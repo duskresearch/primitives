@@ -52,7 +52,7 @@ export default {
   ],
   play: { say: "Drag the pins until the jetty vanishes and the sky stays. Then turn the wire upside down and find out what becomes of black.", at: "bl", set: { b: 0.42, c: 0.72, pins: 1, old: 1 }, ...both },
   handles: [grip("a", 0, "How bright black comes out"), grip("b", 1, "How bright the dark tones come out"), grip("c", 2, "How bright the light tones come out"), grip("d", 3, "How bright white comes out")],
-  buttons: [["flat", "Straight", 0, 0.25, 0.75, 1, "The wire is straight and the print looks the way it was taken"], ["ess", "S shape", 0, 0.12, 0.88, 1, "The jetty sinks into black, the sky glows brighter, and the print has more contrast"], ["over", "Upside down", 1, 0.75, 0.25, 0, "Black comes out white and white comes out black. The print is a negative"]].map(([name, label, a, b, c, d, says]) => ({ name, label, from: 10, lasts: 1.2, set: { a, b, c, d }, says })),
+  choices: true, buttons: [["flat", "Straight", 0, 0.25, 0.75, 1, "The wire is straight and the print looks the way it was taken"], ["ess", "S shape", 0, 0.12, 0.88, 1, "The jetty sinks into black, the sky glows brighter, and the print has more contrast"], ["over", "Upside down", 1, 0.75, 0.25, 0, "Black comes out white and white comes out black. The print is a negative"]].map(([name, label, a, b, c, d, says]) => ({ name, label, from: 10, lasts: 1.2, set: { a, b, c, d }, says })),
   strip: [2, 5, 6, 8],
   draw(g, s, env) {
     const { look } = env, S = shot(look, {}), f = wire(s), fc = (x) => clamp(f(x)), P = place(s, env), px = g.px;

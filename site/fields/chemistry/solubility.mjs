@@ -46,9 +46,9 @@ export default {
   notes: {
     answer: "At 20 °C, 100 grams of water holds about 200 grams of sugar. Then as many molecules settle back on the sugar as leave it, and the pile stops shrinking. Warm water shakes more molecules loose, so far more must be adrift before the two are even. At 90 °C it holds about 420 grams. The most that will dissolve is called the solubility.",
     meet: [
-      ["Boiled sweets", "Hard candy starts as sugar and water boiled until hardly any water is left. The pan is so hot that the little water there still holds all the sugar."],
+      ["Hard candy", "It starts as sugar and water boiled until hardly any water is left. The pan is so hot that the little water there still holds all the sugar."],
       ["Honey", "Honey holds more sugar than its water can keep at room temperature. That is why a jar slowly turns grainy, and why warming it makes it clear again."],
-      ["Fizzy drinks", "Gases go the other way. Cold water holds more of them, so a warm bottle of soda foams over and a cold one keeps its bubbles."],
+      ["Soda", "Gases go the other way. Cold water holds more of them, so a warm bottle of soda foams over and a cold one keeps its bubbles."],
       ["The bottom of the cup", "Sugar left in iced tea has rarely reached the limit. Cold tea dissolves it slowly, so the grains sink before the water gets to them."],
     ],
     number: ["2 to 1", "Sugar to water, by weight, in a full glass at 20 °C. Near 90 °C it is more than 4 to 1."],

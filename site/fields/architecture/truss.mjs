@@ -34,7 +34,7 @@ export default {
     { say: "No bar in this bridge has to bend. Each is pushed or pulled from end to end. A pulled bar can be thin. A pushed one must be short and stout, or it bows.", at: "tl", room: [0, 0.1, 1, 1], tallRoom: [0, 0.16, 1, 1], set: { flow: 1, long: 1, who: 1280 }, frame: [-640, -620, 2480, 1660], tall: [-96, -580, 1512, 1960] },
   ],
   play: { say: "Roll the weight along and find the spot where a slanted bar changes its job from pushed to pulled.", at: "bc", room: [0, 0.06, 1, 1], tallRoom: [0, 0.1, 1, 0.8], set: { x: 520, who: 1280 }, frame: [-130, -330, 1520, 950], tall: [-60, -520, 1340, 1500] },
-  handles: [{ key: "x", min: 60, max: 1140, label: "Where the weight is, in centimeters from the left bank", from: 8, value: (s) => told(s.x), at: (s) => page([s.x, 40, 52 + 16]), drag: (p) => p[0] - 10 }],
+  handles: [{ key: "x", min: 60, max: 1140, label: "Where the weight is, from the left bank", from: 8, value: (s) => told(s.x), at: (s) => page([s.x, 40, 52 + 16]), drag: (p) => p[0] - 10 }],
   thumb: 6, strip: [1, 2, 5, 7],
   draw(g, s, env) {
     const { look, t } = env;

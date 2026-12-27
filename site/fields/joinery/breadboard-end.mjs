@@ -48,7 +48,7 @@ export default {
   ],
   play: { buttons: "left", say: "Drag the edge of the top to dry it out. Find the point where the peg runs out of slot and the top splits.", at: "br", set: { yaw: -76, pitch: 54, x: 6, y: -352, z: 19, wet: 2, lid: 1, bowl: 0 }, frame: F(330, 180, 0, 8), tall: F(290, 330, 0, -40) },
   handles: [{ key: "wet", min: -13, max: 5, from: 8, label: "How damp the top is", value: (s) => { const mm = Math.round(width(s)); return lost(s.wet, 0) > 0.04 ? `The top has shrunk ${-mm} millimeters and split` : mm ? `The top is ${Math.abs(mm)} ${Math.abs(mm) === 1 ? "millimeter" : "millimeters"} ${mm > 0 ? "wider" : "narrower"} than the strip` : "The top is as wide as the strip"; }, at: (s) => page([-26, sideways(-HALF, 0, s), T], s) }],
-  buttons: [{ name: "winter", label: "Winter", from: 8, lasts: 1.2, set: { wet: -2 } }, { name: "summer", label: "Summer", from: 8, lasts: 1.2, set: { wet: 2 } }],
+  choices: true, buttons: [{ name: "winter", label: "Winter", from: 8, lasts: 1.2, set: { wet: -2 } }, { name: "summer", label: "Summer", from: 8, lasts: 1.2, set: { wet: 2 } }],
   thumb: 0,
   draw(g, now, env) {
     const s = seen(now, env), { look } = env, o = flat([s.x, s.y, s.z], s), w = space(g, { yaw: s.yaw, pitch: s.pitch, at: [-o[0], -o[1]] });

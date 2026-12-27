@@ -54,7 +54,7 @@ export default {
   title: { ...FREE, at: "bl", set: { ...WHOLE }, frame: see(4500, 0.635, 0.47), tall: hold(2760, 0.47, 0.56) },
   beats: [
     { ...FREE, at: "bl", say: "A tire is round and the road is flat. With no weight on it, the tire touches the road in one thin line.", set: { yaw: -10, pitch: 5, press: 0, fz: 40 }, frame: see(400, 0.56, 0.5), tall: hold(212, 0.5, 0.84) },
-    { ...FREE, at: "bl", say: "Let the car down onto it. The rubber is soft and full of air, so the bottom goes flat, for about 14 centimeters.", set: { yaw: -10, pitch: 5, fz: 40, size: 1 }, frame: see(400, 0.56, 0.5), tall: hold(212, 0.5, 0.84) },
+    { ...FREE, at: "bl", say: "Let the car down onto it. The rubber is soft and full of air, so the bottom goes flat, for about 14 centimeters.", set: { yaw: -10, pitch: 5, fz: 40, size: 1 }, frame: see(400, 0.56, 0.5), tall: hold(212, 0.5, 0.79) },
     { ...FREE, at: "bl", say: "Look up through a road made of glass. The flat part is about as big as your hand.", set: { ...UNDER, hand: 1 }, frame: see(680, 0.56, 0.32), tall: hold(420, 0.5, 0.42) },
     { ...FREE, at: "r", say: "Cut it into squares one centimeter wide and there are about 160. The air in the tire pushes down on each with about 2 kilos. Together they hold up 320 kilos, a quarter of the car.", set: { ...UNDER, yaw: -86, pitch: -76, cut: 1 }, frame: see(320, 0.34, 0.52), tall: hold(190, 0.5, 0.5) },
     { ...FREE, tallRoom: [0, 0.2, 1, 0.96], at: "tl", say: "Now roll it, and follow the red mark. It races over the top, comes down, and stops on the road for an instant.", set: { yaw: -8, pitch: 7, ...FAR, fx: FAR.x * -0.44, fz: 330, path: 1 }, frame: see(3000, 0.485, 0.6), tall: hold(1820, 0.5, 0.54) },

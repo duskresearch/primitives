@@ -29,7 +29,7 @@ export default {
   ],
   play: { say: "Slide the single weight until the beam lies level. Then hang a different number on the short side and find the new place.", at: "r", room: [0, 0.13, 0.66, 0.99], set: { out: 3, load: 4 }, frame: [-650, -205, 890, 820], tall: [-610, -640, 820, 1214], tallRoom: [0, 0.05, 1, 0.8] },
   handles: [{ key: "out", min: 0.75, max: 5.2, label: "Steps from the middle", from: 8, keeps: true, value: (s) => { const n = Math.round(s.out * 10) / 10, m = Math.round(s.load), t = tiltOf(s); return `${n} ${n === 1 ? "step" : "steps"} from the middle against ${m} weights: ${Math.abs(t) < 0.02 ? "the beam is level" : t > 0 ? `the ${m} weights sink` : "the single weight sinks"}`; }, at: (s) => { const q = hook(-s.out * STEP, tiltOf(s)); return AT.p([q[0], 0, q[2] - 48]); }, drag: (p) => { const v = -p[0] / (AT.p([1, 0, 0])[0] * STEP), near = Math.round(v); return Math.abs(v - near) < 0.09 ? near : v; } }],
-  buttons: [["Two", 2], ["Three", 3], ["Four", 4], ["Five", 5]].map(([label, load]) => ({ name: label.toLowerCase(), label, from: 8, lasts: 1, set: { load } })),
+  choices: true, buttons: [["Two", 2], ["Three", 3], ["Four", 4], ["Five", 5]].map(([label, load]) => ({ name: label.toLowerCase(), label, from: 8, lasts: 1, set: { load } })),
   draw(g, s, env) {
     const { look } = env, w = space(g, VIEW), tilt = tiltOf(s), O = { at: [0, 0, 0], tilt }, one = hook(-s.out * STEP, tilt), four = hook(STEP, tilt), n = Math.ceil(s.load - 1e-6), drop = (i) => 1100 * (1 - clamp(s.load - i)) ** 2; // a new weight comes up from below the page
     wall(g, look, w, O, [[one[0], 0, one[2] - ROD, ROD], ...range(n, (i) => [four[0], 0, four[2] - i * NEXT - drop(i)])]);

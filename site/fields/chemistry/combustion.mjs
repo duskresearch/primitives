@@ -110,7 +110,7 @@ function within(g, look, s, top, t, tall) {
   if (s.fly > 0.01) for (const [q0, d, m] of [[[-470, 0], dL, 44], [[470, 0], dR, 44], [[0, -330], dT, 18], [[0, 330], dB, 18]]) streak(g, look, M(roll(add(q0, d, 360 * s.fly))), roll(d), speed(1000, m) * 0.75 * s.fly * K, K);
   const at = rise(top, s.gas, Q);
   molecule(g, look, { atoms, bonds }, { at, k: K, turn: up });
-  if (s.names > 0.01) { const o = { size: 15, color: look.ink, alpha: phase(s.names, 0.75, 1) }; for (const [text, p, q] of [["carbon dioxide", [-470, 340], [0, -640]], ["carbon dioxide", [470, 340], [0, 690]], ["water", [270, -345], [-330, 270]], ["water", [270, 375], [330, 270]]]) g.label(text, M(tall ? q : p), o); }
+  if (s.names > 0.01) { const near = !tall && M([470, 340])[0] - M([270, 375])[0] < 80 * g.px, o = { size: 15, color: look.ink, alpha: phase(s.names, 0.75, 1) }; for (const [text, p, q] of [["carbon dioxide", [-470, 340], [0, -640]], ["carbon dioxide", [470, 340], [0, 690]], ["water", [270, -345], [-330, 270]], ["water", near ? [0, 560] : [270, 375], [330, 270]]]) g.label(text, M(tall ? q : p), o); }
 }
 const CH = chain(5);
 /** Where a molecule has been just now. Its length is its speed. */

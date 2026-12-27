@@ -73,7 +73,7 @@ export default {
       if (q !== null) { const y = gone, z = q * phase(s.trio, late + 0.55, late + 0.85); g.shadow([x + 8, 5], (R / (1 - z)) * lerp(0.4, 1.12, k), 9, 0.55 * k); dot(g, look, [x, y - R * (1 - z)], R, { squash: z }); }
       g.label(name, [x || 10, 56], { size: 17, serif: true, italic: true, color: look.ink, alpha: phase(s.trio, 0.8, 1) });
     });
-    if (s.sacks > 0) { const { q, h } = sackNow(s, env), lone = smooth(s.others); (tall ? [[262, -0.3, 0.2]] : [[-285, 0.36, 0], [285, -0.3, 0.2]]).forEach(([x, k, late]) => sack(g, look, x + Math.sign(x) * (1 - smooth(s.others)) * 1100, k * phase(s.sacks, late + 0.7, late + 0.8), (1 - phase(s.sacks, late + 0.32, late + 0.72)) * sky)); sack(g, look, 0, tall ? lerp(q, 0.36 * phase(s.sacks, 0.8, 0.95), lone) : q, h + (1 - phase(s.sacks, 0.42, 0.82)) * sky); } // a phone has room for two
+    if (s.sacks > 0) { const { q, h } = sackNow(s, env), lone = smooth(s.others), two = tall || env.low; (two ? [[262, -0.3, 0.2]] : [[-285, 0.36, 0], [285, -0.3, 0.2]]).forEach(([x, k, late]) => sack(g, look, x + Math.sign(x) * (1 - smooth(s.others)) * 1100, k * phase(s.sacks, late + 0.7, late + 0.8), (1 - phase(s.sacks, late + 0.32, late + 0.72)) * sky)); sack(g, look, 0, two ? lerp(q, 0.36 * phase(s.sacks, 0.8, 0.95), lone) : q, h + (1 - phase(s.sacks, 0.42, 0.82)) * sky); } // a phone has room for two
   },
   notes: {
     answer: "To show that it is soft and has weight. When a ball lands, the floor stops its bottom while its top is still moving, so it flattens and widens. Draw that and the ball looks like rubber. Leave it out and it looks like stone. The amount of ball must stay the same, or it seems to shrink.",

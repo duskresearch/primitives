@@ -96,7 +96,7 @@ export function refract(d, n, eta) {
   return k < 0 ? null : unit(add([d[0] * eta, d[1] * eta], n, eta * c - Math.sqrt(k)));
 }
 /** Find x in [lo, hi] where f changes sign. */
-export function solve(f, lo, hi, n = 50) { let a = f(lo); for (let i = 0; i < n; i++) { const m = (lo + hi) / 2, v = f(m); if ((v > 0) === (a > 0)) lo = m; else hi = m; } return (lo + hi) / 2; }
+export function solve(f, lo, hi, n = 50) { const a = f(lo), z = f(hi); if (a * z > 0 && Math.abs(a) < Math.abs(z)) return lo; /* nothing fits: the nearer end */ for (let i = 0; i < n; i++) { const m = (lo + hi) / 2, v = f(m); if ((v > 0) === (a > 0)) lo = m; else hi = m; } return (lo + hi) / 2; }
 
 /** A gear outline centered on 0,0. Two gears with the same module mesh when their centers are (z1+z2)*module/2 apart. */
 export function gear(teeth, module = 6, { phase: ph = 0, addendum = 0.95, dedendum = 1.15 } = {}) {

@@ -43,7 +43,7 @@ export default {
   ],
   play: { say: "Set the arms straight back, then turn the front wheel. Try to find an angle where all four axles still meet at one spot.", at: "tl", set: { go: 450, first: 1, ext: 1, lay: 78, slip: 1 }, frame: [-2500, -6250, 4900, 3300], tall: [-2450, -6350, 4700, 5000] },
   handles: [{ key: "turn", min: 6, max: 50, label: "Angle of the inside front wheel, in degrees", from: 10, keeps: true, value: (s) => { const G = gear(s), d = Math.abs(G.RR - G.RL); return `Inside wheel ${Math.round(G.left / D)} degrees, outside wheel ${Math.round(G.right / D)}. ${d < 60 ? "All four axles meet at one spot" : `The front axles miss each other by ${Math.round(d / 10)} centimeters`}`; }, at: (s) => page(add([0, PIN], rot([345, STUB], s.turn * D)), s.go) }],
-  buttons: [{ name: "straight", label: "Arms straight back", from: 10, lasts: 1, set: { lean: 0 }, says: "The arms point straight back. Both wheels turn by the same angle, and their axles miss each other" }, { name: "slant", label: "Arms slanted in", from: 10, lasts: 1, set: { lean: LEAN }, says: "The arms slant in. The inside wheel turns more than the outside one again" }],
+  choices: true, buttons: [{ name: "straight", label: "Arms straight back", from: 10, lasts: 1, set: { lean: 0 }, says: "The arms point straight back. Both wheels turn by the same angle, and their axles miss each other" }, { name: "slant", label: "Arms slanted in", from: 10, lasts: 1, set: { lean: LEAN }, says: "The arms slant in. The inside wheel turns more than the outside one again" }],
   thumb: 0, strip: [1, 4, 5, 8],
   draw(g, now, env) {
     // on its first lap the car sets off slowly, so it stays in the picture while the page draws back

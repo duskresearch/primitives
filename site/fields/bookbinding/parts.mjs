@@ -21,7 +21,7 @@ const place = ({ at = [0, 0, 0], turn = [] }) => ({ pt: (q) => add3(turned(q, tu
 
 // ---- Paper. One mesh draws every bent sheet: a grid along the bend (s) and across it (a), one or more layers thick.
 // layers: [{ off, color, up, down }], where up and down are { draw(g, box), M: (X, Y) => [s, a] } printing, X right and Y down as you look at that side.
-function mesh(w, look, { s, a, at: P3, layers, layer = 0, nudge = 0, alpha = 1, edge = look.edge, width = 1, T, crease = [], ends = [true, true], split = -1 }) {
+function mesh(w, look, { s, a, at: P3, layers, layer = 0, nudge = 0, alpha = 1, edge = look.edge, width = 1, T, crease = [], ends = [true, true], split = -1, lying = false }) {
   const g = w.g, ni = s.length - 1, nj = a.length - 1, mid = layers.reduce((m, l) => m + l.off, 0) / layers.length;
   const grid = (off) => s.map((q, i) => a.map((v) => T.pt(P3(q, v, off, i)))), G0 = grid(mid);
   const nrm = (G, i, j) => unit3(cross3(sub3(G[i + 1][j], G[i][j]), sub3(G[i][j + 1], G[i][j]))), jm = nj >> 1, sign = range(ni, (i) => (dot3(nrm(G0, i, jm), w.eye) >= 0 ? 1 : -1));
@@ -29,7 +29,8 @@ function mesh(w, look, { s, a, at: P3, layers, layer = 0, nudge = 0, alpha = 1, 
   for (let i = 1; i <= ni; i++) {
     if (i < ni && sign[i] === sign[i0] && i !== split) continue;
     const A = i0, B = i, up = sign[A] > 0, order = [...layers].sort((p, q) => (up ? p.off - q.off : q.off - p.off)); i0 = i;
-    const c = mid3(range(B - A + 1, (k) => mid3([G0[A + k][0], G0[A + k][nj]])));
+    let c; if (!lying) c = mid3(range(B - A + 1, (k) => mid3([G0[A + k][0], G0[A + k][nj]])));
+    else { let k = A; const h = (s[A] + s[B]) / 2; while (k < B - 1 && s[k + 1] < h) k++; const t = clamp((h - s[k]) / Math.max(1e-6, s[k + 1] - s[k])), on = (q) => [0, 1, 2].map((d) => lerp(G0[k][q][d], G0[k + 1][q][d], t)); c = mid3([on(0), on(nj)]); } // leaves that lie on one another are sorted by their true middle. The points crowd at the fold, more on one sheet than on another, and their average once put page 7 over page 3
     w.paint(c, () => g.with({ alpha }, () => order.forEach((l, li) => {
       const G = grid(l.off), last = li === order.length - 1, cells = [];
       for (let i = A; i < B; i++) for (let j = 0; j < nj; j++) { const q = [G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1]]; cells.push({ i, j, q, d: w.depth(mid3(q)) }); }

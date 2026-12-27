@@ -151,7 +151,7 @@ export default {
     if (s.open < 1) held(() => { count = eye(g, look, EYE, { open: s.open, see: s.see, shapes, bird: toBird, view: seenFrom }); });
     held(() => { if (seenFrom[2] > 30) eye(g, look, [-EYE[0], 0], { see: s.see, shapes, bird: [toBird[0] + 2 * EYE[0], toBird[1], s.bf], view: seenFrom }); face(g, look, t); });
     if (near) beeEater(g, look, { at: [EYE[0] + s.bx, EYE[1] + s.by + bob * (s.open > 0 ? 0 : 0.4)], size: s.bs, ...flies });
-    if (env.hands) g.label(count + (count === 1 ? " tube" : " tubes"), env.tall ? [-282, -296] : [EYE[0] + s.bx - 114, EYE[1] + s.by - 34], { size: env.tall ? 34 : 27, serif: true, color: look.ink, anchor: "middle" });
+    if (env.hands) g.label(count + (count === 1 ? " tube" : " tubes"), env.tall ? [Math.max(EYE[0] + s.bx - 40, env.view[0] + 74 * g.px), EYE[1] + s.by + 58 * g.px] : env.low ? [EYE[0] + s.bx - 96, EYE[1] + s.by + 62] : [EYE[0] + s.bx - 114, EYE[1] + s.by - 34], { size: env.tall ? 26 : 27, serif: true, color: look.ink, anchor: "middle" });
   },
   notes: {
     answer: "No. Each lens in a fly's eye sits on a narrow tube that sees one small spot, the one it points at. The tubes fan out, so each reports a different spot. A housefly's eye has about 3,400 of them. Put together, the spots make one rough picture of nearly everything around the fly.",

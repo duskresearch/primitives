@@ -26,7 +26,7 @@ export default {
     { say: "One at a time, the sugars go through the doors, across a single cell and into the blood.", at: "tr", set: { open: 1, snip: 14.6 }, room: [0, 0, 1, 1], frame: [-38, -32, 88, 74], tall: [-46, -14, 78, 110], flood: "deep" },
     { say: "The doors let in one sugar at a time, so all the starch in the slice has to be cut that small. Then the blood carries the sugar to every part of you.", at: "l", set: { open: 1, snip: 18.6, rich: 1 }, frame: [-96, -40, 560, 400], tall: [-110, 24, 420, 600], tallRoom: [0, 0, 1, 1], flood: "deep" },
   ],
-  play: { say: "Drag the cutter along the chain until every sugar is in the blood. Then try to cut the straight chain. That one is fiber.", at: "tl", set: { open: 1, snip: 3, fiber: 1, rich: 0 }, room: [0, 0.1, 1, 1], frame: [-80, -34, 132, 82], tall: [-60, -13, 98, 122], flood: "deep" },
+  play: { say: "Drag the cutter along the chain until every sugar is in the blood. Then try to cut the straight chain. That one is fiber.", at: "tl", set: { open: 1, snip: 3, fiber: 1, rich: 0 }, room: [0, 0.1, 1, 1], frame: [-80, -34, 132, 82], tall: [-68, -13, 110, 130], flood: "deep" },
   handles: [{ key: "snip", min: 0, max: END, from: 11, label: "The cutter, from one end of the chains to the other", value: (s) => { const n = range(N, (i) => i).filter((i) => ageOf(i, s.snip) > 5.6).length, left = N - 2 * range(N / 2, (i) => i).filter((i) => ageOf(2 * i, s.snip) >= 0).length; return `${n} sugars in the blood, ${left} still in the chain${s.snip > 13 ? ". The cutter is on the fiber, and nothing comes off" : ""}`; }, at: (s) => cutterAt(s.snip).p }],
   strip: [2, 4, 8, 9], thumb: 6,
   draw(g, s, env) {

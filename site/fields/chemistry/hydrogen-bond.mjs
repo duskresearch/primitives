@@ -46,7 +46,7 @@ export default {
   live: true, still: 0.6,
   opening: { ax: 1950, ay: -1000, arm: -20, tilt: 0, free: 0, b: 0, mark: 1, melt: 0, ring: 0, pale: 0.9 },
   frame: [-1900, -1150, 3800, 2450], tall: [-1150, -1500, 2300, 3400],
-  title: { set: { ax: 420, ay: -640, arm: 62 }, frame: [-2850, -1200, 4700, 2700], tall: [-640, -1090, 2400, 4310], room: [0, 0, 1, 1], tallRoom: [0, 0.17, 1, 1], at: "tl" },
+  title: { set: { ax: 420, ay: -640, arm: 62 }, frame: [-2850, -1200, 4700, 2700], tall: [-640, -1090, 2400, 4310], room: [0, 0, 1, 1], tallRoom: [0, 0.17, 1, 1], at: "tl", low: { frame: [-2850, -1440, 4700, 2700] } },
   beats: [
     { say: "In a water molecule, oxygen pulls the shared electrons, the gold beads, toward itself. That leaves its side slightly minus, and the two hydrogens slightly plus.", at: "l", set: {}, frame: [1775, -1200, 470, 470], tall: [1790, -1190, 430, 500] },
     { say: "Plus pulls on minus, and that hold is called a hydrogen bond.", at: "r", set: { b: 1 }, frame: [1755, -1410, 850, 720], tall: [1815, -1460, 770, 820] },

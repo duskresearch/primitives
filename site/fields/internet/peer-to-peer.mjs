@@ -107,6 +107,9 @@ function piece(w, g, look, at, a, k, scale, lit, crisp) {
 /** The two clocks on the last screen. */
 function clocks(g, look, env, n, sec, a) {
   const [x0, y0, x1, y1] = env.view, W = x1 - x0, H = y1 - y0, k = env.tall ? W / 390 : W / 1440, x = x0 + (env.tall ? 20 : 49) * k, y = env.tall ? y0 + 106 * k : y0 + 0.745 * H, z = (env.tall ? 36 : 76) * k, q = env.tall ? 175 * k : 0;
+  if (env.low) { // a phone held sideways: the two clocks stand side by side under the words
+    const px = g.px, X = x0 + env.low * px, Y = y0 + (env.safe - 32) * px; [[`${sec} s`, `${n} friends pass it on`, look.flash, 0], [late(n), "one phone sends it all", look.ink, 148]].forEach(([time, who, fill, dx]) => { g.type(time, [X + dx * px, Y], 26 * px, { fill, anchor: "left", base: "alphabetic", alpha: a }).type(who, [X + dx * px, Y + 17 * px], 12 * px, { fill: look.ink, anchor: "left", base: "alphabetic", alpha: a, font: '"Libre Franklin", sans-serif' }); }); return;
+  }
   const say = (t, p, size, fill, font) => g.type(t, p, size, { fill, anchor: "left", base: "alphabetic", alpha: a, ...(font ? { font: '"Libre Franklin", sans-serif' } : {}) });
   say(`${sec} s`, [x, y], z, look.flash); say(`${n} friends pass it on`, [x, y + z * (env.tall ? 0.45 : 0.36)], z * (env.tall ? 0.38 : 0.24), look.ink, 1);
   say(late(n), [x + q, y + (env.tall ? 0 : z * 1.4)], z, look.ink); say("one phone sends it all", [x + q, y + z * (env.tall ? 0.45 : 1.76)], z * (env.tall ? 0.38 : 0.24), look.ink, 1);

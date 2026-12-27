@@ -21,7 +21,7 @@ export default {
   ],
   play: { say: "Send the big balloon into the distance and try to make it vanish. The right air helps.", at: "tl", room: [0, 0, 1, 1], set: { rays: 1, blue: 1, far: 0.35, air: 1 }, frame: [-640, -850, 1280, 800], tall: [-205, -724, 410, 740] },
   handles: [{ key: "far", min: 0, max: 4.6, label: "Distance of the balloon, in tens of kilometers", from: 9, keeps: true, value: (s) => { const p = Math.round(through(s.air, s.far) * 100); return `The balloon is ${Math.round(s.far * 10) || "less than one"} ${s.far < 0.05 ? "kilometer" : "kilometers"} away, and ${p > 99 ? "all" : p < 1 ? "none" : `${p} percent`} of its own red gets through`; }, at: (s, env) => { const [x, z] = hero(s.far, !!env.tall); return camera(s.yaw, s.pitch)(x, s.far * gap(!!env.tall) + 12, z); } }],
-  buttons: [
+  choices: true, buttons: [
     { name: "none", label: "Take the air away", from: 9, lasts: 1.2, says: "All the hills are the same dark green, and all the balloons are the same red", set: { air: 0 } },
     { name: "clear", label: "Clear day", from: 9, lasts: 1.2, says: "Each hill is paler and bluer than the one in front of it", set: { air: 1 } },
     { name: "mist", label: "Misty day", from: 9, lasts: 1.2, says: "The far hills fade to white and are almost gone", set: { air: 3 } },

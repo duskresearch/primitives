@@ -29,7 +29,7 @@ export default {
   ],
   play: { say: "Pull the sheet away by its brass pole. One of her coats still shows the town. Find out which.", at: "bl", flood: "edge", set: { edge: -330, hang: -38 }, frame: [-165, -118, 330, 262], tall: [-92, -165, 184, 300], room: [0, 0, 1, 1] },
   handles: [{ key: "hang", min: -84, max: 84, label: "Edge of the green sheet, from left to right", value: (s) => `The sheet still covers ${Math.round(((84 - s.hang) / 168) * 100)} percent of the picture`, from: 7, keeps: true, at: (s) => [s.hang, 6] }],
-  buttons: [{ name: "green", label: "Green coat", from: 7, lasts: 1.2, set: { coat: 1 }, says: "She wears the green coat, and the computer swaps it for the town along with the sheet" }, { name: "red", label: "Red coat", from: 7, lasts: 1.2, set: { coat: 0 }, says: "She wears the red coat, and the computer leaves it alone" }],
+  choices: true, buttons: [{ name: "green", label: "Green coat", from: 7, lasts: 1.2, set: { coat: 1 }, says: "She wears the green coat, and the computer swaps it for the town along with the sheet" }, { name: "red", label: "Red coat", from: 7, lasts: 1.2, set: { coat: 0 }, says: "She wears the red coat, and the computer leaves it alone" }],
   draw(g, s, env) {
     const { look } = env, w = view(s, g), v = env.view, t = env.t ?? 0, steps = t * 6.5, along = steps * STEP, film = Math.floor(t * 12);
     const wall = look.green, floor = shade(look.green, -0.1), under = shade(look.green, -0.24), mill = shade(look.green, 0.1), front = Math.abs(s.yaw) < 0.01;
@@ -123,7 +123,7 @@ function pixels(g, s, { look, v, tall, night, her, swap, green }) {
     g.rect(c[0] - z / 2 + 1.1 * k, c[1] - z / 2 + 1.7 * k, z, z + foot, { fill: look.edge, alpha: 0.3 * k });
     g.rect(c[0] - z / 2, c[1] - z / 2, z, z + foot, { fill: look.edge, stroke: look.edge, width: 2 }).rect(c[0] - z / 2, c[1] - z / 2, z, z * 0.72 + 0.28 * z * (1 - phase(k, 0.5, 1)), { fill: css(p) });
     const y1 = c[1] + z / 2 + foot - z * 0.05, full = z * 0.63 * phase(k, 0.55, 1), most = Math.max(...p);
-    if (k > 0.55) [look.coat, look.green, BLUE].forEach((col, m) => { const h = (p[m] / 255) * full, win = p[m] === most, x = c[0] + (m - 1) * z * 0.3; g.rect(x - z * 0.1, y1 - h, z * 0.2, h, { fill: win ? col : mix(col, look.edge, 0.42) }); g.label(String(Math.round(p[m])), [x, y1 - h - (tall ? 8 : 10) * g.px], { size: tall ? 12 : 15, color: win ? look.plaster : look.soft, bold: win, halo: false, alpha: phase(k, 0.8, 1) }); });
+    if (k > 0.55) [look.coat, look.green, BLUE].forEach((col, m) => { const h = (p[m] / 255) * full, win = p[m] === most, x = c[0] + (m - 1) * z * 0.3; g.rect(x - z * 0.1, y1 - h, z * 0.2, h, { fill: win ? col : mix(col, look.edge, 0.42) }); if (win || z * 0.3 > 24 * g.px) g.label(String(Math.round(p[m])), [x, y1 - h - (tall ? 8 : 10) * g.px], { size: tall ? 12 : 15, color: win ? look.plaster : look.soft, bold: win, halo: false, alpha: phase(k, 0.8, 1) }); });
     g.label(WORD[n], [c[0] - z / 2 + 8 * g.px, c[1] - z / 2 + 14 * g.px], { size: 15, anchor: "start", color: look.edge, bold: true, halo: false, alpha: phase(k, 0.8, 1) });
   });
 }

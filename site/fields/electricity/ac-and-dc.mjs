@@ -72,7 +72,7 @@ export default {
   notes: {
     answer: "Direct current, or DC, always flows the same way around its loop. A battery makes it. Alternating current, or AC, swings back and forth, 50 or 60 times a second in a wall socket, because most of it comes from spinning generators. The charge in an AC wire swings in place and never travels around the loop.",
     meet: [["The brick on a laptop cable", "The wall gives AC, but chips and batteries need charge that flows one way. The brick turns one into the other."], ["Japan", "The east of the country runs at 50 swings a second and the west at 60. The first generators were bought from different makers, one German and one American."], ["Manhattan, 2007", "Thomas Edison lit part of New York with DC in 1882. The last customers on the city's DC lines were moved to AC in 2007, 125 years later."], ["Cables under the sea", "Long power cables on the seabed often carry DC. With AC, much of the current would go into charging the cable and back out, over and over."]],
-    number: ["1/100 s", "How long charge moves one way before it turns back, where the mains swings 50 times a second."],
+    number: ["1/100 s", "How long charge moves one way before it turns back, where the current swings 50 times a second, as it does in Europe."],
     wrong: ["Electrons race from the power station to your lamp.", "In an AC wire they swing over a distance far smaller than the width of a hair. What races down the wire is the push, and it covers thousands of kilometers in the blink of an eye."],
     about: { name: "Alternating current", wiki: "https://en.wikipedia.org/wiki/Alternating_current" }, see: ["electricity/generator", "electricity/transformer", "electricity/battery", "mechanics/pendulum"],
   },

@@ -86,7 +86,7 @@ export default {
     const tie = ([x, y], n, a, side, dz, dx) => a > 0.01 && tag(w, look, { at: [x + eye.right[0] * (side * R * 0.9 + dx), y + eye.right[1] * (side * R * 0.9 + dx), n * H - 2 + dz], text: n, size: 30, side }), p60 = w.p([0, 0, last * H]), p50 = w.p([...COIL.pts[25], 32 * H]);
     tie([0, 0], last, s.flag, -1, ((1 - s.flag) ** 2 * (p60[1] - env.view[1] + 60)) / Math.cos(rad(sight(s, tall).pitch)), 0);
     tie(COIL.pts[25], total(50, RATE), s.half, tall ? -1 : 1, 0, ((1 - s.half) ** 2 * (env.view[2] - p50[0] + 90 * eye.k)) / eye.k); // this one slides in from the right, clear of the first
-    if (s.yearly > 0.01) g.label(`${s.rate.toFixed(1)}% a year`, [p60[0] - R * eye.k - 12 * g.px, p60[1] - 9 * g.px], { size: 15, bold: true, anchor: "end", alpha: phase(s.yearly, 0.6, 1), halo: true });
+    if (s.yearly > 0.01) g.label(`${s.rate.toFixed(1)}% a year`, [p60[0] - R * eye.k - 12 * g.px, p60[1] - (9 + 15 * clamp(1 - s.rate)) * g.px], { size: 15, bold: true, anchor: "end", alpha: phase(s.yearly, 0.6, 1), halo: true });
     // the years, printed on the cloth beside the piles
     if (s.past > 0.5) for (const [y, out] of [[10, 54], [20, 56], [30, 46], [40, 47], [50, 46], [60, -44]]) { const p = COIL.pts[y / 2], q = [p[0] - COIL.mid[0], p[1] - COIL.mid[1]], l = Math.hypot(...q) / out; w.decal([p[0] + q[0] / l, p[1] + q[1] / l, 0.2], eye.right, eye.away.map((v) => -v), (d) => d.type(String(y), [0, 0], 26, { fill: look.soft, weight: 500, alpha: phase(s.past, 0.5, 1) * (y === 60 ? phase(last, 8, 15) : 1) }), { layer: -3 }); }
     w.done();

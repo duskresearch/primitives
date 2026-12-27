@@ -72,7 +72,7 @@ export default {
     for (const [n, d] of [[41, 0.45], [21, 0.03]]) { const m = best; for (const t of range(n, (i) => m + d * ((2 * i) / (n - 1) - 1))) if (miss(t) < miss(best)) best = t; }
     return clamp(best, 0, 5);
   } }],
-  buttons: SIZES.map((n) => ({ name: "t" + n, label: n + " teeth", from: 7, set: { small: n } })),
+  choices: true, buttons: SIZES.map((n) => ({ name: "t" + n, label: n + " teeth", from: 7, set: { small: n } })),
   thumb: 2, strip: [1, 3, 4, 6],
   draw(g, raw, env) {
     const { look } = env, s = staged(raw), w = view(s, g), { t, out } = pick(s.small), at = seat(t, out), base = s.turn > 6 ? 6 : 4, went = Math.max(0, s.turn - base) * 12; // teeth gone by since the count began

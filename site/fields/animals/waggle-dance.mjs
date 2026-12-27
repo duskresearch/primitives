@@ -116,7 +116,7 @@ export default {
       // two bees that learned the way, going out and back
       for (const i of [0, 1]) { const w = mod(t / 9 + i * 0.52, 1), out = w < 0.5, u = smooth(out ? w * 2 : 2 - w * 2) * s.ray, side = (out ? 1 : -1) * 5, n = [F[1] / toF, -F[0] / toF], X = F[0] * u + n[0] * side, Y = F[1] * u + n[1] * side, p = G(X, Y, 13), q = G(X, Y), h = Math.atan2(-F[1] * S, F[0]) + (out ? 0 : Math.PI); g.ellipse(q, 5, 5 * S, { fill: look.shadow, alpha: 0.35 }); bee(g, look, { at: p, size: 0.85, rot: h, wings: 0.8 + 0.2 * Math.sin(t * 60) }); }
       const mid = rad(s.sun + a / 2), lp = G(Math.sin(mid) * (wide + 20), Math.cos(mid) * (wide + 20)); g.label(`${Math.abs(Math.round(a))}°`, lp, { size: 18, bold: true, alpha: s.ray * smooth((Math.abs(a) - 5) / 5), halo: true });
-      if (s.far) { const f = G(F[0], F[1]); g.label(`${s.dist.toFixed(1)} km`, tall ? [f[0], f[1] + 40] : [f[0] + 31, f[1] + 2], { size: 16, bold: true, alpha: s.far, halo: true, anchor: tall ? "middle" : "start" }); }
+      if (s.far) { const f = G(F[0], F[1]); g.label(`${s.dist.toFixed(1)} km`, tall ? [f[0], f[1] + (f[1] < G(0, 0)[1] ? -26 * g.px : 34 * g.px)] : [f[0] + 31, f[1] + 2], { size: 16, bold: true, alpha: s.far, halo: true, anchor: tall ? "middle" : "start" }); }
     };
     // what stands behind the comb, the comb, what stands in front
     standing.sort((p, q) => q[0] - p[0]); const back = s.flat < 0.98 ? standing.filter((q) => q[0] >= 0) : standing, front = standing.filter((q) => !back.includes(q));

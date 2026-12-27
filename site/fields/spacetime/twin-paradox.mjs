@@ -36,7 +36,7 @@ export default {
     const { look: K, t } = env, v = s.v, now = s.land > 0.001 && s.go < 0.999 ? TRIP * smooth(part(s.go, 0.26, 0.62)) : s.now * smooth(part(s.go, 0.26, 1)), turn = TRIP / 2, reach = far(v, turn), wide = part(g.px, 0.42, 1.2), big = lerp(1, 1.44, wide), done = smooth(part(now, 45.5, 49.5));
     stars(g, K, { n: 200, alpha: 0.8 });
     // the star it flies to
-    if (s.sun > 0.01) { const w = space(g, { yaw: 0, pitch: 0 }); star(w, K, { at: [reach * U + SUN + 420 * (1 - smooth(s.sun)), 0, turn * U], r: 31, t, glow: 0.8, alpha: part(reach, 1, 4) }); w.done(); if (s.tag > 0.01 && reach > 4) g.label(`${Math.round(reach)} light-years`, [Math.min(reach * U + SUN, 300), -turn * U + (env.tall ? 74 : 58)], { size: 14, halo: true, color: K.ink, alpha: s.tag }); }
+    if (s.sun > 0.01) { const w = space(g, { yaw: 0, pitch: 0 }); star(w, K, { at: [reach * U + SUN + 420 * (1 - smooth(s.sun)), 0, turn * U], r: 31, t, glow: 0.8, alpha: part(reach, 1, 4) }); w.done(); if (s.tag > 0.01 && reach > 4) g.label(`${Math.round(reach)} light-years`, [Math.min(reach * U + SUN, 300) + (!env.tall && g.px > 1.4 ? 34 * g.px : 0), -turn * U + (env.tall ? 74 : 58)], { size: 14, halo: true, color: K.ink, alpha: s.tag }); }
     const path = (u, to) => [at(0, 0), ...(to > turn ? [at(far(u, turn), turn)] : []), at(far(u, to), to)];
     // other trips: they open out of this one like a fan, and each carries the age of its traveler at the turn
     const open = smooth(part(s.fan, 0.08, 1)), trips = open > 0.001 ? [0.96, 0.6, 0.3].map((u) => lerp(v, u, open)) : [], thick = lerp(5, 7.6, wide);

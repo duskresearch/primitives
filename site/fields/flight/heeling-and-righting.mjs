@@ -26,9 +26,9 @@ export default {
   live: true, still: 0.5,
   opening: { yaw: -64, pitch: 13, heel: 14, wind: 1, pushes: 0, lead: 0, gap: 0, dial: 0, open: 0, saw: 0, far: 0, front: 175, clear: 0.3 },
   frame: [-330, -440, 700, 570], tall: [-220, -440, 460, 590],
-  title: { set: { heel: 27, yaw: -54, pitch: 10, clear: 0.7 }, at: "tl", frame: [-260, -400, 600, 500], tall: [-180, -652, 410, 615] },
+  title: { set: { heel: 27, yaw: -54, pitch: 10, clear: 0.7 }, at: "tl", frame: [-260, -400, 600, 500], tall: [-180, -652, 410, 615], low: { frame: [-335, -560, 750, 625] } },
   beats: [
-    { say: "The wind pushes high up on the sails. Down in the water the keel holds on. Pushed at the top and held at the bottom, the boat leans. Sailors call it heeling.", at: "tr", set: { heel: 16, pushes: 1 }, frame: [-330, -500, 640, 630], tall: [-205, -440, 410, 590] },
+    { say: "The wind pushes high up on the sails. Down in the water the keel holds on. Pushed at the top and held at the bottom, the boat leans. Sailors call it heeling.", at: "tr", set: { heel: 16, pushes: 1 }, frame: [-330, -500, 640, 630], tall: [-205, -440, 410, 590], low: { frame: [-386, -650, 753, 741] } },
     { say: "As the boat leans, the low side of its wide hull sinks deeper. The water pushes up harder there, and that tips the boat back.", at: "l", flood: "sea", set: { yaw: -90, pitch: 5, heel: 21, wind: 0, saw: 1, far: 1, front: 15, clear: 0.7 }, frame: [-72, -45, 142, 134], tall: [-64, -92, 128, 180] },
     { say: "Cut open, the bottom of the keel is solid lead.", at: "bl", flood: "sea", set: { yaw: -40, pitch: 11, heel: 11, wind: 0, clear: 1, open: 1 }, frame: [-92, 14, 150, 106], tall: [-85, -20, 150, 160] },
     { say: "That lead can be a third of the weight of the whole boat. When the boat stands straight, it hangs right below. It pulls straight down and turns nothing.", at: "bl", room: [0.3, 0, 1, 1], flood: "sea", set: { yaw: -76, pitch: 10, heel: 0, wind: 0, lead: 1, clear: 0.8 }, frame: [-130, -95, 260, 345], tall: [-105, -120, 210, 300] },
@@ -37,7 +37,7 @@ export default {
     { say: "The red band is the wind's push at every lean. The yellow band is the pull back, from the hull and the lead together. Where the two match, the boat settles.", at: "tl", room: [0.47, 0.08, 1, 1], tallRoom: [0, 0.18, 1, 1], set: { yaw: -84, pitch: 8, heel: REST, dial: 1, wind: 0 }, frame: [-90, -690, 790, 820], tall: [-130, -680, 850, 850] },
     { say: "Even blown flat it comes back. The sail is empty, and the lead hangs far out.", size: "l", at: "br", room: [0, 0, 1, 0.8], flood: "sea", set: { yaw: -70, pitch: 20, heel: 88, lead: 1, gap: 1, far: 1 }, frame: [-190, -300, 640, 420], tall: [-135, -420, 560, 620] },
   ],
-  play: { say: "There is a lean this boat cannot come back from. Pull the top of the mast down, let go, and find it.", at: "bl", on: "sea", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 0.98], set: { yaw: -76, pitch: 12, heel: 74, lead: 1, gap: 1, far: 0 }, frame: [-490, -480, 760, 860], tall: [-140, -410, 580, 900] },
+  play: { say: "There is a lean this boat cannot come back from. Pull the top of the mast down, let go, and find it.", at: "bl", on: "sea", room: [0, 0, 1, 1], tallRoom: [0, 0.12, 1, 0.98], set: { yaw: -76, pitch: 12, heel: 74, lead: 1, gap: 1, far: 0 }, frame: [-490, -480, 760, 960], tall: [-140, -410, 580, 900] },
   handles: [{ key: "heel", min: 0, max: 170, label: "Lean of the boat, in degrees", value: (s, env) => { const d = Math.round(heelNow(s, env)); return `Leaning ${d} degrees. ${lever(d) <= 0 && d > 90 ? "From here it stays upside down" : tip(d) > back(d) ? "The wind pushes harder than the hull and the lead pull back" : "The hull and the lead pull it back up"}`; }, from: 9, at: mastAt }],
   buttons: [{ name: "free", label: "Let go", from: 9, lasts: 11 }],
   draw(g, s, env) {

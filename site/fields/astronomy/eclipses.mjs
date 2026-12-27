@@ -126,5 +126,5 @@ function row(g, s, env, open, rot, part) {
   if (tall || env.h < 480) g.px = px * 0.45;
   for (const i of deal) g.with({ at: at(i), rot }, () => { const w = eyes(g, s); moon(w, look, { at: [moonAt(s)[0], 0, high(i)], sun: LIT }); w.done(); });
   g.px = px;
-  MONTHS.forEach((name, i) => { const c = at(i), a = phase(open, 0.6 + i * 0.02, 0.76 + i * 0.02); if (hit(i)) g.circle([c[0], c[1] - high(i)], MOON * 1.7, { stroke: look.rust, width: 2.2, alpha: a }); g.label(name, [c[0], c[1] + 150], { alpha: a, size: tall ? 12 : 14, bold: hit(i), color: hit(i) ? mix(look.rust, look.light, 0.35) : look.soft }); });
+  MONTHS.forEach((name, i) => { const c = at(i), a = phase(open, 0.6 + i * 0.02, 0.76 + i * 0.02); if (hit(i)) g.circle([c[0], c[1] - high(i)], MOON * 1.7, { stroke: look.rust, width: 2.2, alpha: a }); g.label(GAP < 27 * px ? name[0] : name, [c[0], c[1] + 150], { alpha: a, size: tall ? 12 : 14, bold: hit(i), color: hit(i) ? mix(look.rust, look.light, 0.35) : look.soft }); });
 }

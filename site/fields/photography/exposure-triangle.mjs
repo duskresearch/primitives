@@ -32,7 +32,7 @@ export default {
     { say: "Multiplying adds no light. It makes every small unevenness 64 times bigger too, and you see it as grain. This setting is called ISO.", at: "bl", set: { a: 6, t: 0, auto: 1, px: 122, py: -76, tags: 0 }, frame: [100, -108, 62, 40], tall: [15, 49, 43, 70] },
     { say: "Three pictures, equally bright. A wide opening for a short time can catch as much light as a small one for a long time. When both are small, multiplying makes up the rest.", at: "l", set: { a: 6, t: 0, auto: 1, hang: 1, px: 492, py: -40, tags: 0 }, frame: [303, -178, 252, 184], tall: [308, -268, 124, 274] },
   ],
-  play: { say: "Turn the brass lever for the opening, and pull the gold up or down for the time. Try to get a sharp gull, a sharp lighthouse and a smooth sky all at once.", at: "br", set: { a: 5, t: 4, auto: 1, hang: 0, posts: 0, tags: 1, px: 166, py: -98, pitch: 25, yaw: -16, grow: 1 }, frame: [-62, -166, 316, 202], room: [0.03, 0.09, 0.96, 0.96], tall: [-74, -172, 148, 298] },
+  play: { say: "Turn the brass lever for the opening, and pull the gold up or down for the time. Try to get a sharp gull, a sharp lighthouse and a smooth sky all at once. One of them always has to give.", at: "br", set: { a: 5, t: 4, auto: 1, hang: 0, posts: 0, tags: 1, px: 166, py: -98, pitch: 25, yaw: -16, grow: 1 }, frame: [-62, -166, 316, 202], room: [0.03, 0.09, 0.96, 0.96], tall: [-74, -172, 148, 298] },
   handles: [
     { key: "a", min: 0, max: 6, label: "Opening, in stops from f/1.4", value: tell, from: 10, at: (s) => spot(s, [...polar(50, lever(s.a)), -4.5]) },
     { key: "t", min: 0, max: 6, label: "Time, in stops from 1/125 second", value: tell, from: 10, at: (s) => spot(s, [0, 0, FLOOR + tallFor(s.t)]) },

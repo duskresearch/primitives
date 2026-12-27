@@ -86,7 +86,7 @@ export function printMap(g, look, log, box, o = {}) {
 const words = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ",");
 /** A scale number as it would be printed, rounded to two figures. */
 export const ratio = (log) => { const n = 10 ** log, q = 10 ** (Math.floor(log + 1e-6) - 1); return words(Math.round(n / q) * q); };
-export const ground = (log) => { const m = 10 ** log / 100, r = m < 999 ? Math.round(m / 10) * 10 : Math.round(m / 100) / 10; return m < 999 ? `${r} meters` : `${r} kilometers`; };
+export const ground = (log) => { const m = 10 ** log / 100, r = m < 999 ? Math.round(m / 10) * 10 : Math.round(m / 100) / 10; return m < 999 ? `${r} meters` : `${r} kilometer${r === 1 ? "" : "s"}`; };
 /** The sheet: a map window with a ruled border, and its scale printed in the margin under it. */
 export function sheetOf(g, look, log, box, o = {}) {
   const [x0, y0, x1, y1] = box, M = 26, F = o.big ? 150 : 92, out = [[x0 - M, y0 - M], [x1 + M, y0 - M], [x1 + M, y1 + F], [x0 - M, y1 + F]];
@@ -172,7 +172,7 @@ export function tiles(g, look, show, edge, tall) {
       for (let d = 0.4; d < 2.6; d += 0.3) g.rect(d, -26 + d * 0.8, 40, 40, { fill: look.shadow, alpha: 0.05 });
       const box = [shift[0], shift[1] - 26, shift[0] + 40, shift[1] + 14]; g.with({ at: [-shift[0], -shift[1]] }, () => printMap(g, look, log, box, { red: i ? 0.9 : 1.1 }));
       g.rect(0, -26, 40, 40, { stroke: look.edge, width: 1.3 });
-      const name = ["100 meters", "500 meters", "2.5 kilometers"][i]; if (tall) g.label(name, [46, -6], { size: 18, bold: true, anchor: "start" }); else g.label(name, [20, -26 - 17 * g.px], { size: 17, bold: true });
+      const name = (g.env.low ? ["100 m", "500 m", "2.5 km"] : ["100 meters", "500 meters", "2.5 kilometers"])[i]; if (tall) g.label(name, [46, -6], { size: 18, bold: true, anchor: "start" }); else g.label(name, [20, -26 - 17 * g.px], { size: 17, bold: true });
     });
   });
 }

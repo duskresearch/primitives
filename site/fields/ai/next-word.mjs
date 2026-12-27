@@ -32,7 +32,7 @@ export default {
     { say: "Every word the model knows is a candidate. That can be 50,000 words and pieces of words, and all of them are scored at once.", at: "bl", set: { o: 0.25, all: 1 }, frame: [-578, -352, 1157, 630], tall: [-184, -470, 368, 670] },
     { say: "The better a word fits the line, the longer its thread. These are the best seven, and moon hangs lowest. The rest have threads too short to see.", at: "l", set: { pct: 1 }, frame: [-490, -80, 980, 630], tall: TALL, room: [0, 0.02, 1, 1] },
     { say: "Laid end to end, the threads always add up to one full length. When one word's share grows, the others have to shrink.", at: "tl", set: { lay: 1, pct: 1 }, frame: [-430, 366, 960, 380], tall: TALL },
-    { say: "Then a bead stops at random, anywhere along that length.", size: "l", at: "bl", set: { lay: 1, ball: 1, near: -1 }, frame: [-190, 452, 420, 129], tall: [4, 220, 352, 480], room: [0.034, 0.1, 0.966, 0.56] },
+    { say: "Then a bead stops at random, anywhere along that length.", size: "l", at: "bl", set: { lay: 1, ball: 1, near: -1 }, frame: [-190, 452, 420, 129], tall: [4, 240, 352, 480], room: [0.034, 0.1, 0.966, 0.56] },
     { say: "A long piece is easy to land on, and a short one is easy to miss. This time the bead is on moon, so moon drops into the line.", at: "l", set: { lay: 1, ball: 1, dm: 1 }, frame: ALL, tall: TALL, room: WHOLE },
     { say: "Run the very same line again and the bead may stop on mist. That is why one question can get two different answers.", at: "tl", set: { lay: 1, ball: 1, stop: 0.255, di: 1 }, frame: [-325, 395, 840, 345], tall: [-225, 465, 580, 640] },
     { say: "Every word before mist was picked the same way. Each pick makes the line one word longer, and then the whole model runs again. An answer is a long row of picks.", at: "tr", set: { up: 1, lay: 1, ball: 1, stop: 0.255, di: 1, stair: 1 }, frame: [-460, -25, 920, 760], tall: [-358, -110, 716, 1110], room: [0.034, 0.08, 0.966, 0.97] },
@@ -63,7 +63,7 @@ export default {
         halo(g, L, look.spark, 3.6, 0.8 * (1 - dull)); g.line(L, { stroke: mix(look.spark, look.brass, dull), thick: 3.4, cap: "butt" });
         g.rect(h.x - 11, T - 21, 22, 42, { fill: g.linear([0, T - 21], [0, T + 21], [[0, shade(look.brass, -0.1)], [0.3, shade(look.brass, 0.4)], [0.6, look.brass], [1, shade(look.brass, -0.5)]]), stroke: look.edge, width: 1, r: 2 }).rect(h.x - 6, T - 17, 12, 34, { fill: mix(look.spark, look.brass, dull), r: 1 }); for (const k of [-10, -5, 0, 5, 10]) g.line([[h.x - 6, T + k - 1.5], [h.x + 6, T + k + 1.5]], { stroke: look.edge, width: 0.9, alpha: 0.6 });
         g.circle([xe, h.end + 4 + T], 6, { stroke: look.edge, thick: 5.4 }).circle([xe, h.end + 4 + T], 6, { stroke: look.brass, thick: 3.4 });
-        if (s.pct > 0) g.label(`${(s.o >= 0.999 ? PCT[i] : Math.round(odds[i] * 100))}%`, [h.x, T - 38], { alpha: s.pct * (1 - s.up), size: G.tall ? 15 : 20, color: mix(look.soft, look.spark, on) });
+        if (s.pct > 0) g.label(`${(s.o >= 0.999 ? PCT[i] : Math.round(odds[i] * 100))}%`, [h.x, T - 38], { alpha: s.pct * (1 - s.up), size: Math.min(G.tall ? 15 : 20, (0.5 * (all[1].x - all[0].x)) / g.px), color: mix(look.soft, look.spark, on) });
         if (gone <= 0) set(xe, h.end + 11 + T, WORDS[i], { lit: on, dim: 0.3 * s.ball * (1 - on) });
       });
       w.done();

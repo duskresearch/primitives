@@ -17,7 +17,7 @@ const WIDE = {
 const TALL = {
   river: [[380, 940], [230, 560], [168, 380], [142, 270], [70, 130], [-30, 20], [-110, -90], [-152, -210], [-160, -340], [-90, -560], [20, -900]],
   stall: [-90, 330], buyer: [-14, 256], tub: [-2, 340], pipe: [[20, 338, 10], [70, 333, 12], [134, 328, 13]], tank: [68, 333],
-  clean: [-214, 186], gold: [-160, 186], cost: [-110, 186], price: [-62, 186], spare: [-18, 190], sum: [118, 60], sum2: [168, 60], post: [-184, 300],
+  clean: [-236, 186], gold: [-152, 186], cost: [-110, 186], price: [-62, 186], spare: [-4, 190], sum: [118, 60], sum2: [168, 60], post: [-184, 300],
   her: [-50, -204], bill: [-12, -286], line: [[-34, -186], [180, -196]],
 };
 const HALF = 35, LANES = 18; // half the width of the river, and the lanes its color is worked out in
@@ -47,7 +47,7 @@ export default {
     { say: "He looks for a cheaper way. A barrel of charcoal soaks up the dye for 3 coins a roll, so he buys one.", at: "tr", set: { paid: 1, dye: 1, gold: HARM, where: 2, law: 1, react: 0.56, offer: 1 }, ...PIPE, frame: [-246, -198, 354, 216] },
     { say: "The water runs clear and her sheets stay white. He poured the dye away as long as the bill went to someone else. When it came to him, the barrel was cheaper.", at: "bl", set: { paid: 1, dye: 1, gold: HARM, where: 2, law: 1, react: 1, offer: 1 }, ...FULL },
   ],
-  play: { say: "The barrel costs him 3 coins a roll. Slide the tag to set what he owes for a dirty one, and find the smallest charge that keeps the river clear.", at: "bl", ...FULL, set: { paid: 1, dye: 1, gold: 2, where: 2, law: 1, react: 1, offer: 1, tell: 1 } },
+  play: { say: "The barrel costs him 3 coins a roll. Slide the tag to set what he owes for a dirty one, and find the smallest charge that keeps the river clear.", at: "bl", ...FULL, set: { paid: 1, dye: 1, gold: 2, where: 2, law: 1, react: 1, offer: 1, tell: 1 }, low: { at: "tl" } },
   handles: [{ key: "gold", min: 0, max: 8, step: 1, glide: true, from: 9, label: "What the dyer owes for each dirty roll, in coins", value: (s) => { const n = Math.round(s.gold); return `${n} ${n === 1 ? "coin" : "coins"} for each dirty roll. ${n > TANK ? "He buys the barrel, and the river runs clear" : n ? "He pays, and the river stays red" : "He pours the dye out, and she pays"}`; }, at: (s, env) => page(env.tall, [...(env.tall ? TALL : WIDE).post, 26 + s.gold * POST]) }],
   thumb: 0, strip: [1, 3, 5, 8],
   draw(g, s, env) {
@@ -73,7 +73,7 @@ export default {
     else pile(w, look, { at: gold, n: s.gold, metal: look.gold });
     if (s.offer > 0) pile(w, look, { at: L.clean, n: TANK * s.offer, metal: look.silver });
     // every pile has its name on the cloth in front of it
-    const say = (word, n, at, a, size = T ? 12.5 : 16, above = false) => a > 0.01 && w.label(`${word}\n${n}`, [at[0], at[1] + (above ? 20 : 0), above ? at[2] : 0], { shift: [0, above ? -1.7 * size : (20 * Math.sin((VIEW(T).pitch * Math.PI) / 180)) / g.px + 1.35 * size], size, alpha: a * phase(s.tell, 0.6, 1), bold: true, layer: 9 });
+    const say = (word, n, at, a, size = T || env.low ? 12.5 : 16, above = false) => a > 0.01 && w.label(`${word}\n${n}`, [at[0], at[1] + (above ? 20 : 0), above ? at[2] : 0], { shift: [!env.low ? 0 : word === "Barrel" ? -20 : word === "Owed" ? 3 : 0, above ? -1.7 * size : (20 * Math.sin((VIEW(T).pitch * Math.PI) / 180)) / g.px + 1.35 * size], size, alpha: a * phase(s.tell, 0.6, 1), bold: true, layer: 9 });
     const there = phase(v, 1.7, 2), shop = (1 - phase(s.sum, 0, 0.4)) * (1 - clamp(s.gold) * (1 - there)) * (1 - phase(s.offer, 0, 0.4)), big = T ? 19 : 25;
     say("Price", PRICE, [...L.price, PRICE * H], phase(s.paid, 0.7, 1) * shop); say("Cost", MAKE, [...L.cost, MAKE * H], shop); say("Saved", left, [...L.spare, left * H], phase(s.paid, 0.7, 1) * shop);
     say("Gained", left + gain, [...L.sum, (left + gain) * H], phase(s.sum, 0.8, 1), big); say(v > 1 ? "Owed" : "Lost", Math.round(s.gold), [gold[0], gold[1], s.gold * H], v <= 1 ? clamp(s.gold - 1) * (1 - 2 * Math.min(phase(v, 0, 0.3), 1 - phase(v, 0.8, 1))) : there, v > 0.5 && v < 1.5 ? big : undefined, v < 0.5 && !T); say("Barrel", TANK, [...L.clean, TANK * H], s.offer);

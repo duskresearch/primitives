@@ -101,7 +101,7 @@ export default {
     // ---- the two thermometers, one in the sand and one on a float
     if (s.temp > 0.002) {
       const h = tall ? 84 : 76, lift = 40 - view[1], k = 1 - phase(s.temp, 0, 0.8), k2 = 1 - phase(s.temp, 0.2, 1), p = on(tall ? 20 : 48, 0.1), b = Math.sin(t * 1.2) * 0.9; thermometer(g, look, { at: [p[0], p[1] - lift * k], h, T: s.T, lo: 0, hi: 50, stake: 15 });
-      const q = [tall ? -46 : -52, b - lift * k2]; thermometer(g, look, { at: q, h, T: SEA, lo: 0, hi: 50, stake: 24 }); g.ellipse([q[0], q[1] + 1.5], 17, 5, { fill: g.linear([q[0] - 17, 0], [q[0] + 17, 0], [[0, shade(look.sun, 0.35)], [0.5, look.sun], [1, shade(look.sun, -0.3)]]), stroke: look.edge, width: 1.3 }).ellipse([q[0], q[1] - 0.6], 14.5, 3, { fill: shade(look.sun, 0.35), stroke: shade(look.sun, -0.4), width: 0.8 });
+      const q = [tall ? -46 : -52, b - lift * k2]; thermometer(g, look, { at: q, h, T: SEA, lo: 0, hi: 50, stake: 24 }); if (env.hands && (tall || env.low)) for (const [a, T] of [[p, s.T], [q, SEA]]) g.label(`${Math.round(T)}°`, [a[0], a[1] - h - 15 - 12 * g.px], { size: 21, bold: true, halo: look.ground }); /* on a phone the scale is too small to read */ g.ellipse([q[0], q[1] + 1.5], 17, 5, { fill: g.linear([q[0] - 17, 0], [q[0] + 17, 0], [[0, shade(look.sun, 0.35)], [0.5, look.sun], [1, shade(look.sun, -0.3)]]), stroke: look.edge, width: 1.3 }).ellipse([q[0], q[1] - 0.6], 14.5, 3, { fill: shade(look.sun, 0.35), stroke: shade(look.sun, -0.4), width: 0.8 });
     }
   },
   notes: {

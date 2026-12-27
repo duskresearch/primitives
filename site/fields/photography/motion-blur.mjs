@@ -31,7 +31,7 @@ export default {
   ],
   play: { say: "Drag her lamp to keep the shutter open longer, until only a line of light is left of her. Then follow her with the camera.", at: "bl", set: { d: 60, pan: 0, tag: 1 }, frame: [-270, -318, 540, 402], tall: AT.tall },
   handles: [{ key: "d", min: 0.5, max: 260, label: "How far she rides while the shutter is open, in centimeters", from: 8, keeps: true, value: (s) => `The shutter is open for ${held(s.d)}, and ${s.pan > 0.5 ? "the harbor" : "she"} ${s.d < 3 ? "looks frozen" : `smears over ${said(s.d)}`}`, at: (s) => grip(s), drag: (p, s) => (s.pan < 0.5 ? 2 * (p[0] - LAMP[0]) : 2 * (TOWER[0] - p[0])) }],
-  buttons: [{ name: "follow", label: "Follow her", from: 8, set: { pan: 1 }, says: "She is sharp from cap to wheels. The lighthouse, the sea and the chain are drawn out into streaks" }, { name: "stay", label: "Stand still", from: 8, set: { pan: 0 }, says: "The harbor is sharp again, and she is the one who smears" }],
+  choices: true, buttons: [{ name: "follow", label: "Follow her", from: 8, set: { pan: 1 }, says: "She is sharp from cap to wheels. The lighthouse, the sea and the chain are drawn out into streaks" }, { name: "stay", label: "Stand still", from: 8, set: { pan: 0 }, says: "The harbor is sharp again, and she is the one who smears" }],
   thumb: 0, strip: [1, 3, 5, 6],
   draw(g, s, env) {
     const { look } = env, d = s.d, box = edges(s, env.tall), rect = [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]];

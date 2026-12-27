@@ -47,7 +47,7 @@ export default {
       const L = 22, share = Math.tanh((G.earth * t) / v) ** 2, grow = smooth(part(show, 0, 0.9)), up = L * share * grow, words = part(show, 0.75, 1);
       force(g, look, { at: [x - 2.7, y], dir: [0, 1], size: grow, per: L, thick: 1.5, color: look.edge });
       force(g, look, { at: [x + 2.7, y + up], dir: [0, -1], size: share * grow, per: L, thick: 1.5 });
-      if (words > 0) g.label("weight", [x - 5.4, y + L - 3], { anchor: "end", alpha: words, size: 16 }).label("air", [x + 4.6, y + Math.max(1.6, L * share - 3)], { anchor: "start", alpha: words, size: 16, color: shade(look.marble, -0.45) });
+      if (words > 0) g.label("weight", [x - 5.4, y + L - 3], { anchor: "end", alpha: words, size: 16 }).label("air", [x + 4.6, y + Math.max(1.6, 22 * g.px, L * share - 3)], { anchor: "start", alpha: words, size: 16, color: shade(look.marble, -0.45) });
     }
   },
   notes: {

@@ -57,7 +57,7 @@ export default {
   ],
   play: { say: "Drag the developer across the film. Then lose the gull twice: once with too little light, and once with too much.", at: "r", set: { z: 0, fix: 0, lit: 0, ring: 0, bath: -24, wet: 1, show: 0, dim: 0, atoms: 4 }, frame: [-81, -25, 96, 94], tall: [-83, -26, 104, 100] },
   handles: [{ key: "bath", min: C[0] - 48, max: C[0] + 51, label: "How far the developer has reached", value: (s) => `The developer has crossed ${Math.round(100 * clamp((s.bath - C[0] + R) / (2 * R)))} percent of the patch${s.expo < 0.5 ? ". Hardly a crystal turns black" : s.expo > 4 ? ". Everything it touches turns black, the gull too" : s.bath > C[0] ? ". The gull stands pale in black silver" : ""}`, from: 10, keeps: true, at: grip }],
-  buttons: [
+  choices: true, buttons: [
     { name: "less", label: "An eighth of the light", from: 10, lasts: 1, set: { expo: 0.125 }, says: "Hardly any crystal has a speck. The developer passes and the film stays pale" },
     { name: "right", label: "The right light", from: 10, lasts: 1, set: { expo: 1 }, says: "The sky turns black and the gull stays pale" },
     { name: "more", label: "Sixteen times the light", from: 10, lasts: 1, set: { expo: 16 }, says: "The gull's crystals have specks too. They turn black with the sky, and the gull is gone" },

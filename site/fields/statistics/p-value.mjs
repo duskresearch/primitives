@@ -43,7 +43,7 @@ export default {
     { say: "How often luck alone would do at least this well is called the p-value. Hers is one in 70. Now stack the trays by how many picks are right. Had she found only three, it would be 17 in 70, about one in four.", at: "l", set: { trays: 1, stack: 1, fence: 3, show: 1, dim: 1 }, frame: [-350, -246, 710, 564], tall: [-346, -830, 700, 1150], tallRoom: [0.03, 0.065, 0.97, 0.785] },
     { say: "Ask how often luck would do as well. Four right is one guess in 70, so luck is a poor explanation. It is still a possible one, and a small p-value can't tell you what the real one is.", at: "r", set: { trays: 1, stack: 1, fence: 4, dim: 1 }, frame: [50, 26, 292, 268], tall: [74, -210, 288, 510] },
   ],
-  play: { say: "Slide the brass rod to change how many cups she gets right. Many scientists want luck to do that well or better less than one time in 20. Find which scores pass.", at: "l", set: { fence: 3, show: 1 }, frame: [-350, -246, 710, 564], tall: [-346, -830, 700, 1150], tallRoom: [0.03, 0.08, 0.97, 0.84] },
+  play: { say: "Slide the brass rod to change how many cups she gets right. Many scientists want luck to do that well or better less than one time in 20. Find which scores pass.", at: "l", set: { fence: 3, show: 1 }, frame: [-350, -246, 710, 564], tall: [-346, -830, 700, 1150], tallRoom: [0.03, 0.08, 0.97, 0.79] },
   handles: [{ key: "fence", min: 1, max: 4, step: 1, label: "How many cups she gets right", value: (s) => { const k = Math.round(s.fence), n = atLeast(k); return `${k} right. ${n} of the 70 guesses ${n === 1 ? "does" : "do"} that well or better, ${n / 70 < 0.05 ? "less" : "more"} than one in 20`; }, from: 8, at: (s) => [lineX(s.fence), FLOOR - 40] }],
   draw(g, s, { look, tall, view }) {
     const gone = s.trays;

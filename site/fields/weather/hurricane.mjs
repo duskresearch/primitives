@@ -138,7 +138,7 @@ function over(g, look, s, { stream, t, VH, white, tall, k }) {
   if (s.speeds > 0) for (const [q, a] of tall ? [[0.36, 1.62], [WALL, 1.62]] : [[0.62, 0.36], [0.36, 0.36], [WALL, 0.36]]) {
     const v = speed(q), r = q * R, run = (v * 0.62 * s.speeds) / r, w = VH / 100, P = range(33, (i) => polar(r, a - (run * i) / 32)), n = a - run, tip = polar(r, n - (3.6 * w) / r), A = polar(r + 2 * w, n + (0.5 * w) / r), B = polar(r - 2 * w, n + (0.5 * w) / r), ink = mix(look.deep, look.night, 0.5), o = { alpha: k * clamp(s.speeds * 3) };
     g.line(P, { stroke: white, thick: 2.6 * w, cap: "round", ...o }).poly([tip, A, B], { fill: white, stroke: white, thick: 1.4 * w, join: "round", ...o }).line(P, { stroke: ink, thick: 1.2 * w, cap: "round", ...o }).poly([tip, A, B], { fill: ink, ...o });
-    const m = Math.round(v / 10) * 10; g.label(`${m} km/h\n${Math.round((m * 0.6214) / 5) * 5} mph`, [P[0][0], P[0][1] + 24 * g.px], { size: 16, anchor: "middle", color: look.night, bold: true, alpha: phase(s.speeds, 0.6, 1), halo: white });
+    const m = Math.round(v / 10) * 10; g.label(`${m} km/h\n${Math.round((m * 0.6214) / 5) * 5} mph`, [P[0][0], P[0][1] + 24 * g.px], { size: g.env.low ? 12.5 : 16, anchor: "middle", color: look.night, bold: true, alpha: phase(s.speeds, 0.6, 1), halo: white });
   }
 }
 /** The Gulf, printed like an old chart, with the path of the storm as a band whose width is its wind. */

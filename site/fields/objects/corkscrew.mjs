@@ -31,12 +31,12 @@ export default {
   draw(g, s0, env) {
     // the screw has to be wound out before the corkscrew can be lifted away
     const { look } = env, s = s0.tool < 1 ? { ...s0, screw: s0.screw * smooth(part(s0.tool, 0.45, 1)) } : s0, q = state(s), off = -q.pop - 1250 * (1 - smooth(part(s.tool, 0, 0.45)));
-    if (s.mate > 0.01) g.with({ at: [-250 - 1200 * (1 - smooth(s.mate)), 0] }, () => { loose(g, look); if (!env.thumb) { g.dim([-FULL, 0], [FULL, 0], "24 mm", { off: -36, size: 16 }); } });
+    if (s.mate > 0.01) g.with({ at: [-250 - 1200 * (1 - smooth(s.mate)), 0] }, () => { loose(g, look); if (!env.thumb) { g.dim([-FULL, 0], [FULL, 0], "24 mm", { off: -36, size: 16, above: true }); } });
     if (s.tool > 0) g.with({ at: [0, off] }, () => frame(g, look));
     bottle(g, look, { long: 1200, cast: [20, 26], on: "any" }); neck(g, look);
     plug(g, look, q, s); g.with({ clip: [[-300, off - 1500], [300, off - 1500], [300, 1300], [-300, 1300]] }, () => screw(g, look, q, s, off));
     glass(g, look);
-    if (s.mate > 0.01 && !env.thumb) g.with({ alpha: part(s.mate, 0.7, 1) }, () => g.dim([-NECK, 0], [NECK, 0], "18.5 mm", { off: -36, size: 16 }));
+    if (s.mate > 0.01 && !env.thumb) g.with({ alpha: part(s.mate, 0.7, 1) }, () => g.dim([-NECK, 0], [NECK, 0], "18.5 mm", { off: -36, size: 16, above: true }));
     if (s.trail > 0.01) trail(g, look, s, q);
     if (s.tool > 0) g.with({ at: [0, off] }, () => { rim(g, look); shaft(g, look, q); for (const k of [-1, 1]) wing(g, look, q, k); });
   },

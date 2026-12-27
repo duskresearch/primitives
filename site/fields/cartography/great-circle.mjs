@@ -62,7 +62,7 @@ export default {
       if (W.front(FROM) && W.front(q.to)) { for (const p of [a, b]) pin(g, look, p, { h: 34 * size, color: look.brass }); names(g, look, a, b, s.names, tall); }
       const red = q.red.map((p) => W.p(p)), flat = (u > 0 ? q.flat : yellow).map((p) => W.p(p)), here = W.p([-153, 64.8]), near = Math.min(...red.concat(flat).map((p) => dist(p, here))) / px;
       if (u > 0.95) g.label("Alaska", here, { size: 14, bold: true, alpha: (u - 0.95) * 20 * s.names * phase(near, 14, 24) });
-      if (s.km > 0.01) { const o = { size: tall ? 14 : 17, bold: true, alpha: s.km * (u > 0 ? phase(u, 0.94, 1) : phase(s.face, 0.9, 1)) * phase(dist(a, b) / px, 105, 145), color: shade(look.paper, 0.3), halo: shade(look.sea, -0.12) }; tag(g, round(km(q.red)), red, flat, thick, o, 0.5); tag(g, round(km(q.flat)), flat, red, thick, o, 0.76); }
+      if (s.km > 0.01) { const o = { size: tall || g.env.low ? 14 : 17, bold: true, alpha: s.km * (u > 0 ? phase(u, 0.94, 1) : phase(s.face, 0.9, 1)) * phase(dist(a, b) / px, 105, 145), color: shade(look.paper, 0.3), halo: shade(look.sea, -0.12) }; tag(g, round(km(q.red)), red, flat, thick, o, 0.5); tag(g, round(km(q.flat)), flat, red, thick, o, 0.76); }
     }
   },
   notes: {
@@ -116,13 +116,13 @@ const foot = (g, look, V, N, d, [x, y], k) => { const r = Math.sqrt(1 - d * d), 
 const cities = (g, look, V, q, a, tall, inside = 0, drop = 0) => { for (const p of [q.a, q.b]) pin(g, look, V.on(p), { h: 26, color: look.brass }); names(g, look, V.on(q.a), V.on(q.b), a, tall, inside, drop); };
 /** City names: under the pins on a globe or map, inside the edge on a slice. */
 function names(g, look, a, b, k, tall, inside = 0, drop = 0) {
-  const px = g.px, sd = Math.sign(a[0] - b[0]) || 1, size = tall ? 14 : 15, [v0, , v1] = g.env.view, seen = k * (inside ? phase(dist(a, b) / px, 140, 180) : 1); if (seen <= 0.01) return;
+  const px = g.px, sd = Math.sign(a[0] - b[0]) || 1, size = g.env.low ? 13 : tall ? 14 : 15, [v0, , v1] = g.env.view, seen = k * (inside ? phase(dist(a, b) / px, 140, 180) : 1); if (seen <= 0.01) return;
   for (const [p, t, m] of [[a, "New York", sd], [b, "Tokyo", -sd]]) { const w = (t.length * size * 0.3 + 8) * px; g.label(t, inside ? [p[0] - m * 24 * px, p[1] + drop + 15 * px] : [clamp(p[0] + 4 * px * m, v0 + w, v1 - w), p[1] + 4 + 15 * px], { size, bold: true, alpha: seen, ...(inside ? { anchor: m > 0 ? "end" : "start", color: look.edge } : { anchor: "middle", color: shade(look.paper, 0.3), halo: shade(look.sea, -0.12) }) }); }
 }
 /** The three lengths, on the slices: over the yellow edge, under the red edge, under the tunnel. */
 function lengths(g, look, s, q, L, tall) {
-  const px = g.px, lean = R * Math.cos(rad(LEAN)), top = L.on(q.m)[1], c = L.on(q.c)[1], gap = (tall ? 13 : 18) * px, o = { size: tall ? 15 : 19, bold: true, alpha: s.km * phase(s.tunnel, 0.9, 1), color: look.edge };
-  g.label(round(km(q.flat)), [0, c - lean * (q.yc + q.rr) - THIN * R * Math.sin(rad(LEAN)) - gap * 0.9], o); g.label(round(km(q.red)), [0, top + 0.045 * lean + gap], o); g.label(round(2 * Math.sin(q.H) * KM), [0, c + 5.2 + gap], o);
+  const px = g.px, lean = R * Math.cos(rad(LEAN)), top = L.on(q.m)[1], c = L.on(q.c)[1], gap = (tall ? 13 : 18) * px, o = { size: tall ? 15 : g.env.low ? 15 : 19, bold: true, alpha: s.km * phase(s.tunnel, 0.9, 1), color: look.edge };
+  g.label(round(km(q.flat)), [0, c - lean * (q.yc + q.rr) - THIN * R * Math.sin(rad(LEAN)) - gap * 0.9], o); g.label(round(km(q.red)), [0, top + 0.045 * lean + gap], o); g.label(round(2 * Math.sin(q.H) * KM), [0, c + 5.2 + gap * (g.env.low ? 0.62 : 1)], o);
 }
 /** A length written beside a line, where it stands farthest from the other line. Where the two lines are one, it goes `along` the line, and on the near side if the page ends too soon. */
 function tag(g, text, pts, other, thick, o, along) {

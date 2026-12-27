@@ -27,7 +27,7 @@ export default {
     { say: "Twenty-four stills are enough for your brain to see her run. One fixed speed keeps every voice steady, and going any faster costs more film.", flood: "edge", set: { fps: 24 }, frame: [-168, -246, 336, 262], tall: [-108, -262, 216, 300] },
   ],
   play: { say: "Drag the second still away from the first. Find the number where she stops running and starts to jump.", flood: "edge", set: { fps: 12 } },
-  buttons: [6, 12, 24, 48].map((n) => ({ name: `r${n}`, label: `${n} a second`, from: 9, lasts: 1, set: { fps: n } })),
+  choices: true, buttons: [6, 12, 24, 48].map((n) => ({ name: `r${n}`, label: `${n} a second`, from: 9, lasts: 1, set: { fps: n } })),
   handles: [{ key: "fps", min: 5, max: 48, label: "Stills in one second", value: (s) => `${Math.round(s.fps)} stills a second`, from: 9, at: (s) => [still(1, s.fps), -92], drag: (p) => PACE / Math.max(1, p[0] + LAMP) }],
   draw(g, s, env) {
     const { look, t, view: v, tall } = env, wide = v[2] - v[0], high = v[3] - v[1];

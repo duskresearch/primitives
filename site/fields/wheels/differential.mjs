@@ -83,7 +83,7 @@ function draw(g, s, env) {
       cog(w, look, { at: on(yRing), teeth: CAR.last[1], module: CAR.lastModule, face: 28, turn: ring, helix: 1, bore: 30, holes: 6, web: 0.88, color: look.brass }); }
   }
   w.done();
-  if (s.names > 0.02 && !env.thumb) for (const [p, text] of [[[0, HALF, 330], "inner wheel\n2 turns"], [[0, 0, 130], "ring\n3 turns"], [[0, -HALF, 330], "outer wheel\n4 turns"]]) { const q = w.p(p); g.label(text, [q[0], q[1] - g.px * 38], { size: 16, anchor: "middle", alpha: s.names, halo: true }); }
+  if (s.names > 0.02 && !env.thumb) for (const [p, text] of [[[0, HALF, 330], "inner wheel\n2 turns"], [[0, 0, 130], "ring\n3 turns"], [[0, -HALF, 330], "outer wheel\n4 turns"]]) { const q = w.p(p); g.label(text, [q[0], q[1] - g.px * 38], { size: env.low ? 12.5 : 16, anchor: "middle", alpha: s.names, halo: true }); }
 }
 
 const deg = (v) => `${Math.round(v * 360)} degrees`, told = (s) => `Near hub ${deg(s.b)}, far hub ${deg(s.a)}, big ring ${deg((s.a + s.b) / 2)}`;
@@ -101,7 +101,7 @@ export default {
     { say: "A bar can only swivel so far. Give it more ends, and it becomes a gear.", size: "l", at: "l", set: { apart: 1, cage: 0, wheels: 0, yaw: -62, pitch: 36, fy: 0, fz: 8, ring: 3.05, rel: -0.06 }, frame: box(116, 104), tall: box(92, 128), room: [0.34, 0.02, 1, 1] },
     { say: "A blue cage holds the small gear and its twin. The engine turns the big brass ring, and the ring carries the cage around.", at: "tl", set: { apart: 0.24, yaw: -56, pitch: 24, fy: 22, fz: 0, ring: 3.05, rel: -0.06 }, frame: box(330, 235), tall: box(330, 380), room: [0.16, 0.12, 1, 1] },
     { say: "On a straight road everything goes around together, as one block. The small gears ride along and don't spin at all.", at: "l", set: { yaw: -38, pitch: 16, fy: 10, ring: 3.97, rel: 0 }, frame: box(170, 170), tall: box(205, 250), room: [0.34, 0, 1, 1] },
-    { say: "In the corner the small gears spin on their pins. What the inner wheel loses, the outer wheel gains.", at: "bl", set: { yaw: -38, pitch: 20, fy: 0, fz: 75, phi: PHI1, ring: 5.47, rel: -0.5, wheels: 1, names: 1 }, frame: box(1500, 1120), tall: box(1500, 1700) },
+    { say: "In the corner the small gears spin on their pins. What the inner wheel loses, the outer wheel gains.", at: "bl", set: { yaw: -38, pitch: 20, fy: 0, fz: 75, phi: PHI1, ring: 5.47, rel: -0.5, wheels: 1, names: 1 }, frame: box(1500, 1120), tall: box(1500, 1700), low: { frame: box(1500, 1500) } },
     { say: "The ring only pushes the pin in the middle of each small gear. Like the bar, the gear pushes both sides equally, and it can roll while it pushes. So both wheels are driven, and neither has to keep up with the other.", at: "l", set: { yaw: -48, pitch: 28, fy: -2, phi: PHI1, ring: 6.04, rel: -0.62 }, frame: box(112, 104), tall: box(130, 165), room: [0.36, 0, 1, 1] },
   ],
   play: { say: "Turn both hubs by their red marks, and bring the big ring back to where it began.", at: "bl", set: { yaw: -58, pitch: 20, fy: 0, phi: PHI1, ring: 6.05, rel: -0.89, hubs: 1 }, frame: box(430, 260), tall: box(312, 400) },

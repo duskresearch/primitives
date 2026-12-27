@@ -2,7 +2,7 @@
 import { Stage, fontsReady } from "./stage.mjs";
 import { clamp, dist, lerp, part, smooth } from "./math.mjs";
 import { inkOn, mix } from "./color.mjs"; import { dressed } from "./dress.mjs";
-import { curl } from "./text.mjs";
+import { curl, one } from "./text.mjs";
 import { rest } from "./rest.mjs";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -36,44 +36,64 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   const lines = (el) => { const out = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), R = document.createRange(); for (let n; (n = walk.nextNode()); ) { R.selectNodeContents(n); out.push(...R.getClientRects()); } return out.filter((q) => q.width > 1); }; // every line of type in a block
   let round = 0, soon = 0; const proof = document.createElement("canvas"), clear = new Set();
   function guard() {
-    const mine = ++round, usual = forced && innerHeight === 900; says.forEach((el) => el.classList.remove("patch")); clear.clear(); if (st.tall || !st.fits) return;
+    const mine = ++round, usual = forced && innerHeight === 900; says.forEach((el) => el.classList.remove("patch")); clear.clear(); stage.classList.remove("measured"); if (st.tall || !st.fits) return; if (hasPlay && study.play?.patch) says[last].classList.add("patch"); // the exercise can bring something under its own sentence
+    if (study.flow) stage.classList.add("flow"), says.forEach((el, i) => { if (i && st.poses[i].at[0] !== "b") { el.classList.add("patch"); clear.add(i); } }); // on a field page the words travel over the drawing: there they carry a patch while they move, also where they need none at rest
     const odd = st.w > st.safeH * 1.72 || st.safeH < 760, k = 0.25, pen = proof.getContext("2d", { willReadFrequently: true }), mini = new Stage(proof, study, look), lum = ([r, g, b]) => { const f = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); }, apart = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), rgb = (c) => [1, 3, 5].map((n) => parseInt(c.slice(n, n + 2), 16));
-    mini.lenient = true; mini.since = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, Infinity])); mini.resize(st.w, st.h, st.safeH, k, false);
+    mini.poses = st.poses; mini.lenient = true; mini.low = st.low; mini.since = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, Infinity])); mini.resize(st.w, st.h, st.safeH, k, false);
     const crowded = (i) => {
       const el = says[i], p = st.poses[i], foot = i && p.at[0] === "b", grow = foot ? parseFloat(getComputedStyle(el).fontSize) * 0.5 : 0, ground = look[p.flood] ?? p.flood ?? look.ground, G = rgb(ground), ink = lum(rgb(inkOn(look, look[p.on] ?? p.on ?? ground))); mini.render(i, study.still ?? 0, { still: true, hands: hasPlay && i === last });
       const was = el.style.transform; el.style.transform = ""; const box = stage.getBoundingClientRect(), title = p.kind === "title"; let bad = false;
       for (const q of lines(el)) { const x = (q.left - box.left - grow) * k, y = (q.top - box.top - grow) * k; if (q.width < 8 || x < 0 || y < 0) continue; const { data: d } = pen.getImageData(x, y, Math.max(1, (q.width + 2 * grow) * k), Math.max(1, (q.height + 2 * grow) * k)), L = []; for (let m = 0; m < d.length; m += 4) { const a = d[m + 3] / 255; L.push(lum([0, 1, 2].map((c) => d[m + c] * a + G[c] * (1 - a)))); }
-        const mid = L.toSorted((a, b) => a - b)[L.length >> 1], share = (f) => L.filter(f).length / L.length; if (foot) { if (share((v) => apart(v, ink) < 4.5 || apart(v, mid) > 1.12) > 0.004) bad = true; } else if (share((v) => apart(v, ink) < 4.5) > (title ? (odd ? 0.02 : 0.05) : 0.012) || (!title && share((v) => apart(v, mid) > 1.35) > 0.045)) bad = true; } // line by line, because one hidden word is enough
+        const mid = L.toSorted((a, b) => a - b)[L.length >> 1], share = (f) => L.filter(f).length / L.length; if (foot) { if (share((v) => apart(v, ink) < 4.5 || apart(v, mid) > 1.12) > 0.004) bad = true; } else if (share((v) => apart(v, ink) < 4.5) > (title ? (odd ? 0.02 : 0.05) : 0.012) || (!title && share((v) => apart(v, mid) > 1.35) > (st.low ? 0.012 : 0.045))) bad = true; } // line by line, because one hidden word is enough
       el.style.transform = was; return bad;
     };
-    const next = (i) => { if (mine !== round) return; while (i <= last && (i ? usual && st.poses[i].at[0] !== "b" : usual || !odd || st.poses[0].at === "c")) i++; if (i > last) return; const foot = i && st.poses[i].at[0] === "b", bad = crowded(i); if (foot && !bad) { clear.add(i); dirty = true; wake(); } else if (!foot && bad) says[i].classList.add("patch"); forced ? next(i + 1) : (window.requestIdleCallback ?? ((f) => setTimeout(f, 40)))(() => next(i + 1), { timeout: 900 }); };
+    const skip = (i) => (i ? usual && st.poses[i].at[0] !== "b" : usual || !odd || st.poses[0].at === "c"), look1 = (i) => { const foot = i && st.poses[i].at[0] === "b", bad = crowded(i); if (foot && !bad) { clear.add(i); dirty = true; wake(); } else if (!foot && bad) { says[i].classList.add("patch"); if (clear.delete(i)) { dirty = true; wake(); } } }, first = clamp(Math.round(cur), 0, last); if (!forced && first && !skip(first)) look1(first); // the words in front of the reader come first
+    const next = (i) => { if (mine !== round) return; while (i <= last && skip(i)) i++; if (i > last) return stage.classList.add("measured"); look1(i); forced ? next(i + 1) : (window.requestIdleCallback ?? ((f) => setTimeout(f, 40)))(() => next(i + 1), { timeout: 900 }); };
     next(0);
   }
+  const sizes = () => [stage, $(".words", stage)].map((el) => { const q = el.getBoundingClientRect(); return `${q.width}x${q.height}`; }).join();
   function measure() {
     const box = stage.getBoundingClientRect(), safe = $(".words", stage).getBoundingClientRect().height, was = st.fits && !forced && { at: pos, step, past };
-    step = safe * pace; wide = innerWidth; run.style.height = step * last + box.height + "px"; top = run.getBoundingClientRect().top + scrollY;
+    sized = sizes(); step = safe * pace; wide = innerWidth; run.style.height = step * last + box.height + "px"; top = run.getBoundingClientRect().top + scrollY;
     if (was && Math.abs(was.step - step) > 0.5 && scrollY > 0) { scrollTo({ top: was.past > 0 ? top + step * last + was.past : top + was.at * step, behavior: "instant" }); where(); cur = pos; } // a phone that is turned stays at the same line
     // how far the words reach in from their edge of a phone, buttons included: the drawing and the fade both keep to it
+    stage.classList.toggle("low", (st.low = safe < 480 && !matchMedia("(max-aspect-ratio: 86/100)").matches)); // a phone held sideways. The class comes before the words are measured
+    says.forEach((el, i) => { const P = st.poses[i], own = (P.own ??= P.at), at = !st.low ? own : P.kind === "title" ? P.low?.at ?? own : P.low?.at ?? { c: "l", tc: "tl", bc: "bl" }[own] ?? own; if (at !== P.at) { el.classList.replace("at-" + P.at, "at-" + at); P.at = at; shown = -1; } }); // words in the middle go to the side there, like all others
     st.reach = study.flow ? null : says.map((el, i) => (side(st.poses[i]) === "t" ? el.offsetTop + el.offsetHeight : safe - el.offsetTop + (st.poses[i].kind === "play" && st.poses[i].push ? 62 : 0)));
+    if (hasPlay && st.poses[last].room) { const P = st.poses[last], r = (P.wide ??= P.room); P.room = safe < 480 ? [r[0], Math.max(r[1], 48 / safe), r[2], r[3]] : r; } // on a phone held sideways the exercise begins below the header, or a ring could lie under a link
     st.resize(box.width, box.height, safe, undefined, matchMedia("(max-aspect-ratio: 86/100)").matches, (camera = $(".words", stage).getBoundingClientRect().left - box.left)); // the same line the styles switch at. Asked afresh each time: in WebKit a saved query still gives the old answer while a turned phone reports its new size
     em = clamp(st.w * 0.0435, 16.5, 21); shown = -1; placed = false; dirty = true; where(); wake();
     // a box of words is often wider than the words in it, and the patch behind them keeps to the words
     for (const el of says) { const box = el.getBoundingClientRect(), end = Math.max(box.left, ...lines(el).map((q) => q.right)); el.style.setProperty("--cut", Math.max(0, box.right - end).toFixed(1) + "px"); }
     clearTimeout(soon); forced ? guard() : (soon = setTimeout(guard, 700));
   }
-  let past = 0, wide = 0, camera = 0, placed = false; // how far the page has gone on after the last step, the width it was measured at, and whether a button is on the page already
+  let sized = "", past = 0, wide = 0, camera = 0, placed = false; // how far the page has gone on after the last step, the width it was measured at, and whether a button is on the page already
   // A browser may move the page by itself at the moment a phone is turned. So the place is noted while the reader scrolls, and not taken from the page once it has turned
   const where = () => { if (!forced) pos = clamp((past = scrollY - top - step * last) / step + last, 0, last); };
 
   // Grips
+  /** A key moves a grip as a hand would. Where a pull moves more than its own number (a ruler that pushes labels along, a lock that remembers), the drag is asked with the place the ring would have. */
+  function press(h, keys, k, i) {
+    const to = +i.value, from = st.state[k]; if (h.onward && to < from) return void (i.value = from); /* a click lets it go forward only */ if (!h.drag) return hold(k, to); const at = (v) => h.at({ ...st.state, [k]: v }, st.env), a = at(from), b = at(to); let v = follow({ h, keys }, b);
+    if (!h.asHand && !(Array.isArray(h.label) && h.label.includes(null)) && Object.keys(v).every((n) => keys.includes(n))) return hold(k, to);
+    if (Math.abs(v[k] - from) > 1e-9 && Math.abs(v[k] - to) > i.step * 0.6) { const f = clamp((to - from) / (v[k] - from), 0, 5), w = follow({ h, keys }, [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]); if (Math.abs(w[k] - to) < Math.abs(v[k] - to)) v = w; } // the ring can go half as far as the number, or twice
+    for (const n in v) hold(n, v[n], h.step && h.glide && 24); if (k in v && Math.abs(v[k] - to) > i.step * 0.75) i.value = v[k];
+  }
+  /** The arrow keys go the way they point: where a larger number lies to the left or below, they take it there. A ring that goes around or back and forth keeps the usual order. */
+  function arrow(e, h, k, i) {
+    const j = { ArrowLeft: 0, ArrowRight: 0, ArrowUp: 1, ArrowDown: 1 }[e.key]; if (j == null || e.altKey || e.ctrlKey || e.metaKey) return; let Q; try { Q = Array.from({ length: 98 }, (_, n) => st.toScreen(h.at({ ...st.state, [k]: lerp(+i.min, +i.max, n / 97) }, st.env))); } catch { return; }
+    const net = [0, 1].map((n) => Q[97][n] - Q[0][n]), all = Q.slice(1).reduce((s, q, n) => s + Math.abs(q[j] - Q[n][j]), 0); if (Math.abs(net[j]) < 4 || Math.abs(net[j]) < 0.9 * all || Math.abs(net[j]) < 0.3 * Math.abs(net[1 - j])) return;
+    const way = (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) * Math.sign(net[j]); e.preventDefault(); const was = i.value; i.value = +i.value + way * +i.step; if (i.value !== was) i.dispatchEvent(new Event("input", { bubbles: true }));
+  }
   const span = (h) => [h.from ?? 1, h.to ?? (hasPlay ? last : last)];
+  let freed = -1e3; // when a hand last let go of a ring: Safari sends its click a moment later, and to the drawing if the ring has left. That click is no new wish
   const grips = (study.handles ?? []).map((h) => {
     const keys = h.keys ?? [h.key], el = document.createElement("div"); el.className = "grip" + (h.quiet ? " quiet" : "");
     // a list of labels names each key; null marks a number that only the hand changes, so it gets no slider of its own
-    const inputs = keys.flatMap((k, j) => { const label = Array.isArray(h.label) ? h.label[j] : h.label ?? k; if (label === null) return []; const i = document.createElement("input"); i._j = j; i.type = "range"; const R = range(h, keys, k); i.min = R[0]; i.max = R[1]; i.step = h.step ?? (R[1] - R[0]) / 100; i.setAttribute("aria-label", label); el.append(i); i.addEventListener("input", () => { if (!h.keeps) reset(); hold(k, +i.value); }); return [i]; });
+    const inputs = keys.flatMap((k, j) => { const label = Array.isArray(h.label) ? h.label[j] : h.label ?? k; if (label === null) return []; const i = document.createElement("input"); i._j = j; i.type = "range"; const R = range(h, keys, k); i.min = R[0]; i.max = R[1]; i.step = h.step ?? (R[1] - R[0]) / (h.fine ?? 100); i.setAttribute("aria-label", label); el.append(i); i.addEventListener("input", () => { if (!h.keeps) reset(); press(h, keys, k, i); }); i.addEventListener("keydown", (e) => arrow(e, h, k, i)); return [i]; });
     $(".pushes", stage).before(el); // after the words, so that a keyboard and a screen reader meet the sentence first and the grip next
     const G = { h, el, inputs, keys, on: false };
-    // A switch has two places. A tap throws it, and a finger that starts on one can still scroll the page
+    // A switch has two places. A tap throws it, and a finger or a mouse can also pull it over
     const [low, high] = range(h, keys, keys[0]), flip = keys.length === 1 && h.step > 0 && high - low <= h.step; if (flip) el.classList.add("flip");
     let grab = null, tap = null;
     // Rings that lie close share their room: the one whose middle is nearest takes the finger, whichever lies on top
@@ -84,12 +104,12 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     G.carry = (e) => {
       if (!grab) return; if (tap) { if (Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 8) return; tap = null; }
       const y0 = stage.getBoundingClientRect().top, p = st.toWorld([e.clientX - grab[0], e.clientY - y0 - grab[1]]), v = follow(G, p);
-      for (const k in v) { const R = range(h, keys, k), to = v[k]; if (!h.step) { hold(k, to); continue; }
+      for (const k in v) { const R = range(h, keys, k), to = v[k]; if (!h.step) { hold(k, to, !h.drag && Math.abs(to - st.state[k]) > (R[1] - R[0]) * 0.08 && 18); continue; } // a leap is made in a few pictures
         if (to === st.over[k]?.goal) continue; // a stepped grip clicks from notch to notch; with glide it slides there
         hold(k, to, h.glide && 24); if (!calm.matches && R[1] - R[0] <= h.step * 40) navigator.vibrate?.(6);
       }
     };
-    G.leave = (done) => { if (tap && done) hold(keys[0], (st.over[keys[0]]?.goal ?? st.state[keys[0]]) * 2 > low + high ? low : high, 24); tap = grab = active = null; stage.classList.remove("dragging"); el.classList.remove("held"); };
+    G.leave = (done) => { freed = performance.now(); if (tap && done) hold(keys[0], (st.over[keys[0]]?.goal ?? st.state[keys[0]]) * 2 > low + high ? low : high, 24); tap = grab = active = null; stage.classList.remove("dragging"); el.classList.remove("held"); };
     return G;
   });
   function closest(e, own) { const q = [e.clientX, e.clientY - stage.getBoundingClientRect().top], far = (G) => dist(st.toScreen(G.h.at(st.state, st.env)), q); let best = own, d = far(own) - 1; for (const G of grips) if (G.on && G !== own) { const n = far(G); if (n < d) [best, d] = [G, n]; } return best; }
@@ -104,37 +124,55 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   }
   // A tap brings the grip to the finger, for hands that can't drag
   stage.addEventListener("click", (e) => {
-    if (e.target.closest("a, button, .grip")) return; const q = [e.clientX, e.clientY - stage.getBoundingClientRect().top], p = st.toWorld(q); let best = null;
+    if (e.target.closest("a, button, .grip") || performance.now() - freed < 400) return; const q = [e.clientX, e.clientY - stage.getBoundingClientRect().top], p = st.toWorld(q); let best = null;
     for (const G of grips) if (G.on) { const to = follow(G, p, true), d = dist(st.toScreen(G.h.at({ ...st.state, ...to }, st.env)), q); if (d < 80 && (!best || d < best.d)) best = { d, G, to }; }
     if (!best) return; if (!best.G.h.keeps) reset(); for (const k in best.to) hold(k, best.to[k], true);
   });
   // What a screen reader says for a grip: the drawing's own sentence if it has one, or a number with no more digits than anyone would say
-  const spoken = ({ h, keys, el }, j) => { const v = st.state[keys[j]], t = h.value?.(st.state, st.env); if (t != null) return Array.isArray(t) ? t[j] : t; const [a, b] = range(h, keys, keys[j]); return el.classList.contains("flip") ? (v * 2 > a + b ? "On" : "Off") : b - a <= 1.001 ? Math.round(((v - a) / (b - a)) * 100) + " percent" : String(+v.toPrecision(3)); };
+  const spoken = ({ h, keys, el }, j) => { const v = st.state[keys[j]], t = h.value?.(st.state, st.env); if (t != null) return one(Array.isArray(t) ? t[j] : t); const [a, b] = range(h, keys, keys[j]); return el.classList.contains("flip") ? (v * 2 > a + b ? "On" : "Off") : b - a <= 1.001 ? Math.round(((v - a) / (b - a)) * 100) + " percent" : String(+v.toPrecision(3)); };
   const say = (i, t) => { if (i._t !== t) i.setAttribute("aria-valuetext", (i._t = t)); }, sentences = () => grips.flatMap((g) => (g.on ? g.inputs.map((i) => [i, String(spoken(g, i._j))]) : []));
   // One grip, or a button, can change what another grip has to say. So all of them are asked again when the drawing comes to rest, and what a button brought about is read out
-  let stale = false, before = null; const news = document.createElement("p"); news.className = "sr"; news.setAttribute("aria-live", "polite");
-  const tell = () => { stale = false; const now = sentences(); for (const [i, t] of now) say(i, t); if (!before) return; const { b, was } = before, own = typeof b.says === "function" ? b.says(st.state, st.env) : b.says, all = [...new Set(now.map(([, t]) => t))], fresh = all.filter((t) => !was.has(t)); before = null; aloud([own, ...(own || fresh.length ? fresh : all)]); }, aloud = (list) => { list = list.filter(Boolean); if (list.length) news.textContent = list.map((t) => curl(t).replace(/\.$/, "")).join(". ") + "."; }; // when nothing new can be said, the grips say how things stand
-  // Follow the pointer along whatever path the grip takes when its number changes.
+  let stale = false, before = null, crowned = -1; const news = document.createElement("p"); news.className = "sr"; news.setAttribute("aria-live", "polite");
+  const tell = () => { stale = false; const now = sentences(); for (const [i, t] of now) say(i, t); if (!before) return; const { b, was } = before, own = typeof b.says === "function" ? b.says(st.state, st.env) : b.says, all = [...new Set(now.map(([, t]) => t))], fresh = all.filter((t) => !was.has(t)); before = null; aloud([own && one(own), ...(own || fresh.length ? fresh : all)]); }, aloud = (list) => { list = list.filter(Boolean); if (list.length) news.textContent = list.map((t) => curl(t).replace(/\.$/, "")).join(". ") + "."; }; // when nothing new can be said, the grips say how things stand
+  // Follow the pointer along whatever path the grip takes when its number changes. A hand moves on from where it is: from here the path is
+  // walked both ways to the first place that lies nearest to the pointer. So a ring on a circle goes around as often as it is turned, and one that rests for a while (a disc that can go no closer) is taken along again on the far side of the rest
   function nearest(h, p, far) {
-    const now = st.state[h.key], R = h.max - h.min, lo = far ? h.min : Math.max(h.min, now - R * 0.3), hi = far ? h.max : Math.min(h.max, now + R * 0.3); let best = now, bd = Infinity;
-    const probe = (v) => { const q = h.at({ ...st.state, [h.key]: v }, st.env), d = dist(q, p); if (d < bd) { bd = d; best = v; } };
+    const now = st.state[h.key], R = h.max - h.min; if (h.step && R <= h.step * 8) { let best = now, bd = Infinity; for (let v = h.min; v <= h.max + 1e-9; v += h.step) { const d = dist(h.at({ ...st.state, [h.key]: v }, st.env), p); if (d < bd - 1 / st.cam.k || (d < bd + 1 / st.cam.k && Math.abs(v - now) < Math.abs(best - now))) { bd = Math.min(bd, d); best = v; } } return best; } // with a few places only, the one that lies nearest to the finger
+    if (!far) { const v = onward(h, p); if (v !== null) return v; }
+    const lo = far ? h.min : Math.max(h.min, now - R * 0.3), hi = far ? h.max : Math.min(h.max, now + R * 0.3); let best = now, bd = Infinity;
+    const probe = (v) => { const q = h.at({ ...st.state, [h.key]: v }, st.env), d = dist(q, p); if (d + away(v) < bd) { bd = d + away(v); best = v; } }, away = (v) => (far ? 0 : (30 * Math.abs(v - now)) / R / st.cam.k); // of two places that fit as well, the one closer by on the way
     for (let i = 0; i <= 40; i++) probe(lerp(lo, hi, i / 40));
     const w = (hi - lo) / 40, b = best; for (let i = -10; i <= 10; i++) probe(clamp(b + (w * i) / 10, h.min, h.max));
     return best;
   }
 
+  /** The first place on the path, going on from here, that is as near to the pointer as it gets. null: neither way leads closer, or not close enough to call it following. */
+  function onward(h, p) {
+    const now = st.state[h.key], R = h.max - h.min, place = (v) => h.at({ ...st.state, [h.key]: v }, st.env), here = place(now), start = dist(here, p), px = 1 / st.cam.k; if (start < 0.5 * px) return now;
+    let best = null; for (const way of [1, -1]) {
+      // each pace moves the ring about 14 pixels, whether the way is short, goes around twelve times or stands still for a while
+      let low = start, at = now, wide = R / 480, pace = wide, turned = false; for (let i = 0, v = now, q = here; i < 400 && !turned; i++) { const to = clamp(v + way * pace, h.min, h.max); if (to === v) break; const n = place(to), d = dist(n, p), m = dist(n, q) / px; v = to; q = n; if (d < low - 1e-6) { low = d; at = v; wide = pace; } else if (d > low + (low < start - 1e-6 ? 1.5 : 3) * px) turned = true; pace = clamp(pace * clamp(14 / Math.max(m, 0.1), 0.5, 2), R / 4000, R / 40); }
+      if (at === now) continue; let a = clamp(at - 2 * wide, h.min, h.max), z = clamp(at + 2 * wide, h.min, h.max); /* the golden section: a dozen questions find the place between two paces */ const G = 0.618, ask = (v) => { const d = dist(place(v), p); if (d < low) { low = d; at = v; } return d; }; let l = z - G * (z - a), r = a + G * (z - a), dl = ask(l), dr = ask(r); for (let i = 0; i < 10; i++) if (dl < dr) { z = r; r = l; dr = dl; l = z - G * (z - a); dl = ask(l); } else { a = l; l = r; dl = dr; r = a + G * (z - a); dr = ask(r); }
+      if (!best || low < best.low - 0.5 * px || (low < best.low + 0.5 * px && Math.abs(at - now) < Math.abs(best.at - now))) best = { low, at };
+    }
+    if (!best || best.low >= Math.max(24 * px, start * 0.5)) return start < 24 * px ? now : null;
+    // the ring can stand still at the end of its way while the number has a little to go: the last fold is laid flat, the door falls shut. Whoever pulls that far gets the end
+    for (const end of [h.min, h.max]) { const q = h.at({ ...st.state, [h.key]: best.at }, st.env), n = Math.ceil((Math.abs(end - best.at) / R) * 40); let rests = n > 0; for (let i = 1; i <= n && rests; i++) rests = dist(h.at({ ...st.state, [h.key]: lerp(best.at, end, i / n) }, st.env), q) < 1.5 * px; if (rests) return end; }
+    return best.at;
+  }
+
   /** Somebody who asked for less motion sees at once how a movement ends. Where the end looks like the start, that shows nothing. Then a few still pictures follow one another, and the last one is the true end: a moment in between must not stay, because its numbers would be wrong. */
   function sameEnd(b) {
-    const mini = new Stage(document.createElement("canvas"), study, look), pen = mini.ctx, at = Math.round(cur); mini.lenient = true; mini.over = structuredClone(st.over); mini.resize(st.w, st.h, st.safeH, 0.3, st.tall, camera);
+    const mini = new Stage(document.createElement("canvas"), study, look), pen = mini.ctx, at = Math.round(cur); mini.lenient = true; mini.low = st.low; mini.over = structuredClone(st.over); mini.resize(st.w, st.h, st.safeH, 0.3, st.tall, camera);
     const shot = (t) => { mini.since = { ...Object.fromEntries(Object.keys(lasts).map((k) => [k, Infinity])), ...(t == null ? st.since : { [b.name]: t }) }; /* a press ends whatever another button had started */ mini.render(at, clock, { still: true, hands: hasPlay && at === last }); return pen.getImageData(0, 0, mini.canvas.width, mini.canvas.height).data; };
     const start = shot(); for (const k in b.set ?? {}) mini.over[k] = { v: b.set[k], goal: b.set[k], w: 1, at }; const end = shot(lasts[b.name]); let n = 0;
     for (let i = 0; i < end.length; i += 4) if (Math.abs(end[i] - start[i]) + Math.abs(end[i + 1] - start[i + 1]) + Math.abs(end[i + 2] - start[i + 2]) + Math.abs(end[i + 3] - start[i + 3]) > 40) n++; return n <= 30;
   }
-  let strips = 0; const inStills = (b) => { const mine = ++strips, at = [0.2, 0.32, 0.44, 0.56, 0.68, 0.8], next = (i) => { if (mine !== strips || fired[b.name] == null) return; if (i < at.length) { calmAt[b.name] = at[i] * lasts[b.name]; setTimeout(next, 600, i + 1); } else delete calmAt[b.name]; dirty = true; wake(); }; next(0); };
+  let strips = 0; const inStills = (b) => { const mine = ++strips, at = b.shown?.map((t) => t / lasts[b.name]) ?? [0.2, 0.32, 0.44, 0.56, 0.68, 0.8], next = (i) => { if (mine !== strips || fired[b.name] == null) return; if (i < at.length) { calmAt[b.name] = at[i] * lasts[b.name]; setTimeout(next, b.shown ? 1500 : 600, i + 1); } else delete calmAt[b.name]; dirty = true; wake(); }; next(0); };
   // Buttons: things that happen once, such as letting go of a ball
-  const pushes = (study.buttons ?? []).map((b) => { const el = document.createElement("button"); el.type = "button"; el.className = "push"; el.textContent = curl(b.label); el.addEventListener("click", () => { const stills = calm.matches && b.calm == null && sameEnd(b); if (calm.matches && b.calm != null && fired[b.name] != null) { reset(); dirty = true; return wake(); } before = { b, was: new Set(sentences().map(([, t]) => t)) }; news.textContent = ""; if (b.lasts > 12 && typeof b.says === "string") { before = null; setTimeout(() => aloud([b.says]), 500); } // a movement too long to wait for is told at its start
+  const pushes = (study.buttons ?? []).map((b) => { const el = document.createElement("button"); el.type = "button"; el.className = "push"; el.textContent = curl(b.label); el.addEventListener("click", () => { const stills = calm.matches && b.calm == null && (b.shown || sameEnd(b)); /* shown: the seconds that say it, held one after another */ if (calm.matches && b.calm != null && fired[b.name] != null) { reset(); dirty = true; return wake(); } before = { b, was: new Set(sentences().map(([, t]) => t)) }; news.textContent = ""; if (b.lasts > 12 && typeof b.says === "string") { before = null; setTimeout(() => aloud([b.says]), 500); } // a movement too long to wait for is told at its start
     for (const k in b.set ?? {}) hold(k, b.set[k], true); fire(b.name); if (stills) inStills(b); else if (b.calm == null) delete calmAt[b.name]; if ("on" in b || "flood" in b) paper(b); }); $(".pushes", stage)?.append(el); return { b, el, from: b.from ?? 1, to: b.to ?? last }; });
-  if (pushes.length) $(".pushes", stage)?.after(news);
+  if (pushes.length) $(".pushes", stage)?.after(news); const differs = [...new Set(pushes.flatMap((p) => Object.keys(p.b.set ?? {})))].filter((k) => new Set(pushes.map((p) => p.b.set?.[k])).size > 1); // choices: the buttons are this or that, and the one that is on is filled
   const fired = {}, lasts = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, b.lasts ?? 6])), calmAt = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, b.calm])); // calm: the second to show to somebody who asked for less motion, where the end looks like the start
   const reset = () => { for (const k in lasts) { delete fired[k]; delete st.since[k]; } };
   const fire = (name) => { reset(); fired[name] = time; stage.classList.add("touched"); dirty = true; wake(); };
@@ -175,35 +213,46 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     if (!same) { const t0 = performance.now(); st.render(cur, clock, { hands: hasPlay && near === last, still, lean, moving, weak }); cost += (performance.now() - t0 - cost) * 0.2; drawn = key; }
     words(cur, still); veil(cur, still); if (!eyed && !forced) { eyed = true; setTimeout(corner, 300); }
     for (const g of grips) {
-      const [a, b] = span(g.h), on = near >= a && near <= b && Math.abs(cur - near) < 0.2;
+      const [a, b] = span(g.h), on = near >= a && near <= b && Math.abs(cur - near) < 0.36; // as long as its line can be read: a reader who stops a little early must find it too
       if (on !== g.on) { if (!on && g.el.contains(document.activeElement)) ticks[near]?.focus({ preventScroll: true }); g.on = on; g.el.classList.toggle("on", on); g.inputs.forEach((i) => (i.disabled = !on)); }
-      if (on) { const q = st.toScreen(g.h.at(st.state, st.env)); g.el.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`; g.inputs.forEach((i) => { const j = i._j, v = st.state[g.keys[j]]; if (document.activeElement !== i) i.value = v; if (i._v !== v) { i._v = v; say(i, spoken(g, j)); } }); }
+      if (on) { const at = st.toScreen(g.h.at(st.state, st.env)), q = [clamp(at[0], 20, st.w - 20), clamp(at[1], 20, st.safeH - 20)]; /* a ring never leaves the window, or nobody could take it back */ g.el.classList.toggle("gone", busy && dist(at, q) > 40); /* while a button carries its thing off the page there is nothing to hold */ g.el.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`; g.inputs.forEach((i) => { const j = i._j, v = st.state[g.keys[j]]; if (document.activeElement !== i) i.value = v; if (i._v !== v) { i._v = v; say(i, spoken(g, j)); } }); }
     }
-    for (const p of pushes) p.el.classList.toggle("on", near >= p.from && near <= p.to);
+    for (const p of pushes) { p.el.classList.toggle("on", near >= p.from && near <= p.to); if (study.choices && p.b.set) { const is = String(differs.every((k) => !(k in p.b.set) || Math.abs((st.over[k]?.goal ?? st.state[k] ?? 0) - p.b.set[k]) < 1e-3)); if (p.is !== is) p.el.setAttribute("aria-pressed", (p.is = is)); } }
     audio?.unit.update?.(st.state, st.env);
     if (dirty) stale = true; dirty = false; const doing = moving || easing || asked || (busy && !still) || audio || active, calmed = quiet.includes(near) && time - fired.beat > 12 && !Object.keys(st.over).length;
-    if (doing) stale = true; else if (stale && !forced) tell();
+    if (moving) crowned = -1; else if (audio && crowned !== near && !forced) { crowned = near; crown(); }
+    if (doing) stale = true; else if (stale && !forced) { crown(); tell(); }
     idle = !doing; if (!forced && seen && (doing || (study.live && !still && !pause.on && !calmed))) raf = requestAnimationFrame(frame);
   }
   function words(c, still) {
     says.forEach((el, i) => {
       const d = c - i, o = still ? +(Math.abs(d) < 0.5) : 1 - smooth(part(Math.abs(d), study.flow ? 0.24 : 0.24, study.flow ? 0.49 : 0.5));
-      const v = !clear.has(i) || (i === last && hasPlay && stage.classList.contains("touched")) ? 1 : still ? 0 : smooth(part(Math.abs(d), study.flow ? 0.05 : 0.16, study.flow ? 0.22 : 0.3)); if (el._v !== v && (o || el._v == null)) { el._v = v; el.style.setProperty("--veil", v.toFixed(2)); }
+      const v = !clear.has(i) || (i === last && hasPlay && stage.classList.contains("touched")) ? 1 : still ? 0 : smooth(part(Math.abs(d), study.flow ? 0.015 : 0.16, study.flow ? 0.08 : 0.3)); if (el._v !== v && (o || el._v == null)) { el._v = v; el.style.setProperty("--veil", v.toFixed(2)); }
       if (el._o === o && !(study.flow && o)) return;
       if (!el._o !== !o || el._o === undefined) { el.style.willChange = o ? "opacity, transform" : ""; for (const a of el.querySelectorAll("a")) o ? a.removeAttribute("tabindex") : (a.tabIndex = -1); }
       el._o = o; el.style.opacity = o.toFixed(3); el.style.transform = still || !o ? "" : `translateY(${(-d * (study.flow ? 46 : 5)).toFixed(2)}svh)`; el.classList.toggle("on", o > 0.5);
     });
     const k = Math.round(c);
-    if (k !== shown) { shown = k; ticks.forEach((t, i) => (i === k ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current"))); if (count) count.textContent = String(k).padStart(2, "0"); stage.dataset.pose = st.poses[k].kind; stage.dataset.at = st.poses[k].at; stage.dataset.buttons = st.poses[k].buttons ?? ""; paper(st.poses[k]); const box = $(".pushes", stage), there = !!box?.querySelector(".push.on, .sound"); if (box) box.classList.toggle("glides", there && placed), placed = there, box.style.bottom = st.tall ? stage.offsetHeight - $(".words", stage).offsetHeight + st.m + (side(st.poses[k]) === "b" ? says[k].offsetHeight + 24 : 0) + "px" : ""; /* over the words, or at the foot of the page when they are at its head */ }
+    if (k !== shown) { shown = k; ticks.forEach((t, i) => (i === k ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current"))); if (count) count.textContent = String(k).padStart(2, "0"); stage.dataset.pose = st.poses[k].kind; stage.dataset.at = st.poses[k].at; stage.dataset.buttons = st.poses[k].buttons ?? ""; paper(st.poses[k]); const box = $(".pushes", stage), there = !!box?.querySelector(".push.on, .sound"); if (box) box.classList.toggle("glides", there && placed), placed = there, box.style.bottom = st.tall ? stage.offsetHeight - $(".words", stage).offsetHeight + st.m + (side(st.poses[k]) === "b" ? says[k].offsetHeight + 24 : 0) + "px" : ""; /* over the words, or at the foot of the page when they are at its head */ if (box && study.flow) { const high = st.tall && k > 0; if (high) box.style.bottom = "auto"; box.style.top = high ? "60px" : ""; box.style.left = high ? "auto" : ""; box.style.right = high ? "var(--m)" : ""; } /* on a phone the words of a field page pass over everything but the head of the page */ }
   }
   // Safari paints the bar at the top of a phone in the color of the page itself. So while the drawing is on the screen the page takes the color that the drawing has there. Below, the drawing runs on under the bar (.under in page.css)
   const bare = [document.documentElement, document.body], theme = $('meta[name="theme-color"]'), own = look.ground, strip = document.createElement("i"); let rim, tone = "", fade = 0; strip.className = "under"; document.body.append(strip);
   const paint = (g) => { tone = g; for (const el of bare) el.style.backgroundColor = g; theme?.setAttribute("content", g || own); };
   function edge(key) { rim = key; /* no color of its own: the ground of the field */ const g = seen ? look[key] ?? key ?? look.ground : ""; strip.hidden = !seen; cancelAnimationFrame(fade); if (g === tone) return; if (!g || !tone || calm.matches || forced) return paint(g);
     const from = tone, t0 = performance.now(), go = (now) => { const t = clamp((now - t0) / 400); paint(t < 1 ? mix(from, g, smooth(t)) : g); if (t < 1) fade = requestAnimationFrame(go); }; fade = requestAnimationFrame(go); } // by hand and not in the styles: Safari can miss the end of a fade there, and then keeps the old color
+  // The bar behind a phone's clock takes the color that fills most of the drawing's upper edge, so that the page doesn't change color there. Where that is the ground, or a mixture, it stays the ground
+  const thin = document.createElement("canvas"), pinch = thin.getContext("2d", { willReadFrequently: true }); thin.width = 48; thin.height = 5;
+  function crown(...given) { // asked again at rest, without a color, it keeps the one of this step
+    if (given.length) [rimOf] = given; const rule = rimOf; if (!st.tall || forced || shown < 0 || !st.canvas.width || st.poses[shown].at[0] === "t") return edge(rule); /* words at the top bring their own ground along, and it covers the edge */
+    const p = st.poses[shown], k = st.dpr ?? 1, W = st.canvas.width; pinch.fillStyle = look[p.flood] ?? p.flood ?? look.ground; pinch.fillRect(0, 0, 48, 5); const own = pinch.getImageData(0, 0, 1, 1).data; try { for (let r = 0; r < 5; r++) pinch.drawImage(st.canvas, 0, Math.round(3 * r * k), W, Math.max(1, Math.round(k)), 0, r, 48, 1); } catch { return edge(rule); }
+    // five rows of the first 12 pixels: an outline fills one of them at most. Shades that are nearly the same count together, because fine stripes blur into many
+    const d = pinch.getImageData(0, 0, 48, 5).data, count = (b, j) => { let n = 0; for (let i = 0; i < 960; i += 4) n += Math.abs(d[i] - b[j]) + Math.abs(d[i + 1] - b[j + 1]) + Math.abs(d[i + 2] - b[j + 2]) < 45; return n; }; let most = 0, at = 0; for (let i = 0; i < 960; i += 12) { const n = count(d, i); if (n > most) { most = n; at = i; } } const bare = count(own, 0);
+    edge(bare >= 84 && most < bare * 1.3 ? p.flood : most < 84 ? rule : "#" + [0, 1, 2].map((j) => d[at + j].toString(16).padStart(2, "0")).join(""));
+  }
+  let rimOf;
   // When a drawing fills the page with another color: flood = "night" recolors everything, on = "wood" only the words, the buttons and the header
   function paper({ on, flood, at = st.poses[Math.max(0, shown)].at }) { // a button can give a color too, and says nothing about where the words are
-    edge(st.tall && at[0] === "t" ? on ?? flood : flood);
+    crown(st.tall && at[0] === "t" ? on ?? flood : flood);
     const dress = (el, key) => {
       if (!el) return; const set = (k, v) => (v ? el.style.setProperty(k, v) : el.style.removeProperty(k));
       if (!key) return ["--ground", "--ink", "--soft"].forEach((k) => set(k));
@@ -217,6 +266,8 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
 
   addEventListener("scroll", () => { if (innerWidth !== wide) return; where(); wake(); }, { passive: true });
   addEventListener("resize", measure);
+  // An iPhone that is turned says so before the page has its new size, and the drawing would stay stretched. So the stage is watched as well
+  { const seen = new ResizeObserver(() => { if (begun && sizes() !== sized) measure(); }); seen.observe(stage); seen.observe($(".words", stage)); }
   calm.addEventListener?.("change", wake);
   // out of sight is out of hearing
   const hush = () => { if (audio) seen && !document.hidden ? audio.ac.resume() : audio.ac.suspend(); };

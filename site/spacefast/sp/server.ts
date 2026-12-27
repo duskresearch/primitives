@@ -76,7 +76,7 @@ export const suggest = mutation(
     if (!reads(name)) throw new HttpError(422, "not_a_field", NOT_A_FIELD, "/text");
     // The board is public. A subject we know goes up at once, under our own name for it. What somebody typed never goes up unread
     const drawing = OURS["drawing " + keyOf(name)];
-    const known = drawing ?? KNOWN[keyOf(name)];
+    const known = drawing ?? (keyOf(name) === "constructor" ? undefined : KNOWN[keyOf(name)]); // SpacePress stops at that one word
     const key = drawing ? "drawing " + keyOf(name) : keyOf(known ?? name);
     const exact = await db.system.ideas.list({ where: { normalized: key }, limit: 1 });
     const same = exact[0];
@@ -89,7 +89,10 @@ export const suggest = mutation(
         return { ok: true, outcome: "held", message: HELD, id: 0 };
       }
       const had = await db.system.votes.list({ where: { ideaId: same.id, voter: mark(voter) }, limit: 1 });
-      if (had.length === 0) await db.system.votes.create({ ideaId: same.id, voter: mark(voter) });
+      if (had.length === 0) {
+        if ((await db.system.votes.count({ where: { voter: mark(voter) } })) >= MOST_VOTES) throw new HttpError(422, "enough", ENOUGH);
+        await db.system.votes.create({ ideaId: same.id, voter: mark(voter) });
+      }
       const votes = await db.system.votes.count({ where: { ideaId: same.id } });
       await db.system.ideas.update(same.id, { votes });
       return { ok: true, outcome: "repeat", message: `Already on the list: ${same.name}. Your vote is counted.`, id: same.id };

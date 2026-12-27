@@ -21,7 +21,7 @@ export default {
     { say: "The outer notes still match, three parts of red to two of blue, so the chord holds together. But the middle note fits the tones inside the lowest string less well. That, and a lifetime of songs, seem to make the dark you hear.", at: "l", room: [0.4, 0, 1.02, 1], tallRoom: [-0.05, 0.06, 1.05, 0.765], flood: "ebony", set: { ...MINOR, outer: 1 }, frame: [-346, -640, 692, 905], tall: [-310, -688, 620, 861] },
   ],
   play: { say: "Switch between major and minor, and find the two strings that never change.", at: "r", flood: "ebony", set: { ...MINOR, outer: 0 }, room: [0.05, 0, 0.66, 1], tallRoom: [-0.03, 0.07, 1.03, 0.76], frame: [-346, -744, 692, 940], tall: [-310, -712, 620, 861] },
-  buttons: [{ name: "major", label: "Major", from: 7, lasts: 1.6, set: { mid: 4, dusk: 0 }, flood: "ground", says: "Major. The page turns light. Red, amber and blue sound on C, E and G." }, { name: "minor", label: "Minor", from: 7, lasts: 1.6, set: MINOR, flood: "ebony", says: "Minor. The page turns dark. Only the amber note has moved, from E down one string to E flat." }],
+  choices: true, buttons: [{ name: "major", label: "Major", from: 7, lasts: 1.6, set: { mid: 4, dusk: 0 }, flood: "ground", says: "Major. The page turns light. Red, amber and blue sound on C, E and G." }, { name: "minor", label: "Minor", from: 7, lasts: 1.6, set: MINOR, flood: "ebony", says: "Minor. The page turns dark. Only the amber note has moved, from E down one string to E flat." }],
   // The C an octave below middle C. The strings are plucked when the drawing plucks them. Where the drawing shows them swinging in parts, those higher tones hold on.
   audioLabel: "Hear the harp",
   audio(ac, out) {

@@ -71,7 +71,7 @@ export default {
     { name: "water", label: "Plain water", from: 8, lasts: 9, set: { loop: 0, air: 0, thin: 1 }, says: `The last flake lands after ${settle("water").toFixed(1)} seconds` },
     { name: "air", label: "Only air", from: 8, lasts: 2.4, set: { loop: 0, air: 1, thin: 0 }, says: `All the snow is down in ${settle("air").toFixed(1)} seconds` },
   ],
-  draw(g, s, { look, t, since, hands, view, tall }) {
+  draw(g, s, { look, t, since, hands, view, tall, low }) {
     g.flood(look.ground);
     const pressed = hands ? ["mix", "water", "air"].map((n) => [n, since[n] ?? Infinity]).sort((a, b) => a[1] - b[1])[0] : ["mix", Infinity], going = pressed[1] < Infinity, UP = 0.7;
     // shaking: a quick rock from side to side, either by itself, when a button is pressed, or once every few seconds in air
@@ -123,7 +123,7 @@ export default {
         const side = s.trail * 13; // beside the row of flakes, so the row stays clear
         arrow(x + side, B[1] + 2.6, B[1] + 2.6 + W, look.plum); arrow(x + side, B[1] - 2.2, B[1] - 2.2 - hold, look.cream);
         if (drag > 0.05) arrow(x + side, B[1] - 2.6 - hold, B[1] - 2.6 - hold - drag, look.hot);
-        const a = phase(s.weigh, 0.6, 1); g.label("Weight", [x + side + 3, B[1] + 3 + W * 0.62], { size: 15, anchor: "start", alpha: a, color: look.ink, halo: look.water }).label("Push of the liquid", [x + side + 3, B[1] - 2.2 - hold * 0.55], { size: 15, anchor: "start", alpha: a * (1 - s.flow), color: look.ink }).label("Drag", [x + side + 3, B[1] - 2.4 - hold - drag * 0.4], { size: 15, anchor: "start", alpha: phase(Math.max(s.flow, s.trail), 0.6, 1), color: look.ink, halo: look.water });
+        const a = phase(s.weigh, 0.6, 1); g.label("Weight", [x + side + 3, B[1] + 3 + W * 0.62 + (low ? 6 * g.px : 0)], { size: 15, anchor: "start", alpha: a, color: look.ink, halo: look.water }).label("Push of the liquid", [x + side + 3, B[1] - 2.2 - hold * 0.55], { size: 15, anchor: "start", alpha: a * (1 - s.flow), color: look.ink }).label("Drag", [x + side + 3, B[1] - 2.4 - hold - drag * 0.4 - (low ? 9 * g.px : 0)], { size: 15, anchor: "start", alpha: phase(Math.max(s.flow, s.trail), 0.6, 1), color: look.ink, halo: look.water });
       }
       if (s.trail > 0.5) g.label("Every half second", [B[0] - 11, B[1] - gap * 5.5 * s.trail], { size: 15, anchor: "end", alpha: phase(s.trail, 0.7, 1), color: look.ink });
       chip(g, look, B, A * lerp(1.15, 1, s.zoom), look.blue, { rot: 0.12 * Math.sin(t * 0.8) * (1 - s.zoom * 0.6) });
@@ -135,7 +135,7 @@ export default {
         const pane = (u0, u1, v0, v1) => g.poly([[u0, v0], [u1, v0], [u1, v1], [u0, v1]].flatMap(([u, v], i, all) => range(6, (k) => { const n = all[(i + 1) % 4], a = lerp(u, n[0], k / 6), r = lerp(v, n[1], k / 6); return polar(r, rad(a)); })), { fill: look.cream, alpha: 0.5 });
         pane(210, 220, 196, 236); pane(222, 233, 196, 236); 
         g.circle([0, 0], R, { stroke: look.edge, width: 1.8 }).circle([0, 0], R - 5, { stroke: look.cream, width: 1.1, alpha: 0.6 });
-        if (s.split > 0) for (const [txt, x] of [["Water", -96], ["With glycerin", 96]]) g.label(txt, [x, -212], { size: 15, anchor: "middle", color: look.cream, alpha: phase(s.split, 0.7, 1) });
+        if (s.split > 0) for (const [txt, x] of [["Water", -96], [low ? "With\nglycerin" : "With glycerin", 96]]) g.label(txt, [x, -212], { size: 15, anchor: "middle", color: look.cream, alpha: phase(s.split, 0.7, 1) });
         // the base: turned wood with a brass band
         const curve = (y, rx, d, k = 1) => range(25, (i) => { const a = Math.PI - (i * Math.PI) / 24; return [rx * Math.cos(a) * k, y + d * Math.sin(a)]; });
         const ringOf = (y0, r0, y1, r1, d0, d1, c) => g.poly([...curve(y0, r0, d0), ...curve(y1, r1, d1).reverse()], { fill: g.linear([-r1, 0], [r1, 0], roundStops(c)), stroke: look.edge, width: 1.5 });

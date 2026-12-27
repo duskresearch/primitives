@@ -11,7 +11,7 @@ const outOf = (s) => AWAY * (1 - phase(s.k, 0, 0.7));
 function state(s, env) {
   const cuts = cutsOf(s), out = outOf(s), tips = N.map((i) => pinTip(i, out, cuts)), tops = tips.map((t, i) => t - RIGHT[i]), fits = Math.max(...tops.map(Math.abs)) < 1.2, asked = env.since.turn < 99, t = env.still ? 2 : env.since.turn;
   // the button: the plug closes, turns with the right key, and comes back. With a wrong key it only rattles.
-  const turn = !asked ? TURN * phase(s.k, 0.89, 1) * (1 - phase(s.bad, 0, 0.36)) : fits ? 90 * phase(t, 0.75, 1.8) * (1 - phase(t, 3.3, 4.1)) : 3 * Math.sin(Math.min(t, 0.9) * 21) * (1 - phase(t, 0.3, 0.9));
+  const turn = !asked ? TURN * phase(s.k, 0.89, 1) * (1 - phase(s.bad, 0, 0.36)) : fits ? 90 * phase(t, 0.75, 1.8) * (1 - phase(t, 3.3, 4.1)) : env.still ? 6 : 3 * Math.sin(Math.min(t, 0.9) * 21) * (1 - phase(t, 0.3, 0.9)); // a key that is stopped shakes, and in a still picture it stands a little askew
   return { cuts, out, tips, tops, turn, asked, shut: Math.max(phase(s.shut, 0.1, 0.64), asked && fits ? phase(t, 0, 0.7) * (1 - phase(t, 4.15, 4.9)) : 0) };
 }
 

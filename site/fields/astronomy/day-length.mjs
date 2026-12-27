@@ -64,17 +64,17 @@ export default {
       if (!hugs) { june(); w.done(); } name(JUN, A, shown);
     }
     const a = phase(s.cloth, 0.7, 1); if (a <= 0) return;
-    for (const [l, x, anchor] of [["midnight", 0, "start"], ["noon", 0.5, "middle"], ["midnight", 1, "end"]]) g.label(l, [b.x + b.w * x, b.y - 11 - 11 * px], { size: 13, color: look.soft, alpha: a, anchor });
+    for (const [l, x, anchor] of [["midnight", 0, "start"], ["noon", 0.5, "middle"], ["midnight", 1, "end"]]) g.label(l, [b.x + b.w * x, b.y - 11 - (x === 0.5 && b.w < 150 * px ? 25 : 11) * px], { size: 13, color: look.soft, alpha: a, anchor });
     for (const [l, d] of MONTHS) g.label(l, [tall ? b.x - 8 * px : b.x + b.w + 10 * px, row(b, d)], { size: 13, color: look.soft, alpha: a, anchor: tall ? "end" : "start" });
     if (s.line <= 0) return;
     // midnight on the ring is tied to midnight on the cloth
     const y = row(b, s.day), m = w.p(onRing(s, 180)), e = [tall ? b.x + b.w : b.x, y], sag = tall ? cubic(m, [e[0] + 24, m[1] - 6], [e[0] + 24, lerp(m[1], y, 0.6)], e) : cubic(m, [lerp(m[0], e[0], 0.35), lerp(m[1], y, 0.45) + 16], [lerp(m[0], e[0], 0.7), y + 9], e), path = upto([...sag, [tall ? b.x : b.x + b.w, y]], phase(s.line, 0.4, 1));
     if (path.length > 1) g.line(path, { stroke: look.edge, thick: 2.2, cap: "butt" }).line(path, { stroke: look.rust, thick: 1.2, cap: "butt" });
     g.circle(m, 1.6, { fill: look.rust, stroke: look.edge, width: 1 }).label("midnight", [m[0] - 32 * px, m[1] - 8 * px], { size: 15, bold: true, alpha: phase(s.noon, 0.75, 1), anchor: "end", to: m });
-    tag(g, look, time(f0, tall), [b.x + b.w / 2, y], lerp(1, -1, phase(s.day, 285, 320)), phase(s.line, 0.9, 1));
+    const said = (f) => (env.low ? time(f, true).replace(" of light", "") : time(f, tall)); tag(g, look, said(f0), [b.x + b.w / 2, y], env.low && s.both > 0 ? -1 : lerp(1, -1, phase(s.day, 285, 320)), phase(s.line, 0.9, 1));
     if (s.both > 0) { // the shortest day beside the longest
       const yD = row(b, DEC), l = [[b.x, yD], [lerp(b.x, b.x + b.w, phase(s.both, 0.3, 0.85)), yD]]; g.line(l, { stroke: look.edge, thick: 2.2, cap: "butt" }).line(l, { stroke: look.rust, thick: 1.2, cap: "butt" });
-      tag(g, look, time(half(s.la, DEC), tall), [b.x + b.w / 2, yD], -1, phase(s.both, 0.8, 1));
+      tag(g, look, said(half(s.la, DEC)), [b.x + b.w / 2, yD], -1, phase(s.both, 0.8, 1));
     }
   },
   notes: {

@@ -40,7 +40,7 @@ export default {
     { say: "Now two snakes make the same waves. The one on rough ground moves off. On glass nothing catches, and the snake hardly moves.", set: { roll: 1.5, side: 1, run: 1, away: 1 }, frame: [-68, ROUGH - 15, 116, 84], tall: [-55, ROUGH - 24, 86, 128], at: "tl" },
     { say: "Sideways the scales hold hardest of all, so rough ground grips every bend the way the stones did. The snake still slips, but forward is the easiest way to go.", set: { roll: 1.5, side: 1, run: 0.42, hold: 1, away: 1 }, frame: [-46, ROUGH - 15, 60, 32], tall: [-32, ROUGH - 21, 42, 46], at: "tl" },
   ],
-  play: { say: "Pull a bend deeper or flatter, then let both snakes go. Deeper is better, up to a point. Find the bend that goes farthest.", set: { run: 0, hold: 0, away: 1 }, frame: [-68, ROUGH - 16, 118, 86], tall: [-55, ROUGH - 24, 86, 128], at: "tl" },
+  play: { say: "Pull a bend deeper or flatter, then let both snakes go. Deeper is better, up to a point. Find the bend that goes farthest.", set: { run: 0, hold: 0, away: 1 }, frame: [-68, ROUGH - 22, 118, 90], tall: [-55, ROUGH - 22, 86, 128], room: [0, 0, 0.86, 1], at: "br", on: "#9eada1" },
   buttons: [{ name: "go", label: "Go", from: 9, lasts: RUN }],
   handles: [{ key: "bend", min: 0.5, max: 15, label: "Depth of the bends, in centimeters", value: (s) => `The bends are ${s.bend.toFixed(1)} centimeters deep. In ${RUN} seconds the snake on rough ground gets ${Math.round(PACE * RUN * balance(s.bend, MU.back, MU.side).go)} centimeters, and the one on glass gets nowhere.`, from: 9, at: (s, env) => { const q = race(s, env); let back = LAM * -0.75 - q.phase; if (env.since.go >= RUN) back += LAM * Math.round((LAM * -0.85 - back) / LAM); return [q.x + back, ROUGH - s.bend]; }, drag: (p) => ROUGH - p[1] }],
   strip: [2, 3, 6, 7],
@@ -169,10 +169,10 @@ function floors(g, look, env, s) {
   const [x0, , x1, y1] = env.view, q = race(s, env), mid = (ROUGH + GLASS) / 2, w = x1 - x0 + 4, pane = mix(look.river, look.bone, 0.62), A = s.bend;
   sand(g, look, [x0, x1], [ROUGH - 34 - 7 * Math.floor(11.5 * phase(s.away, 0.5, 1)), mid], 0, 33);
   g.rect(x0 - 2, mid, w, Math.max(80, y1 - mid + 4), { fill: g.linear([0, mid], [0, mid + 60], [[0, shade(pane, 0.1)], [1, shade(pane, -0.06)]]) });
-  g.poly(range(9, (i) => { const x = -170 + i * 46 + 10 * hash(i, 2), k = 5 + 9 * hash(i, 3); return [[x + 60, mid], [x + 60 + k, mid], [x + k - 40, mid + 100], [x - 40, mid + 100]]; }), { fill: look.bone, alpha: 0.3 });
+  const deep = Math.max(100, y1 - mid + 4); g.poly(range(9, (i) => { const x = -170 + i * 46 + 10 * hash(i, 2), k = 5 + 9 * hash(i, 3); return [[x + 60, mid], [x + 60 + k, mid], [x + 60 + k - deep, mid + deep], [x + 60 - deep, mid + deep]]; }), { fill: look.bone, alpha: 0.3 });
   const far = q.x;
   g.rect(x0 - 2, mid - 2, w, 6.6, { fill: look.shadow, alpha: 0.3 }).rect(x0 - 2, mid - 3.2, w, 6.4, { fill: mix(look.bone, look.honey, 0.16), stroke: look.edge, width: 1.3 });
-  g.line(range(31, (i) => [[i * 5 - 0, mid - 3.2], [i * 5, mid - (i % 2 ? 1.9 : 1)]]), { stroke: look.edge, width: 1 }); for (let i = 0; i <= 12; i++) g.type(i ? String(i * 10) : "0 cm", [i * 10 + (i ? 0 : 1.6), mid + 2.3], 2.7, { fill: look.edge, anchor: "middle" });
+  g.line(range(31, (i) => [[i * 5 - 0, mid - 3.2], [i * 5, mid - (i % 2 ? 1.9 : 1)]]), { stroke: look.edge, width: 1 }); for (let i = 0; i <= 12; i++) g.type(i ? String(i * 10) : "0 cm", [i * 10 + (i ? 0 : 1.6), mid + 1.5], Math.max(2.7, 10.5 * g.px), { fill: look.edge, anchor: "middle" });
   g.line([[0, ROUGH - 18], [0, mid - 3.2]], { stroke: look.edge, width: 1.2, dash: [4, 4], alpha: 0.7 }).line([[0, mid + 3.2], [0, GLASS + 18]], { stroke: look.edge, width: 1.2, dash: [4, 4], alpha: 0.7 });
   if (far > 0.05) g.rect(0, mid - 3.2, far, 1.5, { fill: look.carmine }); g.poly([[far, mid - 2.4], [far - 1.6, mid - 5.6], [far + 1.6, mid - 5.6]], { fill: look.carmine, stroke: look.edge, width: 1 });
   const up = body(q.phase, A, [q.x, ROUGH]), lo = body(q.phase, A, [0, GLASS]);

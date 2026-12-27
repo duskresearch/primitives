@@ -28,7 +28,7 @@ export class G {
   }
   _paint(o, p) {
     const c = this.ctx, a = o.alpha ?? 1;
-    if (a <= 0.003) return;
+    if (a <= 0.003 || c.globalAlpha * a < 0.001) return; // too faint to change a pixel, and Safari on an iPhone paints a gradient this faint as solid white
     const soft = a < 1 || o.blend;
     if (soft) { c.save(); c.globalAlpha *= a; if (o.blend) c.globalCompositeOperation = o.blend; }
     if (o.fill) { c.fillStyle = o.fill; const rule = o.rule ?? "nonzero"; p ? c.fill(p, rule) : c.fill(rule); }
@@ -55,7 +55,7 @@ export class G {
 
   /** Draw with a transform, clip, transparency or blend: g.with({ at, rot, scale, clip, alpha, blend }, () => {...}) */
   with(o, fn) {
-    if ((o.alpha ?? 1) <= 0.003) return this;
+    if ((o.alpha ?? 1) <= 0.003 || this.ctx.globalAlpha * (o.alpha ?? 1) < 0.001) return this;
     const c = this.ctx, px = this.px;
     c.save();
     if (o.clip) { const p = this._path(o.clip, true, false); p ? c.clip(p, o.rule ?? "nonzero") : c.clip(o.rule ?? "nonzero"); }

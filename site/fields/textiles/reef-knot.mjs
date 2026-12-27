@@ -24,15 +24,23 @@ const long = (p) => { let l = 0; for (let i = 1; i < p.length; i++) l += Math.hy
 function knot(id, look, { u = 1, tight = 1, pull = 0, slip = 0, rot = 0, dy = 0, granny = false }) {
   const key = [u, tight, pull, slip, rot, dy].map((v) => v.toFixed(4)).join(), old = kept.get(id); if (old?.key === key) return old.list;
   const out = phase(pull, 0, 0.62), slide = -9.5 * phase(pull, 0.6, 1), roll = slip * 0.32, away = spin([0, slide], LEAN, [0, 0]);
+  // while blue is pulled straight it lies flat, and red goes over and under it alone. So they stay apart wherever red slides
   const shape = (open, shut, free, moves, z, s) => {
     let p = blend(blend(open, shut, tight), free, out).map(([x, y], i) => { const k = moves(i); return [x + away[0] * k, y + away[1] * k]; });
     if (roll) p = p.map((q, i) => (i > 1 ? spin(q, roll * (i > 2 ? 1 : 0.4), [0, 0]) : q));
-    const full = bend(p.map(([x, y], i) => [x * R, y * R, s * z[i] * R]), N), k = lerp(HALF, 18 - slip * 2.05, u) * N, i = Math.min(full.length - 2, Math.floor(k)), f = k - i, a = full[i], b = full[i + 1], pts = k >= full.length - 1 ? full : [...full.slice(0, i + 1), [lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2], b[2], f)]];
+    const full = bend(p.map(([x, y], i) => [x * R, y * R, s * z[i] * R * (1 - s * out)]), N), k = lerp(HALF, 18 - slip * 2.05, u) * N, i = Math.min(full.length - 2, Math.floor(k)), f = k - i, a = full[i], b = full[i + 1], pts = k >= full.length - 1 ? full : [...full.slice(0, i + 1), [lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2], b[2], f)]];
     return { pts: pts.map((q) => { const [x, y] = rot ? spin(q, rot, [0, 0]) : q; return [x, y + dy, q[2]]; }), start: long(full) - long(pts), whip: look.wool }; // the rope itself moves along, so its twist does too
   };
   const g = granny ? GRANNY : TIGHT, z = granny ? ZG : Z;
   const list = [{ ...shape(OPEN, g, BLUE_OUT, (i) => (i > 2 && i < 16 ? 1 : 0), z, 1), color: look.yarn }, { ...shape(flip(OPEN), flip(g), RED_OUT, (i) => (i === 0 ? 0 : i === 1 ? 0.6 : 1), z, -1), color: look.madder }];
   kept.set(id, { key, list }); return list;
+}
+/** Where the short blue end is. */
+const tip = (s, env) => knot("a", env.look, { ...s, slip: 0, dy: s.ay * R })[0].pts.at(-1).slice(0, 2);
+/** The end follows the hand until the blue rope is straight. Whoever pulls on from there slides red along it. */
+function haul(p, s, env) {
+  const at = (pull) => tip({ ...s, pull }, env), e = at(0.62), a = at(0.5), d = Math.hypot(e[0] - a[0], e[1] - a[1]), on = ((p[0] - e[0]) * (e[0] - a[0]) + (p[1] - e[1]) * (e[1] - a[1])) / d; if (on > 0) return 0.62 + (0.38 * on) / (60 * env.px);
+  let best = 0, far = Infinity; for (let i = 0; i <= 62; i++) { const q = at(i / 100), n = Math.hypot(q[0] - p[0], q[1] - p[1]); if (n < far) [best, far] = [i / 100, n]; } return best;
 }
 export default {
   ask: "Why does a reef knot hold when a granny knot, tied with almost the same moves, comes undone?",
@@ -48,8 +56,8 @@ export default {
     { say: "Pull on both. The reef knot lies flat.\nThe granny twists.", at: "bl", size: "l", set: { ay: -9, by: 9, rise: 1, bu: 1, bt: 1, slip: 0.5 }, frame: [-95, -92, 190, 200], tall: [-60, -112, 120, 215] },
     { say: "In the reef knot two ropes lie side by side and get squeezed. In the granny they cross, so the pull rolls them, and the short ends creep in and can slip out.", at: "tr", set: { ay: -16, by: 9, rise: 1, bu: 1, bt: 1, slip: 1 }, frame: [-46, 8, 92, 76], tall: [-37, 6, 74, 92] },
   ],
-  play: { say: "Take the knot apart with one pull. Drag the short blue end up and over until red is only a ring that slides off. Never hang your weight on a reef knot.", at: "tl", set: { ay: 0, by: 9, rise: 0, bu: 1, bt: 1, slip: 1, pull: 0 }, frame: [-100, -92, 200, 150], tall: [-102, -128, 204, 200] },
-  handles: [{ key: "pull", min: 0, max: 1, label: "How far the short blue end is pulled", from: 8, value: (s) => (s.pull < 0.08 ? "The knot is tied and holds" : s.pull < 0.6 ? "The blue rope is straightening, and the knot is coming apart" : "The blue rope is straight, and red is a ring that slides along it"), at: (s, env) => knot("a", env.look, { ...s, slip: 0, dy: s.ay * R })[0].pts.at(-1).slice(0, 2) }],
+  play: { say: "Take the knot apart with one pull. Drag the short blue end up and over until the blue rope is straight. Keep pulling, and red slides along it. Never hang your weight on a reef knot.", at: "tl", set: { ay: 0, by: 9, rise: 0, bu: 1, bt: 1, slip: 1, pull: 0 }, frame: [-100, -92, 200, 150], tall: [-102, -128, 204, 200] },
+  handles: [{ key: "pull", min: 0, max: 1, label: "How far the short blue end is pulled", from: 8, value: (s) => (s.pull < 0.08 ? "The knot is tied and holds" : s.pull < 0.6 ? "The blue rope is straightening, and the knot is coming apart" : "The blue rope is straight, and red is a ring that slides along it"), at: tip, drag: haul }],
   draw(g, s, env) {
     const { look } = env, below = lerp(70, s.by, 1 - (1 - s.rise) ** 4), o = { shadow: 6 };
     ropes(g, look, knot("a", look, { ...s, slip: 0, dy: s.ay * R }), o);

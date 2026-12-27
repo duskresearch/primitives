@@ -120,7 +120,7 @@ function world(g, look, s, env) {
     axisEnd(g, look, north, Math.max(mark, s.field));
     if (mark > 0.02 && E.front(pole)) pin(g, look, foot, { h: 46 * px, alpha: mark });
     if (s.all > 0.6) { const ink = { size: 19, bold: true, color: look.paper, alpha: phase(s.all, 0.7, 1), halo: mix(look.sea, look.ink, 0.35) }; g.dim(add(foot, [9 * px, 0]), add(north, [-9 * px, 0]), `${GAP} km`, { ...ink, stroke: look.paper, above: true }).label("North Pole", add(north, [6 * px, -25 * px]), { ...ink, anchor: "start" }).label("magnetic pole", add(foot, [-14 * px, -46 * px]), { ...ink, anchor: "end" }); }
-    if (s.track > 0.3) g.label(String(Math.round(s.year)), add(foot, [-17 * px, -4 * px]), { size: 21, bold: true, anchor: "end", alpha: s.track, halo: look.paper });
+    if (s.track > 0.3) g.label(String(Math.round(s.year)), add(foot, g.env.low ? [-19 * px, -17 * px] : [-17 * px, -4 * px]), { size: g.env.low ? 17 : 21, bold: true, anchor: "end", alpha: s.track, halo: look.paper });
   });
 }
 /** The end of the line the Earth turns around: a brass pin. */

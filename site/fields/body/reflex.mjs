@@ -52,7 +52,7 @@ export default {
     { say: "The same signal also crosses the cord and climbs to the brain. There it goes through cell after cell before it turns into a feeling. About two tenths of a second after the touch, it burns.", set: { ms: 212, open: 0.6 }, frame: [-225, -1428, 450, 400], tall: [-225, -1428, 450, 420], at: "r", room: [0, 0, 0.6, 1] },
     { say: "The pale hand has to wait for the brain to work out what happened and send its own order down. It stays in the flame more than three times as long. The spine answers first because the signal passes through only a few cells there.", set: { ms: 296, open: 0.45, pale: 1 }, frame: [-2660, -920, 2150, 1500], tall: [-2080, -560, 1700, 2050], at: "l", room: [0.27, 0, 1, 1] },
   ],
-  play: { say: "Drag the spark from the finger to the brain and back down. Find the moment each hand leaves the flame.", set: { ms: 296, open: 1, clock: 1, pale: 1 }, frame: WIDE, tall: WTALL, at: "tl", room: [0, 0.075, 1, 1], tallRoom: [0, 0.17, 1, 0.77] },
+  play: { say: "Drag the spark from the finger to the brain and back down. Find the moment each hand leaves the flame.", set: { ms: 296, open: 1, clock: 1, pale: 1 }, frame: WIDE, tall: WTALL, at: "tl", room: [0, 0.075, 1, 1], tallRoom: [0, 0.2, 1, 0.8] },
   handles: [{ key: "ms", min: 0, max: 440, label: "Time since the touch, in thousandths of a second", from: 8, value: (s, env) => { const ms = now(s, env); return `${(Math.max(0, ms) / 1000).toFixed(2)} seconds after the touch, ${ms < 100 ? "both hands are in the flame" : ms < LATE + 5 ? "the hand is out and the pale hand is still in the flame" : "both hands are out of the flame"}`; }, at: (s, env) => { const ms = now(s, env); return flip(news(roads(poseAt(ms, env.tall), s.open), ms, poseAt(ms, env.tall, LATE))); } }],
   buttons: [{ name: "touch", label: "Touch the flame, slowly", from: 8, lasts: 9, set: {}, says: "The hand jumps out before the news gets to the brain. The pale hand waits for the brain and stays in the flame longer" }],
   strip: [0, 1, 3, 7],
@@ -138,9 +138,9 @@ function paleArm(g, look, A, k) {
 }
 /** The figure in parts.mjs stops at the hips. On a phone the page goes lower. */
 function legs(g, look) {
-  const o = { stroke: mix(look.body, look.muscle, 0.5), width: 1.3 }, hip = through([[519, 816], [543, 880], [556, 980], [556, 1120], [536, 1400], [480, 3000]], 8), sleeve = through([[-762, 850], [-762, 1000], [-752, 1300], [-704, 1620], [-640, 1620], [-602, 1300], [-598, 1000], [-598, 850]], 8);
+  const o = { stroke: mix(look.body, look.muscle, 0.5), width: 1.3 }, hip = through([[519, 816], [543, 880], [556, 980], [556, 1120], [536, 1400], [480, 3000], [440, 5200]], 8), sleeve = through([[-762, 850], [-762, 1000], [-752, 1300], [-704, 1620], [-640, 1620], [-602, 1300], [-598, 1000], [-598, 850]], 8);
   g.poly([[-770, 940], [-590, 940], [-590, 990], [-770, 990]], { fill: look.ground }); for (const [x, w] of [[505, 220], [-599, 94]]) g.rect(x, 822, w, 190, { fill: look.ground }); g.poly(sleeve, { fill: look.body }).line(sleeve, o);
-  g.poly([...hip, ...hip.map(([x, y]) => [-x, y]).reverse()], { fill: look.body }).line([hip, hip.map(([x, y]) => [-x, y]), [[0, 1240], [0, 3000]]], o);
+  g.poly([...hip, ...hip.map(([x, y]) => [-x, y]).reverse()], { fill: look.body }).line([hip, hip.map(([x, y]) => [-x, y]), [[0, 1240], [0, 5200]]], o);
 }
 
 // ---- The end of the finger, cut open, in the hand's own units (30 to a centimeter)

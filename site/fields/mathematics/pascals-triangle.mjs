@@ -39,7 +39,7 @@ export default {
   ],
   play: { say: "Pull the ball down until the big light triangle closes to a point. Then leave the multiples of 3 or 5 light instead, and find the rows that are dark from end to end.", at: "l", room: [0.36, 0.115, 0.965, 0.885], set: { yaw: 180, pitch: 84, tall: 0, perch: 0, dye: 1, rows: 27, zoom: 1 }, frame: [-650, -176, 1300, 1126], tall: [-665, -960, 1330, 1900], tallRoom: [0.03, 0.08, 0.97, 0.74] },
   handles: [{ key: "rows", min: 4, max: 32, label: "Rows", value: (s) => tally(s), from: 10, keeps: true, at: (s, env) => grip(s, env), drag: (p, s, env) => { let a = 4, b = 32; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; grip({ ...s, rows: m }, env)[1] < p[1] ? (a = m) : (b = m); } return a; } }],
-  buttons: [
+  choices: true, buttons: [
     { name: "two", label: "Evens", from: 10, lasts: 1, set: { m3: 0, m5: 0 } },
     { name: "three", label: "Threes", from: 10, lasts: 1, set: { m3: 1, m5: 0 } },
     { name: "five", label: "Fives", from: 10, lasts: 1, set: { m3: 0, m5: 1 } },

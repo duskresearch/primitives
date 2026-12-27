@@ -102,7 +102,7 @@ export default {
       const size = env.tall ? 6.4 : 5, a0 = s.count, step = F.t1 / 4, y1 = -s.e * s.e * s.H; range(8, (i) => { if (i === 0) return; const u = i * step, a = along(u), down = i <= 4, h = F.z(u); g.type(String(down ? i : i - 4), down ? [a - r - 3.4, -h - r] : [a + r + 3.4, -h - r + (i === 6 ? 4 : 0)], size, { fill: down ? look.chalk : look.clay, weight: 700, alpha: a0 * phase(s.count, 0.4 + i * 0.05, 0.6 + i * 0.05) }); });
       for (const [y, x0, x1, text, c] of [[-s.H, along(0) - 9, along(0) + 21, "100 cm", look.chalk], [y1, along(7 * step) - 5, along(7 * step) + 9, "56 cm", look.clay]]) { g.line([[x0, y], [x1, y]], { stroke: c, width: 1.4, alpha: a0 }); g.label(text, [c === look.clay ? x1 + 1.5 : x1 + 1.5, y], { size: 14, anchor: "start", color: look.ink, alpha: a0 }); }
     }
-    if (s.marks > 0.01) F.list.slice(0, 4).forEach((b, i) => { const m = b.t + b.T / 2, a = along(m), k = phase(s.marks, 0.35 + i * 0.12, 0.6 + i * 0.12) * phase(t, m - 0.05, m + 0.08) * phase(b.h, 6, 9); if (k < 0.01 || a + 26 * px > view[2]) return; g.label(`${Math.round(b.h)} cm`, [a, -b.h - 2 * r - (env.hands ? (env.tall ? 11 : 7) : 5)], { size: 14, color: look.ink, alpha: k }); });
+    if (s.marks > 0.01) F.list.slice(0, 4).forEach((b, i) => { const m = b.t + b.T / 2, a = along(m), k = phase(s.marks, 0.35 + i * 0.12, 0.6 + i * 0.12) * phase(t, m - 0.05, m + 0.08) * phase(b.h, 6, 9); const last = F.list[i - 1]; if (k < 0.01 || a + 26 * px > view[2] || (last && a - along(last.t + last.T / 2) < 40 * px && last.h - b.h < 14 * px)) return; g.label(`${Math.round(b.h)} cm`, [a, -b.h - 2 * r - (env.hands ? (env.tall ? 11 : 7) : 5)], { size: 14, color: look.ink, alpha: k }); });
     const c = [x, -z - r], cut = clamp(s.cut), body = { kind: "tennis", turn, squash: sq, mirror: 1 };
     if (cut > 0.001) { // the front half slides open from the right
       const e = c[0] + r * lerp(1.25, -1.25, smooth(cut)), H = 3 * r; g.shadow([x + r * 0.08, r * 0.06], r * 1.1, r * 0.22, 0.9); g.ellipse([x, 0.05], r * 0.72, r * 0.1, { fill: look.shadow, alpha: 0.55 });
@@ -136,5 +136,5 @@ function lane(g, look, b, x, z, s, px, a) {
 function arrows(g, look, b, x, z, a, env) {
   if (a < 0.01) return; const full = Math.sqrt(2 * G * TOP) * KMH * LONG * (env.tall ? 2.35 : 1.25), y = -z - 2 * b.R - 1.4, grow = phase(a, 0.3, 1);
   push(g, look, [x, y], [0, -full], { thick: 2.4, color: mix(look.chalk, look.ground, 0.62), alpha: phase(a, 0, 0.4) }); push(g, look, [x, y], [0, -full * b.e * grow], { thick: 2.4 });
-  g.label((b.kind === "tennis" ? 0.75 : b.e).toFixed(2).replace(/0$/, ""), [x, y - full - 3], { size: env.tall ? 14 : 18, color: look.ink, bold: true, alpha: phase(a, 0.6, 1) });
+  g.label((b.kind === "tennis" ? 0.75 : b.e).toFixed(2).replace(/0$/, ""), [x, y - full - 3], { size: env.tall ? 14 : g.px > 0.3 ? 13 : 18, color: look.ink, bold: true, alpha: phase(a, 0.6, 1) });
 }

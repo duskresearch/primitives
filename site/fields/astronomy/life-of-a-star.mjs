@@ -31,7 +31,7 @@ const study = {
   // cloud: its radius. r: the star's radius as a power of ten, in Suns. run: how far along the bundle the star has come. back: how much of the bundle before its birth is shown
   opening: { m: 0, yr: 60, cut: 0, cloud: 900, lit: 0, r: 0, run: 0, back: 0, trail: 0, push: 0, pull: 0, fuel: 1, core: 0.25, ruler: 0, ball: 0, old: 0, ring: 0, ember: 0 },
   frame: [-560, -400, 1120, 700], tall: [-420, -620, 840, 1080],
-  title: { at: "tc", set: { cloud: 0, yr: 92, run: 920 + LAST, back: 1, trail: 1, ember: 1 }, room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], frame: [-650, -700, 2200, 1230], tall: [-480, -640, 960, 2000] },
+  title: { at: "tc", set: { cloud: 0, yr: 92, run: 920 + LAST, back: 1, trail: 1, ember: 1 }, room: [0, 0, 1, 1], tallRoom: [0, 0.2, 1, 1], frame: [-650, -700, 2200, 1230], tall: [-480, -640, 960, 2000], low: { frame: [-1121, -1273, 3143, 1757] } },
   beats: [
     { say: "A cloud of cold gas drifts between the stars. Its own weight begins to pull it together.", at: "bl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], set: {}, frame: [-800, -560, 1600, 1000], tall: [-420, -640, 840, 1400] },
     { say: "The tighter it packs, the hotter it gets. In the end the middle is hot enough to turn hydrogen into helium, and the ball lights up. It is a star.", at: "r", set: { cloud: 200, lit: 1, ball: 1, cut: 1 }, room: [0, 0, 0.6, 1], frame: [-225, -205, 450, 410], tall: [-215, -270, 430, 540] },
@@ -212,7 +212,7 @@ function bundle(g, look, s, env, T) {
       const side = tall ? 1 : -1, mark = (x, v, text, o, r0, dy) => { if (v <= 0) return; const r = W * swell(x, xe); g.line([T([x, side * r * r0]), T([x, side * W * 1.36])], { stroke: look.cream, width: 1.3, alpha: v }); g.label(text, T([x + (tall ? dy * g.px : 0), side * (W * 1.36 + 9 * g.px)]), { anchor: tall ? "end" : "middle", alpha: v, ...o }); };
       const x = 4.6 * GYR, v = (1 - s.back) * on * phase(s.run, x + 20, x + 90), r = W * swell(x, xe), c = T([x, 0]);
       if (v > 0) g.glow(c, r * 1.5, look.light, 0.5 * v).circle(c, r, { fill: g.radial(c, r, [[0, shade(look.cream, 0.6)], [0.4, look.light], [0.8, mix(look.light, look.sun, 0.75)], [1, mix(look.sun, look.rust, 0.25)]]), stroke: look.edge, width: 1.2, alpha: v }).circle(c, r - 1.2 * g.px, { stroke: shade(look.light, 0.5), width: 1.2, alpha: v });
-      mark(x, v, "the Sun today", { size: 16, color: look.cream }, 1, 5); mark(1.1 * GYR, (1 - s.back) * on * phase(s.run, 1.1 * GYR, 1.1 * GYR + 50), tall ? "Earth has life\nby now" : "Earth has life by now", { size: 15, color: mix(look.soft, look.cream, 0.35), halo: true }, 0.93, -4);
+      mark(x, v, env.low ? "the Sun\ntoday" : "the Sun today", { size: 16, color: look.cream }, 1, 5); mark(1.1 * GYR, (1 - s.back) * on * phase(s.run, 1.1 * GYR, 1.1 * GYR + 50), tall || env.low ? "Earth has life\nby now" : "Earth has life by now", { size: 15, color: mix(look.soft, look.cream, 0.35), halo: true }, 0.93, -4);
     }
   }
   if (env.hands && !env.thumb) { // what this star is, how long it lasts and how it ends

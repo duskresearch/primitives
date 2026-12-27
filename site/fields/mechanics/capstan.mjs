@@ -60,7 +60,7 @@ export default {
     const a = at(s.turns), h = grip({ ...s, slack: 0 }), o = w.p([0, 0, h[2]]), d = along(a), e = w.p([d[0], d[1], h[2]]), go = clamp(s.slack / 0.9), h1 = add(h, d, 1300 * go ** 1.5); // once it lets go, the hand is drawn back along its own arm
     if (s.tags > 0) g.label(kg(SHIP * s.red), w.p([env.tall ? 165 : 215, -(band(s.turns, 0, s.red)[0] + band(s.turns, 0, s.red)[1]) / 2, 40]), { size: 16, bold: true, alpha: s.tags, color: look.cream });
     if (go < 1) hand(g, look, { at: w.p([h1[0], h1[1], h[2]]), pose: "pinch", rot: Math.atan2(e[1] - o[1], e[0] - o[0]) - 0.31, sleeve: 700 });
-    if (s.tags > 0 && s.turns > 0.6) { const n = plan(1, a), m = w.p([h[0] - n[0], h[1] - n[1], h[2]]); const t = sub(e, o); g.label(kg(SHIP * s.red * left(s.turns)), add(add(w.p(h), sub(m, w.p(h)), env.tall ? 66 : 52), t, env.tall ? 24 : 12), { size: 16, bold: true, alpha: s.tags, halo: true }); }
+    if (s.tags > 0 && s.turns > 0.6) { const n = plan(1, a), m = w.p([h[0] - n[0], h[1] - n[1], h[2]]); const t = sub(e, o); g.label(kg(SHIP * s.red * left(s.turns)), add(add(w.p(h), sub(m, w.p(h)), env.tall ? 66 : g.px > 1.4 ? -36 * g.px : 52), t, env.tall ? 24 : g.px > 1.4 ? -14 * g.px : 12), { size: 16, bold: true, alpha: s.tags, halo: true }); }
   },
   notes: {
     answer: "The pull squeezes the rope against the post, and the rope grips. Each bit of the post takes the same share of whatever pull reaches it. Here one turn leaves a fifth, so three turns leave one part in 125, and a hand can hold that. A capstan is such a post, made to turn.",

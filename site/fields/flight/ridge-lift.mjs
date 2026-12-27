@@ -110,7 +110,7 @@ export default {
       set: { yaw: 26, pitch: 9, gz: 410, gyaw: 16, groll: -16 }, frame: [-500, -520, 420, 300], tall: [-470, -540, 290, 380] },
   ],
   play: { say: "Lower the tip of the windsock and find the weakest wind that still holds the glider up. Then drag the glider over the top.", at: "tr",
-    set: { yaw: 0, pitch: 5, lie: 0, gx: -380, gyaw: -67, groll: 0, rest: 1, zone: 1 }, frame: [-850, -870, 1320, 850], tall: [-740, -880, 1080, 960] },
+    set: { yaw: 0, pitch: 5, lie: 0, gx: -380, gyaw: -67, groll: 0, rest: 1, zone: 1 }, frame: [-850, -870, 1320, 850], tall: [-780, -880, 1200, 1040] },
   handles: [
     { key: "W", min: 1, max: 7.7, label: "Wind, in meters a second", from: 8, value: (s) => `${s.W.toFixed(1)} meters a second. ${rides(s)}`, at: (s, env) => { const p = sockLine(s.W).at(-1); return eye(s, env).p([p[0], POLE[1], p[1]]); } },
     { key: "gx", min: -720, max: 400, label: "Where the glider flies, from in front of the hill to behind it", from: 8, value: (s) => rides(s), at: (s, env) => eye(s, env).p([s.gx, s.gy, ceiling(s.gx, s.W)]), drag: (p) => clamp(p[0], -720, 400) },

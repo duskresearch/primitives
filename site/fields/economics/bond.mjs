@@ -76,7 +76,7 @@ export default {
       const v = NEW + 1100 * (1 - s.fresh); bond(v, look.red, s.rate, s.years, 1777); pile(PAY, v, 100, 60); hang(v, 100, "100");
       const [x0, y0] = mast(tall), o = at(0, v - NEW), x = x0 + o[0], y = y0 + o[1], z = flagZ(s.rate);
       w.cylinder({ at: [x, y, 0], r: 13, h: 5, color: look.wood }).cylinder({ at: [x, y, 5], r: 2.2, h: 180, color: look.wood, layer: 1 }).sphere({ at: [x, y, 187], r: 4.4, color: look.wood, layer: 1 });
-      w.paint([x, y, z], () => { const a = w.p([x, y, z]), k = 1, q = [[0, -17], [54, -17], [43, 0], [54, 17], [0, 17]].map(([i, j]) => [a[0] + i * k, a[1] + j * k + i * 0.05]); g.with({ at: [3, 4] }, () => g.poly(q, { fill: look.shadow, alpha: 0.4 })); g.poly(q, { fill: g.linear([a[0], 0], [a[0] + 54, 0], [[0, shade(look.red, -0.2)], [0.3, shade(look.red, 0.1)], [0.65, look.red], [1, shade(look.red, -0.22)]]), stroke: look.edge, width: 1.2 }); g.type(`${Math.round(s.rate)}%`, [a[0] + 23, a[1] + 1.6], 21, { fill: look.ink, weight: 600 }); }, { layer: 2 });
+      w.paint([x, y, z], () => { const a = w.p([x, y, z]), k = Math.max(1, 0.85 * g.px), q = [[0, -17], [70, -17], [59, 0], [70, 17], [0, 17]].map(([i, j]) => [a[0] + i * k, a[1] + j * k + i * 0.05]); g.with({ at: [3, 4] }, () => g.poly(q, { fill: look.shadow, alpha: 0.4 })); g.poly(q, { fill: g.linear([a[0], 0], [a[0] + 70 * k, 0], [[0, shade(look.red, -0.2)], [0.3, shade(look.red, 0.1)], [0.65, look.red], [1, shade(look.red, -0.22)]]), stroke: look.edge, width: 1.2 }); g.type(`${Math.round(s.rate)}%`, [a[0] + 39 * k, a[1] + 2.4 * k], 21 * k, { fill: look.ink, weight: 600 }); }, { layer: 2 });
     }
     // the scissors
     if (s.snip > 0.001) {

@@ -33,7 +33,7 @@ export default {
   ask: "A row of stitches looks like separate dashes. So what holds the cloth together?",
   opening: { tilt: 90, cut: 0, pull: 0, eye: 16, ride: 0, rows: 0, deep: 520, a0: 0, a1: 0, a3: 0, a4: 0, a5: 0, a6: 0 },
   frame: [-110, -60, 220, 120], tall: [-75, -90, 150, 170],
-  title: { set: { rows: 1, eye: 0.35 }, frame: [-230, -176, 460, 268], tall: [-92, -176, 250, 268], at: "bl", flood: "linen" },
+  title: { set: { rows: 1, eye: 0.35 }, frame: [-230, -176, 460, 268], tall: [-92, -176, 250, 268], at: "bl", flood: "linen", low: { frame: [54, -156, 460, 300] } },
   beats: [
     { say: "A needle goes down through the cloth and comes up again, over and over. It leaves a row of blue dashes behind.", at: "bl", flood: "linen", set: { eye: 0.5, tilt: 58, ride: 1 }, frame: [-150, -62, 292, 110], tall: [-58, -96, 190, 180] },
     { say: "Cut the cloth along the line and look from the side. There are two layers, and they bunch up on the straight needle.", at: "bl", set: { eye: 0.5, tilt: 0, cut: 1, ride: 1, deep: 260 }, frame: [-46, -46, 204, 92], tall: [-14, -70, 152, 150] },

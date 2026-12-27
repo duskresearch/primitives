@@ -80,13 +80,13 @@ export default {
   play: { say: "The speck of lemon has 100,000 spares. Slide the lens to the glass with 100,000 missing.", at: "bl", set: { p: 4, lens: 1, tell: 1, all: 0, slide: 1 }, frame: [-470, -276, 990, 335], tall: [-150, -345, 300, 394], room: [0, 0.13, 1, 0.86] },
   handles: [{ key: "p", min: 2, max: 12, step: 1, glide: true, label: "Which glass the lens is over, by its pH", from: 10, value: (s) => { const n = Math.round(s.p), [a, b] = inside(n); return `pH ${n}, ${n === 7 ? "1 spare hydrogen and 1 missing" : n < 7 ? `${word(a)} spare hydrogens` : `${word(b)} missing`}`; }, at: (s, env) => add([lensX(s, env.tall), CY], polar(env.tall ? 132 : 182, rad(45))) }],
   thumb: 6, strip: [1, 4, 7, 9],
-  draw(g, s, { look, view, t, tall, px }) {
+  draw(g, s, { look, view, t, tall, low, px }) {
     const lx = lensX(s, tall), move = lx - X(s.p), wide = (view[2] - view[0]) / (tall ? 1 : 1.6), deep = 1 - phase(Math.log(wide), Math.log(70), Math.log(205)); // deep: the camera is down among the molecules
     if (deep < 1) g.with({ at: [move, 0] }, () => this.row(g, s, look, [view[0] - move, view[1], view[2] - move, view[3]], t));
     if (deep > 0) this.small(g, s, look, t, deep, view);
     if (s.lens > 0.002) this.lens(g, { p: s.p + ((1 - s.lens) * 620) / GAP }, look, [lx + (1 - s.lens) * 620, CY + (1 - s.lens) * 380], t); // it shows the glass it is over, on its way in and out as well
-    if (s.tell > 0) { const e = s.p + ((1 - s.lens) * 620) / GAP, n = Math.round(e), [a, b] = inside(n), k = n > 12 ? 0 : s.tell * phase(s.lens, 0.85, 1) * phase(0.5 - Math.abs(e - n), 0.12, 0.4); g.label(n === 7 ? "1 spare, 1 missing" : n < 7 ? `${word(a)} spare` : `${word(b)} missing`, [lx + (1 - s.lens) * 620, -264 + (1 - s.lens) * 380], { size: 19, bold: true, alpha: k }); }
-    if (s.all > 0) for (let n = 2; n <= 12; n++) g.label(n < 8 ? word(10 ** (7 - n)) : (10 ** (7 - n)).toFixed(n - 7), [X(n) + move, -246 - (1 - phase(s.all, 0.3 + n * 0.03, 0.62 + n * 0.03)) * 260], { size: tall ? 12 : clamp(GAP / px / 5.4, 12, 15), bold: true, alpha: phase(Math.min(X(n) + move - view[0], view[2] - X(n) - move) / px, 14, 30) });
+    if (s.tell > 0) { const e = s.p + ((1 - s.lens) * 620) / GAP, n = Math.round(e), [a, b] = inside(n), k = n > 12 ? 0 : s.tell * phase(s.lens, 0.85, 1) * phase(0.5 - Math.abs(e - n), 0.12, 0.4); g.label(n === 7 ? "1 spare, 1 missing" : n < 7 ? `${word(a)} spare` : `${word(b)} missing`, [lx + (1 - s.lens) * 620, -264 + (1 - s.lens) * 380 - (low ? 8 * px : 0)], { size: 19, bold: true, alpha: k }); }
+    if (s.all > 0) for (let n = 2; n <= 12; n++) g.label(n < 8 ? word(10 ** (7 - n)) : (10 ** (7 - n)).toFixed(n - 7), [X(n) + move, -246 - (low && n % 2 ? 14 * px : 0) - (1 - phase(s.all, 0.3 + n * 0.03, 0.62 + n * 0.03)) * 260], { size: tall ? 12 : clamp(GAP / px / 5.4, 12, 15), bold: true, alpha: phase(Math.min(X(n) + move - view[0], view[2] - X(n) - move) / px, 14, 30) });
   },
   row(g, s, look, [x0, , x1], t) {
     // the shelf, with the pH of each glass carved in its edge

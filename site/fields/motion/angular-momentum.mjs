@@ -46,7 +46,7 @@ export default {
     { say: "Bring a dumbbell in, and its speed now carries it around a much smaller circle. It gets around sooner, and it takes the arm and the whole body with it.", at: "tl", set: { pitch: 89, n: SLOW, k: 0.6, free: 1, hold: 1, at: -1.2, brought: 1 }, frame: [-42, -56, 128, 94], tall: [-13, -50, 101, 92], room: [0, 0, 1, 1], flood: "cream" },
     { say: "Nobody gave it a second push. The dumbbells handed some of their spin to the body, and that whirls it around. The total, called angular momentum, stays the same unless something outside twists it.", at: "l", set: { n: 9, pitch: 50, both: 1 }, frame: [-92, -146, 184, 164], tall: [-88, -160, 176, 200] },
   ],
-  play: { say: "Drag the ring that the dumbbells ride on. Get one turn down to a single second.", at: "r", set: { pitch: 20, n: 5, both: 0 }, frame: [-108, -164, 216, 218], tall: [-94, -170, 188, 226] },
+  play: { say: "Drag the ring that the dumbbells ride on. Get one turn down to a single second.", at: "r", set: { pitch: 20, n: 5, both: 0 }, frame: [-108, -164, 216, 218], tall: [-94, -170, 188, 262] },
   handles: [{ key: "n", min: SLOW, max: TOP, step: 1, glide: true, label: "How far in the dumbbells are", from: 6, value: (s) => `One turn takes ${(9 / s.n).toFixed(1)} seconds, with the dumbbells ${Math.round(reach(armsAt(s.n)))} centimeters from the middle`, at: (s) => onPage(s, [reach(armsAt(s.n)), 0, handUp(armsAt(s.n))]), drag: ([x]) => { const q = clamp(Math.abs(x), TABLE[200].r, TABLE[0].r); return clamp(look4("r", q, "n"), SLOW, TOP); } }],
   thumb: 0, strip: [1, 2, 3, 5],
   draw(g, s, env) {

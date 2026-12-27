@@ -104,7 +104,7 @@ export default {
     box(RULE - 12, -H - 26, RULE + 26, H + 26, { fill: alpha(look.shadow, 0.5) });
     box(RULE - 17, -H - 30, RULE + 17, H + 30, { fill: g.linear(T([RULE - 17, 0]), T([RULE + 17, 0]), [[0, shade(look.brass, 0.35)], [0.3, look.brass], [1, shade(look.brass, -0.4)]]), stroke: look.edge, width: 1.5 });
     range(21, (k) => g.line([[RULE + 17, height(k / 20)], [RULE + (k % 10 ? (k % 2 ? 9 : 5) : -4), height(k / 20)]].map(T), { stroke: look.edge, thick: k % 10 ? 1.8 : 3 }));
-    for (const [p, text] of [[0, "0%"], [1, "100%"]]) g.type(text, T([RULE + (env.tall ? 62 : 46), height(p)]), 30, { fill: mix(look.soft, look.ink, 0.4), anchor: env.tall ? "middle" : "start", alpha: phase(Math.abs(guess - p) * LONG, 40, 80) });
+    for (const [p, text] of [[0, "0%"], [1, "100%"]]) g.type(text, T([RULE + (env.tall ? 62 : 46), height(p)]), 30, { fill: mix(look.soft, look.ink, 0.4), anchor: env.tall && p ? "end" : "start", alpha: phase(Math.abs(guess - p) * LONG, 40, 80) });
     missBar(g, look, T([RULE, height(s.ans)]), T([RULE, height(guess)]), { grow: s.miss, thick: 24 });
     if (s.one > 0) { const y = height(run(START, 1).A[3][0]); g.line([[RULE - 30, y], [RULE + 30, y]].map(T), { stroke: look.edge, thick: 9 }).line([[RULE - 29, y], [RULE + 29, y]].map(T), { stroke: look.bone, thick: 5 * s.one }); }
     const c = T([RULE, height(guess)]), back = clamp((RULE - behind) / 40 + 0.4) * s.back ** 0.2 * on; disc(g, look, c, 50, look.bone, 0, 0);

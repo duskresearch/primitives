@@ -72,8 +72,11 @@ export default {
                 if (n < 3) g.line(cl.shape.slice(0, 3).map((v) => add(v, [1.2, 1.2])), { stroke: look.spark, width: 1.9, alpha: a * (1 - 0.7 * wet) });
               }
             }
-            if (soak > 0.001 && soak < 0.999) { const y0 = -230 + soak * 480, p = range(24, (i) => [x - dx + (i * w) / 23, y0 + 26 * Math.sin((x - dx + (i * w) / 23) / 23)]); g.poly([...p, ...p.map((v) => add(v, [0, -30])).reverse()], { fill: g.linear([0, y0 - 40], [0, y0 + 20], [[0, alpha(look.water, 0)], [1, alpha(look.water, 0.6)]]) }).line(p, { stroke: look.spark, width: 1.6, alpha: 0.8 }); } });
+            });
           }
+          if (soak > 0.001 && soak < 0.999) { const y0 = -230 + soak * 480, p = range(24, (i) => [x + (i * w) / 23, y0 + 26 * Math.sin((x + (i * w) / 23) / 23)]); g.poly([...p, ...p.map((v) => add(v, [0, -30])).reverse()], { fill: g.linear([0, y0 - 40], [0, y0 + 20], [[0, alpha(look.water, 0)], [1, alpha(look.water, 0.6)]]) }).line(p, { stroke: look.spark, width: 1.6, alpha: 0.8 }); }
+          // on a whole pane the water leaves a few drops behind, and the garden looks the same
+          if (!broken && soak > 0) for (let i = 0; i < 34; i++) { const p = [x + 8 + (w - 16) * hash(i, 1), y + 8 + (h - 16) * hash(i, 2)], r = 1.6 + 2.6 * hash(i, 3); if (p[1] < -250 + soak * 500) g.circle(p, r, { fill: alpha(look.water, 0.5), stroke: look.spark, width: 0.9 }).circle([p[0] - r * 0.3, p[1] - r * 0.35], r * 0.28, { fill: look.spark }); }
           // clear glass is seen by the room's light sliding across it
           for (const [u, v, a] of [[0.2, 0.17, 0.2], [0.44, 0.04, 0.24], [0.86, 0.1, 0.12]]) g.poly([[x + w * u + 90, y], [x + w * (u + v) + 90, y], [x + w * (u + v) - 90, y + h], [x + w * u - 90, y + h]], { fill: look.glass, alpha: a * (broken ? clamp(1 - fine) : 1) });
           g.line([[x, y + 5], [x + w, y + 5]], { stroke: look.bottle, thick: 9, alpha: 0.26 }).line([[x + 5, y], [x + 5, y + h]], { stroke: look.bottle, thick: 9, alpha: 0.2 });

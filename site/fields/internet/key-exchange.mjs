@@ -29,7 +29,7 @@ export default {
   beats: [
     { say: "You and a friend want a secret that only the two of you know. But everything you send each other goes along this cable, and strangers watch it.", at: "bl", set: { d: 0 } },
     { say: "Start with a color you agree on in the open. Yellow. The strangers see it and take some too.", at: "bl", set: { d: 1 }, frame: [-470, -250, 940, 536], tall: [-215, -455, 430, 830] },
-    { say: "Behind your screen, pour in a color of your own and tell nobody. Yours is pink. Your friend does the same with blue.", at: "r", set: { d: 2 }, frame: [-460, -200, 320, 330], tall: [-244, -425, 254, 356] },
+    { say: "Behind your screen, pour in a color of your own and tell nobody. Yours is pink. Your friend does the same with blue.", at: "r", set: { d: 2 }, frame: [-460, -200, 320, 330], tall: [-244, -425, 254, 356], low: { frame: [-160, -243, 320, 417] } },
     { say: "Then swap jars. Both mixes pass the strangers on the way, and the strangers copy them.", at: "bl", set: { d: 3 }, frame: [-420, -200, 840, 500], tall: [-215, -260, 430, 610] },
     { say: "So they hold the yellow and both mixes. What they want is the pink or the blue, and paint does not come apart again.", at: "bl", set: { d: 4 }, frame: [-178, 143, 356, 166], tall: [-218, 82, 194, 212] },
     { say: "Now each of you adds your secret color again, to the jar that came. Blue goes into your mix, and pink into your friend's.", at: "l", set: { d: 5 }, frame: [148, -196, 320, 330], tall: [-11, 20, 270, 380] },
@@ -84,7 +84,7 @@ export default {
       key(w, look, { at: hover(w, c, 170), k, color, tilt: [["z", 90 * (1 - smooth(out * 1.25 - 0.2))]], word: teeth(blend(s, i === 1)), layer: -0.5, shadow: true });
       if (i === 1 && s.choose > 0.5) outline(w, look, c, k, blend(s, false), part(s.choose, 0.5, 1));
     });
-    if (!env.thumb) ["You", "Strangers", "Your friend"].forEach((name, i) => { const [x, y] = L.keys[i]; w.label(name, F(...L.names[i]), { size: 15, alpha: 1 - phase(d, 1.3, 1.7) }).label(name, hover(w, [x + L.tag[0] * L.k, y - Math.max(L.tag[1] * L.k, 9 * L.k + 13 * env.px)], 170), { size: 15, alpha: phase(d, 8.8, 8.98) }); });
+    if (!env.thumb) ["You", "Strangers", "Your friend"].forEach((name, i) => { const [x, y] = L.keys[i]; w.label(name, F(...L.names[i]), { size: 15, alpha: 1 - phase(d, 1.3, 1.7) }).label(name, hover(w, [x + L.tag[0] * L.k, y - Math.max(L.tag[1] * L.k, 9 * L.k + 13 * env.px)], 170), { size: env.low ? 12.5 : 15, alpha: phase(d, 8.8, 8.98) }); });
     w.done();
   },
   notes: {

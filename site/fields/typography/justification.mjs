@@ -63,7 +63,7 @@ export default {
   ],
   play: { say: "Pull the edge of the column and find the width that grows the longest river. Then shrink it with hyphens.", at: "l", set: { hy: 0 }, frame: [-150, -170, 2420, 2050], tall: [-90, -170, 1500, 2000] },
   handles: [{ key: "n", min: 17, max: 56, step: 1, glide: true, keeps: true, label: "Width of the column, in letters", from: 9, at: (s, env) => { const z = away(s, env); return [(s.n * U + 65) * z, 5 * LEAD * z]; }, value: (s) => `The column is ${Math.round(s.n)} letters wide, and ${riverSays(Math.round(s.n), s.hy > 0.5 ? 1 : 0)}` }],
-  buttons: [{ name: "hyphens", label: "With hyphens", from: 9, lasts: 1.2, set: { hy: 1 }, says: (s) => `Long words break at the edge, and ${riverSays(Math.round(s.n), 1)}` }, { name: "plain", label: "Without", from: 9, lasts: 1.2, set: { hy: 0 }, says: (s) => `Every word is whole again, and ${riverSays(Math.round(s.n), 0)}` }],
+  choices: true, buttons: [{ name: "hyphens", label: "With hyphens", from: 9, lasts: 1.2, set: { hy: 1 }, says: (s) => `Long words break at the edge, and ${riverSays(Math.round(s.n), 1)}` }, { name: "plain", label: "Without", from: 9, lasts: 1.2, set: { hy: 0 }, says: (s) => `Every word is whole again, and ${riverSays(Math.round(s.n), 0)}` }],
   thumb: 0, strip: [1, 2, 4, 7],
   draw(g, s, env) {
     const { look } = env, z = away(s, env), view = env.view.map((v) => v / z), m = s.n * U, main = lay(Math.round(s.n), 0);

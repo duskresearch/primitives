@@ -44,7 +44,7 @@ export default {
   buttons: [{ name: "free", label: "Let go of the price", from: 9, lasts: 2.6, says: (s) => `The gold line comes to rest at ${meets(s.lift)} coins. ${buyers(meets(s.lift))} loaves are baked and ${buyers(meets(s.lift))} are bought` }],
   handles: [
     { key: "p", min: 4, max: 26, step: 1, glide: true, label: "Price of a loaf, in coins", from: 9, value: (s, env) => { const p = price(s, env); return `${Math.round(p * 2) / 2} coins. Loaves baked: ${bakers(p, s.lift)}. Shoppers who would buy: ${buyers(p)}`; }, at: (s, env) => space(env, sight(s, env.tall)).p([grip(env.tall), FRONT, price(s, env) * H]) },
-    { key: "lift", min: 0, max: LIFT, step: 1, label: "Extra coins each baker needs for flour", from: 9, keeps: true, value: (s, env) => `Every baker needs ${s.lift} more coins. At this price ${bakers(price(s, env), s.lift)} of them will bake`, at: (s, env) => space(env, sight(s, env.tall)).p([xOf(N - 1, env.tall) + SIDE, 0, (ASK[N - 1] + s.lift) * H]) },
+    { key: "lift", min: 0, max: LIFT, step: 1, label: "Extra coins each baker needs for flour", from: 9, keeps: true, value: (s, env) => `Every baker needs ${s.lift} more ${Math.round(s.lift) === 1 ? "coin" : "coins"}. At this price ${bakers(price(s, env), s.lift)} of them will bake`, at: (s, env) => space(env, sight(s, env.tall)).p([xOf(N - 1, env.tall) + SIDE, 0, (ASK[N - 1] + s.lift) * H]) },
   ],
   thumb: 6, strip: [2, 3, 6, 7],
   draw(g, s, env) {

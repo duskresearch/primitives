@@ -28,7 +28,7 @@ export default {
   ],
   play: { say: "Try to push the onion down through the net. Then take out the twist and try again.", at: "l", buttons: "left", set: { onion: 3, sack: 0, heap: 2, push: 20 }, frame: [-186, -396, 317, 324], tall: [-120, MID - 200, 240, 370], room: [0.34, 0, 1, 1] },
   handles: [{ key: "push", min: 0, max: 130, from: 9, keeps: true, label: "How hard the onion pushes down", at: (s) => [first(s).x, first(s).y], drag: (p) => p[1] - OY, value: (s) => (s.plain > 0.5 ? (s.push < 25 ? "The onion rests on one thread" : "The threads below have slid together, and a gap is open above the onion") : s.push < 25 ? "The onion rests on one thread, and the net is flat" : "The whole net gives a little, and every hole is still open") }],
-  buttons: [{ name: "twist", label: "With the twist", from: 9, lasts: 1.5, set: { plain: 0 }, says: "New threads slide in from the left, and every one is caught in a twist" }, { name: "plain", label: "Without it", from: 9, lasts: 1.5, set: { plain: 1 }, says: "The pairs stand straight, and the threads laid across only go over and under" }],
+  choices: true, buttons: [{ name: "twist", label: "With the twist", from: 9, lasts: 1.5, set: { plain: 0 }, says: "New threads slide in from the left, and every one is caught in a twist" }, { name: "plain", label: "Without it", from: 9, lasts: 1.5, set: { plain: 1 }, says: "The pairs stand straight, and the threads laid across only go over and under" }],
   draw(g, s, env) {
     const { look, view: v } = env, dye = { blue: look.yarn, partner: look.wool, duck: dusk(look, look.wool, 0.07), across: dusk(look, look.linen, 0.16) };
     if (v[3] > -650) sack(g, look, net(s.plain, s.laid, s.tight, sink(s), s.sack), dye, v, { k: s.sack, heap: s.heap, first: first(s) });

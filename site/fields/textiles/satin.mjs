@@ -19,7 +19,7 @@ export default {
   play: { say: "Drag the lamp to make a dark fold shine. Then try to get one bright band out of plain weave.", at: "bl", set: { hang: 1, hand: 1, lamp: 300 }, frame: low(110, -140, 600, 604), tall: low(180, -270, 460, 700) },
   thumb: 0, strip: [1, 2, 3, 6],
   handles: [{ key: "lamp", min: 215, max: 605, from: 7, keeps: true, label: "Where the lamp hangs", value: (s) => (s.split > 0.5 ? "Plain weave. Every fold stays an even, dull blue" : `Satin. The brightest bands are on the folds beside the lamp, ${s.lamp < 340 ? "toward the left" : s.lamp > 480 ? "toward the right" : "near the middle"}`), at: (s) => [s.lamp + LOW[0], LOW[1] - 50], drag: (p) => p[0] - LOW[0] }],
-  buttons: [{ name: "plain", label: "Plain weave", from: 7, lasts: 0.8, set: { split: 1 }, says: "The bright bands spread out and fade, and every fold is a dull blue" }, { name: "satin", label: "Satin", from: 7, lasts: 0.8, set: { split: 0 }, says: "Narrow bright bands run down the folds near the lamp" }],
+  choices: true, buttons: [{ name: "plain", label: "Plain weave", from: 7, lasts: 0.8, set: { split: 1 }, says: "The bright bands spread out and fade, and every fold is a dull blue" }, { name: "satin", label: "Satin", from: 7, lasts: 0.8, set: { split: 0 }, says: "Narrow bright bands run down the folds near the lamp" }],
   draw(g, s, env) {
     const { look, view: v } = env, [x0, y0] = s.low > 0.5 ? LOW : [0, 0], at = [x0, y0 - 560 * (1 - s.hang)];
     const near = ([, y]) => v[1] < y + 60 && v[3] > y - 180; // the threads are drawn only while the page is near them

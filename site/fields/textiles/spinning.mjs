@@ -139,7 +139,7 @@ export default {
   play: { say: "Twirl the disk to add twist, then pull the spindle down by its hook. Find the least twist that holds.", at: "l", set: { turns: 0.6, pull: 0, relay: 0, lay: 0, long: 170, full: 0.5 }, frame: [-120, -70, 240, 470], tall: [-90, -70, 180, 470] },
   handles: [
     { key: "turns", min: 0, max: 5, label: "Twist, in turns of the spindle", from: 7, value: (s) => `${Math.round(s.turns * 10) / 10} turns. ${s.turns > HOLD[1] ? "The hairs grip each other" : s.turns > HOLD[0] ? "The hairs grip a little" : "The hairs lie loose"}`, at: (s) => { const W = wool(s), a = s.turns * TAU; return [51 * Math.cos(a), W.hook + 38.8 + 12.4 * Math.sin(a)]; }, drag: (p, s) => { const W = wool(s), a = s.turns * TAU, b = Math.atan2((p[1] - W.hook - 38.8) / 0.243, p[0]), d = Math.atan2(Math.sin(b - a), Math.cos(b - a)); return s.turns + d / TAU; } },
-    { key: "pull", min: 0, max: 1, label: "Pull on the thread", from: 7, value: (s) => (s.pull < 0.08 ? "No pull yet" : s.turns > HOLD[1] ? "The thread holds" : s.turns > HOLD[0] ? "The wool stretches and gets thinner" : "The hairs slide past each other and the wool comes apart"), at: (s) => [0, wool(s).hook - 6], drag: (p, s) => (p[1] - s.long + 6) / SLIP },
+    { key: "pull", min: 0, max: 1, label: "Pull on the thread", from: 7, value: (s) => (s.pull < 0.08 ? "No pull yet" : s.turns > HOLD[1] ? "The thread holds" : s.turns > HOLD[0] ? "The wool stretches and gets thinner" : "The hairs slide past each other and the wool comes apart"), at: (s) => [0, wool(s).hook - 6] },
   ],
   draw(g, s, env) {
     const { view: v } = env, W = wool(s), rot = env.tall ? 0 : LAY * phase(s.lay, 0.25, 0.88), mid = [0, PIVOT];

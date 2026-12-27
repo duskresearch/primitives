@@ -52,7 +52,7 @@ export default {
   ],
   play: { say: "Wind it up to 20 hours. Then try to take one hour back.", at: "r", set: { yaw: -32, pitch: 56, fx: 0, fy: 0, fz: 0, turn: 66, run: 0, under: 1, hour: 0, tell: 1 }, frame: [-128, -140, 256, 262], tall: [-126, -138, 252, 280] },
   handles: [{
-    key: "turn", min: 0, max: MOST, label: "Teeth wound", from: 8,
+    key: "turn", min: 0, max: MOST, label: "Teeth wound", onward: true, from: 8,
     value: (s) => { const n = Math.max(0, Math.floor(s.turn + REST + 1e-4)); return `${n} teeth have gone by, so the spring holds ${Math.floor(n / 6)} hours and ${(n % 6) * 10} minutes. The lever stops the wheel from turning back`; },
     at: (s) => space({ look: {} }, see(s)).p([...polar(GRIP, grip(s.turn)), 8]),
     // forward is free; backward stops where a cliff meets the tip

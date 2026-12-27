@@ -30,7 +30,7 @@ export default {
     { say: "From above, the rails run side by side. To cover three tracks out there, the far bar would have to be three times as long.", at: "l", room: [0.4, 0, 1, 1], set: { cal: -900, marks: 1, rise: 1, real: 1 }, frame: [-300, -400, 600, 780], tall: [-252, -390, 582, 780] },
     { say: "Roll up the land and leave two slanted lines. The brain still seems to read them as distance, and stretches the far bar to match. On the page the bars are equal.", at: "r", room: [0, 0, 0.72, 1], set: { cal: -900, bare: 1 }, frame: [-340, -70, 690, 780], tall: [-300, -30, 600, 730] },
   ],
-  play: { say: "The number is how long a real bar would be out there. Slide the far bar to where it would be as long as a city bus, 12 meters.", at: "tl", room: [0, 0, 1, 1], set: { cal: -900, bare: 0, up: 118, real: 1 }, frame: [-700, -285, 1400, 975], tall: [-306, -80, 612, 860] },
+  play: { say: "The number is how long a real bar would be out there. Slide the far bar to where it would be as long as a city bus, 12 meters.", at: "tl", room: [0, 0, 1, 1], set: { cal: -900, bare: 0, up: 118, real: 1 }, frame: [-700, -285, 1400, 975], tall: [-306, -80, 612, 860], low: { frame: [-700, -521, 1400, 1100] } },
   handles: [{ key: "up", min: 30, max: 575, label: "Place of the far bar on the page", from: 8, value: (s) => { const z = depthOf(s.up); return `A real bar there would be ${meters(z).toFixed(1)} meters long, ${Math.round(2 * z)} meters down the track`; }, at: (s) => [0, s.up] }],
   thumb: 0, strip: [1, 3, 6, 7],
   draw(g, s, { look, view, px, tall }) {

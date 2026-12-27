@@ -19,9 +19,9 @@ export default {
     { say: "Add a drawing in every gap. This is working on ones, twenty-four drawings a second. Each dot now overlaps the last, and they join up again.", at: "bl", on: "paper", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1], set: { v: 2, trail: 1, amp: 46, near: 1 }, frame: [-112, -26, 440, 276], tall: [-41, -284, 306, 662] },
     { say: "Your brain joins small steps into movement. A slow swing takes small steps, so twelve drawings a second will do. A fast one needs all twenty-four to keep its steps small.", at: "r", room: null, set: { v: 1, trail: 1, amp: 19 }, frame: [-80, -160, 470, 470], tall: [-140, -230, 520, 520] },
   ],
-  play: { say: "Pull the dot out to swing it faster, until it breaks into separate dots. Then join them up again with more drawings.", at: "l", set: { v: 1, trail: 1, amp: 22 }, frame: sheet, tall: [-196, -290, 586, 590] },
-  handles: [{ key: "amp", min: 8, max: 68, label: "Width of the swing, in degrees", from: 8, keeps: true, value: (s) => seen(hold(s.v), s.amp), at: (s) => dotAt(0, s.amp) }],
-  buttons: [
+  play: { say: "Pull the dot out to swing it faster, and stop as soon as it breaks into separate dots. Then join them up again with more drawings.", at: "l", set: { v: 1, trail: 1, amp: 22 }, frame: sheet, tall: [-196, -290, 586, 590] },
+  handles: [{ key: "amp", min: 8, max: 50, label: "Width of the swing, in degrees", from: 8, keeps: true, value: (s) => seen(hold(s.v), s.amp), at: (s) => dotAt(0, s.amp) }],
+  choices: true, buttons: [
     { name: "four", label: "4 a second", from: 8, lasts: 1, says: (s) => seen(6, s.amp), set: { v: 0 } },
     { name: "twelve", label: "12 a second", from: 8, lasts: 1, says: (s) => seen(2, s.amp), set: { v: 1 } },
     { name: "twentyfour", label: "24 a second", from: 8, lasts: 1, says: (s) => seen(1, s.amp), set: { v: 2 } },

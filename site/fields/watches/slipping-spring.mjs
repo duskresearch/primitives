@@ -80,9 +80,9 @@ export default {
     { say: "The foot slides along the wall and drops into the next notch. The spring is an eighth of a turn looser now. That costs one hour of running, and the other 35 stay in.", at: "bl", set: { ...next, yaw: 297, pitch: 64, fill: 2, hour: 1 }, frame: [-107, -41, 132, 80], tall: [-97, -48, 112, 126] },
     { say: "The weight can swing all day. The spring fills, slips and fills again, and it never gets tight enough to break.", at: "r", set: { yaw: 335, fill: 2.1, run: 1, weight: 1, push: 1 }, frame: [-293, -181, 438, 378], tall: [-196, -213, 304, 502] },
   ],
-  play: { say: "Turn the key to the left and try to get 37 hours into the spring. Then fit a weaker strip and find where it gives way.", at: "l", set: { yaw: 508, fill: -2.6, gone: 10, run: 0, weight: 0, push: 0, key: 1, tell: 1 }, frame: [-122, -148, 268, 288], tall: [-126, -150, 252, 296] },
+  play: { say: "Turn the key to the left and try to get 37 hours into the spring. It slips before that. Then fit a weaker strip and find where it gives way.", at: "l", set: { yaw: 508, fill: -2.6, gone: 10, run: 0, weight: 0, push: 0, key: 1, tell: 1 }, frame: [-122, -148, 268, 288], tall: [-126, -150, 252, 296] },
   handles: [{
-    keys: ["fill", "gone"], ranges: [[-4, 1], [0, 4000]], label: ["Hours wound in", "Notches passed"], from: 8,
+    keys: ["fill", "gone"], ranges: [[-4, 1], [0, 4000]], label: ["Turn of the key", null], from: 8,
     value: (s) => { const m = Math.round(stand(s, 0).hours * 60), lost = Math.max(0, Math.round(s.gone + passed(s.fill)) - 10); return `${Math.floor(m / 60)} hours and ${m % 60} minutes in the spring. The outer end has slipped ${lost} ${lost === 1 ? "notch" : "notches"}`; },
     at: (s) => space({ look: {} }, view(s)).p([...polar(WING, post(s, 0)), KEYZ + 8]),
     // the watch's own click lets the key go forward only

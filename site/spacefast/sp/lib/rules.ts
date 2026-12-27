@@ -6,10 +6,10 @@ const TROLLS = ["test", "testing", "hello", "hi", "hey", "lol", "nothing", "none
 const PLAIN: { [letter: string]: string } = { "á": "a", "à": "a", "â": "a", "ä": "a", "ã": "a", "å": "a", "é": "e", "è": "e", "ê": "e", "ë": "e", "í": "i", "ì": "i", "î": "i", "ï": "i", "ó": "o", "ò": "o", "ô": "o", "ö": "o", "õ": "o", "ø": "o", "ú": "u", "ù": "u", "û": "u", "ü": "u", "ñ": "n", "ç": "c", "ý": "y", "ß": "ss", "æ": "ae", "œ": "oe" };
 const plain = (text: string): string => text.toLowerCase().split("").map((c) => PLAIN[c] ?? c).join("");
 
-/** Lowercase words without accents, filler or plural endings: "The Volcanoes" and "volcano" meet. A name in another script stands for itself. */
+/** Lowercase words without accents, filler or plural endings: "The Volcanoes" and "volcano" meet. C++ and C# are two languages. A name in another script stands for itself. */
 export function keyOf(text: string): string {
   const words: string[] = [];
-  for (const part of plain(text).replace(/[^a-z0-9]+/g, " ").trim().split(" ")) {
+  for (const part of plain(text).replace(/\+\+/g, " plus plus ").replace(/#/g, " sharp ").replace(/[^a-z0-9]+/g, " ").trim().split(" ")) {
     const w: string = part ?? "";
     if (w.length === 0 || FILLER.includes(w)) continue;
     words.push(w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
@@ -42,30 +42,30 @@ export function alike(a: string, b: string): boolean {
 export function tidy(text: string): string {
   return text.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e]/g, "").replace(/\s+/g, " ").trim();
 }
-/** An address of any kind, also one that is spelled out: example.com, t.me/x, www example, example dot com. */
+/** An address of any kind, also one that is spelled out: example.com, t.me/x, www example, example dot com. U.S. constitution, Node.js and 3.5 mm are none. */
 export function linkish(name: string): boolean {
   const t = name.toLowerCase();
-  if (t.includes("://") || t.includes("//") || t.includes("www") || t.includes("@") || t.includes("http")) return true; // AC/DC and TCP/IP are no links
-  if (/[a-z0-9]\.[a-z0-9]/.test(t)) return true;
+  if (t.includes("://") || t.includes("//") || t.includes("www") || t.includes("@") || t.includes("http:") || t.includes("https:")) return true; // AC/DC, TCP/IP and HTTPS are no links
+  if (/[a-z0-9]\.[a-z][a-z0-9-]*\//.test(t) || /[a-z0-9]\.(com|net|org|io|co|app|dev|xyz|shop|store|site|online|info|biz|me|ly|gg|tv|to|cc|ai|link|live|club|top|vip|win|bet|ru|cn|de|nl|uk|us|eu|in|fr|es|it|pl|br)\b/.test(t)) return true;
   if (/\bdot (com|net|org|io|co|app|dev|xyz|shop|site|online|info|biz)\b/.test(t)) return true;
   return /[0-9]{5,}/.test(t);
 }
-// What is refused has to be rude for certain. Anything doubtful is let in and waits to be read like every idea we don't know: nobody sees it before that.
+// What is refused has to be a swear word, a slur or pornography. The body, drugs, money and people of history are subjects like any other: they are let in and wait to be read, and nobody sees them before that.
 // Beginnings of rude words, as people write around a filter, too: 0 for o, 3 for e, letters apart, letters doubled
-const RUDE = ["fuck", "shit", "bitch", "cunt", "nigg", "fagg", "whore", "slut", "porn", "pussy", "dildo", "blowjob", "handjob", "rimjob", "masturb", "orgasm", "ejacul", "jizz", "cumsh", "hentai", "bdsm", "boob", "titties", "penis", "vagina", "clitor", "erotic", "erotik", "nsfw", "onlyfan", "incest", "rapist", "raping", "pedoph", "paedoph", "molest", "bestial", "tranny", "hitler", "viagra", "cialis", "casino", "wanker", "bollock", "asshole", "arsehole", "motherf", "cocksuck", "dickhead", "kurwa", "scheiss", "chutiy", "bhench", "madarch"];
+const RUDE = ["fuck", "shit", "bitch", "cunt", "nigg", "fagg", "whore", "slut", "porn", "pussy", "dildo", "blowjob", "handjob", "rimjob", "jizz", "cumsh", "hentai", "bdsm", "boob", "titties", "erotic", "erotik", "nsfw", "onlyfan", "incest", "rapist", "raping", "pedoph", "paedoph", "molest", "bestial", "tranny", "wanker", "bollock", "asshole", "arsehole", "motherf", "cocksuck", "dickhead", "kurwa", "scheiss", "chutiy", "bhench", "madarch"];
 // Whole words that are rude next to anything
-const RUDE_WORDS = ["sexy", "xxx", "fuk", "fuks", "fuking", "milf", "milfs", "nudes", "retard", "retards", "retarded", "strippers", "escorts", "fag", "fags", "kike", "puta", "merde", "poop", "piss", "crap", "cocaine", "heroin", "bitcoin", "crypto", "nft", "forex", "backlinks", "betting", "gambling"];
+const RUDE_WORDS = ["sexy", "xxx", "fuk", "fuks", "fuking", "milf", "milfs", "nudes", "retard", "retards", "retarded", "strippers", "escorts", "fag", "fags", "kike", "puta", "merde", "piss", "crap", "backlinks"];
 // Words that are rude by themselves and fine in company: sex chromosomes, Moby Dick, naked mole rat, wire strippers
-const ALONE = ["sex", "sexual", "anal", "anus", "ass", "arse", "tit", "tits", "cock", "cocks", "dick", "dicks", "cum", "rape", "naked", "nude", "stripper", "escort", "genitals", "bastard", "nazi", "seo", "girls", "boys", "hot", "free", "toys", "video", "videos", "pics", "me", "my", "you"];
+const ALONE = ["sex", "sexual", "anal", "ass", "arse", "tit", "tits", "cock", "cocks", "dick", "dicks", "cum", "rape", "naked", "nude", "stripper", "escort", "bastard", "seo", "girls", "boys", "hot", "free", "toys", "video", "videos", "pics", "me", "my", "you"];
 // Rude wherever they stand in a word. Only what no ordinary word contains: Scunthorpe and Shitake are fine
 const RUDE_INSIDE = ["fuck", "bitch", "whore", "bullshit", "horseshit", "batshit", "dipshit", "apeshit", "shithead", "dumbass", "asshole", "blowjob", "hentai", "dildo"];
-const FINE = ["shitake", "shitakes", "shiitake", "booby", "boobies"];
-const COMPANY = ["wire strippers", "wire stripper"];
+const FINE = ["shitake", "shitakes", "shiitake", "booby", "boobies", "niggle", "niggles", "niggling", "snigger", "sniggering", "slutsky", "faggoting"];
+const COMPANY = ["wire strippers", "wire stripper", "paint stripper", "paint strippers", "pussy willow", "pussy willows"];
 const LEET: { [sign: string]: string } = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "$": "s", "!": "i", "|": "i" };
 export function rude(name: string): boolean {
   const words = plain(name).split("").map((c) => LEET[c] ?? c).join("").replace(/[^a-z]+/g, " ").trim().split(" ");
   if (COMPANY.includes(words.join(" "))) return false;
-  if (words.every((w) => ALONE.includes(w)) && words.some((w) => ALONE.indexOf(w) < 21)) return true;
+  if (words.every((w) => ALONE.includes(w)) && words.some((w) => ALONE.indexOf(w) < 18)) return true;
   let apart = ""; // f u c k
   let joined = "";
   for (const w of words) {
@@ -88,16 +88,16 @@ export function rude(name: string): boolean {
 }
 /** Whether this reads like the name of an idea at all. */
 export function reads(name: string): boolean {
-  if (name.length < 2 || name.length > 60 || name.split(" ").length > 11) return false;
-  if (linkish(name) || rude(name) || /[<>{}[\]\\|`^~=_*#$%]/.test(name)) return false;
+  if (name.length > 60 || /^[ -~]?$/.test(name) || linkish(name) || rude(name) || /[<>{}[\]\\|`]/.test(name)) return false;
   if (TROLLS.includes(name.toLowerCase().replace(/[^a-z]/g, "")) || /(.)\1{3,}/.test(name)) return false;
   const letters = (name.match(/[\p{L}\p{M}]/gu) ?? []).length; // \p{M}: the vowel signs of Hindi and its neighbors
   const digits = (name.match(/\p{N}/gu) ?? []).length; // MP3, 5G, CO2
+  if (/^[a-z][a-z0-9]?[+#*&][a-z+]?$/i.test(name)) return true; // C++, C#, A*, Q&A
   return letters > 0 && letters + digits >= name.replace(/\s/g, "").length * 0.7;
 }
 export function shown(name: string): string {
   const calm = /^[^a-z]*$/.test(name) && name.replace(/[^A-Z]/g, "").length > 5 ? name.toLowerCase() : name;
-  return calm.charAt(0).toUpperCase() + calm.slice(1);
+  return calm.length > 1 ? calm.charAt(0).toUpperCase() + calm.slice(1) : calm; // π is not Π
 }
 
 const EMPTY = ["why", "how", "what", "when", "where", "who", "which", "do", "doe", "does", "did", "is", "are", "was", "can", "will", "you", "your", "it", "its", "to", "in", "on", "with", "without", "from", "that", "thi", "this", "make", "get", "there", "if", "i", "we", "they", "one", "ha", "has", "have"];

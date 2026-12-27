@@ -31,7 +31,7 @@ export default {
   ],
   play: { say: "Turn the key by its edge. It fits only one of these doors. Find the key that turns in both.", at: "r", set: { ...GONE, k1: 0, doors: 1, turn: 0 }, frame: [-156, -232, 536, 480], tall: [-158, -232, 546, 480] },
   handles: [{ key: "turn", min: 0, max: 80, label: "Turn of the key, in degrees", from: 11, value: (s) => { const j = held(s), n = Math.round(spin(s, j) / DEG); return s.km < 0.5 ? `The master key is turned ${n} degrees in both doors` : `Key ${j + 1} is turned ${n} degrees in door ${j + 1} and stuck in door ${2 - j}`; }, at: (s) => grip(s), drag: (p, s) => Math.acos(clamp((p[1] - place(s, held(s))[1] - 50) / 60)) / DEG }],
-  buttons: [["one", "Key 1", "k1"], ["two", "Key 2", "k2"], ["all", "Master key", "km"]].map(([name, label, k]) => ({ name, label, from: 11, lasts: 1.4, set: { k1: 1, k2: 1, km: 1, [k]: 0, turn: 0 } })),
+  choices: true, buttons: [["one", "Key 1", "k1"], ["two", "Key 2", "k2"], ["all", "Master key", "km"]].map(([name, label, k]) => ({ name, label, from: 11, lasts: 1.4, set: { k1: 1, k2: 1, km: 1, [k]: 0, turn: 0 } })),
   draw(g, s, { tall, view }) {
     if (view[0] < WALL + 530) g.with({ at: [WALL, 0] }, () => board(g, look, {}));
     // The side view and the end view are two cuts through the same pin, so the lock turns around that pin to face us. Then the plug turns, and a second lock slides out from behind.

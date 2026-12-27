@@ -39,7 +39,7 @@ export default {
   play: { say: "Stretch the tube, and the light still finds your eye. Then find the smallest tip of the top mirror that makes it miss.", at: "l", set: { rise: 440, ghost: 0, pic: 0, arm: 1 }, frame: [-400, -420, 840, 800], tall: [-326, -420, 640, 900] },
   handles: [
     { key: "rise", min: 330, max: 560, label: "Length of the tube", from: 7, value: (s, env) => `The mirrors are ${Math.round(s.rise / 10)} cm apart, and ${seen(s, env)}`, at: (s, env) => [0, TOP + s.rise * (env.tall ? LONG : 1) + W + 34], drag: (p, s, env) => (p[1] - TOP - W - 34) / (env.tall ? LONG : 1) },
-    { key: "tip", min: -12, max: 12, label: "Tilt of the top mirror, in degrees away from 45", from: 7, value: (s, env) => `The top mirror is tilted ${+(45 + s.tip).toFixed(1)} degrees, and ${seen(s, env)}`, at: (s) => polar(176, rad(-45 + s.tip), [0, TOP]) },
+    { key: "tip", min: -12, max: 12, label: "Tilt of the top mirror", from: 7, value: (s, env) => `The top mirror is tilted ${+(45 + s.tip).toFixed(1)} degrees, and ${seen(s, env)}`, at: (s) => polar(176, rad(-45 + s.tip), [0, TOP]) },
   ],
   thumb: 0, strip: [1, 3, 5, 6],
   draw(g, s, env) {

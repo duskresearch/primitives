@@ -23,7 +23,7 @@ export default {
     { say: "Each letter shuts every branch but one.", size: "l", at: "bl", set: { ...all, walk: 2, dim: 1, wide: 1 }, frame: [-3600, -4300, 17500, 8900], room: [0, 0.04, 1, 0.84], tall: [-700, -9000, 12400, 17600] },
     { say: `After s and t, ${left("st")} words are left. After o and r, only ${FOUR}. The phone can show all ${FOUR}, and if it knows your word, yours is one of them.`, at: "bl", set: { ...all, walk: 4, dim: 1, wide: 1 }, frame: [3900, -1180, 6700, 2900], tall: [5950, -3200, 4000, 6000] },
   ],
-  play: { say: "One of these words has two longer words growing out of it. Pull the red end there.", set: { ...solid, walk: 3, dim: 1, offer: 1, wide: 0 }, ...WHOLE, frame: [-235, -360, 1790, 960], room: [0.05, 0.1, 0.95, 0.97], tall: [-165, -715, 1050, 1555], tallRoom: [0.05, 0.225, 0.95, 0.965] },
+  play: { say: "One of these words has two longer words growing out of it. Pull the red end there.", set: { ...solid, walk: 3, dim: 1, offer: 1, wide: 0 }, ...WHOLE, frame: [-235, -360, 1790, 960], low: { frame: [-235, -360, 1790, 1240] }, room: [0.05, 0.1, 0.95, 0.97], tall: [-165, -715, 1050, 1555], tallRoom: [0.05, 0.225, 0.95, 0.965] },
   handles: [{ keys: ["walk", "word"], ranges: [[0, 5], [0, 7]], label: ["Letters typed", "Which word"], from: 10, value: said, at: grip, drag: nearest }],
   thumb: 0, strip: [1, 3, 6, 8],
   draw(g, s, env) {

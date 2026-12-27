@@ -45,7 +45,7 @@ export default {
     { key: "upA", min: 0, max: 1, label: "Lift the left lamp out", from: 8, keeps: true, value: tell("upA", "upB"), at: grip("A") },
     { key: "upB", min: 0, max: 1, label: "Lift the right lamp out", from: 8, keeps: true, value: tell("upB", "upA"), at: grip("B") },
   ],
-  buttons: [{ name: "row", label: "One path", from: 8, lasts: 1.6, set: ROW }, { name: "side", label: "Two paths", from: 8, lasts: 1.6, set: { pa: 1, pb: 1, m: 0 } }],
+  choices: true, buttons: [{ name: "row", label: "One path", from: 8, lasts: 1.6, set: ROW }, { name: "side", label: "Two paths", from: 8, lasts: 1.6, set: { pa: 1, pb: 1, m: 0 } }],
   draw(g, s, env) {
     const { look: K, t, view } = env, L = LAY[+env.tall], stand = (o, f) => { const w = space(g, { ...VIEW, at: o }); f(w); w.done(); };
     // ---- what the wiring does

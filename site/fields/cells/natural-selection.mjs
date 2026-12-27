@@ -83,7 +83,7 @@ export default {
     { say: "In 2004 it went the other way. A bigger finch had helped eat up the big seeds, so this time more of the thin beaks lived. Food decides who has chicks, and chicks take after their parents.", at: "bl", on: "soot", set: { dry: 1, grow: 1, flip: 1, crest: 1, big: 1, deep: 1 }, frame: [-330, -480, 890, 588], tall: [-250, -1010, 780, 1075] },
   ],
   play: { say: "Drag the seed (it is drawn large) and see who is left after many dry years. Find the seed that only the big finch can eat.", at: "bl", on: "soot", set: { dry: 1, grow: 1, flip: 1, crest: 1, big: 1, hand: 1, deep: 1 }, frame: [-330, -560, 1010, 645], tall: [-415, -1300, 1060, 1365] },
-  handles: [{ key: "o", min: 8, max: 14.4, label: "How big and hard the seed is", from: 8, value: (s) => { const n = Math.round(settle(s.o).reduce((a, b) => a + b, 0)); return `A seed for a beak ${s.o.toFixed(1)} millimeters deep. ${n ? `${n} birds of the flock are left` : "Only the big finch is left"}`; }, at: (s) => [seedX(s.o), LEDGE - seedZ(s.o) * 0.42] }],
+  handles: [{ key: "o", min: 8, max: 14.4, label: "How big and hard the seed is", from: 8, value: (s) => { const n = Math.round(settle(s.o).reduce((a, b) => a + b, 0)); return `A seed for a beak ${s.o.toFixed(1)} millimeters deep. ${n ? `${n} ${n === 1 ? "bird of the flock is" : "birds of the flock are"} left` : "Only the big finch is left"}`; }, at: (s) => [seedX(s.o), LEDGE - seedZ(s.o) * 0.42] }],
   draw(g, s, { look, view, px, tall }) {
     const ROW = tall ? lerp(74, 57, s.mix) : 42, sort = 1 - s.mix, foot = lerp(LEDGE + (tall ? 120 : 72), LEDGE + 520, s.deep);
     // how many birds stand in each column once the dry year is over

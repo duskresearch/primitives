@@ -47,7 +47,7 @@ export default {
     { say: "All summer the panel swells inside the groove, where it pushes on nothing. The frame hardly grows, so this door still opens. The slab beside it is stuck.", at: "bl", set: { side: 1, x: -20, z: 415, yaw: 24, pitch: 13, wet: 4, go: 5, ajar: 1, dip: 0.8 }, room: [0.03, 0.06, 0.97, 0.79], frame: F(1480, 1120, 0, -22), tall: F(1300, 1360) },
   ],
   play: { say: "Drag the edge of the panel to soak it. Go on past summer, until it forces the frame apart.", at: "tl", set: { side: 0, x: -232, y: 0, z: CUT - 24, yaw: 27, pitch: 54, go: 5, wet: 1, ajar: 0, dip: 0.75 }, room: [0, 0.055, 1, 0.965], frame: F(170, 92), tallRoom: [0, 0.16, 1, 0.9], tall: F(116, 150) },
-  buttons: [{ name: "winter", label: "Winter", from: 8, lasts: 1.2, set: { wet: 0 } }, { name: "summer", label: "Summer", from: 8, lasts: 1.2, set: { wet: 4 } }],
+  choices: true, buttons: [{ name: "winter", label: "Winter", from: 8, lasts: 1.2, set: { wet: 0 } }, { name: "summer", label: "Summer", from: 8, lasts: 1.2, set: { wet: 4 } }],
   handles: [{ key: "wet", min: -5, max: 15, from: 8, label: "Water in the panel, in points above winter", value: (s) => { const r = left(s.wet), k = push(s.wet); return r > 0.1 ? `The panel has ${r.toFixed(1)} millimeters of room left` : k > 0.1 ? `No room left. The panel has forced the frame ${(2 * k).toFixed(1)} millimeters wider` : "The panel touches the bottom of the groove"; }, at: (s) => page([-PW - grown(PW, s.wet) + 4.5, 12, CUT], s) }],
   thumb: 0,
   draw(g, s, env) {

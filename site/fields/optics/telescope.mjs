@@ -99,7 +99,7 @@ export default {
     { key: "slide", min: -55, max: 55, label: "The small lens, in millimeters from its best place", from: 9, keeps: true, value: (s) => (Math.abs(s.slide) < 2 ? "The small lens is in its best place, and the Moon is sharp" : `${Math.abs(Math.round(s.slide))} millimeters too ${s.slide > 0 ? "far from" : "close to"} the picture, and the Moon is blurred`), at: (s, env) => place(env.tall)(small(s), 21) },
     { key: "half", min: 25, max: 60, label: "Half the width of the front lens, in millimeters", from: 9, keeps: true, value: (s) => `The front lens is ${Math.round(s.half * 2)} millimeters wide, and lets in ${Math.round(((s.half * 2) / 7) ** 2)} times as much light as your pupil`, at: (s, env) => place(env.tall)(0, s.half + (env.tall ? 19 : 11)) },
   ],
-  buttons: [
+  choices: true, buttons: [
     { name: "strong", label: "10 mm lens", from: 9, lasts: 1, set: { fe: 10 }, says: "The Moon now looks 90 times as wide as it does to your eyes alone, and dimmer" },
     { name: "weak", label: "25 mm lens", from: 9, lasts: 1, set: { fe: 25 }, says: "The Moon now looks 36 times as wide as it does to your eyes alone, and brighter" },
   ],
@@ -131,7 +131,7 @@ export default {
     if (s.view > 0) { // what the eye at the end of the tube sees
       const mid = [(vx0 + vx1) / 2, (vy0 + vy1) / 2], big = tall ? s.big : 0, V = VIEW * (1 + 0.3 * big), run = s.view >= 1 && s.grow > 0 && s.grow < 1 ? 1 - phase(s.grow, 0.5, 1) : 0; // on the way there it comes in beside us, so the page is never empty
       const home = add(add(spot(tall), [4 * big, 124 * big]), [tall ? 0 : 1, tall ? 1 : 0], (1 - s.view) * 760), beside = add(mid, [320 * (1 - phase(s.grow, 0, 0.94)), 0]), c = [lerp(home[0], beside[0], run), lerp(home[1], beside[1], run)], lets = Math.min(7, (2 * s.half * s.fe) / LONG), dim = s.dims * clamp(1 - (lets / 3.33) ** 0.6, 0, 0.8), blur = (Math.abs(s.slide) * s.half) / LONG / PIC;
-      if (sees(c, 260)) { view(g, look, c, V, s, { wide: 1.17, dim, blur, shift: s.shift, bare: s.bare }); if (!s.bare) g.label("what you see", add(c, [0, -V * 1.17 - 13 * env.px]), { size: 13, anchor: "middle", color: look.soft }); }
+      if (sees(c, 260)) { view(g, look, c, V, s, { wide: 1.17, dim, blur, shift: s.shift, bare: s.bare }); if (!s.bare) g.label("what you see", add(c, [0, env.low ? V * 1.17 + 15 * env.px : -V * 1.17 - 13 * env.px]), { size: 13, anchor: "middle", color: look.soft }); }
     }
   },
   notes: {

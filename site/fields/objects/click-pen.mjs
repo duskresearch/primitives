@@ -17,7 +17,7 @@ function click(c) {
 /** The same two, when a hand moves the button: the blue piece slips on whenever nothing blocks it, and never slips back. */
 function settle(spot, zb) {
   const k = Math.floor(spot + 1e-6); let f = spot - k;
-  if (f < 0.5) f = Math.max(f, 0.5 * part(-zb, RISE / 2, -LOW)); if (f >= 0.5) f = Math.max(f, 0.5 + 0.5 * part(zb, 5, REST[1]));
+  if (f < 0.5) f = Math.max(f, 0.5 * part(-zb, RISE / 2, -LOW)); if (f >= 0.5 - 1e-6) f = Math.max(f, 0.5 + 0.5 * part(zb, 5, REST[1]));
   return k + f;
 }
 /** How high the tops of the fins stand: under the button's teeth, under the teeth of the tube, whichever is lower. */
@@ -52,7 +52,7 @@ export default {
     { say: "Let go, and no slot is waiting, so the point stays out.", size: "l", at: "r", set: { c: 3, free: 1, roll: 0, aside: 1 }, frame: [605, -880, 640, 720], tall: [330, -700, 330, 440] },
     { say: "Press again, and the fins slide on into the next slots, so the point goes in. Every click is the same push and the same small turn. Every second one ends at a slot.", at: "tl", room: [0, 0, 1, 1], set: { c: 4, thumb: 1, free: 1, roll: 0, lay: 1, wide: 1 }, frame: [-630, -953, 1400, 875], tall: [-500, -1105, 1154, 2150] },
   ],
-  play: { say: "Push the button down and let it up. Get the fin with the dot back to where it began, in eight clicks.", at: "tl", room: [0, 0, 1, 1], buttons: "left", set: { c: 4, spot: 4, press: 0, thumb: 1, free: 1, roll: 0, aside: 0, lay: 1, wide: 1 } },
+  play: { say: "Push the button down and let it up. Get the fin with the dot back to where it began, in eight clicks.", at: "tl", room: [0, 0, 1, 1], buttons: "left", low: { frame: [-630, -953, 2050, 875] }, set: { c: 4, spot: 4, press: 0, thumb: 1, free: 1, roll: 0, aside: 0, lay: 1, wide: 1 } },
   handles: [{ key: "press", keys: ["press", "spot"], ranges: { press: [0, REST[0] - LOW], spot: [0, 4000] }, min: 0, max: REST[0] - LOW, label: ["How far the button is pushed down", null], from: 10,
     value: (s, env) => { const n = Math.max(0, Math.floor(s.spot + 0.01) - 4); return `The point is ${now(s, env).out > 0.5 ? "out" : "in"} after ${n} ${n === 1 ? "click" : "clicks"}`; },
     at: (s, env) => { const m = middle(s, env); return turn([m[0], -1128 + REACH * now(s, env).button - 48], lean(s, env), m); },

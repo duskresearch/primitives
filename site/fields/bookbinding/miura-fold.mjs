@@ -127,7 +127,7 @@ export default {
   ],
   play: { say: "Open the map with one pull along the dots. Then square up the creases and try that again.", set: { ...opening, ...HAND }, frame: fit(HAND, false, 14, { pulls: [0.02, 1] }), tall: fit(HAND, true, 1, { pulls: [0.02, 1] }), at: "bl" },
   handles: [{ key: "pull", min: 0.05, max: 1, label: "How far the map is open", value: (s) => `${Math.round(100 * s.pull)} percent open, with ${s.lean > 5 ? "leaning" : "square"} creases`, from: 8, keeps: true, at: (s, env) => view(s, env?.tall).p(node(shape(s.lean, s.pull), COLS, ROWS)) }],
-  buttons: [{ name: "square", label: "Square creases", from: 8, lasts: 1.2, set: { lean: SQUARE } }, { name: "leaning", label: "Leaning creases", from: 8, lasts: 1.2, set: { lean: 14 } }],
+  choices: true, buttons: [{ name: "square", label: "Square creases", from: 8, lasts: 1.2, set: { lean: SQUARE } }, { name: "leaning", label: "Leaning creases", from: 8, lasts: 1.2, set: { lean: 14 } }],
   strip: [2, 3, 5, 7],
   draw(g, s, env) {
     const w = view(s, env.tall, g), { look } = env;

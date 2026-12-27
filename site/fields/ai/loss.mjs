@@ -83,7 +83,7 @@ export default {
     { say: "Training turns the model's knobs to lift that line. The more of its guess goes to the right word, the wider the disc, and the shorter the fall. A perfect guess would not fall at all.", at: "tl", set: { deep: TRAINED[STEPS][5], row: 1, train: 1, tags: 0 }, frame: [-1350, -235, 1620, 640], tall: [-1400, -1420, 1680, 2130] },
   ],
   play: { say: "Drag the disc to the one place where nothing is lost. Or keep the guess as it was, and find the word that costs the model the most.", at: "l", set: { deep: HALF * 1.6, sure: 0, open: 1, away: 1, fall: 1, bar: 1, row: 0, train: 0, tags: 1 }, frame: [-330, -230, 660, 1110], tall: [-300, -230, 600, 1090] },
-  buttons: ["moon", "mist", "spoon"].map((name) => ({ name, label: `It was ${name}`, from: 10, lasts: 2.6, set: { deep: miss(ODDS[CHOICES.indexOf(name)]) } })),
+  choices: true, buttons: ["moon", "mist", "spoon"].map((name) => ({ name, label: `It was ${name}`, from: 10, lasts: 2.6, set: { deep: miss(ODDS[CHOICES.indexOf(name)]) } })),
   handles: [{ key: "deep", min: 0, max: 6.6, label: "The loss: how far the disc has fallen", from: 10, value: (s) => `A loss of ${s.deep.toFixed(2)}, for a word that got ${says(Math.exp(-s.deep))} of the guess`, at: (s) => [Math.max(wide(s.deep * D) * 0.72, 0), s.deep * D - 2], drag: (p) => p[1] / D }],
   draw(g, s, env) {
     const { look, view, px } = env, press = pressed(env), t = press?.t ?? 9, name = press ? press.word : "moon", pick = CHOICES.indexOf(name);

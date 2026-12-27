@@ -37,7 +37,7 @@ export default {
     { say: "Whoever wins the median voter also wins everyone on one side. That makes five votes of nine. Both need that one voter, and they end up making nearly the same promise.", at: "tr", room: [0, 0.14, 1, 1], set: { fish: 6.5, sun: 7.3, ...B }, ...both(LO, 9.6, B) },
   ],
   play: { say: "Sun stands with the median voter. Slide Fish along the ruler and try to win five. Then move Sun away and try again.", at: "tl", room: [0, 0.1, 1, 1], set: { fish: 5.5, sun: 7, ...A }, ...both(LO, HI, A) },
-  handles: [{ key: "fish", min: 5, max: 11, label: "The hour Fish promises", from: 9, value: tell("fish"), at: grip("fish", 62), drag: slide("fish", "sun", 62) }, { key: "sun", min: 5, max: 11, label: "The hour Sun promises", from: 9, value: tell("sun"), at: grip("sun", 60), drag: slide("sun", "fish", 60) }],
+  handles: [{ key: "fish", min: 5, max: 11, label: "The hour Fish promises", from: 9, value: tell("fish"), asHand: true, at: grip("fish", 62), drag: slide("fish", "sun", 62) }, { key: "sun", min: 5, max: 11, label: "The hour Sun promises", from: 9, value: tell("sun"), asHand: true, at: grip("sun", 60), drag: slide("sun", "fish", 60) }],
   draw(g, s, env) {
     const { look } = env, w = cam(g, s, env.tall), run = s.run, h = half(s), x0 = X(LO), x1 = X(HI), wood = mix(look.wood, look.paper, 0.42);
     const face = env.tall ? s.steep : 0, come = smooth(part(run, 0, 0.55)), front = smooth(part(run, 0.45, 1)); // candidates walk on from the two ends, then their color runs out along the ruler

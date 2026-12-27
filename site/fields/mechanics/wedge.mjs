@@ -20,7 +20,7 @@ export default {
   ],
   play: { say: "Drag the wedge down until the log splits. Then try the thin wedge and the thick one. One of them never gets there.", at: "l", set: { own: 1, d: 78, hits: 2, red: 1, lost: 1, saw: 1, up: 1 }, frame: box(118, 152, 640, 676), tall: box(0, 112, 440, 800) },
   handles: [{ key: "d", min: 40, max: LONG - 2, label: "How deep the wedge is", from: 8, value: (s) => { const k = split(s), cm = (u) => Math.round(u * 0.15); return k.fall > 0 ? "The log has split in two" : `The wedge is ${cm(k.d)} centimeters in, and the crack reaches ${cm(k.a)} of ${cm(H)}`; }, at: (s) => [0, headOf(split(s)) + 24], drag: (p, s) => solve((d) => headOf(split({ ...s, d })) + 24 - p[1], 40, LONG - 2) }],
-  buttons: [{ name: "thin", label: "Thin", from: 8, lasts: 0.6, set: { thick: 7.5 } }, { name: "medium", label: "Medium", from: 8, lasts: 0.6, set: { thick: THICK } }, { name: "thick", label: "Thick", from: 8, lasts: 0.6, set: { thick: 30 } }],
+  choices: true, buttons: [{ name: "thin", label: "Thin", from: 8, lasts: 0.6, set: { thick: 7.5 } }, { name: "medium", label: "Medium", from: 8, lasts: 0.6, set: { thick: THICK } }, { name: "thick", label: "Thick", from: 8, lasts: 0.6, set: { thick: 30 } }],
   thumb: 2, strip: [1, 3, 5, 7],
   draw(g, s, env) {
     const { look } = env, k = split(s);

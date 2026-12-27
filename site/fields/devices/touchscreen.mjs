@@ -39,7 +39,7 @@ export default {
     { say: "Your finger robs the crossings beneath it, and the phone looks for the robbed ones.", size: "l", set: { yaw: -90, yawT: 0, pitch: 66, near: 0.12, ring: 1 }, frame: see(-90, 66, [0, 0, 16], 330, 170, 0.5, 0.5), tall: see(0, 66, [0, 0, 16], 176, 340, 0.5, 0.48), at: "tl" },
   ],
   play: { say: "Drag the finger and the dent follows. Then find a way to touch the glass without the phone noticing.", set: { ...DEEP, near: 0, spot: 1, ring: 0 }, frame: see(-60, 34, [0, 0, 74], 380, 238, 0.555, 0.635), tall: see(26, 34, [0, 0, 74], 212, 340, 0.5, 0.44), at: "tl", room: [0, 0, 1, 1] },
-  buttons: [
+  choices: true, buttons: [
     { name: "glove", label: "Wool glove", from: 8, set: { glove: 1, two: 0 }, says: "The finger wears a wool glove. The dent is gone, and the phone finds nothing" },
     { name: "two", label: "Two fingers", from: 8, set: { two: 1, glove: 0 }, says: "Two fingers rest on the glass, and there are two dents" },
     { name: "bare", label: "One bare finger", from: 8, set: { two: 0, glove: 0 }, says: "One bare finger rests on the glass, and there is one dent" },

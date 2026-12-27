@@ -62,7 +62,7 @@ export default {
     { say: "The strings mark the average height and the average foot. Red is above average on both, or below on both, and pushes the number up. Blue is above on one and below on the other, and pulls it down.", at: "l", set: { rod: 1, num: 1, tint: 1 } },
     { say: "Line them up by birthday, and the number drops to 0.", size: "l", at: "r", room: [0.02, 0.08, 0.61, 0.96], set: { rod: 1, num: 1, tint: 1, day: 1 } },
     { say: "The day of the month a child was born says nothing about height, so the heads follow no line. What the reds push up, the blues pull back down.", at: "l", room: [0.385, 0, 1.04, 1], set: { rod: 1, num: 1, tint: 1, day: 1 }, frame: [-224, -300, 305, 270], tall: [-160, -480, 210, 330], tallRoom: [0, 0.08, 1, 0.86] },
-    { say: "A steep rod does not score more. Spread the line out and the rod lies flatter, but the heads keep as close to it as before. Still 0.89.", at: "tl", set: { rod: 1, num: 1, wide: 1 }, frame: [-364, -366, 728, 392], tall: [-256, -566, 512, 604], tallRoom: [0.06, 0.17, 0.94, 0.88] },
+    { say: "A steep rod does not score more. Spread the line out and the rod lies flatter, but the heads keep as close to it as before. Still 0.89.", at: "tl", set: { rod: 1, num: 1, wide: 1 }, frame: [-364, -366, 728, 392], tall: [-256, -566, 512, 604], tallRoom: [0.06, 0.21, 0.94, 0.9] },
     { say: "Now stand them by the gap above their heads. The taller the child, the smaller the gap. Every head is on the rod, and the rod falls, so the number is minus 1.", at: "l", set: { rod: 1, num: 1, gap: 1, gaps: 1 }, frame: [-240, -366, 480, 392], tall: [-176, -560, 352, 592] },
     { say: "This is what the number is for. A new child has feet 26.5 centimeters long. The heads keep close to the rod, so the rod can guess the height: 165, give or take 12.", at: "r", set: { rod: 1, guess: 1, wide: 5.2 }, frame: [344, -272, 330, 306], tall: [200, -474, 310, 506] },
   ],
@@ -71,7 +71,7 @@ export default {
     value: (s) => { const all = range(N, (i) => child(s, i)), c = all[ONE], r = say(fit(all.map((k) => [k.u, k.h])).r).replace("\u2212", "minus "); return `${Math.round(c.h)} centimeters tall, ${s.day > 0.5 ? `standing at day ${Math.round(c.u * 30)}` : `with feet of ${(15 + 15 * c.u).toFixed(1)} centimeters`}, and the number is ${r}`; },
     at: (s, env) => { const z = size(s, env.tall), c = child(s, ONE); return [z.x(c.u), z.y(c.h) + R - c.lift]; },
     drag: (p, s, env) => { const z = size(s, env.tall), rest = child({ ...s, spot: FOOT(FEET[ONE]) }, ONE).u; return { spot: p[0] / z.wide + 0.5 - rest + FOOT(FEET[ONE]), high: (-STAND - (p[1] - R)) / z.up }; } }],
-  buttons: [{ name: "feet", label: "Line up by feet", from: 11, lasts: 1, set: { day: 0 } }, { name: "born", label: "Line up by birthday", from: 11, lasts: 1, set: { day: 1 } }],
+  choices: true, buttons: [{ name: "feet", label: "Line up by feet", from: 11, lasts: 1, set: { day: 0 } }, { name: "born", label: "Line up by birthday", from: 11, lasts: 1, set: { day: 1 } }],
   thumb: 2, strip: [2, 3, 5, 6],
   draw(g, s, env) {
     const { look, tall } = env, z = size(s, tall), all = range(N, (i) => child(s, i)), at = (c) => [z.x(c.u), z.y(c.h) + R - c.lift - c.back * 0.4], heads = all.map(at);
