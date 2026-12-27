@@ -45,20 +45,27 @@ export function tidy(text: string): string {
 /** An address of any kind, also one that is spelled out: example.com, t.me/x, www example, example dot com. */
 export function linkish(name: string): boolean {
   const t = name.toLowerCase();
-  if (t.includes("://") || t.includes("www") || t.includes("@") || t.includes("/") || t.includes("http")) return true;
+  if (t.includes("://") || t.includes("//") || t.includes("www") || t.includes("@") || t.includes("http")) return true; // AC/DC and TCP/IP are no links
   if (/[a-z0-9]\.[a-z0-9]/.test(t)) return true;
   if (/\bdot (com|net|org|io|co|app|dev|xyz|shop|site|online|info|biz)\b/.test(t)) return true;
   return /[0-9]{5,}/.test(t);
 }
-// Beginnings of rude words, and whole words that are rude only by themselves. Written as people write around a filter, too: 0 for o, 3 for e, letters apart, letters doubled
-const RUDE = ["fuck", "fuk", "shit", "bitch", "cunt", "nigg", "fagg", "whore", "slut", "porn", "pussy", "dildo", "blowjob", "handjob", "rimjob", "masturb", "orgasm", "ejacul", "jizz", "cumsh", "hentai", "milf", "bdsm", "boob", "titties", "penis", "vagina", "clitor", "genital", "erotic", "erotik", "nude", "naked", "nsfw", "onlyfan", "escort", "stripper", "stripcl", "incest", "rapist", "raping", "pedoph", "paedoph", "molest", "bestial", "retard", "tranny", "kike", "hitler", "nazi", "suicid", "viagra", "cialis", "casino", "bastard", "wanker", "bollock", "asshole", "arsehole", "motherf", "cocksuck", "dickhead", "kurwa", "puta", "merde", "scheiss", "chutiy", "bhench", "madarch", "randi"];
-const RUDE_WORDS = ["sex", "sexy", "sexual", "xxx", "anal", "anus", "ass", "arse", "tit", "tits", "cock", "cocks", "dick", "dicks", "cum", "rape", "fag", "fags", "poop", "piss", "crap", "cocaine", "heroin", "crypto", "bitcoin", "nft", "forex", "seo", "backlinks", "betting", "gambling"];
+// What is refused has to be rude for certain. Anything doubtful is let in and waits to be read like every idea we don't know: nobody sees it before that.
+// Beginnings of rude words, as people write around a filter, too: 0 for o, 3 for e, letters apart, letters doubled
+const RUDE = ["fuck", "shit", "bitch", "cunt", "nigg", "fagg", "whore", "slut", "porn", "pussy", "dildo", "blowjob", "handjob", "rimjob", "masturb", "orgasm", "ejacul", "jizz", "cumsh", "hentai", "bdsm", "boob", "titties", "penis", "vagina", "clitor", "erotic", "erotik", "nsfw", "onlyfan", "incest", "rapist", "raping", "pedoph", "paedoph", "molest", "bestial", "tranny", "hitler", "viagra", "cialis", "casino", "wanker", "bollock", "asshole", "arsehole", "motherf", "cocksuck", "dickhead", "kurwa", "scheiss", "chutiy", "bhench", "madarch"];
+// Whole words that are rude next to anything
+const RUDE_WORDS = ["sexy", "xxx", "fuk", "fuks", "fuking", "milf", "milfs", "nudes", "retard", "retards", "retarded", "strippers", "escorts", "fag", "fags", "kike", "puta", "merde", "poop", "piss", "crap", "cocaine", "heroin", "bitcoin", "crypto", "nft", "forex", "backlinks", "betting", "gambling"];
+// Words that are rude by themselves and fine in company: sex chromosomes, Moby Dick, naked mole rat, wire strippers
+const ALONE = ["sex", "sexual", "anal", "anus", "ass", "arse", "tit", "tits", "cock", "cocks", "dick", "dicks", "cum", "rape", "naked", "nude", "stripper", "escort", "genitals", "bastard", "nazi", "seo", "girls", "boys", "hot", "free", "toys", "video", "videos", "pics", "me", "my", "you"];
 // Rude wherever they stand in a word. Only what no ordinary word contains: Scunthorpe and Shitake are fine
 const RUDE_INSIDE = ["fuck", "bitch", "whore", "bullshit", "horseshit", "batshit", "dipshit", "apeshit", "shithead", "dumbass", "asshole", "blowjob", "hentai", "dildo"];
-const FINE = ["shitake", "shiitake", "booby", "boobies"];
+const FINE = ["shitake", "shitakes", "shiitake", "booby", "boobies"];
+const COMPANY = ["wire strippers", "wire stripper"];
 const LEET: { [sign: string]: string } = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "$": "s", "!": "i", "|": "i" };
 export function rude(name: string): boolean {
   const words = plain(name).split("").map((c) => LEET[c] ?? c).join("").replace(/[^a-z]+/g, " ").trim().split(" ");
+  if (COMPANY.includes(words.join(" "))) return false;
+  if (words.every((w) => ALONE.includes(w)) && words.some((w) => ALONE.indexOf(w) < 21)) return true;
   let apart = ""; // f u c k
   let joined = "";
   for (const w of words) {
@@ -74,20 +81,34 @@ export function rude(name: string): boolean {
   joined += " " + apart;
   for (const w of joined.split(" ")) {
     if (w.length < 3) continue;
-    if (RUDE_WORDS.includes(w)) return true;
+    if (RUDE_WORDS.includes(w) || ALONE.indexOf(w) >= 0) return true;
     for (const r of RUDE) if (w.includes(r)) return true;
   }
   return false;
 }
 /** Whether this reads like the name of an idea at all. */
 export function reads(name: string): boolean {
-  if (name.length < 2 || name.length > 48 || name.split(" ").length > 5) return false;
+  if (name.length < 2 || name.length > 60 || name.split(" ").length > 11) return false;
   if (linkish(name) || rude(name) || /[<>{}[\]\\|`^~=_*#$%]/.test(name)) return false;
   if (TROLLS.includes(name.toLowerCase().replace(/[^a-z]/g, "")) || /(.)\1{3,}/.test(name)) return false;
-  const letters = (name.match(/\p{L}/gu) ?? []).length;
-  return letters >= name.replace(/\s/g, "").length * 0.7;
+  const letters = (name.match(/[\p{L}\p{M}]/gu) ?? []).length; // \p{M}: the vowel signs of Hindi and its neighbors
+  const digits = (name.match(/\p{N}/gu) ?? []).length; // MP3, 5G, CO2
+  return letters > 0 && letters + digits >= name.replace(/\s/g, "").length * 0.7;
 }
 export function shown(name: string): string {
   const calm = /^[^a-z]*$/.test(name) && name.replace(/[^A-Z]/g, "").length > 5 ? name.toLowerCase() : name;
   return calm.charAt(0).toUpperCase() + calm.slice(1);
+}
+
+const EMPTY = ["why", "how", "what", "when", "where", "who", "which", "do", "doe", "does", "did", "is", "are", "was", "can", "will", "you", "your", "it", "its", "to", "in", "on", "with", "without", "from", "that", "thi", "this", "make", "get", "there", "if", "i", "we", "they", "one", "ha", "has", "have"];
+/** The words of a question that say what it is about. */
+export function about(text: string): string[] {
+  return keyOf(text).split(" ").filter((w) => w.length > 1 && !EMPTY.includes(w));
+}
+/** Whether a visitor's question asks what one of ours asks: "Why do onions make you cry" and "Why does cutting an onion make you cry?" */
+export function asksThe(same: string[], words: string[]): boolean {
+  if (words.length < 2 || same.length < 2) return false;
+  let hits = 0;
+  for (const w of same) if (words.includes(w)) hits += 1;
+  return hits >= 2 && hits >= Math.min(same.length, words.length) * 0.66;
 }

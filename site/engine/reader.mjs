@@ -1,7 +1,7 @@
 // Runs a page: scroll moves the story, grips on the drawing move the drawing.
 import { Stage, fontsReady } from "./stage.mjs";
 import { clamp, dist, lerp, part, smooth } from "./math.mjs";
-import { contrast, inkOn, mix } from "./color.mjs";
+import { inkOn, mix } from "./color.mjs"; import { dressed } from "./dress.mjs";
 import { curl } from "./text.mjs";
 import { rest } from "./rest.mjs";
 
@@ -55,13 +55,13 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     if (was && Math.abs(was.step - step) > 0.5 && scrollY > 0) { scrollTo({ top: was.past > 0 ? top + step * last + was.past : top + was.at * step, behavior: "instant" }); where(); cur = pos; } // a phone that is turned stays at the same line
     // how far the words reach in from their edge of a phone, buttons included: the drawing and the fade both keep to it
     st.reach = study.flow ? null : says.map((el, i) => (side(st.poses[i]) === "t" ? el.offsetTop + el.offsetHeight : safe - el.offsetTop + (st.poses[i].kind === "play" && st.poses[i].push ? 62 : 0)));
-    st.resize(box.width, box.height, safe, undefined, matchMedia("(max-aspect-ratio: 86/100)").matches, $(".words", stage).getBoundingClientRect().left - box.left); // the same line the styles switch at. Asked afresh each time: in WebKit a saved query still gives the old answer while a turned phone reports its new size
-    em = clamp(st.w * 0.0435, 16.5, 21); shown = -1; dirty = true; where(); wake();
+    st.resize(box.width, box.height, safe, undefined, matchMedia("(max-aspect-ratio: 86/100)").matches, (camera = $(".words", stage).getBoundingClientRect().left - box.left)); // the same line the styles switch at. Asked afresh each time: in WebKit a saved query still gives the old answer while a turned phone reports its new size
+    em = clamp(st.w * 0.0435, 16.5, 21); shown = -1; placed = false; dirty = true; where(); wake();
     // a box of words is often wider than the words in it, and the patch behind them keeps to the words
     for (const el of says) { const box = el.getBoundingClientRect(), end = Math.max(box.left, ...lines(el).map((q) => q.right)); el.style.setProperty("--cut", Math.max(0, box.right - end).toFixed(1) + "px"); }
     clearTimeout(soon); forced ? guard() : (soon = setTimeout(guard, 700));
   }
-  let past = 0, wide = 0; // how far the page has gone on after the last step, and the width it was measured at
+  let past = 0, wide = 0, camera = 0, placed = false; // how far the page has gone on after the last step, the width it was measured at, and whether a button is on the page already
   // A browser may move the page by itself at the moment a phone is turned. So the place is noted while the reader scrolls, and not taken from the page once it has turned
   const where = () => { if (!forced) pos = clamp((past = scrollY - top - step * last) / step + last, 0, last); };
 
@@ -76,19 +76,23 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     // A switch has two places. A tap throws it, and a finger that starts on one can still scroll the page
     const [low, high] = range(h, keys, keys[0]), flip = keys.length === 1 && h.step > 0 && high - low <= h.step; if (flip) el.classList.add("flip");
     let grab = null, tap = null;
-    el.addEventListener("pointerdown", (e) => { if (!G.on || e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); tap = flip ? [e.clientX, e.clientY] : null; const at = st.toScreen(h.at(st.state, st.env)); grab = [e.clientX - at[0], e.clientY - at[1] - stage.getBoundingClientRect().top]; active = G; stage.classList.add("dragging"); el.classList.add("held"); if (!h.keeps) reset(); });
-    el.addEventListener("pointermove", (e) => {
+    // Rings that lie close share their room: the one whose middle is nearest takes the finger, whichever lies on top
+    let mine = null; el.addEventListener("pointerdown", (e) => { if (!G.on || e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); mine = closest(e, G); mine.take(e); });
+    el.addEventListener("pointermove", (e) => { if (mine) return mine.carry(e); if (e.pointerType === "mouse") { const n = closest(e, G); if (n !== G) { el.style.zIndex = ""; n.el.style.zIndex = 5; } } });
+    el.addEventListener("pointerup", () => { mine?.leave(true); mine = null; }); el.addEventListener("pointercancel", () => { mine?.leave(false); mine = null; });
+    G.take = (e) => { tap = flip ? [e.clientX, e.clientY] : null; const at = st.toScreen(h.at(st.state, st.env)); grab = [e.clientX - at[0], e.clientY - at[1] - stage.getBoundingClientRect().top]; active = G; stage.classList.add("dragging"); el.classList.add("held"); if (!h.keeps) reset(); };
+    G.carry = (e) => {
       if (!grab) return; if (tap) { if (Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 8) return; tap = null; }
       const y0 = stage.getBoundingClientRect().top, p = st.toWorld([e.clientX - grab[0], e.clientY - y0 - grab[1]]), v = follow(G, p);
       for (const k in v) { const R = range(h, keys, k), to = v[k]; if (!h.step) { hold(k, to); continue; }
         if (to === st.over[k]?.goal) continue; // a stepped grip clicks from notch to notch; with glide it slides there
         hold(k, to, h.glide && 24); if (!calm.matches && R[1] - R[0] <= h.step * 40) navigator.vibrate?.(6);
       }
-    });
-    const end = () => { grab = null; active = null; stage.classList.remove("dragging"); el.classList.remove("held"); };
-    el.addEventListener("pointerup", () => { if (tap) hold(keys[0], (st.over[keys[0]]?.goal ?? st.state[keys[0]]) * 2 > low + high ? low : high, 24); tap = null; end(); }); el.addEventListener("pointercancel", () => { tap = null; end(); });
+    };
+    G.leave = (done) => { if (tap && done) hold(keys[0], (st.over[keys[0]]?.goal ?? st.state[keys[0]]) * 2 > low + high ? low : high, 24); tap = grab = active = null; stage.classList.remove("dragging"); el.classList.remove("held"); };
     return G;
   });
+  function closest(e, own) { const q = [e.clientX, e.clientY - stage.getBoundingClientRect().top], far = (G) => dist(st.toScreen(G.h.at(st.state, st.env)), q); let best = own, d = far(own) - 1; for (const G of grips) if (G.on && G !== own) { const n = far(G); if (n < d) [best, d] = [G, n]; } return best; }
   const hold = (k, v, ease) => { st.over[k] = { v: ease && !calm.matches ? st.state[k] : v, goal: v, w: 1, at: Math.round(cur), rate: ease > 1 ? ease : 7 }; stage.classList.add("touched"); dirty = true; wake(); };
   // ranges come as a list in the order of the keys, or by name: { x: [0, 90], y: [10, 20] }
   function range(h, keys, k) { return (Array.isArray(h.ranges) ? h.ranges[Math.max(0, keys.indexOf(k))] : h.ranges?.[k]) ?? [h.min, h.max]; }
@@ -119,9 +123,17 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     return best;
   }
 
+  /** Somebody who asked for less motion sees at once how a movement ends. Where the end looks like the start, that shows nothing. Then a few still pictures follow one another, and the last one is the true end: a moment in between must not stay, because its numbers would be wrong. */
+  function sameEnd(b) {
+    const mini = new Stage(document.createElement("canvas"), study, look), pen = mini.ctx, at = Math.round(cur); mini.lenient = true; mini.over = structuredClone(st.over); mini.resize(st.w, st.h, st.safeH, 0.3, st.tall, camera);
+    const shot = (t) => { mini.since = { ...Object.fromEntries(Object.keys(lasts).map((k) => [k, Infinity])), ...(t == null ? st.since : { [b.name]: t }) }; /* a press ends whatever another button had started */ mini.render(at, clock, { still: true, hands: hasPlay && at === last }); return pen.getImageData(0, 0, mini.canvas.width, mini.canvas.height).data; };
+    const start = shot(); for (const k in b.set ?? {}) mini.over[k] = { v: b.set[k], goal: b.set[k], w: 1, at }; const end = shot(lasts[b.name]); let n = 0;
+    for (let i = 0; i < end.length; i += 4) if (Math.abs(end[i] - start[i]) + Math.abs(end[i + 1] - start[i + 1]) + Math.abs(end[i + 2] - start[i + 2]) + Math.abs(end[i + 3] - start[i + 3]) > 40) n++; return n <= 30;
+  }
+  let strips = 0; const inStills = (b) => { const mine = ++strips, at = [0.2, 0.32, 0.44, 0.56, 0.68, 0.8], next = (i) => { if (mine !== strips || fired[b.name] == null) return; if (i < at.length) { calmAt[b.name] = at[i] * lasts[b.name]; setTimeout(next, 600, i + 1); } else delete calmAt[b.name]; dirty = true; wake(); }; next(0); };
   // Buttons: things that happen once, such as letting go of a ball
-  const pushes = (study.buttons ?? []).map((b) => { const el = document.createElement("button"); el.type = "button"; el.className = "push"; el.textContent = curl(b.label); el.addEventListener("click", () => { if (calm.matches && b.calm != null && fired[b.name] != null) { reset(); dirty = true; return wake(); } before = { b, was: new Set(sentences().map(([, t]) => t)) }; news.textContent = ""; if (b.lasts > 12 && typeof b.says === "string") { before = null; setTimeout(() => aloud([b.says]), 500); } // a movement too long to wait for is told at its start
-    for (const k in b.set ?? {}) hold(k, b.set[k], true); fire(b.name); if ("on" in b || "flood" in b) paper(b); }); $(".pushes", stage)?.append(el); return { b, el, from: b.from ?? 1, to: b.to ?? last }; });
+  const pushes = (study.buttons ?? []).map((b) => { const el = document.createElement("button"); el.type = "button"; el.className = "push"; el.textContent = curl(b.label); el.addEventListener("click", () => { const stills = calm.matches && b.calm == null && sameEnd(b); if (calm.matches && b.calm != null && fired[b.name] != null) { reset(); dirty = true; return wake(); } before = { b, was: new Set(sentences().map(([, t]) => t)) }; news.textContent = ""; if (b.lasts > 12 && typeof b.says === "string") { before = null; setTimeout(() => aloud([b.says]), 500); } // a movement too long to wait for is told at its start
+    for (const k in b.set ?? {}) hold(k, b.set[k], true); fire(b.name); if (stills) inStills(b); else if (b.calm == null) delete calmAt[b.name]; if ("on" in b || "flood" in b) paper(b); }); $(".pushes", stage)?.append(el); return { b, el, from: b.from ?? 1, to: b.to ?? last }; });
   if (pushes.length) $(".pushes", stage)?.after(news);
   const fired = {}, lasts = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, b.lasts ?? 6])), calmAt = Object.fromEntries((study.buttons ?? []).map((b) => [b.name, b.calm])); // calm: the second to show to somebody who asked for less motion, where the end looks like the start
   const reset = () => { for (const k in lasts) { delete fired[k]; delete st.since[k]; } };
@@ -182,20 +194,20 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
       el._o = o; el.style.opacity = o.toFixed(3); el.style.transform = still || !o ? "" : `translateY(${(-d * (study.flow ? 46 : 5)).toFixed(2)}svh)`; el.classList.toggle("on", o > 0.5);
     });
     const k = Math.round(c);
-    if (k !== shown) { shown = k; ticks.forEach((t, i) => (i === k ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current"))); if (count) count.textContent = String(k).padStart(2, "0"); stage.dataset.pose = st.poses[k].kind; stage.dataset.at = st.poses[k].at; stage.dataset.buttons = st.poses[k].buttons ?? ""; paper(st.poses[k]); const box = $(".pushes", stage); if (box) box.style.bottom = st.tall ? stage.offsetHeight - $(".words", stage).offsetHeight + says[k].offsetHeight + st.m + 24 + "px" : ""; }
+    if (k !== shown) { shown = k; ticks.forEach((t, i) => (i === k ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current"))); if (count) count.textContent = String(k).padStart(2, "0"); stage.dataset.pose = st.poses[k].kind; stage.dataset.at = st.poses[k].at; stage.dataset.buttons = st.poses[k].buttons ?? ""; paper(st.poses[k]); const box = $(".pushes", stage), there = !!box?.querySelector(".push.on, .sound"); if (box) box.classList.toggle("glides", there && placed), placed = there, box.style.bottom = st.tall ? stage.offsetHeight - $(".words", stage).offsetHeight + st.m + (side(st.poses[k]) === "b" ? says[k].offsetHeight + 24 : 0) + "px" : ""; /* over the words, or at the foot of the page when they are at its head */ }
   }
   // Safari paints the bar at the top of a phone in the color of the page itself. So while the drawing is on the screen the page takes the color that the drawing has there. Below, the drawing runs on under the bar (.under in page.css)
-  const bare = [document.documentElement, document.body], theme = $('meta[name="theme-color"]'), own = theme?.content, strip = document.createElement("i"); let rim, tone = "", fade = 0; strip.className = "under"; document.body.append(strip);
+  const bare = [document.documentElement, document.body], theme = $('meta[name="theme-color"]'), own = look.ground, strip = document.createElement("i"); let rim, tone = "", fade = 0; strip.className = "under"; document.body.append(strip);
   const paint = (g) => { tone = g; for (const el of bare) el.style.backgroundColor = g; theme?.setAttribute("content", g || own); };
-  function edge(key = rim) { rim = key; const g = seen ? look[key] ?? key ?? look.ground : ""; strip.hidden = !seen; cancelAnimationFrame(fade); if (g === tone) return; if (!g || !tone || calm.matches || forced) return paint(g);
+  function edge(key) { rim = key; /* no color of its own: the ground of the field */ const g = seen ? look[key] ?? key ?? look.ground : ""; strip.hidden = !seen; cancelAnimationFrame(fade); if (g === tone) return; if (!g || !tone || calm.matches || forced) return paint(g);
     const from = tone, t0 = performance.now(), go = (now) => { const t = clamp((now - t0) / 400); paint(t < 1 ? mix(from, g, smooth(t)) : g); if (t < 1) fade = requestAnimationFrame(go); }; fade = requestAnimationFrame(go); } // by hand and not in the styles: Safari can miss the end of a fade there, and then keeps the old color
   // When a drawing fills the page with another color: flood = "night" recolors everything, on = "wood" only the words, the buttons and the header
-  function paper({ on, flood, at }) {
+  function paper({ on, flood, at = st.poses[Math.max(0, shown)].at }) { // a button can give a color too, and says nothing about where the words are
     edge(st.tall && at[0] === "t" ? on ?? flood : flood);
     const dress = (el, key) => {
       if (!el) return; const set = (k, v) => (v ? el.style.setProperty(k, v) : el.style.removeProperty(k));
       if (!key) return ["--ground", "--ink", "--soft"].forEach((k) => set(k));
-      const g = look[key] ?? key, ink = inkOn(look, g); set("--ground", g); set("--ink", ink); set("--soft", [0.76, 0.82, 0.88, 0.94].map((k) => mix(g, ink, k)).find((c) => contrast(c, g) >= 4.6) ?? ink);
+      const d = dressed(look, key); for (const k in d) set("--" + k, d[k]);
     };
     dress(stage, flood); dress($(".words", stage), on ?? flood);
     const lies = bars?.[shown]?.[+st.tall] ?? 4; [".bar .mark", ".bar nav", ".pushes"].forEach((s, k) => dress($(s, stage), lies & (1 << k) ? on ?? flood : flood)); // these follow only where that color is really behind them
@@ -208,7 +220,7 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   calm.addEventListener?.("change", wake);
   // out of sight is out of hearing
   const hush = () => { if (audio) seen && !document.hidden ? audio.ac.resume() : audio.ac.suspend(); };
-  new IntersectionObserver(([e]) => { if (seen !== (seen = e.isIntersecting)) edge(); hush(); if (seen) wake(); }).observe(stage); document.addEventListener("visibilitychange", hush);
+  new IntersectionObserver(([e]) => { if (seen !== (seen = e.isIntersecting)) edge(rim); hush(); if (seen) wake(); }).observe(stage); document.addEventListener("visibilitychange", hush);
   ticks.forEach((t, i) => t.addEventListener("click", (e) => { e.preventDefault(); go(i); }));
   let aim = null, pressed = 0; // three quick presses are three steps, wherever the page has got to
   addEventListener("keydown", (e) => { if (e.altKey || e.metaKey || e.ctrlKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { if (scrollY > top + step * last + 40) return; e.preventDefault(); aim = clamp((aim ?? Math.round(pos)) + (e.key === "ArrowRight" ? 1 : -1), 0, last); go(aim); clearTimeout(pressed); pressed = setTimeout(() => (aim = null), 700); } });

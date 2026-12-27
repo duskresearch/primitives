@@ -1,6 +1,6 @@
 // HTML for primitive and field pages. Used by the build and by shoot.mjs, so a screenshot is the real page.
 import { poses } from "../engine/stage.mjs";
-import { mix } from "../engine/color.mjs";
+import { mix } from "../engine/color.mjs"; import { dressed } from "../engine/dress.mjs";
 import { curl, tie } from "../engine/text.mjs";
 
 export const esc = (s) => curl(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -13,18 +13,18 @@ let seek = ""; export const reach = (html) => { seek = html; }; // the way to se
 export const bar = (links = [], moves = false) => `<header class="bar"><a class="mark" href="/">Primitives</a><nav aria-label="Site">${moves ? `<button type="button" class="halt">Pause</button>` : ""}${links.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("")}<a href="/all">Index</a>${seek}</nav></header>`;
 export const foot = () => `<footer class="foot"><a class="mark" href="/">Primitives</a><a href="/all">Index</a><a href="/requests">Requests</a><a href="/about">About</a></footer>`; // short on purpose: five links and a line about visits were too cluttered. Dusk Research is on About
 
-export function shell({ title, head = "", look, body, script = "", css = "", cls = "", page = "", skip = ["#after", "Skip the drawing"] }) {
+export function shell({ title, head = "", look, body, script = "", css = "", cls = "", page = "", flood = "", skip = ["#after", "Skip the drawing"] }) { // flood: the color of the first screen, when it is not the ground of the field. The page starts in it, so nothing flashes before the drawing is there
   return `<!doctype html>
-<html lang="en"${page ? ` data-page="${page}"` : ""}>
+<html lang="en"${page ? ` data-page="${page}"` : ""}${flood ? ` style="background-color:${flood}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="theme-color" content="${look.ground}">
+<meta name="theme-color" content="${flood || look.ground}">
 <meta name="color-scheme" content="${look.dark ? "dark" : "light"}">
 ${head}${css}
 </head>
-<body class="${look.dark ? "dark" : "light"}${cls ? " " + cls : ""}" style="${vars(look)}">
+<body class="${look.dark ? "dark" : "light"}${cls ? " " + cls : ""}" style="${vars(look)}${flood ? `;background-color:${flood}` : ""}">
 <a class="skip" href="${skip[0]}">${skip[1]}</a>
 ${body}
 ${script}
@@ -50,8 +50,8 @@ export function lead(name, middle = false) {
 export const titleSize = (name, w) => { const n = span(name), c = (a, v, b) => Math.max(a, Math.min(v, b)); return n < 3.7 ? c(50, Math.max(0.15 * w, Math.min((0.56 * w) / n, 0.4 * w)), 200) : name.length > 15 ? c(40, 0.114 * w, 76) : c(50, 0.15 * w, 96); };
 
 /** The scrolling stage of a primitive or a film. moves: does anything move by itself, so that the page needs a Pause? */
-export function stage(study, { name, ask, still = "", links = [], alt = "", families = [], moves = study.live }) {
-  const list = poses(study), pace = study.pace ?? (study.flow ? 1.05 : 0.86), n = list.length;
+export function stage(study, { name, ask, still = "", links = [], alt = "", families = [], moves = study.live, look = null }) {
+  const list = poses(study), worn = (key) => { if (!look || !key) return ""; const d = dressed(look, key); return ` style="--ground:${d.ground};--ink:${d.ink};--soft:${d.soft}"`; }, { flood, on } = list[0], pace = study.pace ?? (study.flow ? 1.05 : 0.86), n = list.length;
   const say = (p) => {
     const cls = `say at-${p.at}${p.size ? " " + p.size : ""}${p.kind === "play" ? " play" : ""}`;
     if (p.kind === "title") return `<div class="${cls} title${name.length > 15 ? " long" : ""}${tail(name) ? " tail" : ""}"${span(name) < 3.7 ? ` style="--span:${span(name).toFixed(2)}"` : ""}><h1${lead(name, /c$/.test(p.at)) > 0.86 ? ` style="--lead:${lead(name, /c$/.test(p.at))}"` : ""}>${esc(name)}</h1><p class="ask">${rich(ask)}</p></div>`;
@@ -61,10 +61,10 @@ export function stage(study, { name, ask, still = "", links = [], alt = "", fami
   const src = study.beats ?? study.stops ?? [];
   list.forEach((p, i) => { const b = src[i - 1]; if (study.flow && b) { p.stop = b.stop; p.go = typeof b.go === "number" ? families[b.go]?.primitives.map((x) => [x.name, x.href]) : b.go; } });
   return `<section class="run" style="height:calc(${((n - 1) * pace * 100).toFixed(0)}svh + 100lvh)" aria-label="${esc(name)}">
-<div class="stage" data-pose="title">${still ? `<picture>${still.wideA ? `<source type="image/avif" media="screen and (max-aspect-ratio: 86/100)" srcset="${still.tallA}" sizes="100vw" width="860" height="1864"><source type="image/avif" srcset="${still.wideA}" sizes="100vw" width="1600" height="1000">` : ""}<source media="screen and (max-aspect-ratio: 86/100)" srcset="${still.tall}" width="860" height="1864"><img class="still" src="${still.wide}" alt="${esc(alt)}" width="1600" height="1000" fetchpriority="high" decoding="async"></picture>` : ""}<canvas aria-hidden="true"></canvas>
+<div class="stage" data-pose="title"${worn(flood)}>${still ? `<picture>${still.wideA ? `<source type="image/avif" media="screen and (max-aspect-ratio: 86/100)" srcset="${still.tallA}" sizes="100vw" width="860" height="1864"><source type="image/avif" srcset="${still.wideA}" sizes="100vw" width="1600" height="1000">` : ""}<source media="screen and (max-aspect-ratio: 86/100)" srcset="${still.tall}" width="860" height="1864"><img class="still" src="${still.wide}" alt="${esc(alt)}" width="1600" height="1000" fetchpriority="high" decoding="async"></picture>` : ""}<canvas aria-hidden="true"></canvas>
 ${bar(links, moves)}
 <nav class="ticks" aria-label="Steps" style="--n:${n}">${list.map((p, i) => `<a href="#${i}" aria-label="${p.kind === "title" ? "Start" : p.kind === "play" ? "Try it" : "Step " + i}"></a>`).join("")}</nav>
-<div class="words">${list.map(say).join("\n")}${list[0]?.at === "br" ? "" : `<span class="nudge" aria-hidden="true">Scroll</span>`}</div>
+<div class="words"${on ? worn(on) : ""}>${list.map(say).join("\n")}${list[0]?.at === "br" ? "" : `<span class="nudge" aria-hidden="true">Scroll</span>`}</div>
 <div class="pushes">${study.audio ? `<button type="button" class="sound" aria-pressed="false">${esc(study.audioLabel ?? "Play sound")}</button>` : ""}</div>
 </div></section>`;
 }

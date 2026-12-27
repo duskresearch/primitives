@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stop h2 { font: 500 clamp(40px, 5.4vw, 92px)/.92 var(--serif); letter-spacing: -.028em; margin-bottom: .3em; }
 .stop .go { margin-top: 1.1em; display: flex; flex-wrap: wrap; gap: .35em 1.25em; font-size: clamp(14px, 1vw, 16px); } .stop .go a { border-bottom: 1px solid color-mix(in oklab, currentColor 34%, transparent); padding-bottom: 1px; transition: border-color .2s; } .stop .go a:hover { border-color: currentColor; }
 
-.ticks { position: absolute; z-index: 5; right: calc(var(--m) * .5 + var(--edge)); top: 50vh; top: 50svh; translate: 0 -50%; display: grid; justify-items: end; }
+.ticks { position: absolute; z-index: 3; /* under the grips: a mark is as wide as a finger, and a ring can lie there */ right: calc(var(--m) * .5 + var(--edge)); top: 50vh; top: 50svh; translate: 0 -50%; display: grid; justify-items: end; }
 .ticks a { display: grid; align-items: center; justify-items: end; width: 32px; height: min(24px, 80svh / var(--n)); } .ticks a::before { content: ""; width: 9px; height: 1px; background: var(--ink); opacity: .6; transition: width .35s var(--ease), opacity .35s; } .ticks a[aria-current]::before { width: 24px; opacity: 1; }
 .nudge { position: absolute; right: var(--m); bottom: var(--m); font-size: 13px; color: var(--soft); opacity: 0; transition: opacity .3s; } .stage[data-pose="title"] .nudge.free { opacity: 1; } .stage:has(.sound) .nudge { bottom: calc(var(--m) + 54px); }
 
@@ -93,6 +93,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* A finger leaves its hover behind. So what a pointer lights up is for pointers, and a finger gets an answer while it presses */
 @media (hover: hover) { .push:hover, .sound:hover, .ask-form button:hover { background: var(--ink); color: var(--ground); } .grip:hover::before { transform: scale(1.18); box-shadow: 0 0 0 9px color-mix(in oklab, var(--grip, var(--ink)) 16%, transparent); } .ticks a:hover::before { width: 16px; opacity: 1; } }
 @media (hover: none) { a:active { opacity: .66; } }
+@media (prefers-reduced-motion: no-preference) { .pushes.glides { transition: --ground .4s, --ink .4s, --soft .4s, bottom .45s cubic-bezier(.3, .7, .2, 1); } }
 .stage[data-at="br"] .pushes, .stage[data-buttons="left"] .pushes { right: auto; left: calc(var(--m) + var(--edge)); } .push:not(.on) { opacity: 0; visibility: hidden; position: absolute; }
 
 /* After the story */
