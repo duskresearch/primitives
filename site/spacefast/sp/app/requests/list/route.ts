@@ -2,6 +2,7 @@
 // HEAD is the script every page starts with. Without it Spacefast shows its own banner here and counts people who said no (found by review on 26 December 2026).
 import type { RouteCtx, RouteRequest, RouteResponse } from "spacepress/server";
 import { HEAD, OURS } from "../../../lib/data";
+import { MADE } from "../../../lib/made";
 
 export const access = "anyone";
 const safe = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -16,6 +17,6 @@ export async function GET(_request: RouteRequest, { db }: RouteCtx): Promise<Rou
     if (rows.length < 100) break;
   }
   items += Object.keys(OURS).filter((k) => !seen.includes(k)).map((k) => `<li>${safe(OURS[k] ?? "")}, no votes yet</li>`).join("");
-  const body = `<!doctype html><html lang="en"><head><script>${HEAD}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Requests, as a list | Primitives</title><style>body{margin:0;padding:8vh 6vw;background:#11100d;color:#efe6d2;font:18px/1.6 Georgia,serif}a{color:inherit}h1{font-weight:500}</style></head><body><h1>Requests</h1>${items ? `<ol>${items}</ol>` : "<p>The list is empty.</p>"}<p><a href="/requests">Back to Requests</a></p></body></html>`;
+  const body = `<!doctype html><html lang="en"><head><script>${HEAD}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="board" content="${MADE}"><title>Requests, as a list | Primitives</title><style>body{margin:0;padding:8vh 6vw;background:#11100d;color:#efe6d2;font:18px/1.6 Georgia,serif}a{color:inherit}h1{font-weight:500}</style></head><body><h1>Requests</h1>${items ? `<ol>${items}</ol>` : "<p>The list is empty.</p>"}<p><a href="/requests">Back to Requests</a></p></body></html>`;
   return { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", "cross-origin-opener-policy": "same-origin", "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" }, body };
 }

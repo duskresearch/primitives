@@ -219,9 +219,9 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     }
     for (const p of pushes) { p.el.classList.toggle("on", near >= p.from && near <= p.to); if (study.choices && p.b.set) { const is = String(differs.every((k) => !(k in p.b.set) || Math.abs((st.over[k]?.goal ?? st.state[k] ?? 0) - p.b.set[k]) < 1e-3)); if (p.is !== is) p.el.setAttribute("aria-pressed", (p.is = is)); } }
     audio?.unit.update?.(st.state, st.env);
-    if (dirty) stale = true; dirty = false; const doing = moving || easing || asked || (busy && !still) || audio || active, calmed = quiet.includes(near) && time - fired.beat > 12 && !Object.keys(st.over).length;
+    if (dirty) stale = true; dirty = false; const unsettled = moving || easing || asked || (busy && !still) || active, doing = unsettled || audio, calmed = quiet.includes(near) && time - fired.beat > 12 && !Object.keys(st.over).length;
     if (moving) crowned = -1; else if (audio && crowned !== near && !forced) { crowned = near; crown(); }
-    if (doing) stale = true; else if (stale && !forced) { crown(); tell(); }
+    if (unsettled) stale = true; else if (stale && !forced) { crown(); tell(); } // a sound can play for minutes, and what a button brought about is told as soon as the drawing has settled
     idle = !doing; if (!forced && seen && (doing || (study.live && !still && !pause.on && !calmed))) raf = requestAnimationFrame(frame);
   }
   function words(c, still) {

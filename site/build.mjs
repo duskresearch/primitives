@@ -12,7 +12,7 @@ import sharp from "sharp";
 import { fields as plan, hooks, parts, find } from "./plan.mjs";
 import { kin } from "./kin.mjs";
 import { check } from "./check.mjs";
-import { DRAWINGS, FIELDS, foil } from "./ideas.mjs"; import { curl } from "./engine/text.mjs"; import { drawingKey, keyOf } from "./spacefast/rules.mjs";
+import { DRAWINGS, FIELDS, foil } from "./ideas.mjs"; import { curl } from "./engine/text.mjs"; import { drawingKey, keyOf } from "./spacefast/rules.mjs"; import { PAGES, dropped, put, sources, sum, tree } from "./spacefast/package.mjs";
 import { stills, headers as headersOf, folderOf, fileOf, isBuilt } from "./stills.mjs";
 import { poses } from "./engine/stage.mjs";
 import { mix } from "./engine/color.mjs";
@@ -23,6 +23,8 @@ import { LIFTING, TURNING, opening, steps } from "./engine/opening.mjs";
 const here = dirname(fileURLToPath(import.meta.url)), few = process.argv.includes("--only") ? ((s) => (s === "all" ? plan.map((f) => f.slug) : s.split(",")))(process.argv[process.argv.indexOf("--only") + 1]) : null, dist = join(here, few ? ".shots/preview/dist" : "dist"), all = !!few || process.argv.includes("--all"), SITE = "https://primitiv.es", { esc, rich, plain, vars } = T;
 const titles = JSON.parse(readFileSync(join(here, "titles.json"), "utf8")); // what the browser tab and a search result say, where "Name: question" is too long or misses the words people type
 const save = (p, s) => { const f = join(dist, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); }, sha = (s) => createHash("sha1").update(s).digest("hex").slice(0, 10), t0 = Date.now(), step = (m) => console.log(`${((Date.now() - t0) / 1000).toFixed(1)}s  ${m}`);
+
+const from = few ? null : sources(PAGES); // what this is built from, for prepare.mjs and publish.mjs
 
 // 1. What is finished
 const halves = new Set(), problems = [], targetsOf = (f) => [f.slug, ...f.primitives.map((p) => p.href.slice(1))], live = [];
@@ -35,6 +37,8 @@ for (const f of plan) {
 }
 if (problems.length) { console.log("Left out because they do not pass:\n  " + problems.join("\n  ")); }
 if (!live.length) { console.log("Nothing is finished yet. Use --all to look at what exists."); process.exit(1); }
+// A field that was public stays public. A new one may be left out until it is finished
+if (!all) { const gone = dropped(live.flatMap((f) => [f.href, ...f.primitives.map((p) => p.href)])); if (gone.length) { console.log("✗ Readers have these addresses, and this build would drop them (site/addresses.json):\n✗ " + gone.join("\n✗ ")); process.exit(1); } }
 // 2. Pictures. A preview (--all) keeps a page's last good pictures if it is being edited right now; --quick redraws nothing that has pictures.
 const wanted = live.flatMap((f) => targetsOf(f).filter((t) => isBuilt(t) && !halves.has(t))), hasPics = (t) => existsSync(join(folderOf(t), "meta.json"));
 const drew = await stills(all && (few || process.argv.includes("--quick")) ? wanted.filter((t) => !hasPics(t)) : wanted);
@@ -236,4 +240,6 @@ for (const p of written.filter((p) => p !== "/requests")) {
 }
 const named = {}; for (const p of written) { const t = p === "/requests" ? "Requests | Primitives" : readFileSync(join(dist, p === "/" ? "index.html" : p.slice(1) + ".html"), "utf8").match(/<title>([^<]*)/)[1].replace(/&[a-z#0-9]+;/g, "'"); if (t.length > 66) bad.push(`${p} has a title of ${t.length} characters: give it a shorter one in titles.json`); if (named[t]) bad.push(`${p} and ${named[t]} have the same title`); named[t] = p; }
 if (bad.length) { console.log("✗ " + [...new Set(bad)].slice(0, 40).join("\n✗ ")); if (!few) process.exit(1); }
+// Last of all, what was built and from what. Without this record, or when a file has changed since, prepare.mjs refuses the build
+if (!few) { const now = sources(PAGES), dirty = [...new Set([...from.dirty, ...now.dirty, ...(from.stamp === now.stamp ? [] : ["the sources, while this was built"]), ...(all ? ["a build with --all, which is only for looking"] : [])])]; put(join(dist, "../gen/build.json"), JSON.stringify({ commit: from.commit, sources: from.stamp, dirty, dates: sum(readFileSync(datesFile)), requests: sum(readFileSync(join(dist, "../gen/requests.json"))), files: tree(dist) })); }
 step(`${written.length} pages in site/dist`);

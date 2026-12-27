@@ -26,8 +26,8 @@ export default {
   ],
   play: { say: "Change the pegs. In one of these pairs the blue drum never lands on its own, and the two rhythms melt into one. Find it.", at: "tl", set: { yaw: 24, tallYaw: 52, pitch: 48, steps: 1, join: 0 }, frame: [-460, -250, 680, 470], tall: [-210, -270, 390, 520], tallRoom: [0, 0.16, 1, 0.82] },
   choices: true, buttons: [
-    { name: "p32", label: "3 and 2", from: 7, says: "Three red marks and two blue ones in six steps. They land together once a turn", set: { three: 3, two: 2 } }, { name: "p43", label: "4 and 3", from: 7, says: "Four red marks and three blue ones in twelve steps. They land together once a turn", set: { three: 4, two: 3 } },
-    { name: "p42", label: "4 and 2", from: 7, says: "Four red marks and two blue ones in four steps. Every blue mark lands beside a red one", set: { three: 4, two: 2 } }, { name: "p54", label: "5 and 4", from: 7, says: "Five red marks and four blue ones in twenty steps. They land together once a turn", set: { three: 5, two: 4 } },
+    { name: "p32", label: "3 and 2", from: 7, lasts: 0, says: "Three red marks and two blue ones in six steps. They land together once a turn", set: { three: 3, two: 2 } }, { name: "p43", label: "4 and 3", from: 7, lasts: 0, says: "Four red marks and three blue ones in twelve steps. They land together once a turn", set: { three: 4, two: 3 } },
+    { name: "p42", label: "4 and 2", from: 7, lasts: 0, says: "Four red marks and two blue ones in four steps. Every blue mark lands beside a red one", set: { three: 4, two: 2 } }, { name: "p54", label: "5 and 4", from: 7, lasts: 0, says: "Five red marks and four blue ones in twenty steps. They land together once a turn", set: { three: 5, two: 4 } },
   ],
   // a high block for red and a lower one for blue. Their pitches are three to two as well
   audioLabel: "Hear the drums",

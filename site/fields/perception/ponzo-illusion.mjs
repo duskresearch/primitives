@@ -7,6 +7,7 @@ import { bar, calipers } from "./parts.mjs";
 const C = 1000, W = 574, T = 26, NEAR = 640, FAR = (NEAR + T / 2) / 3 - T / 2, MIDDLE = 2.63, UP = 5.26, RAIL = 0.14;
 const depthOf = (y) => ((1 - RAIL) * C) / (y + T / 2); // how far off a bar lies, if it is drawn y below the horizon
 const meters = (z) => (2 * W * z) / C;
+const BUS = ((1 - RAIL) * 2 * W) / 12 - T / 2; // where the far bar is as long as a bus. On a phone one pixel is a third of a meter there, so the bar catches on it and a finger can't slip past
 
 function camera(rise) {
   const a = (rise * TAU) / 4, c = Math.cos(a), s = Math.sin(a), cy = c + UP * s, cz = MIDDLE * (1 - c) - 1.2 * Math.sin(2 * a);
@@ -31,7 +32,7 @@ export default {
     { say: "Roll up the land and leave two slanted lines. The brain still seems to read them as distance, and stretches the far bar to match. On the page the bars are equal.", at: "r", room: [0, 0, 0.72, 1], set: { cal: -900, bare: 1 }, frame: [-340, -70, 690, 780], tall: [-300, -30, 600, 730] },
   ],
   play: { say: "The number is how long a real bar would be out there. Slide the far bar to where it would be as long as a city bus, 12 meters.", at: "tl", room: [0, 0, 1, 1], set: { cal: -900, bare: 0, up: 118, real: 1 }, frame: [-700, -285, 1400, 975], tall: [-306, -80, 612, 860], low: { frame: [-700, -521, 1400, 1100] } },
-  handles: [{ key: "up", min: 30, max: 575, label: "Place of the far bar on the page", from: 8, value: (s) => { const z = depthOf(s.up); return `A real bar there would be ${meters(z).toFixed(1)} meters long, ${Math.round(2 * z)} meters down the track`; }, at: (s) => [0, s.up] }],
+  handles: [{ key: "up", min: 30, max: 575, fine: 125, label: "Place of the far bar on the page", from: 8, value: (s) => { const z = depthOf(s.up); return `A real bar there would be ${meters(z).toFixed(1)} meters long, ${Math.round(2 * z)} meters down the track`; }, at: (s) => [0, s.up], drag: ([, y]) => (Math.abs(y - BUS) < 1.5 ? BUS : y) }],
   thumb: 0, strip: [1, 3, 6, 7],
   draw(g, s, { look, view, px, tall }) {
     const [x0, y0, x1, y1] = view, cam = camera(s.rise), { q, scale, ground, cz, horizon } = cam, b = phase(s.bare, 0.45, 1);

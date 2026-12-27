@@ -16,7 +16,8 @@ const NO_LINKS = "No links, please. A word or two is enough, like Beekeeping.";
 const MOST_VOTES = 150;
 const MOST_HELD = 400;
 const FULL = "Many ideas are waiting to be read. Please ask again in a few days.";
-const ENOUGH = "You have used all your votes. Take one back to vote for something else.";
+// An idea that waits to be read holds a vote too, and nobody can take that one back: it shows nowhere. So this must not promise that there is one to take back
+const ENOUGH = "You have used all 150 votes. Ideas that still wait to be read count too. If one of your votes shows on this page, you can take it back and use it again.";
 const checkKey = (voter: string): void => {
   if (voter.length < 16 || voter.length > 64) throw new HttpError(422, "invalid_input", "Reload the page and try again.");
 };

@@ -45,7 +45,7 @@ export function tidy(text: string): string {
 /** An address of any kind, also one that is spelled out: example.com, t.me/x, www example, example dot com. U.S. constitution, Node.js and 3.5 mm are none. */
 export function linkish(name: string): boolean {
   const t = name.toLowerCase();
-  if (t.includes("://") || t.includes("//") || t.includes("www") || t.includes("@") || t.includes("http:") || t.includes("https:")) return true; // AC/DC, TCP/IP and HTTPS are no links
+  if (t.includes("://") || t.includes("//") || t.includes("www") || t.includes("@") || /https?:[^ ]/.test(t)) return true; // AC/DC, TCP/IP, HTTPS and "HTTPS: how does it work?" are no links
   if (/[a-z0-9]\.[a-z][a-z0-9-]*\//.test(t) || /[a-z0-9]\.(com|net|org|io|co|app|dev|xyz|shop|store|site|online|info|biz|me|ly|gg|tv|to|cc|ai|link|live|club|top|vip|win|bet|ru|cn|de|nl|uk|us|eu|in|fr|es|it|pl|br)\b/.test(t)) return true;
   if (/\bdot (com|net|org|io|co|app|dev|xyz|shop|site|online|info|biz)\b/.test(t)) return true;
   return /[0-9]{5,}/.test(t);

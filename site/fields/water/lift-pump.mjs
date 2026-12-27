@@ -8,10 +8,10 @@ const M = 50, H = 10.33 * M; // H is the column of water that ordinary air can h
 const RB = 28, RP = 10, K = (RB / RP) ** 2, S = 64, Y0 = 0.4, TH = 14, YS = 92, YB = -12; // barrel, pipe, how many times wider, stroke, lowest piston, its thickness, height of the spout, floor of the barrel
 const STEP = 40, LAST = 24, FOOT = 650, END = 694;
 const lift = (w) => Y0 + (S * (1 - Math.cos(Math.PI * w))) / 2; // height of the piston after w half strokes: 0 down, 1 up, 2 down
-const memo = new Map();
+const memo = new Map(), deep = (d) => Math.round(d * 2) / 2; // the pump is worked out for every centimeter of depth
 /** The whole life of the pump for a well d units deep, half stroke by half stroke. Volumes are counted in centimeters of pipe. */
 function strokes(d) {
-  const key = Math.round(d * 2) / 2; if (memo.has(key)) return memo.get(key);
+  const key = deep(d); if (memo.has(key)) return memo.get(key);
   const L = key, high = (v) => (v <= L ? v : L + (v - L) / K); let np = L, nb = K * Y0, W = 0, A = 0, out = 0, thru = 0, vf = 0, vp = 0; const list = [];
   for (let i = 0; i <= LAST * STEP; i++) {
     const w = i / STEP, y = lift(w), V = L + K * y, up = Math.ceil(w) % 2 === 1, dead = Math.max(1e-6, L - W); let f = 0, p = 0, q = 0, Pp = W < L ? np / dead : 1 - high(W) / H, Pb = nb / Math.max(1e-3, V - Math.max(L, W));
@@ -78,7 +78,7 @@ export default {
   ],
   play: { say: "Work the handle until water pours. Then drag the water in the well lower, and find the depth where no pumping helps.", at: "l", set: { run: 0, d: 6, work: 1, arrows: 1, deep: 1, rise: 1, dye: 1 }, frame: [-225, -335, 450, 1032], tall: [-240, -335, 480, 1032], low: { at: "bl" } },
   handles: [
-    { key: "work", min: 0, max: LAST, label: "Strokes of the handle", onward: true, from: 8, value: (s) => { const m = after(s.work, s.d * M), n = Math.ceil(s.work / 2 - 0.01); return s.work < 0.02 ? `Nobody has pumped yet, and the water is ${s.d.toFixed(1)} meters below the pump` : `${n === 1 ? "1 stroke" : `${n} strokes`}, and ${m.out > 0.05 ? "water has poured from the spout" : m.h / M > s.d + 0.005 ? "the water is in the pump" : `the water is ${(m.h / M).toFixed(1)} meters up the pipe, with ${(s.d - m.h / M).toFixed(1)} to go`}`; }, at: (s, env) => grip(lean(pump(s, env.t).y), LONG - 10),
+    { key: "work", min: 0, max: LAST, label: "Strokes of the handle", onward: true, from: 8, value: (s) => { const m = after(s.work, s.d * M), to = (deep(s.d * M) - m.h) / M, n = Math.ceil(s.work / 2 - 0.01); return s.work < 0.02 ? `Nobody has pumped yet, and the water is ${s.d.toFixed(1)} meters below the pump` : `${n === 1 ? "1 stroke" : `${n} strokes`}, and ${m.out > 0.05 ? "water has poured from the spout" : to <= 0 ? "the water is in the pump" : `the water is ${(m.h / M).toFixed(1)} meters up the pipe, with ${to < 0.1 ? "less than 0.1" : to.toFixed(1)} to go`}`; }, at: (s, env) => grip(lean(pump(s, env.t).y), LONG - 10),
       drag: ([x, y], s) => { const a = clamp(Math.atan2(y - PIN[1], Math.max(8, PIN[0] - x)) - DROOP, lean(Y0), lean(Y0 + S)), h = YB - TH - ROD - joint(a), f = Math.acos(clamp(1 - (2 * (h - Y0)) / S, -1, 1)) / Math.PI; let best = s.work, cost = Infinity; const back = s.work % 1 > 0.6 ? 30 : 4; /* a stroke that is most of the way done stays done when the hand turns early */ for (let k = 0; k <= LAST / 2; k++) for (const w of [2 * k - f, 2 * k + f]) { if (w < 0 || w > LAST) continue; const c = w >= s.work ? w - s.work : back * (s.work - w); if (c < cost) { cost = c; best = w; } } return best; } },
     { key: "d", min: 3, max: 12, label: "Depth of the water, in meters", from: 8, value: (s) => `The well water is ${s.d.toFixed(1)} meters down, and ${Math.min(s.d, after(s.work, s.d * M).h / M).toFixed(1)} meters of water stand in the pipe`, at: (s) => [82, YB + s.d * M] },
   ],
