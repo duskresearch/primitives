@@ -128,7 +128,7 @@ export default {
   notes: {
     answer: "Beaks in a flock are never all alike, and chicks take after their parents. When food changes, some birds can eat and others starve. Only the living have chicks, so the next flock is made from the winners' beaks. Each bird keeps the beak it grew. The flock as a whole shifts. Charles Darwin called this natural selection.",
     meet: [["Germs", "An antibiotic kills the bacteria it can kill. The few it can't are the ones that multiply, and in time the drug can stop working."], ["The Galápagos", "Peter and Rosemary Grant began measuring the finches of one small island, Daphne Major, in 1973. They saw beaks shift within a few years."], ["Dogs", "People did the choosing here. Pick the smallest pups to breed from, again and again, and a wolf's line ends in a chihuahua."], ["Weeds", "A field sprayed with the same weedkiller every year can end up full of the few plants that could stand it."]],
-    number: ["1977", "The dry year on Daphne Major when the flock's beaks shifted, in time for two scientists to measure it."],
+    number: ["1977", "The dry year on Daphne Major when the flock's beaks shifted, in time for [two scientists to measure it](https://doi.org/10.1126/science.214.4516.82)."],
     wrong: ["Birds grew deeper beaks because they needed them.", "Needing a deep beak grows nothing. Some birds already had one, by chance and by birth, and they were the ones that lived."],
     about: { name: "Natural selection", wiki: "https://en.wikipedia.org/wiki/Natural_selection" }, see: ["cells/mutation", "cells/camouflage", "animals/predators-and-prey"],
   },

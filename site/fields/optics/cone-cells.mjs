@@ -89,7 +89,7 @@ export default {
       ["Dogs", "A dog has two kinds of cone cell, one for blue and one for yellow-green. It has trouble picking out a red ball on green grass by its color."],
       ["Color blindness", "In about 1 man in 12 with family roots in northern Europe, the red kind and the green kind answer too much alike, or one is missing, so red and green are easy to mix up. In most other places it is rarer."],
     ],
-    number: ["1802", "The year Thomas Young argued that the eye needs only three kinds of color detector. He had never seen one. The three kinds were first measured in single human cells in 1964."],
+    number: ["1802", "The year Thomas Young argued that the eye needs only three kinds of color detector. He had never seen one. The three kinds were first [measured in single human cells](https://doi.org/10.1126/science.144.3614.45) in 1964."],
     wrong: ["The red kind of cell sees red.", "It answers yellow-green light best. It is called red because it reaches farther into the red than the other two. No cell sees a color by itself."],
     about: { name: "Cone cell", wiki: "https://en.wikipedia.org/wiki/Cone_cell" }, see: ["optics/additive-color", "optics/afterimage", "color/color-blindness", "photography/bayer-filter"],
   },

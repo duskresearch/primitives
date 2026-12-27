@@ -92,7 +92,7 @@ export default {
     meet: [
       ["The panda on the WWF logo", "No line runs along the top of its head or its back. The black patches stop, and you see the rest of the bear."],
       ["Cats", "In a small home test in 2020, pet cats sat inside a real square 8 times. They sat inside a square made only of four notched corners 7 times."],
-      ["Other animals", "Experiments suggest that bees, owls and monkeys also see edges where none are drawn."],
+      ["Other animals", "[Experiments](https://doi.org/10.1007/s00359-002-0306-x) suggest that bees, owls and monkeys also see edges where none are drawn."],
     ],
     number: ["0", "How many sides are drawn between the discs. The brain supplies all three."],
     wrong: ["The triangle is a lighter shade than the page.", "It is the same sheet and the same color. The extra brightness comes with the edges, and both go out when the discs turn."],

@@ -45,7 +45,7 @@ export default {
       ["Cropping", "A picture taken with the subject in the middle can still be moved onto a third afterward, by trimming one side."],
     ],
     number: ["2 : 1", "How the picture is divided when the subject stands on a third. One side is twice the other."],
-    wrong: ["Every good picture follows the rule of thirds.", "Researchers who measured large sets of admired photographs and paintings found it plays a small part, if any. It is a quick way to leave the middle, and a centered picture can be the right one."],
+    wrong: ["Every good picture follows the rule of thirds.", "Researchers who [measured large sets](https://doi.org/10.1163/22134913-00002024) of admired photographs and paintings found it plays a small part, if any. It is a quick way to leave the middle, and a centered picture can be the right one."],
     about: { name: "Rule of thirds", wiki: "https://en.wikipedia.org/wiki/Rule_of_thirds" }, see: ["design/visual-weight", "design/grid", "perception/figure-and-ground"],
   },
 };

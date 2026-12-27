@@ -87,7 +87,7 @@ export default {
     answer: "Clocks that move run slow, so a twin who flies to a star and back at close to the speed of light lives through fewer years. Both twins agree on this at the end, because only one of them turned around. A straight way through space and time holds the most years. Away from gravity, any trip out and back holds fewer.",
     meet: [
       ["A year in orbit", "Astronaut Scott Kelly spent 340 days on the Space Station while his twin brother Mark stayed on Earth. He came back between 8 and 9 milliseconds younger than he would have been."],
-      ["Clocks on airliners", "In 1971 two scientists flew atomic clocks around the world on ordinary passenger jets. The clocks came home changed by billionths of a second, as predicted."],
+      ["Clocks on airliners", "In 1971 two scientists [flew atomic clocks](https://doi.org/10.1126/science.177.4044.168) around the world on ordinary passenger jets. The clocks came home changed by billionths of a second, as predicted."],
       ["Particles in a ring", "Muons live about 2 millionths of a second. Kept circling at nearly the speed of light in a ring at CERN, they lasted almost 30 times as long."],
     ],
     number: ["30 : 50", "Years for the traveler and years at home, for a round trip at 80 percent of the speed of light. Everyday trips change clocks too, by amounts too small to notice."],

@@ -62,7 +62,7 @@ export default {
       ["[Vowels](/language/vowel)", "Sing one long note and slide from ee to oo. The note stays the same. Your mouth changes which harmonics come out strongest."],
       ["A violin mute", "It is a small clip that sits on the bridge. Its extra weight holds back the high harmonics most, so the violin sounds softer and darker."],
       ["An electric organ", "On a Hammond organ the player slides small bars in and out. Each one adds more or less of a single smooth wave, much like the ribbons on the last screen here."],
-      ["The first moment", "The scrape of the bow and the puff of breath count too. When researchers cut the start off recorded notes, listeners found it harder to name the instrument. The ribbons here show only the steady part that follows."],
+      ["The first moment", "The scrape of the bow and the puff of breath count too. When researchers [cut the start off](https://doi.org/10.1121/1.1919317) recorded notes, listeners found it harder to name the instrument. The ribbons here show only the steady part that follows."],
     ],
     number: ["1/5", "The strength of a bowed string's fifth harmonic next to its first. The eighth is 1/8. On a flute playing the same A, the fifth is weaker still. A violin's wooden body then makes some harmonics stronger and others weaker."],
     about: { name: "Timbre", wiki: "https://en.wikipedia.org/wiki/Timbre" }, see: ["music/harmonics", "music/bow", "music/sound-wave"],

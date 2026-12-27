@@ -128,7 +128,7 @@ export default {
       ["Table tennis", "The ball weighs 2.7 grams, so air bends its path easily. A topspin loop dips onto the table, then jumps forward off it."],
       ["Red clay", "Clay is crushed brick, a rough surface that rubs harder than grass. That is why a flat shot slows down so much in Paris and skids on through at Wimbledon."],
     ],
-    number: ["3,200", "Turns a minute: the average spin of Rafael Nadal's forehand, measured from high-speed film by the tennis researcher John Yandell."],
+    number: ["3,200", "Turns a minute: the average spin of Rafael Nadal's forehand, [measured from high-speed film](https://www.insidetennis.com/2009/08/john-yandell-san-franciscos-pioneer-researcher-cuttingedge-videographer-unique-perspective/) by the tennis researcher John Yandell."],
     wrong: ["Topspin itself makes the ball bounce higher.", "At the same speed and angle, a topspin ball rises no higher than a flat one. It keeps more of its forward speed, so it leaves at a flatter angle. Heavy topspin shots do climb high, because they arc up and then drop steeply onto the court."],
     about: { name: "Topspin", wiki: "https://en.wikipedia.org/wiki/Topspin" }, see: ["sports/magnus-effect", "mechanics/static-friction", "wheels/contact-patch"],
   },

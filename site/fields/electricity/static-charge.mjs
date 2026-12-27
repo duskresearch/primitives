@@ -125,7 +125,7 @@ export default {
     meet: [
       ["Doorknobs", "Walking on a dry carpet can move electrons between your shoes and the floor. Your body keeps the difference until your finger comes near metal, and then it jumps."],
       ["Laser printers", "A drum is charged all over, and the printer's light wipes the charge off wherever the page will be black. In most printers the black powder sticks only there, and heat melts it onto the paper."],
-      ["An open question", "Electrons are the usual explanation. When rubber rubs on hair, charged atoms and tiny torn-off specks may carry some of the charge too, and researchers still argue about how much."],
+      ["An open question", "Electrons are the usual explanation. When rubber rubs on hair, charged atoms and tiny torn-off specks may carry some of the charge too, and [researchers still argue](https://doi.org/10.1038/s41570-019-0115-1) about how much."],
       ["The word itself", "Greeks knew that rubbed amber picks up bits of straw. Their word for amber, elektron, gave us electricity and the electron."],
     ],
     number: ["10¹²", "A trillion. That is about how many electrons a few good rubs can move onto a balloon."],

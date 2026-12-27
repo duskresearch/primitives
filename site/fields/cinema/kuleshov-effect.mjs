@@ -66,7 +66,7 @@ export default {
       ["Lev Kuleshov", "The Russian filmmaker wrote that he joined one shot of the star Ivan Mozzhukhin to some soup, a girl and a child's coffin. Others remembered the shots differently, and no copy of the film is known to survive."],
       ["Alfred Hitchcock", "In an interview he showed himself squinting, then a mother with a baby, then himself smiling, and he seemed kind. With a woman in a bikini in the middle, the same smile seemed creepy."],
       ["In the laboratory", "A test with 137 viewers in 1992 did not find the effect. A careful one with 24 short films in 2016 did, though the change was modest."],
-      ["Music", "Sound can do the same work. In a study from 2017, happy or sad music changed the feeling that people saw in one and the same face."],
+      ["Music", "Sound can do the same work. In [a study from 2017](https://doi.org/10.1177/0301006616682754), happy or sad music changed the feeling that people saw in one and the same face."],
     ],
     wrong: ["The actor is playing hunger, then sorrow, then love.", "He is playing nothing. It is the same piece of film each time, and what comes after it does the acting."],
     about: { name: "Kuleshov effect", wiki: "https://en.wikipedia.org/wiki/Kuleshov_effect" }, see: ["optics/simultaneous-contrast", "perception/ebbinghaus-illusion", "cinema/match-cut", "cinema/180-degree-rule"],

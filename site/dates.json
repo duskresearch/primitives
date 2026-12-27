@@ -35,9 +35,9 @@
   "last": "2026-12-27"
  },
  "ai/embedding": {
-  "key": "55157a9c2e",
+  "key": "cae8e152cd",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "ai/feedback": {
   "key": "2f99718441",
@@ -80,9 +80,9 @@
   "last": "2026-12-27"
  },
  "animals/ant-trail": {
-  "key": "43a3d8ae12",
+  "key": "0aea94b280",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "animals/compound-eye": {
   "key": "7c09baf98c",
@@ -115,9 +115,9 @@
   "last": "2026-12-27"
  },
  "animals/metamorphosis": {
-  "key": "141b9dad88",
+  "key": "fbfe1fb677",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "animals/night-eyes": {
   "key": "ba1a666258",
@@ -375,9 +375,9 @@
   "last": "2026-12-26"
  },
  "body/joints": {
-  "key": "705de59526",
+  "key": "90111cab5a",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "body/lungs": {
   "key": "3b42311904",
@@ -490,7 +490,7 @@
   "last": "2026-12-25"
  },
  "cartography/dead-reckoning": {
-  "key": "acadcfa0ae",
+  "key": "f28e2ea415",
   "first": "2026-12-25",
   "last": "2026-12-27"
  },
@@ -585,7 +585,7 @@
   "last": "2026-12-26"
  },
  "cells/natural-selection": {
-  "key": "7502762b31",
+  "key": "128958b6c1",
   "first": "2026-12-25",
   "last": "2026-12-27"
  },
@@ -810,9 +810,9 @@
   "last": "2026-12-25"
  },
  "cinema/kuleshov-effect": {
-  "key": "b31636a9fe",
+  "key": "a1886e2a87",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "cinema/match-cut": {
   "key": "fe421d2281",
@@ -1320,9 +1320,9 @@
   "last": "2026-12-26"
  },
  "economics/price-floor": {
-  "key": "ae24bcc858",
+  "key": "94960d321c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "economics/prisoners-dilemma": {
   "key": "7138dbbfe3",
@@ -1410,9 +1410,9 @@
   "last": "2026-12-27"
  },
  "electricity/static-charge": {
-  "key": "8023fc09e8",
+  "key": "a3841e4a3c",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "electricity/transformer": {
   "key": "11080ace32",
@@ -1785,7 +1785,7 @@
   "last": "2026-12-26"
  },
  "language/syllable": {
-  "key": "c82548c196",
+  "key": "9a3cdac702",
   "first": "2026-12-25",
   "last": "2026-12-27"
  },
@@ -2255,7 +2255,7 @@
   "last": "2026-12-27"
  },
  "music/minor-triad": {
-  "key": "312e65fae9",
+  "key": "69f0c36b3a",
   "first": "2026-12-25",
   "last": "2026-12-27"
  },
@@ -2300,14 +2300,14 @@
   "last": "2026-12-27"
  },
  "music/syncopation": {
-  "key": "db73fcbc1e",
+  "key": "c45f4c21b2",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "music/timbre": {
-  "key": "bc1bd9cfb5",
+  "key": "0ffe3e03a9",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "music/tritone": {
   "key": "58bac302c2",
@@ -2440,9 +2440,9 @@
   "last": "2026-12-26"
  },
  "optics/cone-cells": {
-  "key": "3b17a18a24",
+  "key": "08bdd5a4c3",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "optics/depth-of-field": {
   "key": "a176c81623",
@@ -2555,9 +2555,9 @@
   "last": "2026-12-26"
  },
  "perception/cafe-wall": {
-  "key": "629f50a434",
+  "key": "2960d1ad21",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "perception/checker-shadow": {
   "key": "6ddd4bed2a",
@@ -2580,9 +2580,9 @@
   "last": "2026-12-25"
  },
  "perception/kanizsa-triangle": {
-  "key": "0afb8f5478",
+  "key": "93a3f58257",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-27"
  },
  "perception/mach-bands": {
   "key": "ed0e1f1d13",
@@ -2705,9 +2705,9 @@
   "last": "2026-12-27"
  },
  "photography/rule-of-thirds": {
-  "key": "18d3121aa7",
+  "key": "119d3e183e",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "photography/shutter": {
   "key": "219d92fd92",
@@ -2880,7 +2880,7 @@
   "last": "2026-12-26"
  },
  "spacetime/gravitational-lensing": {
-  "key": "9d086bdf4b",
+  "key": "18c4e7c9f5",
   "first": "2026-12-25",
   "last": "2026-12-27"
  },
@@ -2895,7 +2895,7 @@
   "last": "2026-12-27"
  },
  "spacetime/light-clock": {
-  "key": "9793e9c1bd",
+  "key": "5c6f7ae2ca",
   "first": "2026-12-25",
   "last": "2026-12-27"
  },
@@ -2910,9 +2910,9 @@
   "last": "2026-12-26"
  },
  "spacetime/slow-clocks": {
-  "key": "d2ebb7c000",
+  "key": "a3d486d8e4",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "spacetime/speed-of-light": {
   "key": "d11ba956bf",
@@ -2920,7 +2920,7 @@
   "last": "2026-12-27"
  },
  "spacetime/twin-paradox": {
-  "key": "270041c738",
+  "key": "f70e7e9523",
   "first": "2026-12-25",
   "last": "2026-12-27"
  },
@@ -2935,9 +2935,9 @@
   "last": "2026-12-27"
  },
  "sports/fosbury-flop": {
-  "key": "6a8923ddbe",
+  "key": "1ee045d32f",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "sports/knuckleball": {
   "key": "a081058d93",
@@ -2975,9 +2975,9 @@
   "last": "2026-12-26"
  },
  "sports/topspin": {
-  "key": "09dd291e55",
+  "key": "44e35b310f",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "statistics": {
   "key": "3e8eb4ca87",

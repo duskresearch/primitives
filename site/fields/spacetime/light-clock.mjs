@@ -64,7 +64,7 @@ export default {
   notes: {
     answer: "The clock ticks when a flash of light hits a mirror. If the clock moves past you, the flash has to run along a slope, which is a longer way. Light never goes faster to make up for it, so every tick takes longer. Everything on board slows by the same amount, because time itself runs slower there. Physicists call this time dilation.",
     meet: [
-      ["Around the world in 1971", "Two scientists took four atomic clocks around the world on ordinary airliners. Back home, the clocks were off by billionths of a second, as speed and height together said they should be."],
+      ["Around the world in 1971", "Two scientists took [four atomic clocks](https://doi.org/10.1126/science.177.4044.168) around the world on ordinary airliners. Back home, the clocks were off by billionths of a second, as speed and height together said they should be."],
       ["Clocks in orbit", "Satellites that guide your phone fly at about 3.9 kilometers per second. Their speed alone makes their clocks lose 7 millionths of a second a day, and engineers allow for it."],
       ["Particles that live longer", "Muons fall apart after about 2 millionths of a second. In a ring at CERN they circled at 99.94 percent of the speed of light, and lasted 29 times as long."],
     ],

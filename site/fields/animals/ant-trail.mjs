@@ -52,7 +52,7 @@ export default {
       ["Stuck in a habit", "In a lab test, a shorter bridge was opened after Argentine ants already had a strong trail. Most of them kept to the long one."],
       ["The ant mill", "Army ants cut off from the main column can end up following each other in a circle, round and round, until they die of exhaustion."],
     ],
-    number: ["1989", "The year scientists in Brussels showed this with Argentine ants and a bridge that had a short branch and a long one."],
+    number: ["1989", "The year scientists in Brussels [showed this](https://doi.org/10.1007/BF00462870) with Argentine ants and a bridge that had a short branch and a long one."],
     wrong: ["A scout or a queen works out the best route and tells the others.", "No ant has to know the route. Most follow the stronger smell and add a little more."],
     about: { name: "Trail pheromone", wiki: "https://en.wikipedia.org/wiki/Trail_pheromone" }, see: ["animals/flocking", "animals/waggle-dance", "internet/routing"],
   },
