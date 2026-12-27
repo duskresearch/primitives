@@ -78,7 +78,7 @@ export function notes(study, { strip = [], see = [], address = "" }) {
 ${strip.length ? `<div class="strip">${strip.map((s) => `<figure data-say="${esc(plain(s.say))}"><img src="${s.at ?? s.src}"${s.set ?? ""} alt="${esc(s.alt)}" width="800" height="800" loading="lazy" decoding="async"></figure>`).join("")}</div>` : `<div class="strip" style="height:1px"></div>`}
 <div class="facts">
 ${n.meet?.length ? `<div class="meet"><h2>Where you meet it</h2><dl>${n.meet.map(([a, b]) => `<div><dt>${rich(a)}</dt><dd>${rich(b)}</dd></div>`).join("")}</dl></div>` : ""}
-<div class="num">${n.number ? `<p class="big">${rich(n.number[0])}</p><p>${rich(n.number[1])}</p>` : ""}${n.wrong ? `<div class="wrong"><h2>Easy to get wrong</h2><q>${rich(n.wrong[0])}</q><p>${rich(n.wrong[1])}</p></div>` : ""}</div>
+<div class="num">${n.number ? `<p class="big">${rich(n.number[0])}</p><p>${rich(n.number[1])}</p>` : ""}${n.wrong ? `<div class="wrong"><h2>Easy to get wrong</h2><q><span data-nosnippet>${rich(n.wrong[0])}</span></q><p>${rich(n.wrong[1])}</p></div>` : ""}</div>
 ${see.length || n.about ? `<p class="see">${see.length ? "<span>See also</span>" : ""}${see.map((s) => `<a href="${s.href}">${esc(s.name)}${s.field ? ` <i>${esc(s.field)}</i>` : ""}</a>`).join("")}${n.about?.wiki ? `<a class="ref" href="${n.about.wiki}" rel="noopener">${esc(n.about.name)} on Wikipedia</a>` : ""}</p>` : ""}
 </div></section>`;
 }
