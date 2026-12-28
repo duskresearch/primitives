@@ -1,5 +1,7 @@
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;background:#11100d}
 :root{--m:max(clamp(20px,3.6vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--paper:#efe5cd;--black:#11100d;--cream:#efe6d2;--now:#1d1a17;--serif:"EB Garamond",Garamond,Georgia,serif}
+/* the height that is free of the browser's bars, and what the bars can take. See engine/page.css and engine/height.mjs */
+:root{--tall:100vh;--bars:0px}@supports (height:100dvh){:root{--tall:min(100svh,100dvh);--bars:calc(100lvh - var(--tall))}}
 body{background:var(--black);color:var(--cream);font:16px/1.5 "Libre Franklin","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}button{all:unset;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:2px}
@@ -24,7 +26,7 @@ h1{font:500 clamp(58px,7.6vw,134px)/.9 var(--serif);letter-spacing:-.028em;margi
 .say .words{bottom:auto;top:50%;translate:0 -50%;width:min(27.5vw,470px)}.say p{font:500 clamp(30px,3.1vw,54px)/1.1 var(--serif);letter-spacing:-.016em;text-wrap:balance}.say .small{font:400 16px/1.5 "Libre Franklin",Arial,sans-serif;letter-spacing:0;margin-top:20px}
 .say#lamp{color:var(--cream)}.js .say{color:inherit}
 /* the questions, as they are set by hand. Their words are real text that lies over the letters of the drawing, and shows only where nothing is drawn */
-.q{background:var(--ground);color:var(--ink)}.page{position:absolute;inset:0 0 auto;height:100vh;height:100svh;container:hold/size;overflow:hidden}
+.q{background:var(--ground);color:var(--ink)}.page{position:absolute;inset:0 0 auto;height:var(--tall);container:hold/size;overflow:hidden}
 .ask,.tag{--k:min(100cqw / 1440,100cqh / 900)}.ask{position:absolute;inset:0;font:500 1em/1 var(--serif);font-kerning:normal}.w{position:absolute;white-space:pre;margin-top:-.8545em}
 .tag{position:absolute;left:calc(50cqw - 668*var(--k));bottom:calc(50cqh - 420*var(--k));display:flex;align-items:baseline;gap:calc(20*var(--k));font-size:max(15px,calc(17*var(--k)));line-height:1.2}
 .tag .of{font:500 max(28px,calc(46*var(--k)))/1 var(--serif);letter-spacing:-.018em}.tag .more{padding:8px 0;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
@@ -37,11 +39,11 @@ h1{font:500 clamp(58px,7.6vw,134px)/.9 var(--serif);letter-spacing:-.028em;margi
 .js .stage{display:block;position:absolute;inset:0;background:var(--paper)}.js .stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 .js.past .hold{pointer-events:none}.js .stop{position:absolute;inset:0;min-height:0;opacity:0;pointer-events:none}.js .first{opacity:1}.js .words{translate:0 var(--rise,0);-webkit-user-select:text;user-select:text}.js .on .words :is(a,p,h1){pointer-events:auto}
 /* a phone's browser bar comes and goes: the drawing is as high as the page can get, and the words stay where they can always be seen */
-.js .words{bottom:calc(100lvh - 100svh + clamp(28px,5.4vh,60px))}.js .say .words{bottom:auto;top:50svh;translate:0 calc(-50% + var(--rise,0px))}
+.js .words{bottom:calc(var(--bars) + clamp(28px,5.4vh,60px))}.js .say .words{bottom:auto;top:calc(var(--tall)/2);translate:0 calc(-50% + var(--rise,0px))}
 .flying{position:absolute;left:0;top:0;z-index:3;transform-origin:50% 50%;will-change:transform;transition:none!important}.held,.held *{cursor:grabbing!important}
 @media (max-aspect-ratio:86/100){h1{font-size:19vw}.what{font-size:clamp(23px,6.6vw,36px)}.head{--h:62px}.head nav{gap:18px;font-size:14px}.home{font-size:25px}.halt{min-width:0}
-.say .words{top:auto;bottom:clamp(34px,7vh,70px);translate:none;width:auto;right:var(--m)}.js .say .words{top:auto;bottom:calc(100lvh - 100svh + clamp(34px,7vh,70px));translate:0 var(--rise,0)}.say p{font-size:clamp(28px,8vw,46px)}.ask,.tag{--k:min(100cqw / 390,100cqh / 730)}.tag{left:calc(50cqw - 177*var(--k));bottom:calc(5.5cqh);flex-wrap:wrap;column-gap:14px;row-gap:2px;font-size:max(15px,calc(15.5*var(--k)))}.tag .of{flex-basis:100%;font-size:calc(36*var(--k))}}
-@media (max-height:520px) and (min-aspect-ratio:86/100){.head{--h:48px}h1{font-size:15vh}.what{font-size:20px;margin-top:8px}.line{display:none}.words{bottom:18px}.say p{font-size:24px}.ask,.tag{--k:min(100cqw / 1440,100cqh / 960)}.ask{top:8px;bottom:auto;height:100%}.tag{bottom:7px;font-size:12.5px}.tag .of{font-size:22px}}
+.say .words{top:auto;bottom:clamp(34px,7vh,70px);translate:none;width:auto;right:var(--m)}.js .say .words{top:auto;bottom:calc(var(--bars) + clamp(34px,7vh,70px));translate:0 var(--rise,0)}.say p{font-size:clamp(28px,8vw,46px)}.ask,.tag{--k:min(100cqw / 390,100cqh / 730)}.tag{left:calc(50cqw - 177*var(--k));bottom:calc(5.5cqh);flex-wrap:wrap;column-gap:14px;row-gap:2px;font-size:max(15px,calc(15.5*var(--k)))}.tag .of{flex-basis:100%;font-size:calc(36*var(--k))}}
+@media (max-height:520px) and (min-aspect-ratio:86/100){.head{--h:48px}h1{font-size:15vh}.what{font-size:20px;margin-top:8px}.line{display:none}.words{bottom:18px}.say p{font-size:24px}.ask,.tag{--k:min(100cqw / 1440,100cqh / 1030)}.ask{top:2px;bottom:auto;height:100%}.tag{bottom:7px;font-size:12.5px}.tag .of{font-size:22px}}
 /* the shelves: eight parts, each on one shelf, every book as high as the next */
 .shelves,.foot{background:var(--black)}.shelves{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);padding:0 var(--m);outline:0}
 .part{grid-column:1/-1;padding-top:clamp(56px,5.6vw,92px)}.part[style*="--n:4"]{grid-column:span 1}

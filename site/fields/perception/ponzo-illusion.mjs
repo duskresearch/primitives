@@ -34,7 +34,7 @@ export default {
   play: { say: "The number is how long a real bar would be out there. Slide the far bar to where it would be as long as a city bus, 12 meters.", at: "tl", room: [0, 0, 1, 1], set: { cal: -900, bare: 0, up: 118, real: 1 }, frame: [-700, -285, 1400, 975], tall: [-306, -80, 612, 860], low: { frame: [-700, -521, 1400, 1100] } },
   handles: [{ key: "up", min: 30, max: 575, fine: 125, label: "Place of the far bar on the page", from: 8, value: (s) => { const z = depthOf(s.up); return `A real bar there would be ${meters(z).toFixed(1)} meters long, ${Math.round(2 * z)} meters down the track`; }, at: (s) => [0, s.up], drag: ([, y]) => (Math.abs(y - BUS) < 1.5 ? BUS : y) }],
   thumb: 0, strip: [1, 3, 6, 7],
-  draw(g, s, { look, view, px, tall }) {
+  draw(g, s, { look, view, px, tall, low }) {
     const [x0, y0, x1, y1] = view, cam = camera(s.rise), { q, scale, ground, cz, horizon } = cam, b = phase(s.bare, 0.45, 1);
     const top = Math.max(horizon, y0 - 20), near = ground(y1 + 160), far = ground(y0 - 160), edge = lerp(y1 + 60, Math.max(horizon, y0 - 90), b), roll = clamp((edge - horizon) / 760) * 40 * (b > 0 ? 1 : 0);
     const soil = mix(look.ground, look.wood, 0.2), wood = look.wood, strip = (l, r, h, z0 = near, z1 = far, hr = h) => [q(l, h, z0), q(r, hr, z0), q(r, hr, z1), q(l, h, z1)];
@@ -85,7 +85,7 @@ export default {
         const e = half - th * 0.62; band(-e); band(e); if (second && s.marks > 0) for (const m of [-1, 1]) band(m * lerp(e, half / 3, s.marks));
         const al = s.real * (second ? 1 : phase(s.rise, 0.75, 1)); if (al <= 0) return;
         const paper = mix(soil, shade(mix(look.gray, look.ground, 0.5), 0.04), phase(1.03 * scale(0, z), half, half + 60)), text = `${meters(z).toFixed(1)} m`;
-        if (tall && s.rise < 0.5) g.label(text, [24 * px - half, v - th / 2 - 15 * px], { size: 17, bold: true, alpha: al, halo: look.ground }); else g.label(text, [(second ? half : Math.max(half, 0.64 * scale(0, z))) + 12 * px, v], { size: 17, bold: true, anchor: "start", alpha: al, halo: paper });
+        if (tall && s.rise < 0.5) g.label(text, [24 * px - half, v - th / 2 - 15 * px], { size: 17, bold: true, alpha: al, halo: look.ground }); else { const aside = low && second, left = aside && s.rise < 0.2; /* on a phone held sideways a pole stands where the number would be. It changes sides unseen, while the camera climbs */ g.label(text, [left ? -half - 12 * px : (second ? half : Math.max(half, 0.64 * scale(0, z))) + 12 * px, v], { size: 17, bold: true, anchor: left ? "end" : "start", alpha: aside ? al * clamp(Math.abs(s.rise - 0.2) * 5) : al, halo: paper }); }
       } });
     };
     lay(NEAR, false); lay(s.up, true);

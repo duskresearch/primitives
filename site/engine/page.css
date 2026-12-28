@@ -11,6 +11,8 @@
 @property --soft { syntax: "<color>"; inherits: true; initial-value: #a39d8b; }
 /* a phone held sideways has its camera in the page: the margins are at least as wide as the part it covers */
 :root { --m: max(clamp(20px, 3.4vw, 52px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); --serif: "EB Garamond", "Garamond Stand-in", Garamond, Georgia, serif; --sans: "Libre Franklin", "Franklin Stand-in", "Helvetica Neue", Arial, sans-serif; --ease: cubic-bezier(.22, .9, .24, 1); --ground: #11100d; --ink: #efe6d2; --soft: #a39d8b; --rule: #2e2b24; }
+/* --tall: the height that is free of the browser's bars, which is svh. dvh stands beside it because an iPhone's Safari can get svh wrong (height.mjs). --bars: what the bars can take */
+:root { --tall: 100vh; --bars: 0px; } @supports (height: 100dvh) { :root { --tall: min(100svh, 100dvh); --bars: calc(100lvh - var(--tall)); } }
 @view-transition { navigation: auto; }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--ground); overflow-anchor: none; /* reader.mjs keeps the place itself when a phone is turned, and two of them at it end up half a screen too far */ -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scrollbar-color: var(--rule) var(--ground); }
@@ -26,7 +28,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip { position: absolute; left: var(--m); top: -60px; z-index: 20; background: var(--ink); color: var(--ground); padding: 10px 16px; }
 .skip:focus { top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.enter { position: absolute; left: 0; top: calc(50vh - 22px); top: calc(50svh - 22px); width: 44px; height: 44px; overflow: hidden; opacity: 0; cursor: default; } .enter[hidden] { display: none; } /* only a screen reader meets it (reader.mjs). It needs a real place on the screen, because VoiceOver taps it there */
+.enter { position: absolute; left: var(--edge); top: calc(var(--tall) / 2 - 22px); width: 44px; height: 44px; overflow: hidden; opacity: 0; cursor: default; } .enter[hidden] { display: none; } /* only a screen reader meets it (reader.mjs). It needs a real place on the screen, because VoiceOver taps it there */
 
 /* The stage: the drawing stays put while the story scrolls past */
 .run { position: relative; }
@@ -38,7 +40,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage .still { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--below)); object-fit: cover; transition: opacity .25s; }
 .ready .stage .still { opacity: 0; }
-.words { position: absolute; inset: 0 var(--edge) auto; height: 100vh; height: 100svh; pointer-events: none; }
+.words { position: absolute; inset: 0 var(--edge) auto; height: var(--tall); pointer-events: none; }
 .bar { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: baseline; padding: calc(var(--m) * .62) calc(var(--m) + var(--edge, 0px)); font-size: 13px; letter-spacing: .01em; pointer-events: none; } .bar :is(a, button) { pointer-events: auto; }
 .mark { white-space: nowrap; } .mark .starling { vertical-align: -.04em; margin-right: .24em; }
 .bar .mark { font: 500 20px/1 var(--serif); letter-spacing: -.01em; margin-right: auto; }
@@ -75,7 +77,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stop h2 { font: 500 clamp(40px, 5.4vw, 92px)/.92 var(--serif); letter-spacing: -.028em; margin-bottom: .3em; }
 .stop .go { margin-top: 1.1em; display: flex; flex-wrap: wrap; gap: .35em 1.25em; font-size: clamp(14px, 1vw, 16px); } .stop .go a { border-bottom: 1px solid color-mix(in oklab, currentColor 34%, transparent); padding-bottom: 1px; transition: border-color .2s; } .stop .go a:hover { border-color: currentColor; }
 
-.ticks { position: absolute; z-index: 3; /* under the grips: a mark is as wide as a finger, and a ring can lie there */ right: calc(var(--m) * .5 + var(--edge)); top: 50vh; top: 50svh; translate: 0 -50%; display: grid; justify-items: end; }
+.ticks { position: absolute; z-index: 3; /* under the grips: a mark is as wide as a finger, and a ring can lie there */ right: calc(var(--m) * .5 + var(--edge)); top: calc(var(--tall) / 2); translate: 0 -50%; display: grid; justify-items: end; }
 .ticks a { display: grid; align-items: center; justify-items: end; width: 32px; height: min(24px, 80svh / var(--n)); } .ticks a::before { content: ""; width: 9px; height: 1px; background: var(--ink); opacity: .6; transition: width .35s var(--ease), opacity .35s; } .ticks a[data-here]::before { width: 24px; opacity: 1; }
 .nudge { position: absolute; right: var(--m); bottom: var(--m); font-size: 13px; color: var(--soft); opacity: 0; transition: opacity .3s; } .stage[data-pose="title"] .nudge.free { opacity: 1; } .stage:has(.sound) .nudge { bottom: calc(var(--m) + 54px); }
 
@@ -90,7 +92,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes ask { 0%, 100% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--grip, var(--ink)) 16%, transparent); } 50% { box-shadow: 0 0 0 13px color-mix(in oklab, var(--grip, var(--ink)) 5%, transparent); } }
 .grip input { position: absolute; inset: 0; opacity: 0; pointer-events: none; margin: 0; width: 100%; height: 100%; } .grip:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -8px; }
 .dragging, .dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
-.pushes { position: absolute; z-index: 5; right: calc(var(--m) + var(--edge) + 28px); bottom: var(--m); bottom: calc(100lvh - 100svh + var(--below) + var(--m)); max-width: calc(52vw - var(--m) - 28px); display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.pushes { position: absolute; z-index: 5; right: calc(var(--m) + var(--edge) + 28px); bottom: calc(var(--bars) + var(--below) + var(--m)); max-width: calc(52vw - var(--m) - 28px); display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .push, .sound { border: 1px solid color-mix(in oklab, var(--ink) 45%, transparent); border-radius: 99px; padding: 10px 20px; font: 500 14px/1.2 var(--sans); background: color-mix(in oklab, var(--ground) 72%, transparent); transition: background .2s, color .2s, opacity .3s; } .push:active, .sound:active, .sound[aria-pressed="true"], .push[aria-pressed="true"], .ask-form button:active { background: var(--ink); color: var(--ground); } .push, .sound, .halt, .ask-form button { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 /* A finger leaves its hover behind. So what a pointer lights up is for pointers, and a finger gets an answer while it presses */
 @media (hover: hover) { .push:hover, .sound:hover, .ask-form button:hover { background: var(--ink); color: var(--ground); } .grip:hover::before { transform: scale(1.18); box-shadow: 0 0 0 9px color-mix(in oklab, var(--grip, var(--ink)) 16%, transparent); } .ticks a:hover::before { width: 16px; opacity: 1; } }

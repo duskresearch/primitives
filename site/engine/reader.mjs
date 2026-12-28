@@ -3,7 +3,7 @@ import { Stage, fontsReady } from "./stage.mjs";
 import { clamp, dist, lerp, part, smooth } from "./math.mjs";
 import { inkOn, mix } from "./color.mjs"; import { dressed } from "./dress.mjs";
 import { curl, one } from "./text.mjs";
-import { rest } from "./rest.mjs";
+import { rest } from "./rest.mjs"; import { settle } from "./height.mjs";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -53,7 +53,7 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   }
   const sizes = () => [stage, $(".words", stage)].map((el) => { const q = el.getBoundingClientRect(); return `${q.width}x${q.height}`; }).join();
   function measure() {
-    const box = stage.getBoundingClientRect(), safe = $(".words", stage).getBoundingClientRect().height, was = st.fits && !forced && { at: pos, step, past };
+    settle(); const box = stage.getBoundingClientRect(), safe = $(".words", stage).getBoundingClientRect().height, was = st.fits && !forced && { at: pos, step, past };
     sized = sizes(); step = safe * pace; wide = innerWidth; run.style.height = step * last + box.height + "px"; top = run.getBoundingClientRect().top + scrollY;
     if (was && Math.abs(was.step - step) > 0.5 && scrollY > 0) { scrollTo({ top: was.past > 0 ? top + step * last + was.past : top + was.at * step, behavior: "instant" }); where(); cur = pos; } // a phone that is turned stays at the same line
     // how far the words reach in from their edge of a phone, buttons included: the drawing and the fade both keep to it
@@ -233,7 +233,7 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
       const v = !clear.has(i) || (i === last && hasPlay && stage.classList.contains("touched")) ? 1 : still ? 0 : smooth(part(Math.abs(d), study.flow ? 0.015 : 0.16, study.flow ? 0.08 : 0.3)); if (el._v !== v && (o || el._v == null)) { el._v = v; el.style.setProperty("--veil", v.toFixed(2)); }
       if (el._o === o && !(study.flow && o)) return;
       if (!el._o !== !o || el._o === undefined) { el.style.willChange = o ? "opacity, transform" : ""; for (const a of el.querySelectorAll("a")) o ? a.removeAttribute("tabindex") : (a.tabIndex = -1); }
-      el._o = o; el.style.opacity = o.toFixed(3); el.style.transform = still || !o ? "" : `translateY(${(-d * (study.flow ? 46 : 5)).toFixed(2)}svh)`; el.classList.toggle("on", o > 0.5);
+      el._o = o; el.style.opacity = o.toFixed(3); el.style.transform = still || !o ? "" : `translateY(calc(var(--tall) * ${(-d * (study.flow ? 0.46 : 0.05)).toFixed(4)}))`; el.classList.toggle("on", o > 0.5);
     });
     const k = Math.round(c);
     if (k !== shown) { shown = k; ticks.forEach((t, i) => { t._l ??= t.getAttribute("aria-label"); const here = i === k; if (here === t.hasAttribute("data-here")) return; t.toggleAttribute("data-here", here); t.setAttribute("aria-label", here ? t._l + ", you are here" : t._l); }); /* not aria-current: VoiceOver on an iPhone says "Current step" at every change, over the line it is reading */ if (count) count.textContent = String(k).padStart(2, "0"); stage.dataset.pose = st.poses[k].kind; stage.dataset.at = st.poses[k].at; stage.dataset.buttons = st.poses[k].buttons ?? ""; paper(st.poses[k]); const box = $(".pushes", stage), there = !!box?.querySelector(".push.on, .sound"); if (box) box.classList.toggle("glides", there && placed), placed = there, box.style.bottom = st.tall ? stage.offsetHeight - $(".words", stage).offsetHeight + st.m + (side(st.poses[k]) === "b" ? says[k].offsetHeight + 24 : 0) + "px" : ""; /* over the words, or at the foot of the page when they are at its head */ if (box && study.flow) { const high = st.tall && k > 0; if (high) box.style.bottom = "auto"; box.style.top = high ? "60px" : ""; box.style.left = high ? "auto" : ""; box.style.right = high ? "var(--m)" : ""; } /* on a phone the words of a field page pass over everything but the head of the page */ }
@@ -275,7 +275,11 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   const wake = () => { if (!raf && !forced && st.fits && seen) raf = requestAnimationFrame(frame); }; // a reader can scroll before the fonts arrive: draw nothing until the page is measured
   const go = (i, smoothly = true) => scrollTo({ top: top + clamp(i, 0, last) * step, behavior: smoothly && !calm.matches ? "smooth" : "auto" });
 
-  addEventListener("scroll", () => { if (innerWidth !== wide) return; where(); wake(); }, { passive: true });
+  addEventListener("scroll", () => {
+    // A page that opens on a phone held sideways can be measured while Safari still gives a smaller innerWidth, and nothing tells when that is put right. So another width counts as well, if the stage has it and is as it was measured. While a phone turns or somebody zooms in, the two differ
+    if (innerWidth !== wide) { if (Math.abs(innerWidth - st.w) > 24 || sizes() !== sized) return; wide = innerWidth; settle(); } // 24: a scroll bar
+    where(); wake();
+  }, { passive: true });
   addEventListener("resize", measure);
   // An iPhone that is turned says so before the page has its new size, and the drawing would stay stretched. So the stage is watched as well
   { const seen = new ResizeObserver(() => { if (begun && sizes() !== sized) measure(); }); seen.observe(stage); seen.observe($(".words", stage)); }

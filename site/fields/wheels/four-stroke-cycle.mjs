@@ -132,7 +132,7 @@ export default {
     { say: "Fuel needs fresh air to burn, and the two push far harder if they are squeezed first. So the other three strokes get ready for the push: blow out the old, suck in the new, squeeze it.", at: "bl", set: { turn: 1858, row: 1 }, frame: [-960, -396, 1560, 590], tall: [-195, -1040, 790, 1240] },
   ],
   play: { say: "Drag the red bead around the track and find the spark. It jumps a little early, because the fuel needs a moment to catch.", at: "r", set: { turn: 1858, row: 0, full: 1 }, frame: [-182, -396, 382, 522], tall: [-182, -400, 376, 600] },
-  handles: [{ key: "turn", min: -7200, max: 7200, label: "Angle of the crank, in degrees", from: 9, value: (s, env) => told(near720(s.turn + spin(env))), at: (s, env) => track(near720(s.turn + spin(env))), drag: ([x, y], s, env) => { const p = track(near720(s.turn + spin(env))); return s.turn + ((mod(Math.atan2(y, x) - Math.atan2(p[1], p[0]) + Math.PI, TAU) - Math.PI) * 180) / Math.PI; } }],
+  handles: [{ key: "turn", min: -7200, max: 7200, fine: 2400 /* six degrees to a key. At the usual hundredth of the way the keys jumped over what the page asks for */, label: "Angle of the crank, in degrees", from: 9, value: (s, env) => told(near720(s.turn + spin(env))), at: (s, env) => track(near720(s.turn + spin(env))), drag: ([x, y], s, env) => { const p = track(near720(s.turn + spin(env))); return s.turn + ((mod(Math.atan2(y, x) - Math.atan2(p[1], p[0]) + Math.PI, TAU) - Math.PI) * 180) / Math.PI; } }],
   buttons: [{ name: "run", label: "Let it run", from: 9, lasts: RUN, says: "The crank has made ten turns, and the fuel has burned five times" }],
   draw(g, s, env) {
     const { look } = env, t = env.t ?? 0, total = s.turn + spin(env), a = rad(total), [x0, y0, x1, y1] = env.view;

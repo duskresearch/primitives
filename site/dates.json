@@ -10,9 +10,9 @@
   "last": "2026-12-27"
  },
  "ai/backpropagation": {
-  "key": "c5b915c8ad",
+  "key": "32af28c1b8",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "ai/beam-search": {
   "key": "0a2ae2d89c",
@@ -365,7 +365,7 @@
   "last": "2026-12-26"
  },
  "body/heartbeat": {
-  "key": "e140707af0",
+  "key": "8184f23b01",
   "first": "2026-12-25",
   "last": "2026-12-28"
  },
@@ -515,9 +515,9 @@
   "last": "2026-12-26"
  },
  "cartography/latitude-and-longitude": {
-  "key": "713b85fb92",
+  "key": "ee08031f7a",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "cartography/magnetic-declination": {
   "key": "d4e965d263",
@@ -905,9 +905,9 @@
   "last": "2026-12-26"
  },
  "color/three-dials": {
-  "key": "33e9189a53",
+  "key": "f1a27a5f49",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "computing": {
   "key": "bb90e54a84",
@@ -1195,9 +1195,9 @@
   "last": "2026-12-26"
  },
  "devices/digital-sound": {
-  "key": "7f13e6c842",
+  "key": "caa2785637",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-28"
  },
  "devices/fingerprint-sensor": {
   "key": "c3228f7a74",
@@ -1490,9 +1490,9 @@
   "last": "2026-12-25"
  },
  "flight/stall": {
-  "key": "eabf83fba4",
+  "key": "c9d6be54e9",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-28"
  },
  "flight/tacking": {
   "key": "7cc3015d43",
@@ -2615,9 +2615,9 @@
   "last": "2026-12-27"
  },
  "perception/ponzo-illusion": {
-  "key": "ca18095596",
+  "key": "3795c2ef74",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "perception/wagon-wheel-effect": {
   "key": "3765a16214",
@@ -2645,9 +2645,9 @@
   "last": "2026-12-27"
  },
  "photography/exposure-triangle": {
-  "key": "85f29a9000",
+  "key": "bf082356f7",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "photography/focal-length": {
   "key": "53943f130f",
@@ -3055,9 +3055,9 @@
   "last": "2026-12-25"
  },
  "statistics/standard-deviation": {
-  "key": "b125e25b6c",
+  "key": "beb006df75",
   "first": "2026-12-25",
-  "last": "2026-12-25"
+  "last": "2026-12-28"
  },
  "statistics/survivorship-bias": {
   "key": "923162de12",
@@ -3310,9 +3310,9 @@
   "last": "2026-12-26"
  },
  "watches/automatic-rotor": {
-  "key": "ee0d466f4c",
+  "key": "25f9753f1a",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "watches/balance-wheel": {
   "key": "667dfce2dc",
@@ -3580,9 +3580,9 @@
   "last": "2026-12-26"
  },
  "wheels/four-stroke-cycle": {
-  "key": "ba9c5e38bd",
+  "key": "f2160002b0",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "wheels/freewheel": {
   "key": "d3d5432d57",
@@ -3605,9 +3605,9 @@
   "last": "2026-12-27"
  },
  "wheels/steam-engine": {
-  "key": "368f014f25",
+  "key": "6ceac10b90",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "wheels/suspension": {
   "key": "0548e6a878",

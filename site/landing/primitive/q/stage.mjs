@@ -6,8 +6,8 @@ export class Page {
   constructor(canvas) { this.canvas = canvas; this.ctx = canvas.getContext("2d"); this.t = 0; this.sets = {}; }
   size(w, h, safe, dpr) {
     this.w = w; this.h = h; this.dpr = dpr; const W = Math.round(w * dpr), H = Math.round(h * dpr); if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
-    this.tall = matchMedia("(max-aspect-ratio: 86/100)").matches; const [bw, bh] = this.tall ? BOX.tall : BOX.wide; this.k = this.tall ? Math.min(w / bw, safe / 730) : Math.min(w / bw, safe / ((this.low = matchMedia("(max-height:520px)").matches) ? 960 : bh)); this.px = 1 / this.k; this.safe = safe;
-    this.x0 = bw / 2 - (w / 2) * this.px; this.x1 = bw / 2 + (w / 2) * this.px; this.y0 = this.tall ? 0 : bh / 2 - (safe / 2 + (this.low ? 8 : 0)) * this.px; /* on a phone held sideways the words keep clear of the menu, as in style.css */ this.y1 = this.y0 + h * this.px; this.foot = this.y0 + safe * this.px; this.H = safe * this.px; this.W = w * this.px; this.cx = bw / 2; this.cy = this.y0 + this.H / 2; this.sets = {};
+    this.tall = matchMedia("(max-aspect-ratio: 86/100)").matches; const [bw, bh] = this.tall ? BOX.tall : BOX.wide; this.k = this.tall ? Math.min(w / bw, safe / 730) : Math.min(w / bw, safe / ((this.low = matchMedia("(max-height:520px)").matches) ? 1030 : bh)); this.px = 1 / this.k; this.safe = safe;
+    this.x0 = bw / 2 - (w / 2) * this.px; this.x1 = bw / 2 + (w / 2) * this.px; this.y0 = this.tall ? 0 : bh / 2 - (safe / 2 + (this.low ? 2 : 0)) * this.px; /* on a phone held sideways the words keep clear of the menu and of the label below them, as in style.css */ this.y1 = this.y0 + h * this.px; this.foot = this.y0 + safe * this.px; this.H = safe * this.px; this.W = w * this.px; this.cx = bw / 2; this.cy = this.y0 + this.H / 2; this.sets = {};
   }
   /** The letters of a question, where they stand on this page. */
   letters(id) { return (this.sets[id] ??= SETS[id][this.tall ? "tall" : "wide"].flatMap((l, i) => set({ ...l, y: yOf(l.y, this.H) }, i))); }

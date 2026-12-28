@@ -115,7 +115,7 @@ export default {
     { say: "From here the turning gets slower and stronger. The weight goes around 96 times to turn the last wheel once. Each time, that wheel coils the blue spring one turn tighter, and a click stops it slipping back.", at: "l", set: { case: 0, cover: 1, story: 1, u: 3, push: 1 }, frame: [-250, -232, 262, 240], tall: [-206, -232, 250, 290] },
     { say: "Gravity holds the weight down while your arm turns the watch around it, and both ways wind the spring. One full turn is worth five minutes of running. A few hundred in a day keep the watch going.", at: "r", set: { pitch: 64, up: 1, cover: 1, u: 3, push: 1, arm: 1, drag: 1 }, frame: [-222, -290, 600, 540], tall: [-310, -410, 640, 780] },
   ],
-  play: { say: "Turn the watch by its crown, one way and then the other. Try to make the running time go down.", at: "r", set: { pitch: 78, yaw: 0, sum: 2160 - 219.3, arm: 0, tally: 1, strap: 0 }, frame: [-318, -340, 680, 680], tall: [-318, -420, 680, 800] },
+  play: { say: "Turn the watch by its crown, one way and then the other. Try to make the running time go down.", at: "r", set: { pitch: 78, yaw: 0, sum: 2160 - 219.3, arm: 0, tally: 1, strap: 0 }, frame: [-318, -340, 680, 680], tall: [-318, -540, 680, 920] },
   handles: [{ keys: ["yaw", "sum", "rock"], key: "yaw", min: -720, max: 720, ranges: [[-720, 720], [0, 36000], [-1, 1]], label: ["Angle of the watch, in degrees", null, null], from: 9, keeps: true,
     value: (s, env) => { const spin = env?.since?.spin, sum = s.sum + 73.1 * Math.floor(s.u) + (Number.isFinite(spin) ? saved + WHIRL * smooth(clamp(spin / 6)) : 0); return `Watch turned ${Math.round(s.yaw)} degrees, ${worth(sum)} of running wound in`; },
     at: (s) => view(s).p([CROWN.r, 0, CROWN.z - 70]),
@@ -133,8 +133,8 @@ export default {
     if (s.case > 0.002) watch(w, look, { at: [0, -2300 * (1 - smooth(clamp(s.case / 0.75))), -70 - 400 * (1 - smooth(clamp(s.case * 3 - 2)))], strap: smooth(s.strap) });
     w.done();
     if (s.tally > 0.02) {
-      const text = worth(m.sum), [x0, y0, x1, y1] = env.view, at = env.tall ? [(x0 + x1) / 2, lerp(y0, y1, 0.145)] : env.low ? [x1 - 0.36 * (x1 - x0) - (env.low + 16) * g.px, y0 + 80 * g.px] : [lerp(x0, x1, 0.6667), lerp(y0, y1, 0.29)], anchor = env.tall ? "middle" : "start", shown = smooth(clamp(s.tally * 2 - 1)); // over the words, or over the watch on a phone
-      g.label(text, at, { size: env.low ? 28 : 44, serif: true, anchor, alpha: shown }); g.label("of running, wound in", [at[0], at[1] + (env.low ? 20 : 38) * g.px], { size: env.low ? 13 : 15, anchor, color: look.soft, alpha: shown });
+      const text = worth(m.sum), [x0, y0, x1, y1] = env.view, big = env.low ? 28 : env.tall ? Math.min(44, 90 / g.px) : 44, at = env.tall ? [(x0 + x1) / 2, -485] : /* above the lugs, which reach 380 far out when the watch is turned */ env.low ? [x1 - 0.36 * (x1 - x0) - (env.low + 16) * g.px, y0 + 80 * g.px] : [lerp(x0, x1, 0.6667), lerp(y0, y1, 0.29)], anchor = env.tall ? "middle" : "start", shown = smooth(clamp(s.tally * 2 - 1)); // over the words, or over the watch on a phone
+      g.label(text, at, { size: big, serif: true, anchor, alpha: shown }); g.label("of running, wound in", [at[0], at[1] + (env.low ? 20 : env.tall ? 0.86 * big : 38) * g.px], { size: env.low ? 13 : env.tall ? clamp(big * 0.34, 12, 15) : 15, anchor, color: look.soft, alpha: shown });
     }
   },
   notes: {

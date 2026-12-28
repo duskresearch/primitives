@@ -113,7 +113,7 @@ const call = { fill: look.ink, italic: true }; g.type("moon", T([RULE + (env.tal
     g.type("silver", T(env.tall ? [-112, 0] : [-96, 0]), 44, { ...call, fill: look.bone, anchor: env.tall ? "middle" : "end", alpha: 0.85 * s.tag });
   },
   notes: {
-    answer: "It sends the mistake backward. After a guess, the miss travels back through the network along the same connections that made it, splitting by how much each one counted. One trip gives every knob its share of the blame and a direction. Each knob then turns a little, and the next miss is usually smaller. Sending blame backward is called backpropagation.",
+    answer: "It sends the mistake backward. After a guess, the miss travels back through the network along the same connections that made it, splitting by how much each one counted. One trip gives every knob its share of the blame and a direction. A second step then turns each knob a little, and the next miss is usually smaller. Sending blame backward is called backpropagation.",
     meet: [
       ["Chat assistants", "Most of what a language model knows was learned this way: guess the next word, send the miss back, turn all the knobs, and go on to the next stretch of text. Then people's picks turn the knobs a little more."],
       ["Checks and mail", "In 1989 a team at Bell Labs used it to teach a network to read handwritten zip codes on real mail."],

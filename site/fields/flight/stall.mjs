@@ -67,7 +67,7 @@ export default {
     if (solid) { w.decal([0, 0, 0], [1, 0, 0], [0, 0, -1], flat); w.done(); } else flat();
   },
   notes: {
-    answer: "A wing lifts because the air follows its curved top and leaves heading down. Tilt it past about 15 degrees and the slow air next to the skin can't push on toward the back edge. It stops, runs backward, and pries the stream off. Less air is turned down, and the lift drops. That is a stall.",
+    answer: "A wing lifts because the air follows its curved top and leaves heading down. On this wing, past a tilt of about 15 degrees, the slow air next to the skin can't push on toward the back edge. It stops, runs backward, and pries the stream off. Less air is turned down, and the lift drops. That is a stall.",
     meet: [["Birds landing", "As it comes in to land, a bird tilts its wings very steeply and stalls them on purpose. Watch the small feathers on top lift up."], ["Stall horns", "Many small airplanes have a horn that sounds a little before the wing stalls. In some, the air at the front edge sucks the note out of a reed."], ["Golf balls", "The dimples stir the slow air at the skin, so the stream hangs on longer around the back. A smooth ball flies only about half as far."], ["Paper airplanes", "Throw one nose up and it climbs, slows, stops and drops its nose. That is a stall, and the dive that follows is the recovery."]],
     number: ["41%", "How much faster an airplane must fly to avoid a stall in a level turn banked at 60 degrees, where its wings have to hold up twice the weight."],
     wrong: ["A stall means the engine has quit.", "Only the wing has stalled. It can happen with the engine at full power, at any speed, whenever the wing meets the air at too steep a tilt."],

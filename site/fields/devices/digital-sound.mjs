@@ -62,7 +62,7 @@ export default {
     if (s.tell > 0) g.label(`${perSwing(s).toFixed(1)} pins for each swing`, w.p([tall ? -62 : -150, -34, 0]), { size: tall ? 18 : 26, serif: true, anchor: tall ? "start" : "middle", color: mix(K.ink, K.field, bad), alpha: s.tell });
   },
   notes: {
-    answer: "A machine measures the height of the sound wave many thousands of times a second and writes each height down as a number. Played back in order, the numbers draw the same wave again, because between two measurements the air had no time to do anything you could hear. Sound kept this way is digital sound.",
+    answer: "A machine first filters out swings that are too fast for it to measure. Then it measures the height of the sound wave many thousands of times a second and writes each height down as a number. Played back in order, the numbers draw that wave again. Sound kept this way is digital sound.",
     meet: [["Compact discs", "A CD holds 44,100 heights for every second and each ear. Each height is one of 65,536 steps."], ["Phone calls", "An old-fashioned call measures 8,000 times a second. Everything above 4,000 swings is cut off, so s and f sound alike."], ["False notes", "A recorder filters out swings that are too fast before it measures. Any that slipped through would come back as slow notes nobody played."]],
     number: ["44,100", "Measurements in one second of a CD. That is a little more than two for the fastest swing a young ear can hear."],
     wrong: ["Digital sound is a staircase, and the parts between the steps are lost.", "A staircase never reaches your ear. The player smooths the steps away, and only one smooth wave fits the numbers. It is almost exactly the one that went in, as long as no swing was too fast for the pins."],
