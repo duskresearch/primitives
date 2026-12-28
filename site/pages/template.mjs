@@ -1,6 +1,6 @@
 // HTML for primitive and field pages. Used by the build and by shoot.mjs, so a screenshot is the real page.
 import { wordmark } from "./starling.mjs";
-import { poses } from "../engine/stage.mjs";
+import { STAY, poses } from "../engine/stage.mjs";
 import { mix } from "../engine/color.mjs"; import { dressed } from "../engine/dress.mjs";
 import { curl, tie } from "../engine/text.mjs";
 
@@ -61,7 +61,7 @@ export function stage(study, { name, ask, still = "", links = [], alt = "", fami
   };
   const src = study.beats ?? study.stops ?? [];
   list.forEach((p, i) => { const b = src[i - 1]; if (study.flow && b) { p.stop = b.stop; p.go = typeof b.go === "number" ? families[b.go]?.primitives.map((x) => [x.name, x.href]) : b.go; } });
-  return `<section class="run" style="height:calc(${((n - 1) * pace * 100).toFixed(0)}svh + 100lvh)" aria-label="${esc(name)}">
+  return `<section class="run" style="height:calc(${(((n - 1) * pace + (list.at(-1).kind === "play" ? STAY : 0)) * 100).toFixed(0)}svh + 100lvh)" aria-label="${esc(name)}">
 <div class="stage" data-pose="title"${worn(flood)}>${still ? `<picture>${still.wideA ? `<source type="image/avif" media="screen and (max-aspect-ratio: 86/100)" srcset="${still.tallA}" sizes="100vw" width="860" height="1864"><source type="image/avif" srcset="${still.wideA}" sizes="100vw" width="1600" height="1000">` : ""}<source media="screen and (max-aspect-ratio: 86/100)" srcset="${still.tall}" width="860" height="1864"><img class="still" src="${still.wide}" alt="${esc(alt)}" width="1600" height="1000" fetchpriority="high" decoding="async"></picture>` : ""}<canvas aria-hidden="true"></canvas>
 ${bar(links, moves)}
 <nav class="ticks" aria-label="Steps" style="--n:${n}">${list.map((p, i) => `<a href="#${i}" aria-label="${p.kind === "title" ? "Start" : p.kind === "play" ? "Try it" : "Step " + i}"></a>`).join("")}</nav>

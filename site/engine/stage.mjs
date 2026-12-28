@@ -3,6 +3,8 @@
 import { G } from "./draw.mjs";
 import { clamp, lerp, part, smooth } from "./math.mjs";
 
+/** How long the exercise stays in place before the page goes on, in screens. A normal flick from the step before lands up to a quarter of a screen too far, and its words would be gone. */
+export const STAY = 0.25;
 /** The list of poses: the title screen, every beat, and the free stage at the end if there is something to move. */
 export function poses(study) {
   const open = study.opening ?? {}, list = [], hands = !study.flow && (study.handles?.length || study.buttons?.length || study.play);

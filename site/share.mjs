@@ -6,7 +6,7 @@ import { spawn } from "node:child_process"; import { createHash } from "node:cry
 import { build } from "esbuild"; import sharp from "sharp";
 import { curl } from "./engine/text.mjs"; import { fields, find } from "./plan.mjs"; import { chromium, here } from "./shoot.mjs"; import { fileOf, folderOf, isBuilt, out as kept } from "./stills.mjs"; import { guess, moves, steps } from "./share/moves.mjs"; import { LINE } from "./share/line.mjs";
 
-const VERSION = 1, FPS = 60, SIZE = [1200, 630], PIXELS = 2; // the picture has twice the pixels of the video
+const BIRD = join(here, "landing/primitive/stills/starling.png"), VERSION = "2" + createHash("sha1").update(readFileSync(BIRD)).digest("hex").slice(0, 8), FPS = 60, SIZE = [1200, 630], PIXELS = 2; // the picture has twice the pixels of the video
 const args = process.argv.slice(2), has = (k) => args.includes("--" + k), opt = (k) => (has(k) ? args[args.indexOf("--" + k) + 1] : undefined);
 const sleep = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 /** What a field says about itself is often two or three sentences. A card has room for the first. */
@@ -16,6 +16,7 @@ const short = (ask) => { const s = curl(ask); return s.length < 62 ? s : /^.+?[.
 export async function studio(gpu) {
   const css = readFileSync(join(here, "engine/page.css"), "utf8").match(/@font-face[^}]+}/g).join("").replaceAll("./fonts/", "/fonts/"), doors = new Map();
   const srv = http.createServer((q, r) => { const u = q.url.split("?")[0]; if (u.startsWith("/fonts/")) { r.setHeader("content-type", "font/woff2"); return r.end(readFileSync(join(here, "engine", u))); }
+    if (u === "/starling.png") { r.setHeader("content-type", "image/png"); return r.end(readFileSync(BIRD)); }
     if (u.startsWith("/tile/")) { r.setHeader("content-type", "image/webp"); return r.end(readFileSync(join(kept, u.slice(6), "thumb-1000.webp"))); }
     if (q.method === "POST") { const parts = []; q.on("data", (d) => parts.push(d)); q.on("end", async () => { try { await doors.get(u)(Buffer.concat(parts)); r.end("ok"); } catch (e) { r.statusCode = 500; r.end(String(e)); } }); return; }
     r.setHeader("content-type", "text/html; charset=utf-8"); r.end(u === "/" ? `<!doctype html><style>${css}</style><p style="font:500 20px 'EB Garamond'">a<i>a</i></p>` : ""); });
@@ -40,6 +41,8 @@ export async function job(t) {
   const file = join(folderOf(t), "meta.json"), quiet = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).quiet ?? [] : [], { step, ...chosen } = moves[t] ?? {}, move = chosen.go || chosen.length ? chosen : { ...guess(study, { restless: !!study.live && !quiet.includes(0), to: step ?? steps[t] }), ...chosen }, info = { name: curl(find(t).name), ask: short(study.ask), move };
   return { t, code, info, restless: !!study.live && !quiet.includes(0), key: createHash("sha1").update(VERSION + JSON.stringify(info) + code).digest("hex").slice(0, 16) };
 }
+/** With --keep a page keeps the layout that its card has: the corner of the words, the size and the place of the drawing. Two layouts can be nearly as good, and another run may choose the other one. */
+const sameLayout = (j) => { const f = join(OWN[j.t] || SPECIAL.includes(j.t) ? join(kept, "_" + j.t) : folderOf(j.t), "card.json"); if (j.info.own || !existsSync(f)) return j; const c = JSON.parse(readFileSync(f, "utf8")); return { ...j, info: { ...j.info, move: { ...j.info.move, at: c.at, zoom: c.zoom, shift: c.shift } } }; };
 /** Draws one page. Everything is written under another name first, so that a stop in the middle leaves nothing half done. */
 async function draw(S, page, j, dir, pictures) {
   mkdirSync(dir, { recursive: true }); await page.goto(S.url); const t0 = Date.now(), id = "/" + createHash("sha1").update(j.t).digest("hex").slice(0, 8);
@@ -64,7 +67,7 @@ export async function share(targets, { pictures = false, force = false, out, say
   if (!jobs.length) return { made: 0, failed: [] }; const S = await studio(jobs.some((j) => j.info.own)), failed = []; let page = await S.browser.newPage(), n = 0;
   for (const j of jobs) { for (let i = 0; !still(j.t) && !process.env.LEAD && loadavg()[0] > 8 && i < 40; i++) await sleep(15); // this Mac is shared
     if (n++ % 40 === 39) { await page.close(); page = await S.browser.newPage(); }
-    try { const r = await draw(S, page, j, place(j.t), still(j.t)); say(`${n}/${jobs.length} ${j.t}  ${r.length.toFixed(1)}s, ${Math.round(r.jpg / 1e3)} + ${Math.round(r.mp4 / 1e3)} kB, words ${r.at}, x${r.zoom}, ${r.hit > 0.03 ? "TOUCHES " + r.hit + ", " : ""}${r.contrast < 4 ? "FAINT, " : ""}${r.took.toFixed(1)}s`); } catch (e) { failed.push([j.t, e.message.split("\n")[0]]); say(`✗ ${j.t}: ${e.message.split("\n")[0]}`); await page.close().catch(() => {}); page = await S.browser.newPage(); } }
+    try { const r = await draw(S, page, has("keep") ? sameLayout(j) : j, place(j.t), still(j.t)); say(`${n}/${jobs.length} ${j.t}  ${r.length.toFixed(1)}s, ${Math.round(r.jpg / 1e3)} + ${Math.round(r.mp4 / 1e3)} kB, words ${r.at}, x${r.zoom}, ${r.hit > 0.03 ? "TOUCHES " + r.hit + ", " : ""}${r.contrast < 4 ? "FAINT, " : ""}${r.took.toFixed(1)}s`); } catch (e) { failed.push([j.t, e.message.split("\n")[0]]); say(`✗ ${j.t}: ${e.message.split("\n")[0]}`); await page.close().catch(() => {}); page = await S.browser.newPage(); } }
   await S.close(); return { made: jobs.length - failed.length, failed };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

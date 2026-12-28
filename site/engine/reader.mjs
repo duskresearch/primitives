@@ -1,5 +1,5 @@
 // Runs a page: scroll moves the story, grips on the drawing move the drawing.
-import { Stage, fontsReady } from "./stage.mjs";
+import { STAY, Stage, fontsReady } from "./stage.mjs";
 import { clamp, dist, lerp, part, smooth } from "./math.mjs";
 import { inkOn, mix } from "./color.mjs"; import { dressed } from "./dress.mjs";
 import { curl, one } from "./text.mjs";
@@ -53,9 +53,9 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   }
   const sizes = () => [stage, $(".words", stage)].map((el) => { const q = el.getBoundingClientRect(); return `${q.width}x${q.height}`; }).join();
   function measure() {
-    settle(); const box = stage.getBoundingClientRect(), safe = $(".words", stage).getBoundingClientRect().height, was = st.fits && !forced && { at: pos, step, past };
-    sized = sizes(); step = safe * pace; wide = innerWidth; run.style.height = step * last + box.height + "px"; top = run.getBoundingClientRect().top + scrollY;
-    if (was && Math.abs(was.step - step) > 0.5 && scrollY > 0) { scrollTo({ top: was.past > 0 ? top + step * last + was.past : top + was.at * step, behavior: "instant" }); where(); cur = pos; } // a phone that is turned stays at the same line
+    settle(); const box = stage.getBoundingClientRect(), safe = $(".words", stage).getBoundingClientRect().height, was = st.fits && !forced && { at: pos, step, past, stay };
+    sized = sizes(); step = safe * pace; stay = hasPlay ? safe * STAY : 0; wide = innerWidth; run.style.height = step * last + stay + box.height + "px"; top = run.getBoundingClientRect().top + scrollY;
+    if (was && Math.abs(was.step - step) > 0.5 && scrollY > 0) { scrollTo({ top: was.past > 0 ? top + step * last + (was.past < was.stay ? (was.past / was.stay) * stay : stay + was.past - was.stay) : top + was.at * step, behavior: "instant" }); where(); cur = pos; } // a phone that is turned stays at the same line
     // how far the words reach in from their edge of a phone, buttons included: the drawing and the fade both keep to it
     stage.classList.toggle("low", (st.low = safe < 480 && !matchMedia("(max-aspect-ratio: 86/100)").matches)); // a phone held sideways. The class comes before the words are measured
     says.forEach((el, i) => { const P = st.poses[i], own = (P.own ??= P.at), at = !st.low ? own : P.kind === "title" ? P.low?.at ?? own : P.low?.at ?? { c: "l", tc: "tl", bc: "bl" }[own] ?? own; if (at !== P.at) { el.classList.replace("at-" + P.at, "at-" + at); P.at = at; shown = -1; } }); // words in the middle go to the side there, like all others
@@ -67,7 +67,7 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     for (const el of says) { const box = el.getBoundingClientRect(), end = Math.max(box.left, ...lines(el).map((q) => q.right)); el.style.setProperty("--cut", Math.max(0, box.right - end).toFixed(1) + "px"); }
     clearTimeout(soon); forced ? guard() : (soon = setTimeout(guard, 700));
   }
-  let sized = "", past = 0, wide = 0, camera = 0, placed = false; // how far the page has gone on after the last step, the width it was measured at, and whether a button is on the page already
+  let sized = "", past = 0, stay = 0, wide = 0, camera = 0, placed = false; // how far the page has gone on after the last step, for how long the last screen stays in place, the width it was measured at, and whether a button is on the page already
   // A browser may move the page by itself at the moment a phone is turned. So the place is noted while the reader scrolls, and not taken from the page once it has turned
   const where = () => { if (!forced) pos = clamp((past = scrollY - top - step * last) / step + last, 0, last); };
 
@@ -277,7 +277,7 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
 
   addEventListener("scroll", () => {
     // A page that opens on a phone held sideways can be measured while Safari still gives a smaller innerWidth, and nothing tells when that is put right. So another width counts as well, if the stage has it and is as it was measured. While a phone turns or somebody zooms in, the two differ
-    if (innerWidth !== wide) { if (Math.abs(innerWidth - st.w) > 24 || sizes() !== sized) return; wide = innerWidth; settle(); } // 24: a scroll bar
+    if (innerWidth !== wide) { if (Math.abs(innerWidth - st.w) > 24 || sizes() !== sized) return; wide = innerWidth; } // 24: a scroll bar
     where(); wake();
   }, { passive: true });
   addEventListener("resize", measure);
@@ -289,7 +289,7 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   new IntersectionObserver(([e]) => { if (seen !== (seen = e.isIntersecting)) edge(rim); hush(); if (seen) wake(); }).observe(stage); document.addEventListener("visibilitychange", hush);
   ticks.forEach((t, i) => t.addEventListener("click", (e) => { e.preventDefault(); go(i); }));
   let aim = null, pressed = 0; // three quick presses are three steps, wherever the page has got to
-  addEventListener("keydown", (e) => { if (e.altKey || e.metaKey || e.ctrlKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { if (scrollY > top + step * last + 40) return; e.preventDefault(); aim = clamp((aim ?? Math.round(pos)) + (e.key === "ArrowRight" ? 1 : -1), 0, last); go(aim); clearTimeout(pressed); pressed = setTimeout(() => (aim = null), 700); } });
+  addEventListener("keydown", (e) => { if (e.altKey || e.metaKey || e.ctrlKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { if (scrollY > top + step * last + stay + 40) return; e.preventDefault(); aim = clamp((aim ?? Math.round(pos)) + (e.key === "ArrowRight" ? 1 : -1), 0, last); go(aim); clearTimeout(pressed); pressed = setTimeout(() => (aim = null), 700); } });
 
   // a page may be opened in the background, or made ready before it is asked for
   const whenSeen = (fn) => (!document.hidden && !document.prerendering ? fn() : document.addEventListener(document.prerendering ? "prerenderingchange" : "visibilitychange", () => whenSeen(fn), { once: true }));
