@@ -1,5 +1,5 @@
 // Pictures of galaxies for gravitational-lensing: a gold one that does the bending, and a blue one whose light is mapped point by point past it.
-import { TAU, gauss, hash, polar, range, smooth } from "../../engine/math.mjs";
+import { TAU, gauss, hash, polar, range } from "../../engine/math.mjs";
 import { alpha, mix, ramp, shade } from "../../engine/color.mjs";
 
 const ARMS = 2, TIGHT = 3.3;
@@ -25,9 +25,9 @@ export function bentGalaxy(g, K, { c = [0, 0], at, r, ring, alpha: a = 1 } = {})
     loops().forEach((L, i) => g.poly(i ? L.flatMap((l) => images.map((k) => bend(l, k))) : rim, { fill: mix(K.ground, ramp(tones, (i + 0.4) / (n - 0.6)), Math.min(1, 0.42 + i * 0.2)), rule: "evenodd" }));
     const arcs = [[], []]; for (const s of STARS) { const v = [at[0] + s.p[0] * r, at[1] + s.p[1] * r], b = Math.max(0.4, Math.hypot(...v)), f = Math.atan2(v[1], v[0]), df = Math.min(0.42, (r * 0.012) / b); for (const k of images) { const R = far(b, k); if (Math.abs(R) * df < 0.05) continue; arcs[s.hot > 0.72 ? 1 : 0].push(range(5, (m) => polar(R, f + df * (m / 2 - 1), c))); } } g.line(arcs[0], { stroke: mix(K.sea, K.ink, 0.7), thick: r * 0.014, alpha: 0.6 }).line(arcs[1], { stroke: "#fffaf0", thick: r * 0.018, alpha: 0.85 });
   };
-  // far off the line the second picture shrinks and sinks into the glare of the gold galaxy
-  const lost = smooth((Math.hypot(...at) - 150) / 80);
-  return g.with({ alpha: a }, () => { if (ring <= 0.5) picture([0]); else if (lost < 0.01) picture([0, 1]); else { picture([0]); if (lost < 0.99) g.with({ alpha: 1 - lost }, () => picture([1])); } });
+  // Keep the inner image even for a large offset. Its area shrinks
+  // geometrically. The foreground light is composited over it separately.
+  return g.with({ alpha: a }, () => picture(ring > 0 ? [0, 1] : [0]));
 }
 const SWARM = range(420, (i) => { const r = Math.min(1.25, Math.abs(gauss(i, 71)) * 0.42 + 0.04), a = hash(i, 72) * TAU; return { p: [r * Math.cos(a), r * Math.sin(a) * 0.86], hot: hash(i, 73) }; });
 /** A giant round galaxy of old gold stars, the same from every side. */

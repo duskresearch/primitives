@@ -26,6 +26,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip { position: absolute; left: var(--m); top: -60px; z-index: 20; background: var(--ink); color: var(--ground); padding: 10px 16px; }
 .skip:focus { top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.enter { position: absolute; left: 0; top: calc(50vh - 22px); top: calc(50svh - 22px); width: 44px; height: 44px; overflow: hidden; opacity: 0; cursor: default; } .enter[hidden] { display: none; } /* only a screen reader meets it (reader.mjs). It needs a real place on the screen, because VoiceOver taps it there */
 
 /* The stage: the drawing stays put while the story scrolls past */
 .run { position: relative; }
@@ -39,13 +40,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ready .stage .still { opacity: 0; }
 .words { position: absolute; inset: 0 var(--edge) auto; height: 100vh; height: 100svh; pointer-events: none; }
 .bar { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: baseline; padding: calc(var(--m) * .62) calc(var(--m) + var(--edge, 0px)); font-size: 13px; letter-spacing: .01em; pointer-events: none; } .bar :is(a, button) { pointer-events: auto; }
+.mark { white-space: nowrap; } .mark .starling { vertical-align: -.04em; margin-right: .24em; }
 .bar .mark { font: 500 20px/1 var(--serif); letter-spacing: -.01em; margin-right: auto; }
 /* drawings run off the top of the page, so each link carries a little of the page's color with it; on empty ground that can't be seen */
 .bar nav { display: flex; gap: 28px; } .stage .bar nav, .stage .bar .mark { background: color-mix(in oklab, var(--ground) 88%, transparent); border-radius: 99px; padding-inline: 15px; } .stage .bar nav { margin-right: -15px; } .stage .bar .mark { margin-left: -15px; }
 .seek { display: inline-flex; align-items: center; } .seek svg { display: none; width: 17px; height: 17px; } @media (max-width: 760px) { .seek span { display: none; } .seek svg { display: block; } }
 .bar .halt { padding: 6px 0; color: var(--soft); min-width: 2.9em; text-align: left; transition: color .2s; } .bar .halt:hover { color: var(--ink); } .bar a { padding: 6px 0; } .bar a:not(.mark) { color: var(--soft); transition: color .2s; } .bar a:hover { color: var(--ink); }
 
-.say { position: absolute; margin: var(--m); max-width: min(34em, 46vw); font: 430 clamp(17px, 1.6vw, 25px)/1.4 var(--sans); letter-spacing: -.006em; text-wrap: pretty; white-space: pre-line; hanging-punctuation: first; opacity: 0; } .say:not(.on), .say:not(.on) * { pointer-events: none; }
+.say { position: absolute; margin: var(--m); max-width: min(34em, 46vw); font: 430 clamp(17px, 1.6vw, 25px)/1.4 var(--sans); letter-spacing: -.006em; text-wrap: pretty; white-space: pre-line; hanging-punctuation: first; opacity: 0; } .say:not(.on), .say:not(.on) * { pointer-events: none; } .say.on { pointer-events: auto; cursor: default; } @media (hover: none) and (pointer: coarse) { .say.on { -webkit-user-select: none; user-select: none; } } /* all lines share one place, and a finger that explores with VoiceOver has to meet the one that shows. A click on it still reaches the drawing */
 .say:first-child, html:not(.ready) .say.title { opacity: 1; }
 .say b, .say strong { font-weight: 640; } .say em, .ask { font-style: italic; } .say em { font-family: var(--serif); font-size: 1.12em; }
 .say a, .pushes button, .sound, .hintline a { pointer-events: auto; }
@@ -74,7 +76,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stop .go { margin-top: 1.1em; display: flex; flex-wrap: wrap; gap: .35em 1.25em; font-size: clamp(14px, 1vw, 16px); } .stop .go a { border-bottom: 1px solid color-mix(in oklab, currentColor 34%, transparent); padding-bottom: 1px; transition: border-color .2s; } .stop .go a:hover { border-color: currentColor; }
 
 .ticks { position: absolute; z-index: 3; /* under the grips: a mark is as wide as a finger, and a ring can lie there */ right: calc(var(--m) * .5 + var(--edge)); top: 50vh; top: 50svh; translate: 0 -50%; display: grid; justify-items: end; }
-.ticks a { display: grid; align-items: center; justify-items: end; width: 32px; height: min(24px, 80svh / var(--n)); } .ticks a::before { content: ""; width: 9px; height: 1px; background: var(--ink); opacity: .6; transition: width .35s var(--ease), opacity .35s; } .ticks a[aria-current]::before { width: 24px; opacity: 1; }
+.ticks a { display: grid; align-items: center; justify-items: end; width: 32px; height: min(24px, 80svh / var(--n)); } .ticks a::before { content: ""; width: 9px; height: 1px; background: var(--ink); opacity: .6; transition: width .35s var(--ease), opacity .35s; } .ticks a[data-here]::before { width: 24px; opacity: 1; }
 .nudge { position: absolute; right: var(--m); bottom: var(--m); font-size: 13px; color: var(--soft); opacity: 0; transition: opacity .3s; } .stage[data-pose="title"] .nudge.free { opacity: 1; } .stage:has(.sound) .nudge { bottom: calc(var(--m) + 54px); }
 
 /* Things to take hold of */
@@ -127,7 +129,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .veil { display: block; position: absolute; inset-inline: 0; height: calc(100% + 100px); will-change: transform; } .veil.b { top: 100%; background: linear-gradient(to bottom, transparent, var(--ground) calc(3.6 * clamp(16.5px, 4.35vw, 21px))); } .veil.t { bottom: 100%; background: linear-gradient(to top, transparent, var(--ground) calc(3.6 * clamp(16.5px, 4.35vw, 21px))); } .words:has(> .veil) > .say.say.say.say::before { background: none; }
   .at-tl, .at-tc, .at-tr { top: 56px; bottom: auto; margin-top: 8px; } .at-c { top: 50%; bottom: auto; translate: 0 -50%; text-align: center; }
   .say.l, .say.l.at-l, .say.l.at-r { font-size: clamp(27px, 7.4vw, 40px); max-width: none; } .say.title { --t: clamp(50px, 15vw, 96px); max-width: none; font-size: inherit; } .say.title.long { --t: clamp(40px, 11.4vw, 76px); } .say.title[style*="--span"] { --t: clamp(50px, max(15vw, min(56vw / var(--span), 40vw)), 200px); }
-  .stop h2 { font-size: clamp(36px, 10.5vw, 64px); } .ticks { right: 4px; } .ticks a { width: 24px; } .ticks a::before { width: 5px; } .ticks a[aria-current]::before { width: 13px; }
+  .stop h2 { font-size: clamp(36px, 10.5vw, 64px); } .ticks { right: 4px; } .ticks a { width: 24px; } .ticks a::before { width: 5px; } .ticks a[data-here]::before { width: 13px; }
   .pushes { right: auto; left: var(--m); max-width: calc(100vw - 2 * var(--m)); justify-content: flex-start; } .nudge { display: none; } .bar { padding-block: 14px; } .bar nav { gap: 18px; }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 86/100) { .nudge { display: none; } .ticks a { height: min(24px, 60svh / var(--n)); } .say { font-size: 14.5px; } .say.title, .say.title.long { --t: 13vh; } .say.title[style*="--span"] { --t: max(13vh, min(28vw / var(--span), 26vh)); } .title .ask { font-size: 17px; } .stop h2 { font-size: 30px; } .stop .go { font-size: 12.5px; } .push, .sound { padding: 7px 14px; font-size: 12.5px; } .pushes { bottom: calc(100lvh - 100svh + var(--below) + 14px); } }
@@ -140,13 +142,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (min-width: 761px) and (max-width: 1080px) and (min-aspect-ratio: 86/100) { .beside ul:has(li:nth-child(6)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .beside ul:has(li:nth-child(6)) li { border-bottom: 1px solid var(--rule); margin-bottom: -1px; } }
 @media (max-width: 340px) { .say:not(.l, .title) { white-space: normal; } } /* lines that were broken by hand are too long for the smallest phones */
+@media (max-width: 410px) {
+  .stage .bar nav { gap: 12px; }
+  .stage .bar nav, .stage .bar .mark { padding-inline: 7px; }
+  .stage .bar nav { margin-right: -7px; } .stage .bar .mark { margin-left: -7px; }
+}
+@media (max-width: 370px) { .stage .bar nav { font-size: 12px; gap: 9px; } }
 @media (max-width: 350px) { .bar nav:has(.halt) a[href="/all"]:not(.seek) { display: none; } }
 @media (max-width: 760px) and (min-aspect-ratio: 86/100) { .stage:has(.push) .say.play { max-width: 40vw; } }
 .stage.low .say:not(.title) { max-width: 36vw; --e: .6em; } .stage.low .say.l { font-size: 24px; } .stage.low .pushes { max-width: 58vw; gap: 8px; } /* a phone held sideways: the words keep to a column beside the drawing (room in stage.mjs) */
 /* colors chosen by the reader: the drawing keeps its paper, the words take the reader's */
 @media (forced-colors: active) { .stage { forced-color-adjust: none; } .stage .say, .stage .bar, .stage .push { forced-color-adjust: auto; } }
 /* without scripts, or magnified until words and drawing no longer fit side by side: the picture, then every line */
-@media (scripting: none), (max-width: 480px) and (min-aspect-ratio: 86/100) { .run { height: auto !important; } .stage { position: relative; height: auto; margin: 0; } .stage .still { position: relative; height: 70vh; } .stage > canvas, .ticks, .grip, .pushes, .nudge, .halt { display: none; } .words { position: static; height: auto; padding: 0 var(--m) var(--m); } .say::before, .words::before { display: none; } .say { position: static; opacity: 1; margin: 0 0 1em; translate: none; text-align: left; width: auto; max-width: 40em; } }
+@media (scripting: none), (max-width: 480px) and (min-aspect-ratio: 86/100) { .run { height: auto !important; } .stage { position: relative; height: auto; margin: 0; } .stage .still { position: relative; height: 70vh; } .stage > canvas, .ticks, .grip, .pushes, .nudge, .halt, .enter { display: none; } .words { position: static; height: auto; padding: 0 var(--m) var(--m); } .say::before, .words::before { display: none; } .say { position: static; opacity: 1; margin: 0 0 1em; translate: none; text-align: left; width: auto; max-width: 40em; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } @view-transition { navigation: none; } }
 /* On paper: the title, the drawing, the story in four pictures, the answer */
 @media print {

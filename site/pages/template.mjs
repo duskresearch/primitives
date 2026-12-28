@@ -1,4 +1,5 @@
 // HTML for primitive and field pages. Used by the build and by shoot.mjs, so a screenshot is the real page.
+import { wordmark } from "./starling.mjs";
 import { poses } from "../engine/stage.mjs";
 import { mix } from "../engine/color.mjs"; import { dressed } from "../engine/dress.mjs";
 import { curl, tie } from "../engine/text.mjs";
@@ -10,8 +11,8 @@ export const plain = (s) => curl(s).replace(/\s*\n\s*/g, " ").replace(/\{[a-z]{2
 export const vars = (look, p = "--") => `${p}ground:${look.ground};${p}ink:${look.ink};${p}soft:${look.soft ?? mix(look.ground, look.ink, 0.7)};${p}rule:${look.rule ?? mix(look.ground, look.ink, 0.17)}${look.grip ? `;${p}grip:${look.grip}` : ""}`;
 
 let seek = ""; export const reach = (html) => { seek = html; }; // the way to search, the same in every menu. build.mjs gives it
-export const bar = (links = [], moves = false, more = []) => `<header class="bar"><a class="mark" href="/">Primitives</a><nav aria-label="Site">${moves ? `<button type="button" class="halt">Pause</button>` : ""}${links.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("")}<a href="/all">Index</a>${more.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("")}${seek}</nav></header>`;
-export const foot = () => `<footer class="foot"><a class="mark" href="/">Primitives</a><a href="/all">Index</a><a href="/requests">Requests</a><a href="/about">About</a></footer>`; // short on purpose: five links and a line about visits were too cluttered. Dusk Research is on About
+export const bar = (links = [], moves = false, more = []) => `<header class="bar"><a class="mark" href="/">${wordmark("head")}</a><nav aria-label="Site">${moves ? `<button type="button" class="halt">Pause</button>` : ""}${links.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("")}<a href="/all">Index</a>${more.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("")}${seek}</nav></header>`;
+export const foot = () => `<footer class="foot"><a class="mark" href="/">${wordmark("foot")}</a><a href="/all">Index</a><a href="/requests">Requests</a><a href="/about">About</a></footer>`; // short on purpose: five links and a line about visits were too cluttered. Dusk Research is on About
 
 export function shell({ title, head = "", look, body, script = "", css = "", cls = "", page = "", flood = "", skip = ["#after", "Skip the drawing"] }) { // flood: the color of the first screen, when it is not the ground of the field. The page starts in it, so nothing flashes before the drawing is there
   return `<!doctype html>

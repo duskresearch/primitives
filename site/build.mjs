@@ -16,7 +16,6 @@ import { DRAWINGS, FIELDS, foil } from "./ideas.mjs"; import { curl } from "./en
 import { stills, headers as headersOf, folderOf, fileOf, isBuilt } from "./stills.mjs";
 import { poses } from "./engine/stage.mjs";
 import { mix } from "./engine/color.mjs";
-import { TAU, polar, range } from "./engine/math.mjs";
 import * as T from "./pages/template.mjs";
 import { LIFTING, TURNING, opening, steps } from "./engine/opening.mjs";
 
@@ -122,7 +121,7 @@ function head({ path, title, desc, card, alt, graph, type = "website", md, scrip
 <link rel="canonical" href="${url}">${index ? `<meta name="robots" content="max-image-preview:large, max-snippet:-1">` : `<meta name="robots" content="noindex">`}
 <meta property="og:site_name" content="Primitives"><meta property="og:locale" content="en_US"><meta property="og:type" content="${type}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="${card.w}"><meta property="og:image:height" content="${card.h}"><meta property="og:image:alt" content="${esc(alt ?? title)}">${times ? `<meta property="article:published_time" content="${times.first}"><meta property="article:modified_time" content="${times.last}">` : ""}
 <meta name="twitter:card" content="summary_large_image">${card.clip ? `<meta name="twitter:player:stream" content="${SITE + card.clip}"><meta name="twitter:player:stream:content_type" content="video/mp4"><meta name="twitter:player:width" content="1200"><meta name="twitter:player:height" content="630">` : ""}
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">${md ? `<link rel="alternate" type="text/markdown" href="${md}">` : ""}
+<link rel="icon" href="/i/front/starling.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">${md ? `<link rel="alternate" type="text/markdown" href="${md}">` : ""}
 <style>${style}</style>${FONT}${script ? preload(script) : ""}
 ${graph ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [WEB, ORG, ...graph] }).replace(/</g, "\\u003c")}</script>` : ""}${SPEC}`;
 }
@@ -218,12 +217,12 @@ save("llms.txt", `# Primitives\n\n> How things work, one drawing at a time. ${N}
 save("llms-full.txt", `# Primitives, complete text\n\nThe words of every field's film, then of every drawing. The drawings themselves are on the pages.\n\n${[...films, ...full].map((t) => t.replace(/^(#+) /gm, "#$1 ").trim()).join("\n\n")}\n`);
 const KEY = "9b1f6c0e5a7d4c2f8e3a6d5b7c1f0e42"; save(KEY + ".txt", KEY); // for IndexNow
 save("site.webmanifest", JSON.stringify({ name: "Primitives", short_name: "Primitives", description: "How things work, one drawing at a time.", start_url: "/", scope: "/", display: "standalone", background_color: NIGHT.ground, theme_color: NIGHT.ground, categories: ["education", "reference"], icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/icon-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }));
-// The mark: six blades around an opening
-const mark = (R, r, bg) => { const C = ["mechanics", "objects", "design", "mathematics", "chemistry", "motion"].map((s) => find(s).ground), h = range(6, (i) => polar(r, (i * TAU) / 6 + 0.35)), out = range(6, (i) => { const a = h[i], b = h[(i + 1) % 6], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], k = -(a[0] * u[0] + a[1] * u[1]) + Math.sqrt((a[0] * u[0] + a[1] * u[1]) ** 2 - (r * r - R * R)); return [a[0] + u[0] * k, a[1] + u[1] * k]; }), f = (q) => q.map((v) => v.toFixed(2)).join(" "); return `${bg ? `<rect x="-32" y="-32" width="64" height="64" rx="${bg}" fill="${NIGHT.ground}"/>` : ""}${range(6, (i) => `<path d="M${f(h[i])}L${f(out[i])}A${R} ${R} 0 0 0 ${f(out[(i + 5) % 6])}Z" fill="${C[i]}" stroke="${NIGHT.ground}" stroke-width=".9" stroke-linejoin="round"/>`).join("")}`; };
-const svg = (s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">${s}</svg>`; save("icon.svg", svg(mark(30, 11)));
-const png = (s, n) => sharp(Buffer.from(svg(s)), { density: 72 * (n / 64) * 1.01 }).resize(n, n).png().toBuffer();
-save("icon-192.png", await png(mark(26, 9.6, 14), 192)); save("icon-512.png", await png(mark(26, 9.6, 14), 512)); save("icon-maskable.png", await png(mark(21, 7.8, 0.001), 512)); save("apple-touch-icon.png", await png(mark(25, 9.2, 0.001), 180));
-{ const p = await png(mark(31, 11.5), 32), h = Buffer.alloc(22); h.writeUInt16LE(1, 2); h.writeUInt16LE(1, 4); h[6] = 32; h[7] = 32; h.writeUInt16LE(1, 10); h.writeUInt16LE(32, 12); h.writeUInt32LE(p.length, 14); h.writeUInt32LE(22, 18); save("favicon.ico", Buffer.concat([h, p])); }
+// Use the original profile artwork for home screens and the same small bird as the tab for older icon URLs.
+const png = (n) => sharp(join(here, "pages/starling.png")).resize(n, n).png().toBuffer();
+const large = await png(512);
+save("icon-192.png", await png(192)); save("icon-512.png", large); save("icon-maskable.png", large); save("apple-touch-icon.png", await png(180));
+save("icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><image width="96" height="96" href="data:image/png;base64,${readFileSync(join(dist, "i/front/starling.png")).toString("base64")}"/></svg>`);
+{ const p = await png(32), h = Buffer.alloc(22); h.writeUInt16LE(1, 2); h.writeUInt16LE(1, 4); h[6] = 32; h[7] = 32; h.writeUInt16LE(1, 10); h.writeUInt16LE(32, 12); h.writeUInt32LE(p.length, 14); h.writeUInt32LE(22, 18); save("favicon.ico", Buffer.concat([h, p])); }
 save("../gen/requests.json", JSON.stringify({ fields: live.map(({ slug, name }) => ({ slug, name })), primitives: pages.map((p) => ({ name: p.name, field: p.field, href: p.href })), template: requests, headers }));
 // the address of the first share picture, which old posts still ask for
 { const c = card(join(here, ".stills/_primitives")); if (c) copyFileSync(join(c.dir, "card.jpg"), join(dist, "share.jpg")); else if (existsSync(join(here, ".stills/share.jpg"))) copyFileSync(join(here, ".stills/share.jpg"), join(dist, "share.jpg")); else copyFileSync(join(dist, pic[first.slug].card.src.split("?")[0]), join(dist, "share.jpg")); }

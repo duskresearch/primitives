@@ -8,11 +8,16 @@ const X = (i) => LOCK.first + i * LOCK.gap, A = -LOCK.axis, R = 50, LEN = X(4) +
 /** The five cuts of the key, how far the key is from home, where each pin's top stands (0 level with the edge, below it positive), and how far the plug really turns. */
 const cutsOf = (s) => N.map((i) => (i === 2 ? lerp(s.c2, 46, phase(s.bad, 0.42, 1)) : s["c" + i]));
 const outOf = (s) => AWAY * (1 - phase(s.k, 0, 0.7));
+// Tolerance is in the drawing's units. Evaluate actual contact, including
+// the slopes of neighboring cuts, for the narration and the moving plug.
+const clearance = 1.2;
+const aligned = (tops) => tops.every((height) => Math.abs(height) < clearance);
+const seated = (s) => N.map((i) => pinTip(i, 0, cutsOf(s)) - RIGHT[i]);
 function state(s, env) {
-  const cuts = cutsOf(s), out = outOf(s), tips = N.map((i) => pinTip(i, out, cuts)), tops = tips.map((t, i) => t - RIGHT[i]), fits = Math.max(...tops.map(Math.abs)) < 1.2, asked = env.since.turn < 99, t = env.still ? 2 : env.since.turn;
+  const cuts = cutsOf(s), out = outOf(s), tips = N.map((i) => pinTip(i, out, cuts)), tops = tips.map((t, i) => t - RIGHT[i]), fits = aligned(tops), asked = env.since.turn < 99, t = env.still ? 2 : env.since.turn;
   // the button: the plug closes, turns with the right key, and comes back. With a wrong key it only rattles.
-  const turn = !asked ? TURN * phase(s.k, 0.89, 1) * (1 - phase(s.bad, 0, 0.36)) : fits ? 90 * phase(t, 0.75, 1.8) * (1 - phase(t, 3.3, 4.1)) : env.still ? 6 : 3 * Math.sin(Math.min(t, 0.9) * 21) * (1 - phase(t, 0.3, 0.9)); // a key that is stopped shakes, and in a still picture it stands a little askew
-  return { cuts, out, tips, tops, turn, asked, shut: Math.max(phase(s.shut, 0.1, 0.64), asked && fits ? phase(t, 0, 0.7) * (1 - phase(t, 4.15, 4.9)) : 0) };
+  const turn = !asked ? (fits ? TURN * phase(s.k, 0.89, 1) * (1 - phase(s.bad, 0, 0.36)) : 0) : fits ? 90 * phase(t, 0.75, 1.8) * (1 - phase(t, 3.3, 4.1)) : env.still ? 6 : 3 * Math.sin(Math.min(t, 0.9) * 21) * (1 - phase(t, 0.3, 0.9)); // a key that is stopped shakes, and in a still picture it stands a little askew
+  return { cuts, out, tips, tops, fits, turn, asked, shut: Math.max(phase(s.shut, 0.1, 0.64), asked && fits ? phase(t, 0, 0.7) * (1 - phase(t, 4.15, 4.9)) : 0) };
 }
 
 const spun = (y, z, t) => { const c = Math.cos(t), k = Math.sin(t); return [y * c - z * k, A + y * k + z * c]; }; // a point beside the axis, after the plug has turned by t
@@ -102,16 +107,16 @@ export default {
   beats: [
     { say: "The key goes into a round plug. To open the door, the plug has to turn inside the iron body around it.", at: "l", ...cam(44, 16, [66, 0, 4], [420, 360], [-125, -245, 362, 395], { off: 0, k: near(48) }, [56, 26]) },
     { say: "Slide the body off. Springs in it push five steel pins down into the plug, like pegs. So the plug can't turn.", at: "bl", ...cam(28, 18, [215, 0, 12], [540, 330], [-60, -340, 330, 460], { off: 0.57 }, [56, 24]) },
-    { say: "Open the plug, and every pin turns out to be two, a steel one on top of a pale one, with a gap between. With no key in, the steel one hangs across the edge of the plug.", at: "l", ...cam(20, 14, [122, 0, -8], [250, 230], [5, -105, 170, 230], { shut: 0, line: 1 }) },
+    { say: "Inside each hole two pins touch. The spring pushes the steel pin down across the edge of the plug. The pale pin underneath rests on the key when it slides in.", at: "l", ...cam(20, 14, [122, 0, -8], [250, 230], [5, -105, 170, 230], { shut: 0, line: 1 }) },
     { say: "The key slides in below, and its bumpy edge lifts them. Some rise too far, so the pale one crosses the edge. Others don't rise enough.", at: "br", ...cam(16, 12, [106, 0, -25], [410, 240], [-24, -204, 258, 306], { shut: 0, k: near(44), line: 1 }, [34, 20]) },
-    { say: "Push it all the way in. The right key lifts every pair by the right amount, and all five gaps sit level with the edge.", at: "br", ...cam(16, 12, [106, 0, -25], [410, 240], [-24, -204, 258, 306], { shut: 0, k: 0.7, line: 1 }, [34, 20]) },
+    { say: "Push the key home. All five pairs now meet right at the edge of the plug. Locksmiths call this edge the shear line.", at: "br", ...cam(16, 12, [106, 0, -25], [410, 240], [-24, -204, 258, 306], { shut: 0, k: 0.7, line: 1 }, [34, 20]) },
     { say: "The pale pins have five lengths, and the longer the pin, the deeper its notch. Stand them in the key, and their tops make one straight line.", at: "br", ...cam(8, 8, [98, 0, -44], [370, 170], [-26, -95, 246, 220], { shut: 0, k: 0.7, plug: 0, hang: 0, line: 1 }, [38, 24]) },
     { say: "Nothing crosses the edge now, and the plug turns.", size: "l", at: "l", ...cam(46, 32, [44, 0, 50], [370, 340], [-118, -262, 304, 400], { k: 1 }, [60, 36]) },
     { say: "Cut one notch a little too shallow, and its pin sticks out of the plug. One pin across the edge is enough to keep the door shut.", at: "l", ...cam(30, 24, [140, 0, 20], [220, 180], [26, -157, 190, 220], { k: 1, bad: 1 }) },
   ],
   play: { say: "Here is a key with no notches yet. Cut each one until its pin is level with the edge, then turn the key.", at: "bl", ...cam(14, 13, [80, 0, 4], [450, 288], [-24, -204, 262, 306], { shut: 0, k: 0.7, bad: 0, line: 1, ...BLANK }, [34, 20]), room: [0.04, 0.09, 0.96, 0.83] },
-  handles: N.map((i) => ({ key: "c" + i, min: 22, max: 68, label: `Depth of notch ${i + 1}`, from: 9, value: (s) => { const d = s["c" + i] - RIGHT[i]; return `Pin ${i + 1} ${Math.abs(d) < 1.2 ? "is level with the edge" : d < 0 ? "stands too high, so notch " + (i + 1) + " is too shallow" : "hangs too low, so notch " + (i + 1) + " is too deep"}`; }, at: (s, env) => (state(s, env).shut > 0 ? [env.view[0] - 90 * env.px, env.view[1]] : grip(s, i, env.tall)), drag: (p, s, env) => { const v = viewOf(s, env.tall), c = -(-p[1] - (X(i) * Math.sin(rad(v.yaw)) - 4 * Math.cos(rad(v.yaw))) * Math.sin(rad(v.pitch))) / Math.cos(rad(v.pitch)) - 9; return Math.abs(c - RIGHT[i]) < 2.6 ? RIGHT[i] : c; } })),
-  buttons: [{ name: "turn", label: "Turn the key", from: 9, lasts: 5, says: (s) => (N.every((i) => Math.abs(s["c" + i] - RIGHT[i]) < 1.2) ? "No pin crosses the edge. The plug turns, and the lock is open" : "A pin crosses the edge, and the plug stays shut") }, { name: "cut", label: "Cut it for me", from: 9, lasts: 1, set: CUT }],
+  handles: N.map((i) => ({ key: "c" + i, min: 22, max: 68, label: `Depth of notch ${i + 1}`, from: 9, value: (s) => { const d = seated(s)[i]; return `Pin ${i + 1} ${Math.abs(d) < clearance ? "is level with the edge" : d < 0 ? "stands too high, so notch " + (i + 1) + " is too shallow" : "hangs too low, so notch " + (i + 1) + " is too deep"}`; }, at: (s, env) => (state(s, env).shut > 0 ? [env.view[0] - 90 * env.px, env.view[1]] : grip(s, i, env.tall)), drag: (p, s, env) => { const v = viewOf(s, env.tall), c = -(-p[1] - (X(i) * Math.sin(rad(v.yaw)) - 4 * Math.cos(rad(v.yaw))) * Math.sin(rad(v.pitch))) / Math.cos(rad(v.pitch)) - 9; return Math.abs(c - RIGHT[i]) < 2.6 ? RIGHT[i] : c; } })),
+  buttons: [{ name: "turn", label: "Turn the key", from: 9, lasts: 5, says: (s) => (aligned(seated(s)) ? "No pin crosses the edge. The plug turns, and the lock is open" : "A pin crosses the edge, and the plug stays shut") }, { name: "cut", label: "Cut it for me", from: 9, lasts: 1, set: CUT }],
   thumb: 7, strip: [2, 4, 6, 7],
   draw(g, s, env) {
     const look = env.look, q = state(s, env), view = viewOf(s, env.tall), make = () => Object.assign(space(g, view), { view }), slide = OFF * s.off, long = clamp(slide, 0, LEN), t = rad(q.turn);
@@ -138,20 +143,24 @@ export default {
       if (gone < 1) g.with({ at: by(0, 0, -DROP * gone) }, () => { g.with({ clip: side(line, false) }, closed); const f = make(); cutFace(f, look, q.turn); f.done(); });
       w = make(); steelKey(w, look, { cuts: q.cuts, out: q.out, turn: q.turn, layer: 1 }); N.forEach((i) => bar(w, look, X(i), -q.tips[i], -q.tops[i], true, 2, true)); w.done();
       if (lift[1] > -700) { g.with({ at: lift }, () => { w = make(); N.forEach((i) => bar(w, look, X(i), -q.tops[i], LOCK.driver - q.tops[i], false, 0)); w.done(); }); above(false); }
-      if (s.line > 0) { w = make(); w.line([[22, 0, 0], [262, 0, 0]], { stroke: look.ink, width: 1.4, dash: [6, 5], alpha: s.line * (1 - q.shut) }); w.done(); }
+      if (s.line > 0) {
+        const guide = [w.p([22, 0, 0]), w.p([262, 0, 0])], opacity = s.line * (1 - q.shut);
+        if (q.fits) g.line(guide, { stroke: look.cream, thick: 3.8, alpha: opacity });
+        g.line(guide, { stroke: look.ink, width: 1.5, dash: q.fits ? [] : [6, 5], alpha: opacity });
+      }
       if (away < 1) g.with({ at: q.asked ? by(430 * phase(away, 0.12, 1), -110 * phase(away, 0, 0.5), 0) : by(0, -230 * phase(away, 0, 0.6), -480 * phase(away, 0.22, 1)) }, () => { g.with({ clip: side(line, true) }, closed); g.line(line, { stroke: look.edge, width: 1.3 }); });
     }
     if (q.shut > 0) { w = make(); steelKey(w, look, { cuts: q.cuts, out: q.out, turn: q.turn, upTo: q.out, layer: 6 }); w.done(); }
   },
   notes: {
-    answer: "Every pin in the lock is two pieces, and the gap between them can be at a different height in each pin. The notches of the right key lift all the gaps to the edge of the plug at once, so nothing crosses it and the plug can turn. With any other key, at least one piece is left across the edge.",
+    answer: "In this pin tumbler lock each spring pushes two pins together. The key lifts the lower pins until all five pairs meet at the shear line between the plug and the body. The plug can turn only when no pin blocks that line.",
     meet: [
       ["A front door", "Most house keys with a jagged edge work a lock like this one. Five or six pins are usual."],
       ["A padlock", "Many padlocks have the same row of pins in the base. When the plug turns, it lets go of the steel loop."],
       ["Khorsabad, Iraq", "A gate in the palace of King Sargon II, more than 2,700 years old, is said to have had a huge wooden lock. In old wooden pin locks each pin is one piece, and the key only has to lift it clear."],
       ["Linus Yale Jr.", "In 1865 he patented a lock like this one, with a key that was a thin slip of steel. People still call it a Yale lock."],
     ],
-    number: ["16,807", "Give each of five notches one of seven depths, and you can cut 16,807 different keys. A sixth notch makes it 117,649."],
+    number: ["16,807", "Five cuts with seven independent depths give this many patterns on paper. Real keys rule some out. A deep cut can run into its neighbor."],
     wrong: ["The teeth of the key push the bolt.", "The teeth only lift the pins. The flat sides of the key turn the plug, and a bar at the far end of the plug moves the bolt."],
     about: { name: "Pin tumbler lock", wiki: "https://en.wikipedia.org/wiki/Pin_tumbler_lock" },
     see: ["mechanics/master-key", "mechanics/wafer-lock", "mechanics/lever-lock", "mechanics/combination-lock"],
