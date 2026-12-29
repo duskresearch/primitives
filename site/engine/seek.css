@@ -1,0 +1,7 @@
+/* The shortcut, for whoever is about to use the search. It comes under the word when a mouse or the Tab key is on it, and moves nothing: the menu is small, and stays as it is. On every page (build.mjs). */
+.seek[data-keys] { position: relative; }
+.seek[data-keys]::after { content: attr(data-keys); position: absolute; top: calc(100% - 5px); left: 50%; translate: -50% -2px; font-size: 11.5px; line-height: 1.3; letter-spacing: .03em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .16s, translate .16s; }
+/* over a drawing the menu has a soft ground of its own, and so has this, just below it */
+.stage .bar .seek[data-keys]::after { top: calc(100% + 3px); padding: 2px 8px; border-radius: 99px; background: color-mix(in oklab, var(--ground) 88%, transparent); }
+@media (hover: hover) and (pointer: fine) { .seek[data-keys]:is(:hover, :focus-visible)::after { opacity: .66; translate: -50% 0; transition-delay: .1s; } }
+@media (prefers-reduced-motion: reduce) { .seek[data-keys]::after { transition: none; } }

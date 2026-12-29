@@ -119,7 +119,7 @@ export default {
     { say: "At 729 it looks the same again. Paper gives out long before this, but in mathematics every side can be folded once more. So there is always more edge to find.", at: "r", set: { lens: 1, z: 3 }, frame: [F[0] - 66, F[1] - 74, 164, 148], room: [0, 0, 0.63, 1], tall: [F[0] - 66, F[1] - 84, 132, 168] },
   ],
   play: { say: "Turn the brass ring and look for a smooth stretch. At the last mark, a triangle 10 centimeters wide would reach nearly all the way around the Earth.", at: "r", set: { lens: 1, z: 2 }, frame: [F[0] - 104, F[1] - 104, 208, 208], tall: [F[0] - 102, F[1] - 112, 204, 226] },
-  handles: [{ key: "z", min: 0, max: 9, from: 8, label: "The lens, from 1 to 387,420,489 times closer", value: (s) => (s.z < 0.05 ? "The lens shows the edge at its real size" : `${times(s.z)} times closer, and the edge is as rough as before`), at: grip }],
+  handles: [{ key: "z", min: 0, max: 9, label: "The lens, from 1 to 387,420,489 times closer", value: (s) => (s.z < 0.05 ? "The lens shows the edge at its real size" : `${times(s.z)} times closer, and the edge is as rough as before`), at: grip }],
   draw(g, s, env) {
     const look = env.look, [x0, y0, x1, y1] = env.view, view = [x0 - 20, y0 - 20, x1 + 20, y1 + 20], near = (up) => up + RIM + 40 > y0;
     if (s.fan > 0) range(ROWS, (i) => { if (near(rise(i))) end(g, look, row(g, look, s, view, i)); });

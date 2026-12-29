@@ -8,7 +8,7 @@ export async function wake(a) {
   one?.leave(); const im = a.querySelector("img"); if (!im) return;
   const me = (one = { a, leaving: false, leave() { me.leaving = true; } }), done = () => { me.canvas?.remove(); if (one === me) one = null; a.removeEventListener("pointerleave", me.leave); a.removeEventListener("blur", me.leave); };
   a.addEventListener("pointerleave", me.leave); a.addEventListener("blur", me.leave);
-  const { study, look } = await import(a.dataset.live).catch(() => ({})); if (me.leaving || !study) return done();
+  const { study, look } = await (globalThis.bring ?? ((u) => import(u)))(a.dataset.live).catch(() => ({})); if (me.leaving || !study) return done();
   // exactly the still picture: a cover is drawn as a tall page, everything else as a square
   const cover = im.width / im.height < 0.9, W = cover ? 480 : 450, H = cover ? 600 : 450, box = im.getBoundingClientRect(), film = !!study.flow;
   const c = (me.canvas = document.createElement("canvas")), st = new Stage(c, study, look, { thumb: !cover }); c.className = "alive"; c.setAttribute("aria-hidden", "true");

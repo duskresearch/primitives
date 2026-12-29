@@ -90,12 +90,12 @@ export async function check(target) {
   for (const b of study.buttons ?? []) { if (!b.name || !b.label) bad("a button needs a name and a label"); for (const k in b.set ?? {}) if (!(k in (study.opening ?? {}))) bad(`button "${b.name}" sets "${k}", which is not in opening`); }
   for (const p of list) { if (![...(p.frame ?? []), ...(p.tall ?? [])].every(Number.isFinite) || p.frame.length !== 4) bad("a frame is not [x, y, w, h]"); for (const k of ["on", "flood"]) if (p[k] && !(p[k] in look) && !/^#/.test(p[k])) bad(`${k}: "${p[k]}" is not a color in look.mjs`); }
   // drawing: every pose and the moves between, at both shapes, with every handle at both ends
-  for (const [w, h] of [[1440, 900], [390, 844]]) {
-    const st = new Stage(fakeCanvas((m) => bad("drawing: " + m)), study, look); st.resize(w, h, h, 1);
+  for (const [wide, high] of [[1440, 900], [390, 844]]) {
+    const st = new Stage(fakeCanvas((m) => bad("drawing: " + m)), study, look); st.resize(wide, high, high, 1);
     const go = (pos, t, x) => { try { st.render(pos, t, x); } catch (e) { bad(`drawing fails at ${pos}: ${e.message}`); } };
     for (let i = 0; i <= (list.length - 1) * 4; i++) go(i / 4, (study.still ?? 0) + i * 0.37);
     const last = list.length - 1;
-    for (const h of study.handles ?? []) for (const [j, k] of (h.keys ?? [h.key]).entries()) for (const v of (Array.isArray(h.ranges) ? h.ranges[j] : h.ranges?.[k]) ?? [h.min, h.max]) { st.over = { [k]: { v, w: 1 } }; go(Math.min(last, h.from ?? last), 1, { hands: true }); try { const q = h.at(st.state, st.env); if (!q?.every(Number.isFinite)) bad(`handle "${k}" has no place at ${v}`); else { const p = st.toScreen(q); if (p[0] < 0 || p[0] > w || p[1] < 0 || p[1] > h) bad(`handle "${k}" leaves the ${w < 500 ? "phone" : "desktop"} screen at ${v}`); } } catch (e) { bad(`handle "${k}": ${e.message}`); } } st.over = {};
+    for (const h of study.handles ?? []) for (const [j, k] of (h.keys ?? [h.key]).entries()) for (const v of (Array.isArray(h.ranges) ? h.ranges[j] : h.ranges?.[k]) ?? [h.min, h.max]) { st.over = { [k]: { v, w: 1 } }; go(Math.min(last, h.from ?? last), 1, { hands: true }); try { const q = h.at(st.state, st.env); if (!q?.every(Number.isFinite)) bad(`handle "${k}" has no place at ${v}`); else { const p = st.toScreen(q); if (!(p[0] >= 0 && p[0] <= wide && p[1] >= 0 && p[1] <= high)) bad(`handle "${k}" leaves the ${wide < 500 ? "phone" : "desktop"} screen at ${v}`); } } catch (e) { bad(`handle "${k}": ${e.message}`); } } st.over = {};
     for (const b of study.buttons ?? []) for (const t of [0, 0.3, 1, 3, 9]) { st.since = { [b.name]: t }; go(Math.min(last, b.from ?? last), t, { hands: true }); }
   }
   const src = readFileSync(file, "utf8"); if (/Math\.random|Date\.now|performance\.now|new Date/.test(src)) bad("uses the clock or Math.random: use t, and hash(i) for scatter"); if (/requestAnimationFrame|document\.|window\./.test(src)) bad("touches the page: a drawing only draws");

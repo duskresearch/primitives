@@ -26,7 +26,7 @@ export function put(file, text) { writeFileSync(file + ".new", text); renameSync
 // What the pages are drawn from, and what prepare.mjs adds to them. Left out is what changes no page: notes, tests, the tools that send and export, and the two lists a release writes itself
 const AFTER = /\.md$|\.test\.mjs$|^site\/(dates\.json|addresses\.json|public\.mjs|indexnow\.mjs)$/;
 export const PAGES = (p) => !AFTER.test(p) && (!p.startsWith("site/spacefast/") || /^site\/spacefast\/(rules\.mjs|sp\/lib\/rules\.ts)$/.test(p));
-export const BOARD = (p) => !AFTER.test(p) && /^site\/(plan|subjects|ideas)\.mjs$|^site\/spacefast\/((prepare|visits|space|rules)\.mjs|sp\/|[a-z]+\.config\.ts$|package\.json$)/.test(p);
+export const BOARD = (p) => !AFTER.test(p) && /^site\/(plan|subjects|ideas)\.mjs$|^site\/spacefast\/((prepare|visits|again|space|rules)\.mjs|sp\/|[a-z]+\.config\.ts$|package\.json$)/.test(p);
 /** The commit, a fingerprint of the committed sources, and the ones that are not committed. */
 export function sources(which, root = join(site, "..")) {
   const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });

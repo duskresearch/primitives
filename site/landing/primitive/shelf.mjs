@@ -16,9 +16,10 @@ async function wake(book) {
   });
 }
 const sleep = (book) => { const me = awake.get(book); if (me) me.leaving = true; };
-export function shelf(calm) {
-  const books = [...document.querySelectorAll(".book")];
-  for (const b of books) { const on = () => !calm.matches && wake(b), off = () => sleep(b); b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && on()); b.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && off()); b.addEventListener("focus", () => b.matches(":focus-visible") && on()); b.addEventListener("blur", off); }
-  if (!matchMedia("(hover: none)").matches) return; let wait = 0; const mid = new Set();
-  const see = new IntersectionObserver((list) => { for (const e of list) { e.isIntersecting ? mid.add(e.target) : mid.delete(e.target); if (!e.isIntersecting) sleep(e.target); } clearTimeout(wait); if (!calm.matches) wait = setTimeout(() => [...mid].slice(0, 2).forEach(wake), 220); }, { rootMargin: "-47% 0px -47% 0px" }); for (const b of books) see.observe(b); // books that fly past stay asleep
+/** still.matches: the reader wants less motion, or has pressed Pause. stop() and go() are for that button. */
+export function shelf(still) {
+  const books = [...document.querySelectorAll(".place .book")]; // not the one that is just flying to its place
+  for (const b of books) { const on = () => !still.matches && wake(b), off = () => sleep(b); b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && on()); b.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && off()); b.addEventListener("focus", () => b.matches(":focus-visible") && on()); b.addEventListener("blur", off); }
+  const mid = new Set(), go = () => { if (!still.matches) [...mid].slice(0, 2).forEach(wake); }, both = { stop: () => { for (const b of awake.keys()) sleep(b); }, go }; if (!matchMedia("(hover: none)").matches) return both; let wait = 0;
+  const see = new IntersectionObserver((list) => { for (const e of list) { e.isIntersecting ? mid.add(e.target) : mid.delete(e.target); if (!e.isIntersecting) sleep(e.target); } clearTimeout(wait); wait = setTimeout(go, 220); }, { rootMargin: "-47% 0px -47% 0px" }); for (const b of books) see.observe(b); return both; // books that fly past stay asleep
 }
