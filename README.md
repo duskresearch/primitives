@@ -1,8 +1,8 @@
-<a href="https://primitiv.es"><img src=".github/readme/primitives.jpg" alt="Primitives. How things work, one drawing at a time. Eight simple solids of painted wood: a box, a cube, a ball, a cone, a rod, a ring and two discs." width="100%"></a>
+<a href="https://primitiv.es"><img src=".github/readme/primitives.jpg" alt="Primitives. A visual encyclopedia of how things work. Eight simple solids of painted wood: a box, a cube, a ball, a cone, a rod, a ring and two discs." width="100%"></a>
 
 # Primitives
 
-**How things work, one drawing at a time.** Read it at **[primitiv.es](https://primitiv.es)**.
+**A visual encyclopedia of how things work.** Read it at **[primitiv.es](https://primitiv.es)**.
 
 Why is a rainbow round? How can one button push a pen's point out and also bring it back? How do two needles turn a ball of yarn into cloth?
 

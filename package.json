@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "How things work, one drawing at a time.",
+  "description": "A visual encyclopedia of how things work.",
   "homepage": "https://primitiv.es",
   "repository": "github:duskresearch/primitives",
   "license": "MIT",
