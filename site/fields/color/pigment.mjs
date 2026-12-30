@@ -50,7 +50,7 @@ export default {
     if (enter > 0 && s.deep > 0) inside(g, look, s.deep, enter);
   },
   notes: {
-    answer: "A pigment gives things their color by swallowing some colors of light and letting the rest go. The blue one here is a powder of tiny crystals. It swallows red, orange, yellow and most green. What is left bounces between the crystals and comes back out, mostly blue. The powder adds no light of its own, so without blue light it looks black.",
+    answer: "A pigment gives things their color by swallowing some colors of light and letting the rest go. The blue pigment here is a powder of tiny crystals. It swallows red, orange, yellow and most green. What is left bounces between the crystals and comes back out, mostly blue. The powder adds no light of its own, so without blue light it looks black.",
     meet: [["Blue from a stone", "The best blue in medieval Europe was ultramarine, ground from lapis lazuli mined in Afghanistan. It could cost as much as gold."], ["Coarse and fine", "Azurite ground coarse is a deep blue. Ground fine it turns pale, because light leaves small grains before much has been swallowed."], ["Leaves", "Chlorophyll swallows red and blue light best. More of the green gets away, and that is the color you see."], ["Under the sea", "Water swallows red light first. A red fish deep down looks black or gray, because no red light reaches it to send back."]],
     number: ["4%", "The share of red light that the blue powder drawn here sends back. Of blue light it returns almost half."],
     wrong: ["Blue paint is blue, whatever the light.", "The powder only chooses among the colors that reach it. Under a pure red lamp, blue paint and black paint look alike."],

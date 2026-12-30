@@ -80,7 +80,7 @@ export default {
       ["Recycling symbol", "Its three folded arrows form a band. Gary Anderson, a student, drew it for a contest in 1970 and gave the band one half turn. Many copies since have three."],
       ["Conveyor belts", "Some long belts were joined with a half turn, so both faces rubbed against the rollers and wore out evenly."],
       ["Resistors", "A Möbius resistor is two layers of foil with insulation between them, joined into a loop with a half turn. The magnetic effects of the current cancel out."],
-      ["A Bach canon", "In one short canon by Bach, each tune comes back two bars later turned upside down, again and again. Its score could be written around a Möbius strip."],
+      ["A Bach canon", "In one short canon by Bach, each tune comes back two bars later turned upside down, again and again. Each could be written around a Möbius strip of its own."],
     ],
     number: ["2", "Laps before the point is back where it began. On a plain band one lap is enough."],
     wrong: ["Cutting along the middle gives two rings.", "A plain band falls into two rings. A Möbius strip has only one edge, so the cut adds a second edge and leaves one long band, with two sides again."],

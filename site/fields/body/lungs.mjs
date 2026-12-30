@@ -43,7 +43,7 @@ export default {
     meet: [
       ["A drinking straw", "Your cheeks make room, and the air pressing on the drink pushes it up the straw."],
       ["A collapsed lung", "If air leaks in between the lung and the chest wall, the two let go of each other and the lung shrinks away from the wall."],
-      ["The top of Everest", "The crowd up there is about a third as dense, so the same deep breath brings in a third of the oxygen."],
+      ["The top of Everest", "The crowd up there pushes about a third as hard, so the same deep breath brings in about a third of the oxygen."],
       ["An accordion", "Pull the ends apart and air is pushed in past the reeds. Squeeze, and it goes back out past others."],
     ],
     number: ["0.1%", "How much lower the pressure in your lungs falls during a quiet breath in. So small a difference moves half a liter of air."],

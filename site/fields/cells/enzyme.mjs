@@ -91,7 +91,7 @@ export default {
   beats: [
     { say: "This is table sugar: two rings on one bond. Leave some in water at room temperature, and it takes 440 years for half of it to come apart.", at: "r", set: { q: 0, wet: 1, dr: 1 }, frame: [-236, -58, 62, 48], tall: [9, -238, 50, 66], room: [0, 0.04, 0.64, 1] },
     { say: "The bond breaks only when a ring is pulled as far out as the dashed line. A knock from water almost never moves it that far.", at: "l", set: { q: 0, wet: 1, hit: 1, dl: 1 }, frame: [-229, -61, 48, 45], tall: [11, -234, 44, 58], room: [0.36, 0.04, 1, 1] },
-    { say: "An enzyme is a protein with a pocket in it. Sugars drift past, shaken about by the water, until one tumbles in the right way around.", at: "bl", set: { q: 0.04, crowd: 1 }, frame: [-262, -104, 400, 200], tall: [-98, -212, 196, 346], room: [0.01, 0.06, 1, 0.8] },
+    { say: "This is an enzyme, a protein with a pocket in it. Sugars drift past, shaken about by the water, until one tumbles in the right way around.", at: "bl", set: { q: 0.04, crowd: 1 }, frame: [-262, -104, 400, 200], tall: [-98, -212, 196, 346], room: [0.01, 0.06, 1, 0.8] },
     { say: "The pocket is choosy. Milk sugar has two six-sided rings, and the deep end is too narrow for either. It stops at the door.", at: "l", set: { q: 0.04, crowd: 1, m: 1, milk: 1 }, frame: [-52, -44, 112, 88], tall: [-50, -50, 100, 142], room: [0.3, 0, 1, 1] },
     { say: "Table sugar fits. Its five-sided ring goes to the deep end, and the bond comes to rest between two dark links.", at: "l", set: { q: 0.42, crowd: 1 }, frame: [-34, -32, 80, 64], tall: [-34, -36, 68, 94], room: [0.32, 0, 1, 1] },
     { say: "One dark link hands the bond a hydrogen atom, the small white ball, and that weakens it. The other takes hold of the five-sided ring and pulls.", at: "l", set: { q: 0.594, crowd: 1 }, frame: [-23, -23, 50, 46], tall: [-23, -24, 46, 60], room: [0.34, 0.02, 0.96, 1] },
@@ -125,7 +125,7 @@ export default {
     });
   },
   notes: {
-    answer: "An enzyme is a protein with a pocket that fits one or a few kinds of molecule. When sugar lands in it, two parts of the pocket go to work. One hands the bond between the rings a hydrogen atom, the other pulls on a ring, and the bond lets go. The enzyme comes out unchanged and takes the next one.",
+    answer: "Enzymes speed up chemical reactions. Most are proteins with a pocket that fits one or a few kinds of molecule. When sugar lands in it, two parts of the pocket go to work. One hands the bond between the rings a hydrogen atom, the other pulls on a ring, and the bond lets go. The enzyme comes out unchanged and takes the next one.",
     meet: [
       ["Chocolates with a runny middle", "The filling goes in as a firm paste with a little of this enzyme mixed in. Over a week or two it splits the sugar, and the middle turns to syrup inside the shell."],
       ["Honey", "Nectar is mostly water, with ordinary sugar in it. Bees add an enzyme that splits the sugar into its two halves, so honey can hold more sugar in less water and keep for years."],

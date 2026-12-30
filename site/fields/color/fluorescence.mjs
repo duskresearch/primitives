@@ -158,7 +158,7 @@ export default {
     if (z > 0) closeUp(g, look, s, env, z);
   },
   notes: {
-    answer: "Tonic water contains quinine. A quinine molecule swallows ultraviolet light, which our eyes can't see, and shakes off part of its energy. What is left comes back out as light with less energy. Light with less energy has a longer wave, and this wave is long enough to see: it is blue. Taking in one light and giving back another is called fluorescence.",
+    answer: "Tonic water contains quinine. A quinine molecule swallows ultraviolet light, which our eyes can't see, and shakes off part of its energy. What is left comes back out as light with less energy. Light with less energy has a longer wave, and this wave is long enough to see: it is blue. Taking in one light and giving back another right away is called fluorescence.",
     meet: [
       ["Money", "Hold a twenty-dollar bill under an ultraviolet lamp and a thread inside the paper glows green. A plain color copy has no such thread."],
       ["Scorpions", "Their shells glow blue-green under ultraviolet, so people who study them walk the desert at night with an ultraviolet flashlight."],

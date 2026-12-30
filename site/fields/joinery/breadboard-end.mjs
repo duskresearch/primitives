@@ -38,7 +38,7 @@ export default {
   frame: F(980, 620), tall: F(760, 860),
   title: { set: { x: -170, y: 40 }, room: [0.34, -0.08, 1.04, 0.57], frame: F(900, 520), tall: F(700, 800) },
   beats: [
-    { say: "Pull the strip off, and a wide tabletop starts to curl. As wood dries, its rings try to straighten, and they bend the board with them. Blue shows where it was flat.", at: "bl", set: { yaw: -80, pitch: 17, x: 0, y: 0, z: 50, pull: 1, curl: 1, bowl: 0, ty: 9, tp: 8 }, frame: F(1080, 350, 0, -30), tall: F(980, 900, 0, -290) },
+    { say: "Pull the strip off, and a wide tabletop starts to curl. Drying wood shrinks most along its rings, and that bends the boards. Blue shows where it was flat.", at: "bl", set: { yaw: -80, pitch: 17, x: 0, y: 0, z: 50, pull: 1, curl: 1, bowl: 0, ty: 9, tp: 8 }, frame: F(1080, 350, 0, -30), tall: F(980, 900, 0, -290) },
     { say: "Put it back, and the top lies flat. The strip has its grain running across the table, and wood is much stiffer along its grain.", at: "bl", set: { yaw: -58, pitch: 27, x: -30, bowl: 0, tp: 9 }, frame: F(900, 470), tall: F(860, 800, 0, -280) },
     { say: "But in summer the top swells wider, shown in blue. The strip does not grow longer, so the top sticks out past it.", at: "bl", set: { yaw: -30, pitch: 56, x: 2, y: -470, z: 14, wet: 2, bowl: 0 }, frame: F(110, 64), tall: F(90, 106, 0, -12) },
     { say: "Glue the strip on, and a dry winter can split the top.", at: "r", size: "l", set: { yaw: -25, pitch: 54, x: -22, y: -222, z: 28, wet: -4, glued: 1, bowl: 0, ty: -37 }, frame: F(223, 196, 60, 0), tall: F(260, 320, 0, -24) },

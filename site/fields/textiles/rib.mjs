@@ -39,7 +39,7 @@ export default {
     }
   },
   notes: {
-    answer: "A ribbed cuff is folded. Its columns of knit and purl stitches curl in opposite directions, so the cloth pleats like a fan and this ring is about half as wide as it could be. Your hand opens the folds. At the wrist nothing holds them open, and the bent yarn closes them.",
+    answer: "A ribbed cuff is folded. Its columns of knit and purl stitches, together called rib stitch, curl in opposite directions, so the cloth pleats like a fan and this ring is about half as wide as it could be. Your hand opens the folds. At the wrist nothing holds them open, and the bent yarn closes them.",
     meet: [["Socks and hats", "The top of a sock and the brim of a knitted hat are ribbed for the same reason. They have to pass something wide and then hold something narrow."], ["T-shirts", "Look closely at the neck band. It is a tiny rib, knitted by machine, and it opens for your head and closes again."], ["A cut T-shirt", "Cut a T-shirt across and the edge rolls up by itself. That is the curl of plain knitting with no purl columns to answer it."]],
     number: ["1/2", "About how wide this cuff is at rest, measured against the same stitches pulled flat."],
     wrong: ["A cuff stretches because its yarn is stretchy.", "Wool gives a little, but most of the stretch is folds opening and loops changing shape. A rib knitted in stiff cotton still opens and closes."],

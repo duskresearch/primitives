@@ -70,7 +70,7 @@ export default {
       ["Pack and back", "Here the switch is about timing. In English the voice starts almost at once after the lips open for b, and waits a moment longer after p."],
     ],
     number: ["120", "Claps a second in a typical man's voice. A typical woman's voice has about 210, and a young child's about 300."],
-    wrong: ["S and z are made in different parts of the mouth.", "They are made in the same place, with the same tongue. What changes is in the throat."],
+    wrong: ["S and z are made in different parts of the mouth.", "They are made in the same place, with the same tongue. What changes is in the throat. The z is called voiced, and the s voiceless."],
     about: { name: "Voice (phonetics)", wiki: "https://en.wikipedia.org/wiki/Voice_(phonetics)" }, see: ["music/sound-wave", "body/heart-valves", "body/lungs", "music/harmonics"],
   },
 };

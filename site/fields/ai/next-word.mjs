@@ -29,7 +29,7 @@ export default {
   title: { set: { hot: 1, near: 1, pct: 1 }, frame: [-567, -106, 1134, 709], tall: [-358, -80, 716, 1060], at: "l", room: [0, 0, 1, 1] },
   beats: [
     { say: "This line stops one word short.", at: "bl", set: {}, frame: [40, 581, 440, 200], tall: [38, 380, 324, 610] },
-    { say: "Every word the model knows is a candidate. That can be 50,000 words and pieces of words, and all of them are scored at once.", at: "bl", set: { o: 0.25, all: 1 }, frame: [-578, -352, 1157, 630], tall: [-184, -470, 368, 670] },
+    { say: "Every word the model knows is a candidate. That can be 50,000 words and pieces of words, called tokens, and all of them are scored at once.", at: "bl", set: { o: 0.25, all: 1 }, frame: [-578, -352, 1157, 630], tall: [-184, -470, 368, 670] },
     { say: "The better a word fits the line, the longer its thread. These are the best seven, and moon hangs lowest. The rest have threads too short to see.", at: "l", set: { pct: 1 }, frame: [-490, -80, 980, 630], tall: TALL, room: [0, 0.02, 1, 1] },
     { say: "Laid end to end, the threads always add up to one full length. When one word's share grows, the others have to shrink.", at: "tl", set: { lay: 1, pct: 1 }, frame: [-430, 366, 960, 380], tall: TALL },
     { say: "Then a bead stops at random, anywhere along that length.", size: "l", at: "bl", set: { lay: 1, ball: 1, near: -1 }, frame: [-190, 452, 420, 129], tall: [4, 240, 352, 480], room: [0.034, 0.1, 0.966, 0.56] },
@@ -77,7 +77,7 @@ export default {
     });
   },
   notes: {
-    answer: "A language model gives every word it knows a score for how well it fits after the text so far. The scores become odds that add up to 100 percent, and usually one word is picked at random by those odds. The word joins the text, and the whole model runs again for the next one.",
+    answer: "A language model gives every word it knows a score for how well it fits after the text so far. The scores become odds that add up to 100 percent, and usually one word is picked at random by those odds. The word joins the text, and the whole model runs again for the next one. This is called next token prediction.",
     meet: [
       ["Phone keyboards", "The three words above the keys are the top of a list like this one. Tapping the middle one again and again writes a strange sentence."],
       ["Watching an answer appear", "Chatbots type their answers bit by bit because that is how they are made. Each bit is one full run of the model."],

@@ -24,7 +24,7 @@ export default {
     { say: "Shut it and look at the fold. The outside sheet has the longest way around.", at: "br", set: { ...SHUT, yaw: 24, pitch: 14 }, frame: [2, -12, 50, 32], tall: [8, -22, 34, 42] },
     { say: "Going around uses up some of its width. So at the other edge it ends first, and the middle sheet sticks out.", at: "bl", set: { ...SHUT, yaw: -26, pitch: 16 }, frame: [34, -10, 54, 40], tall: [44, -16, 38, 48] },
     { say: "With sixteen sheets, the middle one sticks out more than two millimeters.", size: "l", at: "tl", set: { ...SHUT, yaw: -20, pitch: 15, tp: 30, n: 16, mm: 1 }, frame: [-46, -70, 172, 114], tall: [-46, -66, 172, 176] },
-    { say: "A blade cuts the edge flush, and the middle pages lose the most. In a thick magazine it would eat up their margins, so thick ones are glued instead.", at: "l", set: { ...SHUT, yaw: -34, pitch: 22, tp: 14, n: 16, trim: 1 }, frame: [-26, -100, 172, 136], tall: [-22, -112, 160, 184] },
+    { say: "A blade cuts the edge flush, and the middle pages lose the most. In a thick magazine it would eat up their margins, and staples could not hold the fat fold shut. So thick ones are glued instead.", at: "l", set: { ...SHUT, yaw: -34, pitch: 22, tp: 14, n: 16, trim: 1 }, frame: [-26, -100, 172, 136], tall: [-22, -112, 160, 184] },
   ],
   play: { say: "Pull the cover up until the coral sheet sticks out two millimeters. Then bring down the blade.", at: "tl", set: { ...SHUT, yaw: -20, pitch: 15, tp: 30, n: 9, trim: 2, mm: 1 }, frame: [-46, -70, 172, 116], tall: [-46, -62, 172, 176] },
   handles: [{ key: "n", min: 2, max: 16, step: 1, label: "Number of sheets", value: (s) => `${Math.round(s.n)} sheets, and the middle one sticks out ${(Q * 0.1 * (Math.round(s.n) - 1)).toFixed(1)} millimeters`, from: 10,
@@ -62,7 +62,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Stapled magazines are made of folded sheets, one inside the next. The outer sheets use up width going around the fold, so the middle ones stick out and have to be cut back. A few sheets lose almost nothing. In a thick magazine the cut would eat up the margins of the middle pages, so thick ones are glued.",
+    answer: "Stapled magazines are made of folded sheets, one inside the next. The outer sheets use up width going around the fold, so the middle ones stick out and have to be cut back. A few sheets lose almost nothing. In a thick magazine the cut would eat up the margins, and staples could not hold the fat fold shut. So thick ones are glued.",
     meet: [["Comic books", "A classic American comic is a stack of folded sheets and a cover, held by two staples. Collectors check that the middle sheet is still attached."], ["The center page", "Only the middle opening is printed on one unbroken sheet. That is where a magazine puts its poster."], ["Counting pages", "One folded sheet makes four pages, so the number of pages in a stapled magazine, cover included, divides by four, unless a page folds out."], ["Passports", "Many passports are built the same way, with thread through the fold in place of staples."]],
     number: ["2.4 mm", "How far the middle sheet sticks out when sixteen sheets, each a tenth of a millimeter thick, are folded tightly together. Thinner or thicker paper makes it anything from 1.5 to 3 mm."],
     wrong: ["You can tear one page out of a stapled magazine and leave the rest alone.", "The paper you tear is half of a sheet. Its other half lies on the far side of the staples, often many pages away. Take one half away and nothing holds the other."],

@@ -43,10 +43,10 @@ export default {
     block(g, look, BASE + 60 * fold(Math.max(s.fanA, s.fanB)), hung.flatMap(([at, a]) => a.map((q, i) => cradleBall({ at }, i, q))));
   },
   notes: {
-    answer: "Because equal steel balls swap speeds when they hit. The first ball stops and the second has its speed, then the second hits the third, and so on down the row. The last ball has nothing in front of it, so it flies off. Two balls in make two hits, so two fly out. The toy is called Newton's cradle.",
+    answer: "Because equal steel balls swap speeds when they hit. Take one hit at a time. The first ball stops and the second has its speed, then the second hits the third, and so on down the row. The last ball has nothing in front of it, so it flies off. Two balls in make two hits, so two fly out. The toy is called Newton's cradle.",
     meet: [["Pool", "Hit a line of touching balls straight on and the last one shoots away, while the others hardly move."], ["A jerk down a train", "When an engine starts to pull, the slack between the cars is pulled tight one coupling at a time, and you can hear the bang run down the train."], ["Sound", "Air passes sound along the same way. Each bit of air bumps the next and stays about where it was, while the push travels on."]],
     number: ["300 kg", "The weight that would press as hard as two of these balls do at the peak of a hit. Each ball weighs 176 grams, and the push is over in about a ten-thousandth of a second."],
-    wrong: ["One ball in could send out two balls at half the speed.", "That would carry the same momentum but only half the energy, and hard steel wastes very little. The balls press on each other one pair after another, and equal balls swap speeds. They don't share them."],
+    wrong: ["One ball in could send out two balls at half the speed.", "That would carry the same momentum but only half the energy, and hard steel wastes very little. In a real toy several balls can press on each other at once. In the simple picture on this page they hit one pair at a time, and equal balls swap speeds. They don't share them."],
     about: { name: "Newton's cradle", wiki: "https://en.wikipedia.org/wiki/Newton%27s_cradle" }, see: ["mechanics/pendulum", "sports/restitution"],
   },
 };

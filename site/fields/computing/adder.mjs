@@ -72,7 +72,7 @@ export default {
   frame: whole.frame, tall: whole.tall,
   title: { set: { yaw: V, pitch: P, ...done, first: 1, fall: 1, long: 1, run: 1 }, frame: around([-586, -82, 634, bottom(D) + 82], V, P), room: [0.3, 0.1, 0.965, 0.945], tall: high(bottom(T), V, P), tallRoom: [0.03, 0.09, 0.97, 0.775] },
   beats: [
-    { say: "The top two rows of switches stand for 107 and 75. The bottom row has to show what they make together.", at: "bl", ...whole },
+    { say: "The top two rows of switches stand for 107 and 75 in binary, where on is 1 and off is 0. The bottom row has to show what they make together.", at: "bl", ...whole },
     { say: "Start on the right, as you would on paper. Both switches are on, and one and one make two. But one switch can't show a 2.", at: "r", flood: "plum", set: { ...plum, long: 0 }, frame: around([X(0) - 80, -66, X(0) + 70, B + 66]), tall: around([X(0) - 74, -70, X(0) + 66, B + 90]) },
     { say: "The answer gets a 0, and a 1 is carried to the next column. You do the same when 5 and 5 make 10.", at: "r", flood: "plum", set: { ...plum, long: 0, wired: 1, wave: 1, chip: 1 }, frame: around([X(1) - 70, B - 66, X(0) + 70, F + 66]), tall: around([X(1) - 100, B - 80, X(0) + 74, bottom(T0) + 66]) },
     { say: "Two gates do it. The one marked “both” is on when both switches are on, and it sends the carry. The one marked “one” is on when only one of them is, and it gives the digit.", at: "l", flood: "plum", set: { ...plum, long: 0, wired: 1, wave: 1, chip: 1 }, room: [0.385, 0.12, 0.97, 0.98], frame: around([X(0) - 98, B + 22, X(0) + 46, TOP + 150]), tall: around([X(0) - 98, TOP - 20, X(0) + 40, TOP + 170]) },

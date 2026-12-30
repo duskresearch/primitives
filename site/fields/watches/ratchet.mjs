@@ -93,7 +93,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "A small lever called the click rests against a toothed wheel. As you wind, each tooth's long slope lifts the lever, then ends in a cliff, and the lever snaps down onto steel. That snap is the sound. The same cliff stops the wheel from turning back, so the spring stays wound.",
+    answer: "A small lever called the click, or pawl, rests against a toothed wheel. As you wind, each tooth's long slope lifts the lever, then ends in a cliff, and the lever snaps down onto steel. That snap is the sound. The same cliff stops the wheel from turning back, so the spring stays wound.",
     meet: [
       ["Zip ties", "The tail has slopes and cliffs, and a small tongue in the head drops behind each one. It pulls tighter and never looser."],
       ["Socket wrenches", "The handle turns the bolt one way and clicks back freely the other, so you never lift it off."],

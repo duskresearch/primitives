@@ -40,7 +40,7 @@ export default {
   beats: [
     { say: "After sunset, the brightest stars come out first. Long ago, Greek astronomers put these in the first class.", at: "bl", set: { sun: -7.6, show: 1 }, ...WIDE, frame: [-300, -228, 600, 375] },
     { say: "The sky darkens and fainter stars appear. Those are the second class, and then the third.", at: "r", set: { sun: -11.4, show: 3, hush: 1 }, ...WIDE, frame: [-215, -186, 330, 206], tall: [-84, -290, 172, 372] },
-    { say: "The sixth class holds the faintest stars an eye can see. A star's class is called its magnitude.", at: "bl", set: { sun: -18, show: 6, num: 1 }, ...ORION },
+    { say: "The sixth class holds the faintest stars an eye can see. A star's class is called its apparent magnitude, which is how bright it looks from Earth.", at: "bl", set: { sun: -18, show: 6, num: 1 }, ...ORION },
     { say: "Now count the light. For one grain from a star of magnitude 6, about 2.5 come down from a star of magnitude 5. Every class up multiplies it by 2.5 again.", at: "l", set: { sun: -18, rain: 2, near: 1, hush: -1 }, ...WIDE, frame: [-36, -136, 310, 194], tall: [50, -181, 140, 303] },
     { say: "For every grain from a sixth class star, a first class star sends a hundred.", size: "l", at: "bl", set: { sun: -18, rain: 6 }, ...WIDE, frame: [-272, -200, 560, 350] },
     { say: "The Greeks sorted by eye, and an eye notices how many times brighter a thing is. One more grain doubles the faint star. In the bright star it gets lost.", at: "bl", set: { sun: -18, rain: 6, extra: 1 }, ...WIDE },

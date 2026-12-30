@@ -119,7 +119,7 @@ export default {
       set: { air: 2, pitch: 50 }, tallRoom: [0, 0.08, 1, 0.8], frame: [-1400, -1480, 3120, 2720], tall: [-1430, -1750, 2860, 3150] },
     { say: "Each arrow is the wind a crew feels. The boat running with the wind moves along with it, so less of it reaches the sail. The boats going across feel it strong the whole way.", at: "r", flood: "sea",
       set: { air: 2, pitch: 50, feel: 1 }, frame: [-430, -330, 1960, 1560], tall: [40, -420, 1450, 1650] },
-    { say: "Each of these directions is a point of sail. Whatever catches the wind gets pushed, and a sail can swing to catch it on every course except the few that point nearly straight at it.", at: "r", flood: "sea",
+    { say: "Each of these directions is a point of sail. Whatever catches the wind gets pushed, and a sail can swing to catch it on every course except those too close to it, for most boats within about 45 degrees.", at: "r", flood: "sea",
       set: { air: 2, pitch: 50, curve: 1 }, tallRoom: [0, 0.08, 1, 0.8], frame: [-1400, -1480, 3120, 2720], tall: [-1430, -1750, 2860, 3150] },
   ],
   play: { say: "Drag the boat around the buoy and find its fastest course. The yellow line shows how far each course takes it in eight seconds.", at: "r", flood: "sea",
@@ -167,7 +167,7 @@ export default {
     }
   },
   notes: {
-    answer: "A sail turns the wind, and the wind pushes back on the sail. The keel under the boat nearly stops it sliding sideways, so what is left of that push drives it forward. This works on every course except the ones that point nearly into the wind. The closer a boat points to the wind, the tighter its sail is pulled in.",
+    answer: "A sail turns the wind, and the wind pushes back on the sail. The keel under the boat nearly stops it sliding sideways, so what is left of that push drives it forward. This works on every course except those too close to the wind, for most boats within about 45 degrees. The closer a boat points to the wind, the tighter its sail is pulled in.",
     meet: [
       ["Following the flag", "Sailors let the sail out until its front edge starts to flutter, then pull it in until the flutter stops. That is the right place on every course except downwind, where the sail goes right out."],
       ["Ice boats", "On runners there is so little drag that an ice boat can go several times as fast as the wind that pushes it."],

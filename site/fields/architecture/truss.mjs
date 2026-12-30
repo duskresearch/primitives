@@ -27,7 +27,7 @@ export default {
   beats: [
     { say: "Lay a timber across a gap and set ten tons on the middle. It bends, and then it breaks.", at: "r", set: { test: 1 }, frame: [ISLAND - 310, -436, 620, 500], tall: [ISLAND - 238, -600, 496, 740] },
     { say: "Standing or hanging, the same timber holds all ten tons.", size: "l", at: "l", set: { test: 1, stand: 1, hang: 1 }, frame: [ISLAND + 160, -761, 740, 800], tall: [ISLAND + 334, -700, 500, 752] },
-    { say: "A bar is strongest along its length. So bolt the bars into triangles and rest the deck on the bolts. Now nothing pushes a bar from the side. This is a truss.", at: "bc", room: [0, 0.06, 1, 1], tallRoom: [0, 0.08, 1, 1], set: { test: 1, stand: 1, hang: 1 }, frame: [-240, -346, 1520, 950], tall: [-204, -262, 930, 1300] },
+    { say: "A bar is strongest along its length. So bolt the bars into triangles and rest the deck on the bolts. Now nothing pushes a bar from the side. A frame like this is a truss, and a bridge carried by one is a truss bridge.", at: "bc", room: [0, 0.06, 1, 1], tallRoom: [0, 0.08, 1, 1], set: { test: 1, stand: 1, hang: 1 }, frame: [-240, -346, 1520, 950], tall: [-204, -262, 930, 1300] },
     { say: "Under the weight there is only air. The load pushes down two slanted bars, and the next two pull it back up. Down and up it goes, out to the banks.", at: "bc", room: [0, 0.06, 1, 1], tallRoom: [0, 0.08, 1, 1], set: { flow: 1 }, frame: [-60, -286, 1340, 838], tall: [505, -400, 735, 1100] },
     { say: "Stop at one bolt. The red bar pushes it down, the blue bar pulls it up, and those two cancel. Both also nudge it left, so the long bar on the right has to pull harder than the one on the left.", at: "bc", room: [0, 0, 1, 1], tallRoom: [0, 0.08, 1, 1], set: { flow: 1, long: 1, joint: 1 }, frame: [330, -26, 340, 322], tall: [362, -100, 280, 560] },
     { say: "All the way along, the bars on top are squeezed and the bars below are stretched. Both work hardest in the middle.", at: "bc", room: [0, 0, 1, 1], tallRoom: [0, 0.08, 1, 1], set: { flow: 1, long: 1, who: 1280 }, frame: [490, -304, 993, 620], tall: [470, -380, 590, 900] },
@@ -65,7 +65,7 @@ export default {
       ["Roofs", "In many houses the attic is a row of wooden trusses, one every 60 cm or so. Together they hold up the roof with nothing standing in the rooms below."],
       ["Tower cranes", "The long arm is a truss with three sides. A solid arm that size would struggle to lift itself."],
       ["Vulture wings", "One long bone in the wing is hollow, with thin struts zigzagging between its walls. From the side it is a truss."],
-      ["The Space Station", "Its backbone is a truss 94 m long that holds the solar panels on both sides."],
+      ["The Space Station", "Its backbone is a truss about 100 m long that holds the solar panels on both sides."],
     ],
     number: ["6 cm", "Melt the 7,300 tons of iron in the Eiffel Tower and pour it over the square between its feet, 125 m on a side. It would come up to your ankle. The rest of the tower is air between triangles."],
     wrong: ["The slanted bars are there for looks.", "They do the carrying. Each one passes the load on to the next. Take one out and the triangle beside it becomes a shape with four sides, and that folds."],

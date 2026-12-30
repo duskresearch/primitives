@@ -55,7 +55,7 @@ export default {
   ],
   draw(g, s, env) { machine(g, s, env); if (s.pair > 0) machine(g, { ...s, ...OWL }, env, NEXT[+env.tall], "Owl"); },
   notes: {
-    answer: "Each fact counts for a certain amount, called its weight. A neuron adds the weights of the facts that are true and compares the total with a threshold. Past the threshold it answers yes, and otherwise no. The sum can be any number, but it lands on one side or the other, and that is the decision.",
+    answer: "Each fact counts for a certain amount, called its weight. A simple artificial neuron adds the weights of the facts that are true and compares the total with a threshold. Past the threshold it answers yes, and otherwise no. The sum can be any number, but it lands on one side or the other, and that is the decision.",
     meet: [
       ["Mail filters", "SpamAssassin gives points for every suspicious sign in a message. With its usual settings, 5 points mark the message as spam."],
       ["A machine from 1959", "The Mark I Perceptron looked through 400 light sensors. Its weights were dials, and small electric motors turned them as it learned."],

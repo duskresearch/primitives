@@ -103,7 +103,7 @@ export default {
     { say: "Its edge is cut to the heat of each month. July reaches out the farthest, so July lifts the bar the highest.", at: "bl", set: { month: 18, open: 1 }, frame: [-252, -315, 340, 203], tall: [-74, -318, 148, 178] },
     { say: "Heat sends people to the ice cream stand. Heat also sends them into the water. As the year turns to winter, both sink.", at: "r", set: { ...JAN, open: 0.76 }, frame: [-275, -536, 550, 580], tall: [-178, -548, 356, 580] },
     { say: "To test a link, hold the year still and move one thing alone. Give ice cream away in January. The red rod goes up. The blue one stays where it was.", at: "l", set: { ...JAN, open: 0.76, hand: FLOOR + RISE }, frame: [-180, -550, 360, 420], tall: [-160, -540, 320, 420] },
-    { say: "Now stop selling ice cream in July. As many people drown as before, because the heat was moving both. A hidden cause like that is called a confounder.", at: "l", set: { ...JUL, open: 0.76, out: 1 }, frame: [-275, -536, 550, 580], tall: [-178, -548, 356, 580] },
+    { say: "Now stop selling ice cream in July. As many people drown as before, because the heat was moving both. A shared cause like that is called a confounding variable.", at: "l", set: { ...JUL, open: 0.76, out: 1 }, frame: [-275, -536, 550, 580], tall: [-178, -548, 356, 580] },
   ],
   play: { say: "Pull the ice cream up by hand, and try to lift the blue rod with it. Then find the knob that does lift it.", at: "l", set: { month: 27, open: 0.76, out: 0 }, frame: [-275, -540, 550, 585], tall: [-178, -560, 356, 590], tallRoom: [0, 0.065, 1, 0.8] },
   handles: [

@@ -70,7 +70,7 @@ export default {
     if (s.shelf > 0) g.with({ alpha: phase(s.grow, 0.25, 0.8) * (1 - leave) }, () => shelves(g, look, s, near, env.tall));
   },
   notes: {
-    answer: "The standard deviation says how far single waits typically stray from the average. Take each distance from the middle, square it, average the squares, and take the side of that average square. A small one means most values sit close to the average, so you can rely on it.",
+    answer: "The standard deviation says how far single waits typically stray from the average. Take each distance from the average, square it, average the squares, and take the square root. For the red bus the squares average 16, which gives 4 minutes. For the blue bus they average 1, which gives 1 minute, so its waits stay closer to ten.",
     meet: [
       ["Investing", "When a fund is called volatile, the number behind the word is usually the standard deviation of its returns."],
       ["IQ scores", "The tests are scaled so that the average is 100 and one standard deviation is 15 points on most of them."],

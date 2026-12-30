@@ -37,7 +37,7 @@ export default {
   title: { set: { n: 120, path: 1 }, at: "bl", room: [0, 0.105, 1, 0.7], frame: wide, tall: [2500, -400, 2520, 4180] },
   beats: [
     { say: "Your eye crosses a line in hops. At each stop it sees only about eight letters sharply, then it jumps to the next few.", at: "tl", set: { n: 120, focus: 1, hop: 3 }, frame: [-90, -252, 1480, 720], tall: [500, -252, 860, 1300], room: [0, 0.2, 1, 1] },
-    { say: "This line is about 120 letters long. At the end of it the eye has to fly all the way back and find where the next line starts.", at: "bl", set: { n: 120, hop: 20, fly: 1 }, frame: wide, tall: [2500, -400, 2520, 4180] },
+    { say: "This line is about 120 letters long, counting spaces. At the end of it the eye has to fly all the way back and find where the next line starts.", at: "bl", set: { n: 120, hop: 20, fly: 1 }, frame: wide, tall: [2500, -400, 2520, 4180] },
     { say: "Its aim is a little off, and the longer the jump, the bigger the miss. From this far away, the starts of three lines lie where it may land.", at: "l", set: { n: 120, hop: 20, fly: 1, fan: 1 }, frame: [-330, -270, 1290, 960], tall: [-260, -290, 800, 1100], room: [0.33, 0, 1, 1] },
     { say: "Halve the line, and the miss is about half as big.", size: "l", at: "l", set: { fly: 1, fan: 1 }, frame: [-360, -400, 3190, 2040], tall: [-320, -400, 3080, 4180], room: [0.34, 0.08, 0.98, 0.95] },
     { say: "Roll it up further and the eye must turn back after every few words. It spends its time flying, and each thought comes in crumbs.", at: "r", set: { n: 22, path: 1 }, frame: [-360, -400, 1760, 2040], tall: [-360, -400, 1760, 2900] },
@@ -49,9 +49,9 @@ export default {
   thumb: 4, strip: [1, 3, 4, 5],
   draw(g, s, env) { const z = away(s, env); if (z < 0.999) g.with({ scale: z }, () => scene(g, s, env)); else scene(g, s, env); },
   notes: {
-    answer: "At the end of every line your eye flies back to find the start of the next. The longer the flight, the bigger the miss, so after a long line you can land on the wrong one. Lines of 45 to 75 letters keep the flight short enough to hit the right start. Typographers call line length the measure.",
+    answer: "At the end of every line your eye flies back to find the start of the next. The longer the flight, the bigger the miss, so after a long line you can land on the wrong one. Lines of 45 to 75 letters, counting spaces, keep the flight short enough to hit the right start. Typographers call line length the measure.",
     meet: [
-      ["Web pages", "The accessibility guidelines for the web advise lines of no more than 80 letters. On a wide screen, many sites leave empty margins for this reason."],
+      ["Web pages", "One accessibility guideline for the web asks that readers can get lines of 80 characters or fewer. On a wide screen, many sites leave empty margins to keep lines short."],
       ["Newspapers", "Narrow columns of about 30 letters suit quick reading. The eye drops down the column with short hops."],
       ["Scrolls", "Greek scrolls could be many meters long, yet prose was written in columns only a few centimeters wide."],
       ["Eye cameras", "Cameras that follow a reader's eyes show that the flight back often stops short and needs a small second hop, more so after long lines. How far it misses up or down varies, and the red fan here is an estimate."],

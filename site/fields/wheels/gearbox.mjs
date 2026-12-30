@@ -123,7 +123,7 @@ export default {
       ["Electric cars", "Most have a single gear. An electric motor pushes hard from a standstill and can spin much faster than a fuel engine."],
     ],
     number: ["3.4×", "In this first gear the shaft to the wheels turns 3.4 times slower than the engine, and 3.4 times as hard."],
-    wrong: ["Changing gear pulls one pair of gears apart and pushes another pair together.", "In a modern car the pairs for driving forward stay together. A collar slides along the shaft and chooses which one is locked to it."],
+    wrong: ["Changing gear pulls one pair of gears apart and pushes another pair together.", "In a modern car that you shift by hand, the pairs for driving forward stay together. A collar slides along the shaft and chooses which one is locked to it."],
     about: { name: "Manual transmission", wiki: "https://en.wikipedia.org/wiki/Manual_transmission" }, see: ["mechanics/gear-ratio", "mechanics/leverage", "wheels/clutch", "wheels/differential"],
   },
 };

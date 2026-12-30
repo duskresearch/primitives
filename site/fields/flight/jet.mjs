@@ -100,7 +100,7 @@ export default {
     }
   },
   notes: {
-    answer: "It throws air backward, and the air pushes it forward. A spinning fan drags air in. Part of that air is squeezed, heated by burning fuel, and let out at the back, much faster than it came in. On the way it spins a turbine, which keeps the fan turning. Most of the air is thrown back by the fan alone.",
+    answer: "It throws air backward, and the air pushes it forward. A spinning fan drags air in. Part of that air is squeezed, heated by burning fuel, and let out at the back, much faster than it came in. On the way it spins a turbine, which keeps the fan turning. In a turbofan like this one, the fan alone throws back most of the air.",
     meet: [["At the airport window", "Look for a white curl painted on the cone in the middle of the fan. It shows the ground crew at a glance that the engine is turning."], ["Inside the fire", "The gas that hits the first turbine blades is hotter than the melting point of their metal. Cooler air blown out through tiny holes in each blade keeps it solid."], ["The first jet flight", "Hans von Ohain in Germany and Frank Whittle in England each worked out a jet engine on his own. The Heinkel He 178 flew first, in August 1939."]],
     number: ["3.4 m", "The width of the fan on the GE9X, the engine of the Boeing 777X. In engines like it, about ten times as much air goes around the core as through it."],
     wrong: ["The jet pushes against the air behind the airplane.", "The engine pushes on the air passing through it, and that same air pushes back on the engine. A rocket throws its own gas in the same way, so it works where there is no air at all."],

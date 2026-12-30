@@ -91,7 +91,7 @@ export default {
     if (s.px > 0) pixels(g, s, { look, v, tall: env.tall, night, her, swap, green: (x, y) => rgb(y > base ? floor : wall) });
   },
   notes: {
-    answer: "It doesn't know. The computer checks every pixel of the picture for one thing: is green its strongest color? If so, it takes the pixel at the same spot from another film. In normal light, skin holds more red than green, so the person stays. Anything green she wears disappears with the sheet.",
+    answer: "It doesn't know. The computer checks every pixel of the picture for one thing: is green its strongest color? If so, it takes the pixel at the same spot from another film. In normal light, skin holds more red than green, so the person stays. Anything green she wears disappears with the sheet. This is called chroma key, and chroma is Greek for color.",
     meet: [
       ["Weather reports", "The presenter often points at an empty wall and checks a screen off to the side to see where the map is."],
       ["Superheroes", "In Spider-Man (2002), the hero was filmed against green and the Green Goblin against blue. The other way around, the Goblin would have vanished, and so would the blue parts of Spider-Man's suit."],

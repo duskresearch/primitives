@@ -74,7 +74,7 @@ export default {
     meet: [
       ["A playground swing", "Small pushes at the right moment send a child high. A push on every second swing works too, because it still comes on time."],
       ["A piano", "Hold down the right pedal, which frees all the strings, and sing one loud note at them. The strings that match your note sing it back."],
-      ["A sitar", "Under the strings the player plucks, it has about a dozen thin ones. They mostly ring on their own, whenever a note above matches theirs."],
+      ["A sitar", "Under the strings the player plucks, it has about a dozen thin ones. They mostly ring on their own, whenever a note above matches theirs. Musicians call this sympathetic resonance."],
       ["A radio", "Tuning it changes the natural rate of a small electric circuit. Out of all the stations in the air, the circuit builds up only the one that matches."],
     ],
     number: ["50 swings", "If two strings differ by 1 percent, they are half a swing out of step after 50 swings, and the pushes start to work against the motion. For a guitar's A string, at 110 swings a second, that takes less than half a second."],

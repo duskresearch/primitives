@@ -61,7 +61,7 @@ export default {
       ["Squashed fossils", "Slate sometimes holds shells pressed into ovals. Geologists measure them to work out how far the rock was squeezed."],
       ["The oldest rock", "The Acasta gneiss in northern Canada is about 4 billion years old, and among the oldest rock ever found."],
     ],
-    number: ["650 °C", "About where wet granite starts to melt. Past this the rock is on its way to becoming igneous rock."],
+    number: ["650 °C", "About where wet granite starts to melt. Dry rock can get hotter and stay solid. Once rock starts to melt, it is on its way to becoming igneous rock."],
     wrong: ["The rock melts and sets again in a new form.", "It stays solid. Once rock has melted and set again, it is igneous rock."],
     about: { name: "Metamorphic rock", wiki: "https://en.wikipedia.org/wiki/Metamorphic_rock" }, see: ["geology/fold", "geology/igneous-rock", "chemistry/crystal-lattice", "geology/subduction"],
   },

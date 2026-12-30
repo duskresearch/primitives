@@ -117,7 +117,7 @@ export default {
       ["Shopping carts", "Pull a cart backward and its front wheels swing around to trail the other way. A wheel that flutters from side to side is swinging past straight, over and over."],
       ["Cars", "The front wheels steer around lines that lean back too. That is a large part of why the steering wheel turns back by itself after a corner."],
       ["Motorcycles", "Most have around 100 millimeters of trail, nearly twice as much as a road bicycle, to stay calm at speed."],
-      ["Strollers", "The front wheels swing on upright pivots like a cart's. On a stroller made for running, the front wheel is held straight. Never run with any other kind."],
+      ["Strollers", "The front wheels swing on upright pivots like a cart's. Run only with a stroller made for running, and only when its front wheel is fixed or locked straight."],
     ],
     number: ["56 mm", "The trail of this bicycle as it was built. Its steering tube leans back 17 degrees, and the fork carries the wheel 45 millimeters forward."],
     wrong: ["A bike runs straight only because its spinning wheels act as gyroscopes.", "They do help. But in 2011 engineers built a test bike that canceled the spin of its wheels and had no trail either. It still balanced by itself, by steering into its falls. Where a bike carries its weight matters too."],

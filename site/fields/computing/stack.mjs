@@ -46,7 +46,7 @@ export default {
     g.with({ at: [((x + x1) / 2) * (1 - k), y1 * (1 - k) + 30 * px * near(7)], scale: k }, () => scene(g, s, env));
   },
   notes: {
-    answer: "Every step you take is written down and laid on top of a pile, and undo takes the top one. That is a stack: last in, first out. The newest step is always the one in reach. It is also the right one to take back first, because later steps can be built on earlier ones.",
+    answer: "Every step you take is written down and laid on top of a pile, and undo takes the top one. That is a stack, a data structure with one rule: last in, first out. The newest step is always the one in reach. It is also the right one to take back first, because later steps can be built on earlier ones.",
     meet: [
       ["The back button", "Each page you open goes on a stack. Going back takes the top page off and shows the one below."],
       ["Socks and shoes", "Socks go on first and shoes go on last, so the shoes have to come off first."],

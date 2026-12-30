@@ -139,7 +139,7 @@ export default {
     if (m.hand > 0) finger(g, look, { at: [KNOB + 2, page(0, 126 + m.L)[1] + 3 - 900 * (1 - m.hand)], rot: 5, s: 0.86, long: 1700, cast: [15, 19] });
   },
   notes: {
-    answer: "Because nothing holds it. Pushing the lever down stretches a spring that pulls the bread up the whole time. In most modern toasters the only thing holding the lever down is an electromagnet, and that works only while current runs. With no plug there is no magnet, and the spring wins.",
+    answer: "Because nothing holds it. Pushing the lever down stretches a spring that pulls the bread up the whole time. In this toaster, as in many, an electromagnet holds the lever down against the spring, and it works only while current runs. Unplugged, the magnet lets go and the spring wins.",
     meet: [
       ["Crumbs", "A magnet grips well only when the steel touches it. One crumb on the magnet can be enough to stop the lever from staying down. Pull the plug before you clean it out."],
       ["Older toasters", "Many have a metal catch in place of the magnet. Their levers stay down without power, and a timer or a strip of two metals trips the catch."],

@@ -25,7 +25,7 @@ export default {
   frame: [-215, -200, 430, 400], tall: [-215, -230, 430, 460],
   title: { set: { tilt: -7, lines: 1, st: 150 }, frame: [-205, -262, 430, 425], tall: [-160, -330, 325, 470], room: [0.47, 0.05, 1.08, 1.02] },
   beats: [
-    { say: "You open your bank. Before your phone lets you type a thing, the other side has to show a page with its name on it, its certificate.", at: "br", set: { side: 1, tilt: 3 }, frame: [-515, -250, 740, 510], tall: [-215, -500, 430, 700] },
+    { say: "You open your bank. Before your phone lets you type a thing, the other side has to show a page with its name on it, its certificate. Many people call it an SSL certificate.", at: "br", set: { side: 1, tilt: 3 }, frame: [-515, -250, 740, 510], tall: [-215, -500, 430, 700] },
     { say: "Anyone can print a name. That is why a signer, here called Harbor, has checked who owns this one and pressed a seal onto the page.", at: "r", set: { st: 95 }, frame: [-205, -215, 450, 400], tall: [-165, -310, 345, 450] },
     { say: "Your phone draws fine lines from the words on the page. The grooves in the seal were cut from the same words. If the two meet, nothing has been changed.", at: "l", on: "paper", room: [0.36, 0, 1.14, 1], set: { lines: 1 }, frame: [-86, -124, 168, 104], tall: [-56, -136, 112, 128] },
     { say: "Change one letter,\nand the lines miss\nthe grooves.", size: "l", at: "r", set: { lines: 1, swap: 1 }, room: [0, 0.06, 0.6, 1], frame: [-164, -152, 364, 250], tall: [-158, -160, 316, 300] },

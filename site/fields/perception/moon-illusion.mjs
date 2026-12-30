@@ -55,7 +55,7 @@ export default {
       ["At arm's length", "One pea held out at arm's length covers the whole Moon. It covers the rising Moon and the high one equally well."],
       ["Through a paper tube", "Look at a rising Moon through a rolled sheet of paper. With the houses and trees hidden, most people see it shrink."],
       ["On your phone", "The huge Moon you tried to photograph comes out as a small dot. The camera measures. It doesn't compare."],
-      ["In famous photographs", "A giant Moon behind a tower is real. The photographer stood kilometers away, where the tower looked small, and zoomed in on both."],
+      ["In famous photographs", "A giant Moon behind a tower can be real. The photographer stood kilometers away, where the tower looked small, and zoomed in on both. In some pictures the Moon is pasted in."],
     ],
     number: ["1.7%", "The low Moon is a little farther away than a Moon straight overhead, by the radius of the Earth. So it measures up to 1.7 percent smaller."],
     wrong: ["The air near the horizon magnifies the Moon like a lens.", "The air turns it orange and can squash it a little from top to bottom. It never makes it wider. Measured or photographed, the rising Moon is no wider than the high one."],

@@ -37,11 +37,11 @@ export default {
     { say: "Ten people bring a baker one coin each. His one loaf stands for everything there is to buy. It is cut into ten slices, and every coin buys one.", at: "br", set: { fall: 0 }, ...see(WIDEC, [...BODY(0, 400), ...COINS(0, 400)]), room: [0.04, 0.1, 0.97, 0.77] },
     { say: "The gold coin buys the slice it lies on. The slice is as thick as the coin is wide.", at: "l", set: { ...MACRO }, ...see(MACRO, LAID(40), [0, 0, 0, 0], LAID(40), [0, -8, 4, -8]), room: [0.37, 0.1, 1.02, 0.96], tallRoom: [0, 0.2, 1, 1] },
     { say: "Now everyone is paid twice as much and brings two coins. There is still one loaf, so it is cut into twenty thinner slices.", at: "tl", set: { ...ABOVE, n: 20 }, ...see(ABOVE, [...LAID(20), ...BODY(0, 400), ...COINS(0, 400)]), room: [0.02, 0.26, 0.98, 0.99] },
-    { say: "Bread that cost one coin now costs two. Nothing happened to the bread. Each coin buys less of it, so the price goes up. This is inflation.", at: "tl", set: { ...PRICE, n: 20, split: 1, price: 1 }, ...see(PRICE, [...BODY(126, 234), ...COINS(140, 220)], [0, 0, 26, 0], undefined, [0, 54, 6, 0]), room: [0.18, 0.15, 0.98, 0.99], tallRoom: [0, 0.2, 1, 1] },
+    { say: "Bread that cost one coin now costs two. Nothing happened to the bread. Each coin buys less of it, so the price goes up. When prices in general rise like this, it is called inflation.", at: "tl", set: { ...PRICE, n: 20, split: 1, price: 1 }, ...see(PRICE, [...BODY(126, 234), ...COINS(140, 220)], [0, 0, 26, 0], undefined, [0, 54, 6, 0]), room: [0.18, 0.15, 0.98, 0.99], tallRoom: [0, 0.2, 1, 1] },
     { say: "Less bread does the same. After a bad harvest there is half a loaf for ten coins, and every slice is again half as thick.", at: "tr", set: { bread: 200 }, ...see(WIDEC, [...LAID(20), ...BODY(0, 200), ...COINS(0, 400)]), room: [0.03, 0.12, 0.97, 0.98], tallRoom: [0, 0.2, 1, 1] },
     { say: "Another year there is more bread, but even more coins. Each coin still buys less than it did at the start.", at: "br", set: { ...LONG, n: 20, bread: 600 }, ...see(LONG, [...LAID(30), ...BODY(0, 600), ...COINS(0, 600)]), room: [0.02, 0.05, 1.1, 0.83] },
     { say: "Eight coins each, and the slice is as thin as the coin.", at: "tl", size: "l", set: { ...THINC, n: 80 }, ...see(THINC, [...LAID(5), ...BODY(5, 90), ...COINS(0, 80, 40)], [0, 0, 0, 0], LAID(5)), room: [0.02, 0.14, 1, 1], tallRoom: [0, 0.2, 1, 1.06] },
-    { say: "Most years the pile of coins grows a little faster than the bread, so each coin buys a little less. At 2% a year, its slice is half as thick after 35 years.", at: "tl", set: { ...YEARSC, row: 0, fall: 0, fan: 1, year: 7 }, ...see(YEARSC, [...BODY(0, END), ...COINS(0, END)], [0, 34, 10, 0], [...BODY(0, END), ...COINS(0, END)], [0, 0, 0, 0]), room: [0.02, 0.24, 0.98, 0.98] },
+    { say: "If the pile of coins grows a little faster than the bread every year, each coin keeps buying a little less. At 2% a year, its slice is half as thick after 35 years.", at: "tl", set: { ...YEARSC, row: 0, fall: 0, fan: 1, year: 7 }, ...see(YEARSC, [...BODY(0, END), ...COINS(0, END)], [0, 34, 10, 0], [...BODY(0, END), ...COINS(0, END)], [0, 0, 0, 0]), room: [0.02, 0.24, 0.98, 0.98] },
   ],
   play: { say: "Pull the coins up or down, and pull the loaf longer or shorter. Make the gold coin buy a thicker slice than it did at the start.", at: "tl", set: { ...LONG, n: 40, row: 1, fall: 1, fan: 0, year: 0 }, ...see(LONG, [...LAID(30), ...BODY(0, 600), ...COINS(0, 600)]), room: [0.02, 0.1, 1, 1] },
   handles: [
@@ -81,7 +81,7 @@ export default {
   },
 
   notes: {
-    answer: "A price is the number of coins it takes to get a share of what is for sale. When more coins are spent on the same amount of bread, each coin gets a smaller share, so prices rise. Most years the coins grow a little faster than the bread. At 2% a year, prices double in 35 years.",
+    answer: "A price is the number of coins it takes to get a share of what is for sale. When more coins are spent on the same amount of bread, each coin gets a smaller share, so prices rise. When prices in general go up like this, it is called inflation. At 2% a year, prices double in 35 years.",
     meet: [
       ["Berlin, 1923", "At the end of 1922 a loaf of bread in Berlin cost about 160 marks. By late 1923 it cost 200 billion."],
       ["Europe after 1500", "Prices in Western Europe rose about six times over in 150 years. That was the work of only 1.2% a year."],

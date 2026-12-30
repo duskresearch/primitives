@@ -58,7 +58,7 @@ export default {
     meet: [
       ["Price tags", "The whole euros or dollars are often printed much bigger than the cents, so the smaller half of the price is seen last."],
       ["Painters", "They half close their eyes in front of a picture. The details go and the big darks and lights stay, which shows what a visitor will see from across the room."],
-      ["High-visibility vests", "The dye turns invisible ultraviolet light into yellow or orange light you can see. By day the vest looks brighter than ordinary cloth, in colors a street has little of."],
+      ["High-visibility vests", "The dye soaks up ultraviolet and blue light and gives it back as yellow or orange. By day the vest looks brighter than ordinary cloth, in colors a street has little of."],
       ["The first word on a sign", "A road sign keeps wide empty space around its words. Fill that space with small print and the name of the town takes longer to find."],
     ],
     number: ["2°", "How much of your view is really sharp. That is about the width of your thumb held out at arm's length."],

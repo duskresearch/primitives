@@ -160,7 +160,7 @@ export default {
       ["Greeting cards", "Printers press a groove into heavy card before folding it. It keeps the fold from cracking when it has to cross the grain."],
     ],
     number: ["2×", "Machine-made paper is often about twice as stiff along the grain as across it."],
-    wrong: ["Paper is the same in every direction.", "Handmade paper nearly is. Paper from a machine has a grain, and you can feel it by bending a sheet first one way and then the other."],
+    wrong: ["Paper is the same in every direction.", "Handmade paper often has only a weak grain. Paper from a machine has a strong one, and you can feel it by bending a sheet first one way and then the other."],
     about: { name: "Paper", wiki: "https://en.wikipedia.org/wiki/Paper" }, see: ["joinery/grain", "textiles/grain", "bookbinding/folio", "textiles/felting"],
   },
 };

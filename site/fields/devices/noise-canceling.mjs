@@ -101,7 +101,7 @@ export default {
     }
   },
   notes: {
-    answer: "Sound is air that pushes and pulls. A small microphone on the earphone hears the noise, and the earphone plays it again upside down, pulling whenever the noise pushes. The two land on your eardrum together and undo each other, so it hardly moves. This is noise canceling, and it works best on low, steady sounds.",
+    answer: "Sound is air that pushes and pulls. A small microphone on the earphone hears the noise, and the earphone plays it again upside down, pulling whenever the noise pushes. The two land on your eardrum together and undo each other, so it hardly moves. This is how noise-canceling headphones work, and they do best with low, steady sounds.",
     meet: [["Airplanes and trains", "Their noise is low and steady, which is the easiest kind to match. That is where the difference is easiest to hear."], ["Voices in the next row", "They get through better than the engines do. The high parts of speech change faster than the copy can follow."], ["The soft tip", "High sounds are softened by the seal in your ear. The electronics take care of the low ones, which pass through almost anything."], ["Pilots", "Headsets that cancel engine noise were made for pilots before they were sold to passengers."]],
     number: ["3%", "What is left of a hum of 100 swings a second when the copy comes 50 millionths of a second late. At 1,000 swings a second, 31 percent is left."],
     wrong: ["The earphones block the sound out.", "The soft tip blocks some of it. The rest is met by a second sound, played on purpose."],

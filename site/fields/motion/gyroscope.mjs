@@ -33,7 +33,7 @@ export default {
   title: { set: {}, frame: [-29, -40, 66, 78], tall: [-32, -56, 72, 96], room: [0.38, 0.02, 1, 1], at: "bl" },
   beats: [
     { say: "A rope holds one end of the axle and a stick holds the other. Take the stick away from a still wheel, and it drops.", at: "l", set: { live: 0, free: 0, fall: 1, yaw: -32, pitch: 17 }, frame: [-36, -37, 80, 88], tall: [-37, -44, 80, 108] },
-    { say: "Spin the wheel first, and it stays up. The free end moves off sideways instead, and the whole wheel circles the rope.", at: "r", set: { pitch: 30, yaw: -20, trail: 1 }, frame: [-48, -52, 96, 92], tall: [-39, -66, 78, 108] },
+    { say: "Spin the wheel first, and it stays up. The free end moves off sideways instead, and the whole wheel circles the rope. This is called precession.", at: "r", set: { pitch: 30, yaw: -20, trail: 1 }, frame: [-48, -52, 96, 92], tall: [-39, -66, 78, 108] },
     { say: "Stop the clock. The weight of the wheel is still tipping it. That pushes the top of the rim outward and the bottom inward.", at: "l", set: { live: 0, free: 0, yaw: -13, pitch: 12, push: 1 }, frame: [-14, -40, 62, 94], tall: [-22, -46, 72, 100] },
     { say: "The top piece is already racing around, so the push can't throw it straight out. It only bends the path. The bend is drawn large here.", at: "l", set: { live: 0, free: 0, yaw: -48, pitch: 24, push: 1, slim: 1, go: 46 }, room: [0.32, 0, 1, 1], frame: [-16, -35, 40, 33], tall: [-15, -38, 38, 44] },
     { say: "The new path pulls farther and farther away from the old one. The gap is widest a quarter of a turn later, at the side of the wheel.", at: "r", room: null, set: { live: 0, free: 0, yaw: -48, pitch: 24, slim: 1, go: 90, corner: 1 }, frame: [-22, -36, 62, 74], tall: [-24, -46, 66, 88] },

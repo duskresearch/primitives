@@ -44,7 +44,7 @@ const W2 = wound(0.93), A = APART;
 
 export default {
   flow: true, live: true, still: 0.17, cover: 0, thumb: 0,
-  ask: "A watch is a spring letting go very slowly, in small equal steps you can hear.",
+  ask: "A mechanical watch is a spring letting go very slowly, in small equal steps you can hear.",
   opening: { ...look([0, 0, 40], -14, 48), rise: 0, wind: wound(0.42), go: 0, d: 5, dial: 0, lift: 0, drop: 0, fold: 0, shell: 0 },
   frame: box(420, 300), tall: box(300, 380),
   title: { set: { ...look([36, 0, 60], -14, 47) }, frame: box(366, 240, -4, 0), tall: box(318, 330, 5) },

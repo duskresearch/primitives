@@ -59,7 +59,7 @@ export default {
     if (s.tag > 0.01) { const q = P([0, 205, high + 33]); g.label(meters(high), [q[0], q[1] - 13 * px], { size: 17, color: look.chalk, alpha: s.tag }); }
   },
   notes: {
-    answer: "Once she leaves the ground, the middle of her weight has to follow one curve. By bending backward she hangs her head and legs low on both sides, which lifts her hips above that point. In a perfect Fosbury flop the point would even pass under the bar. When some of the world's best men were [measured in 2018](https://doi.org/10.3389/fspor.2024.1352725), it passed about 8 centimeters above.",
+    answer: "Once she leaves the ground, the middle of her weight has to follow one curve. By bending backward she hangs her head and legs low on both sides, which lifts her hips above that point. In a perfect Fosbury flop the point would even pass under the bar. For [seven men in the 2018 world indoor final](https://doi.org/10.3389/fspor.2024.1352725), it peaked on average about 8 centimeters above the bar they cleared.",
     meet: [
       ["Mexico City, 1968", "Dick Fosbury won Olympic gold by going over backward. Most of the jumpers he beat rolled over the bar face down."],
       ["Landing mats", "The jumper lands on the upper back. Never try it without a proper high-jump mat and a coach. The flop became possible when foam took the place of sawdust and sand."],

@@ -41,7 +41,7 @@ export default {
   handles: range(5, (k) => ({ keys: [`x${k + 1}`], ranges: [[-3, 3]], step: 1, glide: true, label: [`Card ${k + 1}, from first to last`], value: (s) => `The row says ${range(5).sort((a, b) => rank(xs(s), a) - rank(xs(s), b)).map((i) => MESSAGE[i]).join("")}, and the rack still says ${MESSAGE}`, from: 9, at: (s, env) => [MID + 112 * rank(xs(s), k), (env.tall ? TALL : WIDE).row + RAIL], drag: (p, s) => move(k, p[0], s) })),
   draw,
   notes: {
-    answer: "A message is cut up so that many can share one cable. Small pieces take turns, so nobody waits for a long film to finish. Each piece, called a packet, carries its number and the address it is going to. Packets can take different roads and come in out of order. At the other end, the numbers say where each one goes.",
+    answer: "A message is cut up so that many can share one cable. Small pieces take turns, so nobody waits for a long film to finish. Each piece, called a packet, carries its number and the address it is going to. Packets can take different roads and come in out of order. At the other end, the numbers say where each one goes. This is called packet switching.",
     meet: [
       ["A film that stops to load", "The player needs its pieces in order. If one is late, the picture waits for that number, even when later pieces are already there."],
       ["A video call that breaks up", "A call can't wait. A piece that comes too late is skipped, so you hear a short gap and the talk goes on."],

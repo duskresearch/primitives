@@ -3,7 +3,7 @@ import { createHash } from "node:crypto"; import { existsSync, mkdirSync, readFi
 const here = dirname(fileURLToPath(import.meta.url)), kept = join(here, ".stills/checked.json"), CORES = 4;
 /** Everything a check can read: the drawings, the engine, the words around them, and the scripts beside this one. build.mjs only calls it, and overlap.mjs and serve.mjs look at the finished pages. */
 function reads() {
-  const walk = (d) => readdirSync(join(here, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : /\.(mjs|js|json|css)$/.test(e.name) ? [join(d, e.name)] : [])), top = readdirSync(here).filter((f) => f.endsWith(".mjs") && !["build.mjs", "overlap.mjs", "serve.mjs"].includes(f));
+  const walk = (d) => readdirSync(join(here, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : /\.(mjs|js|json|css)$/.test(e.name) ? [join(d, e.name)] : [])), top = readdirSync(here).filter((f) => f.endsWith(".mjs") && !f.endsWith(".test.mjs") && !["build.mjs", "overlap.mjs", "serve.mjs"].includes(f));
   const h = createHash("sha256").update(process.version); for (const f of [...walk("fields"), ...walk("engine"), ...walk("pages"), ...top].sort()) h.update(f + "\n").update(readFileSync(join(here, f))); return h.digest("hex");
 }
 /** { page: [what is wrong with it] }, only for pages with something wrong. */

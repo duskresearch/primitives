@@ -61,7 +61,7 @@ function soap(g, look, c) {
 }
 
 export default {
-  ask: "What does the pH number count?",
+  ask: "What does the pH number measure?",
   live: true, still: 1.3,
   opening: { p: 7, lens: 0, squeeze: 0, red: 1, hop: 1, pass: 1, tell: 0, all: 0, slide: 0 },
   frame: [-450, -285, 880, 350], tall: [-355, -300, 350, 400],
@@ -75,7 +75,7 @@ export default {
     { say: "One glass to the left, the same speck holds ten spares. Each glass after that holds ten times as many as the last.", at: "br", room: [0, 0.09, 1, 0.8], set: { p: 6, lens: 1, tell: 1 }, frame: at(6), tall: onPhone(6) },
     { say: "With lemon, 100,000.", size: "l", hint: "The dots are drawn smaller to fit.", at: "l", set: { p: 2, lens: 1, tell: 1 }, frame: [X(2) - 104, -280, 250, 250], tall: onPhone(2, 230) },
     { say: "Soap goes the other way. It takes hydrogens from the water, so hardly any spares are left. Now it is water with one missing that crowds the speck.", at: "br", room: [0, 0.09, 1, 0.76], set: { p: 10, lens: 1, tell: 1 }, frame: at(10), tall: onPhone(10) },
-    { say: "The number under each glass is its pH. It counts spare hydrogens in steps of ten. One step lower means about ten times as many in the same water.", at: "bl", set: { p: 10, all: 1 }, frame: [-410, -262, 820, 310], tall: [-256, -320, 368, 372], room: [0, 0.13, 1, 0.78] },
+    { say: "The number under each glass is its pH. It says how acid the water is, in steps of ten. One step lower means about ten times as many spare hydrogens in the same water.", at: "bl", set: { p: 10, all: 1 }, frame: [-410, -262, 820, 310], tall: [-256, -320, 368, 372], room: [0, 0.13, 1, 0.78] },
   ],
   play: { say: "The speck of lemon has 100,000 spares. Slide the lens to the glass with 100,000 missing.", at: "bl", set: { p: 4, lens: 1, tell: 1, all: 0, slide: 1 }, frame: [-470, -276, 990, 335], tall: [-150, -345, 300, 394], room: [0, 0.13, 1, 0.86] },
   handles: [{ key: "p", min: 2, max: 12, step: 1, glide: true, label: "Which glass the lens is over, by its pH", from: 10, value: (s) => { const n = Math.round(s.p), [a, b] = inside(n); return `pH ${n}, ${n === 7 ? "1 spare hydrogen and 1 missing" : n < 7 ? `${word(a)} spare hydrogens` : `${word(b)} missing`}`; }, at: (s, env) => add([lensX(s, env.tall), CY], polar(env.tall ? 132 : 182, rad(45))) }],
@@ -150,9 +150,9 @@ export default {
     g.circle(c, R + 5, { stroke: look.edge, thick: 13 }).circle(c, R + 5, { stroke: g.linear([x - R, y - R], [x + R, y + R], [[0, shade(br, 0.52)], [0.3, shade(br, 0.16)], [0.55, shade(br, -0.32)], [0.8, br], [1, shade(br, 0.3)]]), thick: 10.4 }).circle(c, R + 2.2, { stroke: shade(br, -0.5), thick: 1.6, alpha: 0.8 }).arc(c, R + 7, rad(170), rad(285), { stroke: look.cream, thick: 1.7, alpha: 0.85, cap: "round" });
   },
   notes: {
-    answer: "The pH number counts spare hydrogens in water, in steps of ten. A spare hydrogen, also called a hydrogen ion, has lost its electron and rides on a water molecule. Pure water at room temperature has a pH of 7. Each step down means about ten times as many. Lemon juice, at 2, has about 100,000 times as many as pure water.",
+    answer: "The pH number says how acid water is. It follows the spare hydrogens in it, in steps of ten. A spare hydrogen, also called a hydrogen ion, has lost its electron and rides on a water molecule. Pure water at room temperature has a pH of 7. Each step down means about ten times as many. Lemon juice, at 2, has about 100,000 times as many as pure water.",
     meet: [["Your stomach", "Its juice has a pH of about 1.5 to 2, as acid as lemon juice or up to three times more. The stomach grows itself a fresh lining every few days."], ["Hydrangeas", "Many blue ones turn pink when the soil is less acid, because the plant then takes up less aluminum."], ["Swimming pools", "The water is kept between 7 and 7.8. Above that the chlorine works badly, and below it the pipes start to corrode."], ["The sea", "Its pH has gone from about 8.2 to 8.1 since the 1700s. That small step means about a quarter more spare hydrogens."]],
-    number: ["10×", "About how many times more spare hydrogens there are for each step down in pH. Two steps make 100 times, three make 1,000."],
+    number: ["10×", "About how many times more spare hydrogens there are for each step down in pH. Two steps make 100 times, three make 1,000. This fits best when little is dissolved in the water."],
     wrong: ["A drink with pH 3 is a little more acid than one with pH 4.", "It has about ten times as many spare hydrogens. The scale counts steps of ten, so small differences in the number are large ones in the glass."],
     about: { name: "pH", wiki: "https://en.wikipedia.org/wiki/PH" }, see: ["chemistry/hydrogen-bond", "chemistry/solubility", "chemistry/osmosis"],
   },

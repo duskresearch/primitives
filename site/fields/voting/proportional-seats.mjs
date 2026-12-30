@@ -115,7 +115,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "It depends on the rule. Dividing the votes by the price of a seat fills most seats at once, but leaves small remainders. One rule gives the last seat to the largest remainder. Another lowers the price until every seat is sold, which tends to help the biggest party. Both are used in real elections.",
+    answer: "It depends on the rule. Dividing the votes by the price of a seat fills most seats at once, but leaves small remainders. One rule gives the last seat to the largest remainder. Another lowers the price until every seat is sold, which tends to help the biggest party. Both are used for proportional representation, which gives parties seats in step with their votes.",
     meet: [
       ["Spain and the Netherlands", "Both share seats by lowering the price until all are sold. It is called the D'Hondt method, after a Belgian lawyer who described it in 1878. Thomas Jefferson had proposed the same idea for the United States Congress in 1792."],
       ["Washington's first veto", "In 1792 Congress voted to share its seats by largest remainder, Alexander Hamilton's plan. George Washington refused to sign. It was the first veto by an American president."],

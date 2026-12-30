@@ -38,7 +38,7 @@ export default {
       ["A piece of string", "Twist it tight, then bring the two ends together. The middle jumps up and winds itself into a cord. You have made a small rope."],
       ["Sewing thread", "Most of it is two or three thinner strands. Untwist the end and they come apart, each still tightly twisted the other way."],
       ["Navy rope", "The Royal Navy laid one colored yarn into its ropes so that stolen rope could be recognized. It was called the rogue's yarn."],
-      ["Steel cable", "In most crane ropes the wires are wound one way inside each strand, and the strands are wound the other way."],
+      ["Steel cable", "In most steel ropes the wires are wound one way inside each strand, and the strands are wound the other way."],
     ],
     number: ["2 twists", "hold a cord like this one together, and they run in opposite directions. The first holds the hairs together. The second holds the first one shut. Big ropes add a third. Braided ropes work in another way."],
     wrong: ["A rope holds because it is twisted very tight.", "One tight twist springs open as soon as you let go. It takes a second twist, the other way, to hold it."],

@@ -119,7 +119,7 @@ export default {
   notes: {
     answer: "A syllable is usually one opening of the mouth: a loud vowel sound with quieter sounds gathered around it. Banana opens the mouth three times, so it has three syllables. Plant has five sounds but only one vowel. The others climb up to it and fall away from it, so they all fit into a single beat.",
     meet: [["A baby at seven months", "“Ba-ba-ba” is a jaw going up and down while the voice stays on. Babies babble in syllables before they have a single word."], ["Strengths", "One beat, with one vowel in the middle of eight consonant letters. Few English syllables carry more."], ["Button", "Many people say the second half with no vowel at all. The n is the loudest sound left, so it makes the beat by itself."], ["Russian", "The word for forehead has a form, {ru:lba}, that begins with an l before a b and still counts as one beat. Each language sets its own limits."]],
-    number: ["6", "Syllables an English speaker reads out in a second. In [the same study](https://doi.org/10.1353/lan.2011.0057), Japanese speakers managed nearly eight."],
+    number: ["6", "Syllables an English speaker reads out in a second. In [the same study](https://doi.org/10.1353/lan.2011.0057), Japanese speakers managed nearly eight.", "Speech rates in English and Japanese"],
     wrong: ["Longer words always have more syllables.", "Letters don’t count. “Strengths” has nine letters and one syllable. “Area” has four letters and three."],
     about: { name: "Syllable", wiki: "https://en.wikipedia.org/wiki/Syllable" }, see: ["language/vowel", "language/stress", "music/pulse", "language/syllabary"],
   },

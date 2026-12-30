@@ -71,8 +71,8 @@ export default {
   title: { set: { u: 0 }, room: [0.15, 0, 1, 0.82], tallRoom: [0, 0, 1, 0.62] },
   cover: 0, thumb: 0,
   stops: [
-    { stop: "Mixing", say: "Add light and you head for white. On a screen the drop is only red, green and blue dots. Where all three shine together, you see white.", go: 0, set: { u: 1 }, frame: [-84, SEEN - 92, 194, 170], tall: [-78, SEEN - 118, 150, 206], at: "r" },
-    { say: "Mix colored paints and you head for black. Each paint swallows part of the light, so the mixture sends back less than the yellow did.", set: { u: 2 }, frame: [DX - 232, DY - 206, 470, 400], tall: [DX - 166, DY - 370, 372, 590], at: "l", tallRoom: [0, 0.07, 1, 0.82] },
+    { stop: "Mixing", say: "Light adds up. On a screen the drop is only red, green and blue dots. Where all three shine together, you see white.", go: 0, set: { u: 1 }, frame: [-84, SEEN - 92, 194, 170], tall: [-78, SEEN - 118, 150, 206], at: "r" },
+    { say: "Paint takes light away. Each paint swallows part of it, so the mixture sends back less than the yellow did.", set: { u: 2 }, frame: [DX - 232, DY - 206, 470, 400], tall: [DX - 166, DY - 370, 372, 590], at: "l", tallRoom: [0, 0.07, 1, 0.82] },
     { stop: "Making color", say: "A thing has the color of the light it sends back. All the colors go in. Green comes out.", go: 1, set: { u: 3 }, frame: [CARD[0] - 126, CARD[1] - 266, 374, 330], tall: [CARD[0] - 122, CARD[1] - 518, 378, 540], at: "r", tallRoom: [0.02, 0.07, 0.98, 0.745] },
     { say: "These are the grains inside, drawn huge. Yellow ones swallow blue light. Blue ones swallow red. Green is what both let go.", set: { u: 4 }, frame: [CARD[0] - 84, CARD[1] - 82, 168, 92], tall: [CARD[0] - 46, CARD[1] - 124, 92, 142], at: "bl", room: [0, 0, 1, 0.8], tallRoom: [0, 0.07, 1, 0.8] },
     { stop: "Seeing color", say: "The eye compares more than it measures. Half the drop dried on blue, half on yellow, and now they seem to be two different greens.", go: 2, set: { u: 5 }, frame: [CARD[0] - 330, SHEETS - 341, 660, 413], tall: [CARD[0] - 150, SHEETS - 412, 300, 649], at: "tl", room: [0, 0, 1, 1], tallRoom: [0, 0, 1, 1] },

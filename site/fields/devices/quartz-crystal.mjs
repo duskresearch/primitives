@@ -96,7 +96,7 @@ export default {
   },
   notes: {
     answer: "Inside is a tiny fork cut from quartz, which rings 32,768 times a second. Charge makes quartz bend, and bent quartz pushes charge back, so a chip can keep the quartz crystal swinging. The chip halves that beat fifteen times, and one tick a second is left. The fork's shape sets its pace, so it hardly drifts.",
-    meet: [["Your wrist", "An ordinary quartz watch gains or loses about 15 seconds in a month."], ["Christmas, 1969", "Seiko put the first quartz wristwatch on sale in Tokyo on 25 December 1969."], ["Gas lighters", "Press the button and a small hammer hits a crystal. The push of charge that comes out is strong enough to make a spark."]],
+    meet: [["Your wrist", "An ordinary quartz watch gains or loses about 15 seconds in a month."], ["Christmas, 1969", "Seiko put the first quartz wristwatch on sale in Tokyo on 25 December 1969."], ["Gas lighters", "Press the button and a small hammer hits a piece of ceramic. It gives a push of charge, as bent quartz does, strong enough to make a spark."]],
     number: ["32,768", "Swings in a second. It is fifteen 2s multiplied together, and a little too fast for the ear to hear."],
     about: { name: "Quartz clock", wiki: "https://en.wikipedia.org/wiki/Quartz_clock" }, see: ["watches/balance-wheel", "devices/digital-sound"],
   },

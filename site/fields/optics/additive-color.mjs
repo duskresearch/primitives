@@ -56,7 +56,7 @@ export default {
     { say: "Turn on the green one too. Where the two circles cross, the wall turns yellow.", at: "r", set: { blue: 0 }, frame: [-280, -290, 500, 500], tall: [-230, -290, 460, 520] },
     { say: "The wall sends both lights on to your eye, still red and still green. At the back of the eye, two kinds of color cell answer at once, and you see yellow.", at: "r", set: { blue: 0, cells: 1 }, frame: [-250, -150, 560, 300], tall: [-190, -290, 380, 580] },
     { say: "Blue turns it white.", size: "l", at: "r", set: {}, frame: [-120, -215, 440, 400], tall: [-150, -180, 300, 360] },
-    { say: "Now all three kinds of cell answer equally. Sunlight makes them do the same, so to your eye this is white.", at: "r", set: { cells: 1 }, frame: [-250, -150, 560, 300], tall: [-190, -290, 380, 580] },
+    { say: "Now each of the three kinds of cell answers as much as it does in sunlight, so to your eye this is white.", at: "r", set: { cells: 1 }, frame: [-250, -150, 560, 300], tall: [-190, -290, 380, 580] },
     { say: "Put a branch in the light. The lamps stand in different places, so each one throws its own shadow.", at: "tl", set: { yaw: -45, pitch: 20, beams: 0.55, plant: 1, wide: 1 }, frame: [-706, -262, 960, 690], tall: [-450, -215, 712, 870] },
     { say: "Every shadow is missing one light. Block the red and you see green with blue. Block the green and you see red with blue. Block the blue and you see yellow.", at: "bl", flood: WHITE, set: { plant: 1, wide: 1, yaw: -14, pitch: 2, near: 120 }, frame: [-190, -262, 400, 196], tall: [-90, -270, 220, 280] },
     { say: "Push the branch close and its shadows draw together. Around them all three lights land, all three kinds of cell answer, and you see white.", at: "r", set: { plant: 1, wide: 1, yaw: -14, pitch: 4, near: 30 }, frame: [-330, -300, 710, 560], tall: [-230, -310, 460, 560] },
@@ -76,7 +76,7 @@ export default {
     g.with({ at: [V[0] - C[0] * k, V[1] - C[1] * k], scale: k }, () => room(g, s, env));
   },
   notes: {
-    answer: "Your eye has three kinds of color cell. Red light sets off mostly one kind, and blue light mostly another. Green light sets off the third most, though the red kind answers too. When all three land on one spot, all three kinds answer equally. Sunlight does the same, so your eye calls both white.",
+    answer: "Your eye has three kinds of color cell. Red light sets off mostly one kind, and blue light mostly another. Green light sets off the third most, though the red kind answers too. When all three land on one spot in the right amounts, each kind answers as much as it does in sunlight, so you see white.",
     meet: [["Theater stages", "Lamps with colored filters cross on the actors. With all of them on, the light on a face looks white, and the shadows behind it are colored."], ["Color television", "Older sets drew each picture three times at once, in glowing red, green and blue dots."], ["An early color photograph, 1861", "James Clerk Maxwell had a tartan ribbon photographed three times, through red, green and blue filters, and threw the three pictures onto one screen."]],
     number: ["3", "Kinds of cone cell in most human eyes. That is why three lamps are enough. Many birds have four kinds."],
     wrong: ["Mixing more colors always makes them darker.", "That is colored paint. Each color takes some light away, so a mix of many looks dark. A lamp brings light, so each one you add leaves more."],

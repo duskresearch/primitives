@@ -43,7 +43,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "The code comes from a machine that mixes everything it is given, round after round. In each round every changed bit, a single 0 or 1, changes several more, so after a few rounds one new letter has reached all of them, and about half have flipped. Compare the code before and after, and the smallest change shows.",
+    answer: "The code comes from a hash function, a machine that mixes everything it is given, round after round. In each round every changed bit, a single 0 or 1, changes several more, so after a few rounds one new letter has reached all of them, and about half have flipped. Compare the code before and after, and the smallest change shows.",
     meet: [
       ["Downloads", "Many sites print a line of 64 letters and digits beside a file. It is this fingerprint, so you can check that what you got is what they put there."],
       ["Passwords", "A careful site never stores your password, only a fingerprint of it. That is why it can give you a new one but can't tell you the old one."],

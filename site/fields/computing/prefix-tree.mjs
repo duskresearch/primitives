@@ -31,7 +31,7 @@ export default {
     g.with({ at, scale: k }, () => scene(g, s, env, view)); if (!env.tall && !env.thumb) sink(g, env);
   },
   notes: {
-    answer: "It can keep its words in a prefix tree, where words that start the same way share the same path. Each letter you type is one step along a branch. Every word that can still follow hangs past the point you have reached, and the phone offers the likeliest of those first.",
+    answer: "It can keep its words in a prefix tree, also called a trie, where words that start the same way share the same path. Each letter you type is one step along a branch. Every word that can still follow hangs past the point you have reached, and the phone offers the likeliest of those first.",
     meet: [["Search boxes", "Lists of suggestions that change with every key are often read from a prefix tree, or a close relative of it."], ["Old phone menus", "Press 2, then 1, then 3. Each key shuts every branch but one, the way a letter does here."], ["Internet addresses", "Routers match the front part of an address against a tree of known starts, and send the packet toward the longest one that fits."], ["Word games", "A program that hunts for words on a letter board drops a path the moment no word starts that way."]],
     number: [(BIG.size - 1).toLocaleString("en-US"), `Letters in the large tree, which holds 1,023 words. Spelled out one by one, the same words take ${[...BIG.values()].reduce((a, n) => a + (n.end ? n.k : 0), 0).toLocaleString("en-US")}.`],
     wrong: ["More words make each word slower to find.", "The number of steps is the number of letters. Adding words adds branches somewhere else, and a search never walks down those."],

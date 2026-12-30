@@ -74,7 +74,7 @@ export default {
     if (s.name > 0.01) g.with({ alpha: s.name }, () => ratioName(g, look, R, fit, tall ? [100, 262] : [212, -176], tall ? 1 : 1.35));
   },
   notes: {
-    answer: "Two notes sound settled when their rates of swinging fit small numbers, such as three to two. Both are soon back in step, and the air repeats one short pattern many times a second. With larger numbers, their harmonics often come close without matching, and throb against each other, which sounds rough. Settled pairs are called consonant.",
+    answer: "Two notes sound settled when their rates of swinging fit small numbers, such as three to two. Both are soon back in step, and the air repeats one short pattern many times a second. With larger numbers, their harmonics often come close without matching, and throb against each other, which sounds rough. The settled sound is called consonance, and the rough one dissonance.",
     meet: [
       ["Tuning a violin", "Its four strings are a three to two pair apart, one after the next. Players tune them two at a time until the sound stops wavering."],
       ["Bagpipes", "The long pipes hold one note the whole time. The melody sounds settled or restless depending on how it fits that note."],

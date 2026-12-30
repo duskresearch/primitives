@@ -30,7 +30,7 @@ export default {
     const away = Math.max(s.up, k.fall); if (away < 1) sledge(g, look, { y: k.d - LONG - 9, up: k.up + 40 * away, away });
   },
   notes: {
-    answer: "A wedge is a ramp that moves. As it goes down, its sloping sides turn one long push into two short, stronger pushes that force the halves of the log apart at the top. The halves are stiff, so they pull apart far below the wedge as well, and the crack runs ahead of it to the other end.",
+    answer: "A wedge is a simple machine, a ramp that moves. As it goes down, its sloping sides turn one long push into two short, stronger pushes that force the halves of the log apart at the top. The halves are stiff, so they pull apart far below the wedge as well, and the crack runs ahead of it to the other end.",
     meet: [["Doorstops", "Kick one under a door and it squeezes in tight between the door and the floor. Rubbing keeps it there."], ["Splitting stone", "Quarry workers tap a row of small steel wedges into drilled holes, each a little at a time, until a whole block of granite comes loose along the line."], ["Axes", "The head is a wedge on a stick. A splitting ax is fatter than a felling ax, because it has to open the wood and not only cut it."], ["Zippers", "The slider hides a small wedge that forces the two rows of teeth apart when you pull it down."]],
     number: ["5.5×", "After the first blow, the crack in this log is five and a half times as deep as the wedge that made it."],
     wrong: ["A wedge cuts its way through the wood.", "Only the first blow cuts. After that the crack is ahead of the edge, and the sides do all the work."],

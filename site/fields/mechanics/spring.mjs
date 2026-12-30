@@ -59,7 +59,7 @@ export default {
     if (own) { if (x > 1 && (free === Infinity || free < FIRST)) wedge(g, look, w, x); hand(g, look, { at: add(w.p([own, 0, gripAt(x)[2]]), [620, 170], Math.max(1 - phase(s.own, 0.35, 0.75), free === Infinity ? 0 : phase(free, 0, 0.35))), pose: "grip", sleeve: 700 }); }
   },
   notes: {
-    answer: "Because the wire twists. Pull on a spring and every bit of its wire turns a little past the next. The atoms tug back, and the tug grows in step with the twist. Twice the weight needs twice the twist to hold it, and that makes twice the stretch.",
+    answer: "Because the wire twists. Pull on a spring and every bit of its wire turns a little past the next. The atoms tug back, and the tug grows in step with the twist. Twice the weight needs twice the twist to hold it, and that makes twice the stretch. This is called Hooke's law, and it holds until the spring is pulled too far.",
     meet: [
       ["Garden hoses", "Pull a coiled hose out straight without turning the ends, and it comes out twisted, once for every loop."],
       ["Hook scales", "A fish or a suitcase hangs on a spring. The stretch grows in even steps, so the marks can be evenly spaced."],

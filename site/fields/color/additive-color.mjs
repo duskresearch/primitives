@@ -40,7 +40,7 @@ export default {
     { say: "Switch off every blue dot, and the white turns yellow.", size: "l", at: "tl", set: { b: 0, lx: -58, ly: 10, lr: 100, pitch: 25, turn: 122 }, frame: [-820, -262, 1130, 706], tall: [-215, -245, 430, 500], room: [0, 0, 1, 1] },
     { say: "Blue is back, and this is your eye, cut open and drawn huge. The dots are too small to see one by one. All the light from one place lands on one spot at the back.", at: "bl", flood: "night", set: { lx: 100, ly: 1500, turn: 118, eye: 1 }, frame: [-1285, -450, 1600, 1000], tall: [-800, -330, 935, 1330], room: [0, 0, 1, 1], tallRoom: [0, 0.07, 1, 0.83] },
     { say: "Three kinds of cone wait at that spot. Light from the yolk wakes two of them and leaves the third asleep. Your brain calls that yellow.", at: "l", flood: "night", set: { lx: 100, ly: 1500, turn: 118, eye: 1 }, frame: [BACK, SPOT[0][1] - 45, SPOT[0][0] + 45 - BACK, 140], tall: around(add(deep(TALL[0], 42), unit(sub(TALL[0], TALL[1])), 16), 118, 165) },
-    { say: "Light from the white wakes all three about equally, and that is all white is. Three kinds of dot can do it, because each one only adds light.", at: "l", flood: "night", set: { lx: 100, ly: 1500, turn: 118, eye: 1 }, frame: [BACK, SPOT[1][1] - 52, SPOT[0][0] + 80 - BACK, SPOT[0][1] - SPOT[1][1] + 104], tall: around(deep(MID, 38), 176, 230) },
+    { say: "Light from the white wakes each of the three as much as daylight does, and that is all white is. Three kinds of dot can do it, because each one only adds light.", at: "l", flood: "night", set: { lx: 100, ly: 1500, turn: 118, eye: 1 }, frame: [BACK, SPOT[1][1] - 52, SPOT[0][0] + 80 - BACK, SPOT[0][1] - SPOT[1][1] + 104], tall: around(deep(MID, 38), 176, 230) },
   ],
   play: { say: "Red is off, and the white of the egg has gone blue-green. Slide the three dots up or down to make it pink.", at: "l", set: { r: 0, lx: -62, ly: 14, lr: 112, pitch: 158, turn: 118, eye: 0 }, frame: [-225, -300, 450, 560], tall: [-215, -270, 430, 540] },
   handles: [grip("r", 0), grip("g", 1), grip("b", 2)],
@@ -61,7 +61,7 @@ export default {
     if (s.eye > 0) { const n = env.tall ? 1 : 0, { at: p, rot, away } = EYE[n], here = phase(s.eye, 0.08, 0.62); g.with({ at: [lerp(p[0] + away[0], p[0], here), lerp(p[1] + away[1], p[1], here)], rot }, () => openEye(g, look, PLACES[n], clamp((s.eye - 0.6) / 0.4))); }
   },
   notes: {
-    answer: "Each spot on a screen has a red, a green and a blue dot, too small to see one by one. Their light lands on one spot in your eye. The eye has only three kinds of color sensor, called cones. When red, green and blue light wake all three about equally, the brain sees white.",
+    answer: "Each spot on a screen has a red, a green and a blue dot, too small to see one by one. Their light lands on one spot in your eye. The eye has only three kinds of color sensor, called cones. When red, green and blue light together wake each kind as much as daylight does, the brain sees white.",
     meet: [
       ["A wet phone", "A tiny drop of water on a white screen works as a magnifier. Look into it and you can see the colored dots."],
       ["Stadium screens", "From your seat the picture is smooth. Close up it is separate red, green and blue lamps, millions of them on a big screen."],

@@ -9,7 +9,7 @@ export const fields = [
     "Light goes straight until something gets in its way. Follow one beam down the page.", [
     ["Bouncing light", "Light leaves a surface at the angle it arrived.",
       ["Reflection", "A ray leaves a flat mirror at the angle it arrived.", "reflection"],
-      ["Concave mirror", "Light that falls straight into a curved mirror meets at one point.", "concave-mirror", "The concave mirror"],
+      ["Concave mirror", "Light that falls straight into a mirror with the right curve meets at one point.", "concave-mirror", "The concave mirror"],
       ["Total internal reflection", "Past a certain angle, light cannot leave the glass at all.", "total-internal-reflection"],
       ["Retroreflector", "Three mirrors at right angles send light straight back where it came from.", "retroreflector", "The retroreflector"],
       ["Periscope", "Two mirrors at 45 degrees move your eye without turning it.", "periscope", "The periscope"],
@@ -291,7 +291,7 @@ export const fields = [
     ["Dissolving", "Water pulls molecules and ions away from their neighbors and surrounds them.",
       ["Solubility", "Warm water holds more sugar than cold.", "solubility"],
       ["Crystallization", "A cooling solution gives back what it held, as crystals.", "crystallization"],
-      ["pH", "How many spare hydrogen ions a solution has.", "ph"],
+      ["pH", "How acid a solution is, in steps of ten.", "ph"],
       ["Osmosis", "Water moves through a skin toward the saltier side.", "osmosis"],
     ],
     ["Reacting", "Atoms rearrange when molecules hit hard enough.",
@@ -383,7 +383,7 @@ export const fields = [
       ["Stapler", "A leg of wire goes through and folds against a groove.", "stapler"],
       ["Door latch", "A sloped bolt lets the door close and stops it opening.", "door-latch"],
     ],
-    ["Marking and cutting", "An edge, a ball or a lead, moved exactly.",
+    ["Marking and cutting", "An edge, a ball or a screw, moved exactly.",
       ["Ballpoint pen", "A ball rolls ink onto paper and seals the tube behind it.", "ballpoint-pen"],
       ["Click pen", "One button both extends and retracts.", "click-pen"],
       ["Scissors", "Two blades meet at one moving point.", "scissors"],
@@ -431,7 +431,7 @@ export const fields = [
     ],
   ]),
   f("Machines", "watches", "Watches", "#221c15", "#eadfc6", "One wind of the mainspring",
-    "A watch is a spring letting go very slowly, in small equal steps you can hear.", [
+    "A mechanical watch is a spring letting go very slowly, in small equal steps you can hear.", [
     ["Storing energy", "A coiled spring holds the energy you put in by winding.",
       ["Mainspring", "A long steel ribbon, wound tight, pushes back as it unwinds.", "mainspring", "The mainspring"],
       ["Ratchet", "A toothed wheel turns one way and a small pawl stops it slipping back.", "ratchet", "The ratchet and click"],

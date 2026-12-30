@@ -61,7 +61,7 @@ export default {
     }
   },
   notes: {
-    answer: "A photo is kept as a list of colors, one for each square of a grid. Make it bigger, and the same squares are stretched. A logo is usually kept as a list of shapes, such as a circle this wide in this red. The computer draws them again at any size you ask for, so the edge stays sharp.",
+    answer: "A photo is kept as a raster image: a list of colors, one for each square of a grid. Make it bigger, and the same squares are stretched. A logo is usually kept as a list of shapes, such as a circle this wide in this red. The computer draws them again at any size you ask for, so the edge stays sharp.",
     meet: [
       ["Emoji", "On an iPhone the letters are drawn from curves, but every emoji is a small picture, at most 160 pixels across. Make both huge, and only the letters stay sharp."],
       ["Satellite view", "The streets on a phone map are drawn from lines, so their edges stay sharp at every zoom. Switch to the satellite view and the ground is a photograph, which turns soft and blocky."],

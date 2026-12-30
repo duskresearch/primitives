@@ -127,7 +127,7 @@ export default {
     w.done();
   },
   notes: {
-    answer: "Each switch, or bit, stands for an amount: 1, 2, 4, 8 and so on, doubling every time. On means the amount counts and off means it doesn't. All the smaller amounts together come to one less than the next, so no number falls in a gap. Eight bits can make every number from 0 to 255.",
+    answer: "Each switch, or bit, stands for an amount: 1, 2, 4, 8 and so on, doubling every time. On means the amount counts and off means it doesn't. All the smaller amounts together come to one less than the next, so no number falls in a gap. Eight bits can make every number from 0 to 255. Numbers written with only 0 and 1 are called binary.",
     meet: [
       ["Inside a chip", "A bit is often a tiny store of electric charge, either full or empty. The maker of the chip decides which of them counts as 1. They are so far apart that a little noise can't turn one into the other."],
       ["Colors on a screen", "Most screens give each dot one byte of red, one of green and one of blue. That makes 256 × 256 × 256, about 16.8 million colors."],

@@ -87,7 +87,7 @@ export default {
     if (s.edge > 0.002) { line(-1); line(1); const k = phase(s.edge, 0.5, 1) * (1 - Math.max(away, lit, bust)) * phase(130 / (env.view[3] - env.view[1]), 0.4, 0.62); if (k > 0) g.label("nose", [-34, 29], { anchor: "end", color: look.enamel, size: 21, serif: true, italic: true, alpha: k }).label("waist", [0, 29], { anchor: "middle", color: look.ink, size: 21, serif: true, italic: true, alpha: k }); }
   },
   notes: {
-    answer: "Because the vase and the faces share one edge. In the world an edge belongs to the thing in front, and whatever is behind carries on out of sight. The brain sorts pictures the same way. It gives the edge to one side, and the other side becomes background with no shape of its own.",
+    answer: "Because the vase and the faces share one edge. In the world an edge belongs to the thing in front, and whatever is behind carries on out of sight. The brain sorts pictures the same way. It gives the edge to one side, and the other side becomes background with no shape of its own. The two are called figure and ground.",
     meet: [
       ["A royal vase", "For Queen Elizabeth's Silver Jubilee in 1977, a porcelain maker sold a vase whose sides are the profiles of the Queen and Prince Philip."],
       ["The FedEx logo", "The white space between the E and the x is an arrow. Many people miss it until somebody points it out."],
