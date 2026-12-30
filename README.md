@@ -8,7 +8,7 @@ Why is a rainbow round? How can one button push a pen's point out and also bring
 
 Each page on Primitives asks one question and answers it with one drawing. You scroll, the drawing changes, and a few short lines say what happened. At the end the drawing is yours: pull the lever, let go of the weight, turn the ball of yarn.
 
-There are 681 drawings in 44 fields. These are twelve of them.
+There are 683 drawings in 44 fields. These are twelve of them.
 
 <p>
   <a href="https://primitiv.es/spacetime/black-hole"><img src=".github/readme/spacetime-black-hole.jpg" alt="Black hole" width="32.8%"></a>
@@ -74,7 +74,7 @@ npm run look -- optics                 # one field, ready in a minute or two
 npm run preview                        # http://localhost:4400
 ```
 
-`npm run build` makes the whole site in `site/dist`. The first time it draws several still pictures for each of the 681 drawings, so it takes a while. After that it only draws what has changed. `npm run check` tests every page: its words, its numbers, its colors and every step of its drawing.
+`npm run build` makes the whole site in `site/dist`. The first time it draws several still pictures for each of the 683 drawings, so it takes a while. After that it only draws what has changed. `npm run check` tests every page: its words, its numbers, its colors and every step of its drawing.
 
 ## How a drawing is made
 

@@ -304,6 +304,7 @@ export const fields = [
     "Nearly every solid thing has tiny cracks in it already. What it is made of decides how far they get.", [
     ["Hard and brittle", "Atoms that can't slide leave a crack free to run.",
       ["Glass", "Almost nothing in it catches the light you see, and it has no edges inside to scatter it.", "glass"],
+      ["Float glass", "Melted glass floats on a lake of melted tin, so it comes out flat without grinding or polishing.", "float-glass"],
       ["Crack", "The pull has to go around a crack, so it crowds together at the tip.", "crack", "The crack"],
       ["Tempered glass", "Its skin is squeezed so hard that a small crack stays shut.", "tempered-glass"],
       ["Ceramic", "Fire drives the water out of clay and joins its grains for good.", "ceramic"],
@@ -426,6 +427,7 @@ export const fields = [
     ],
     ["Giving back", "Charge becomes light, sound or silence.",
       ["Screen pixel", "In many screens a lamp shines behind every dot, and a layer of liquid crystal opens or shuts the way.", "screen-pixel", "The screen pixel"],
+      ["Laser printer", "Light wipes charge off a drum in the shape of a page, and black powder finds the shape.", "laser-printer", "The laser printer"],
       ["Loudspeaker", "A coil beside a magnet pushes a cone, and the cone pushes the air.", "loudspeaker", "The loudspeaker"],
       ["Noise canceling", "Earphones play the noise again, upside down, and the two flatten each other.", "noise-canceling"],
     ],

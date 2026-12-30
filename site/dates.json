@@ -260,9 +260,9 @@
   "last": "2026-12-26"
  },
  "astronomy/eclipses": {
-  "key": "e3f487463d",
+  "key": "32289575b3",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "astronomy/equal-areas": {
   "key": "d66d6f99ef",
@@ -1214,6 +1214,11 @@
   "first": "2026-12-26",
   "last": "2026-12-26"
  },
+ "devices/laser-printer": {
+  "key": "f49b824d0a",
+  "first": "2026-12-30",
+  "last": "2026-12-30"
+ },
  "devices/loudspeaker": {
   "key": "76140dfe75",
   "first": "2026-12-26",
@@ -1848,6 +1853,11 @@
   "key": "14ad367920",
   "first": "2026-12-26",
   "last": "2026-12-26"
+ },
+ "materials/float-glass": {
+  "key": "a24c0ce408",
+  "first": "2026-12-30",
+  "last": "2026-12-30"
  },
  "materials/glass": {
   "key": "fbcdda44be",

@@ -1,8 +1,8 @@
 // Scenes used only by eclipses.mjs.
 import { TAU, add, clamp, hash, lerp, phase, polar, rad, range, ring } from "../../engine/math.mjs";
-import { alpha, mix, shade } from "../../engine/color.mjs";
-import { space } from "../../engine/solid.mjs";
-import { EARTH, corona, earth, facing, moon, star, sun, watcher } from "./parts.mjs";
+import { alpha, mix, ramp, shade } from "../../engine/color.mjs";
+import { add3, space } from "../../engine/solid.mjs";
+import { EARTH, MOON, corona, earth, facing, moon, star, sun, watcher } from "./parts.mjs";
 
 export const LEAN = 5.145, TRUE = 6033; // the lean of the Moon's path, and its real distance when Earth is 100 wide on each side
 const HALF = 55; // how far the pale outer shadow reaches at Earth: 3,500 km, a little over half of Earth's radius
@@ -70,6 +70,32 @@ export function redMoon(g, look, c, r, into, { pitch = 0, swing = 0 } = {}) {
     g.circle(c, r, { fill: g.radial(c, r, [[0, alpha(look.edge, 0)], [0.8, alpha(look.edge, 0)], [1, alpha(look.edge, 0.3 * into)]]) });
   });
   g.circle(c, r * 1.004, { stroke: look.edge, thick: r * 0.012 });
+}
+
+/** The part of the Moon's sunlit face that lies less than R from the middle of Earth's shadow, as a shape on the page. It lies on the round Moon, so the edge of the shadow bends with it. */
+function lit(w, M, R, r = MOON) {
+  const off = Math.hypot(M[1], M[2]), to = off > 1e-6 ? [-M[1] / off, -M[2] / off] : [1, 0], e = w.eye, t0 = Math.max(-r, off - R), t1 = Math.min(r, off + R); if (t0 >= t1 - 0.01) return null;
+  const c = [to[0] * (t0 + t1) / 2, to[1] * (t0 + t1) / 2], o = [c[0] + M[1], c[1] + M[2]], reach = (p, d, q) => { const b = p[0] * d[0] + p[1] * d[1]; return -b + Math.sqrt(Math.max(0, b * b - (p[0] ** 2 + p[1] ** 2 - q * q))); };
+  return range(120, (i) => {
+    const d = [Math.cos((i / 120) * TAU), Math.sin((i / 120) * TAU)], rim = reach(c, d, r), l = Math.min(rim, reach(o, d, R)), y = c[0] + d[0] * l, z = c[1] + d[1] * l; let n = [-Math.sqrt(Math.max(0, r * r - y * y - z * z)), y, z];
+    if (l === rim) { const q = DUSK * clamp((y * e[1] + z * e[2]) / (r * 0.3)), k = Math.sqrt(1 - q * q); n = [r * q, y * k, z * k]; } // day ends in a soft edge, a little way around the ball
+    const k = n[0] * e[0] + n[1] * e[1] + n[2] * e[2]; if (k < 0) { n = n.map((v, j) => v - e[j] * k); const h = Math.hypot(...n) || 1; n = n.map((v) => (v * r) / h); } // what lies behind the edge of the ball ends at the edge
+    return w.p(add3(M, n));
+  });
+}
+const DUSK = 0.1, area = (q) => (q ? Math.abs(q.reduce((s, p, i) => { const n = q[(i + 1) % q.length]; return s + p[0] * n[1] - n[0] * p[1]; }, 0)) / 2 : 0);
+/** How much of the bright face the reader sees is painted red, 0 to 1. U: half the width of Earth's dark shadow where the Moon is. */
+export const redShare = (w, M, U) => area(lit(w, M, U)) / area(lit(w, M, 1e4));
+/** The full Moon in Earth's shadow, drawn over the bright one: red as far as it is in. U and W: half the width of the dark shadow and of the pale one, where the Moon is. */
+export function copper(g, look, w, M, U, W) {
+  const inside = (R) => lit(w, M, R);
+  for (let i = 0; i < 8; i++) { const q = inside(lerp(W, U, (i + 0.5) / 8)); if (q) g.poly(q, { fill: look.edge, alpha: 0.035 }); } // the pale shadow hardly shows
+  const N = 18, tint = (t) => ramp([mix(look.rust, look.edge, 0.12), look.rust, shade(look.rust, 0.1), mix(look.rust, look.sun, 0.22), mix(look.rust, look.sun, 0.55)], t ** 3); let was = [255, 255, 255];
+  for (let i = 0; i < N; i++) { // from the edge in, each step takes a little more light away
+    const q = inside(U * (1 - i / N)), c = [1, 3, 5].map((j) => parseInt(tint(1 - (i + 0.5) / N).slice(j, j + 2), 16)); if (!q) break;
+    g.poly(q, { fill: `rgb(${c.map((v, j) => Math.round(Math.min(1, v / was[j]) * 255)).join(",")})`, blend: "multiply" }); was = c;
+  }
+  const q = inside(U); if (q) g.poly(q, { fill: mix(look.rust, look.sun, 0.3), alpha: 0.2, blend: "screen" }); // and it glows a little, as embers do
 }
 
 /** A shadow in space: from p, `len` along `away`, r0 wide on each side at p and r1 at the far end. */

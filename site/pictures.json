@@ -2451,6 +2451,20 @@
  "/materials": {
   "poster": "Different materials lie stacked in layers. A crack runs down into the glass on top and ends in a glowing tip. Under it is metal, its atoms in tidy rows."
  },
+ "/devices/laser-printer": {
+  "poster": "A blue-green drum covered in yellow beads of charge. A backward letter S is missing from them, and a thin red laser line lies across the drum.",
+  "pose2": "A red beam lands on the edge of a drum, cut open. In its light the yellow beads of charge on the blue-green skin shrink away. The others stay.",
+  "pose5": "A roller coated in black grains, close to the drum. The grains cross the gap only where the yellow beads of charge are missing from the skin of the drum.",
+  "pose6": "A letter S in black powder on a bare blue-green drum. It is backward, and above it turns a roller covered in black grains.",
+  "pose7": "A sheet of paper rises behind the drum. It carries an S in black powder, the right way around, and behind the drum sits a roller marked with plus signs."
+ },
+ "/materials/float-glass": {
+  "poster": "Glowing orange glass pours from a brick furnace onto a silvery lake of melted tin and spreads into a sheet. Its wavy image hangs in the metal.",
+  "pose1": "A window with six small panes in a dark wall. Through the old glass, the stems of red poppies look wavy and broken.",
+  "pose3": "A thick layer of glowing glass, cut open from the side, lies on a steel table with large bumps. Its underside follows every one of them.",
+  "pose5": "The pour and the sheet seen up close, cut open. Small ripples run through the glowing glass and through the silver gray tin it floats in.",
+  "pose10": "The same window with one large pane. The red poppies and their stems stand straight behind it."
+ },
  "/materials/glass": {
   "poster": "A wooden window in a solid wall. Red poppies and hills show clearly through its glass.",
   "pose1": "Seen from the side, rays of light from a poppy pass straight through the window glass. The rays that hit the brick wall stop there.",
