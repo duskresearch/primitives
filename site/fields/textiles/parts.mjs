@@ -93,7 +93,8 @@ export function yarn(g, look, pts, o = {}) {
 
 // Finds every place where the yarns in a list cross, and cuts each yarn halfway between crossings. The lower stretch runs on under the next, so no join shows. Kept as long as the list is the same object.
 const tangles = new WeakMap();
-function tangle(list) {
+function tangle(list, cuts = []) { // cuts: depths at which other things stand. A yarn that passes from behind one to in front of it is cut there too, or all of it would be painted on one side
+  const band = (z) => cuts.filter((c) => z > c).length;
   let W = tangles.get(list); if (W) return W;
   const cells = new Map(), T = list.map((y) => track(y.pts, y.r ?? R)), size = 14, seg = [], hits = list.map(() => []);
   T.forEach((t, k) => { for (let i = 0; i < t.n; i += 2) { const j = Math.min(t.n, i + 2), id = seg.push([k, i, j]) - 1, x0 = Math.floor(Math.min(t.x[i], t.x[j]) / size), x1 = Math.floor(Math.max(t.x[i], t.x[j]) / size), y0 = Math.floor(Math.min(t.y[i], t.y[j]) / size), y1 = Math.floor(Math.max(t.y[i], t.y[j]) / size); for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) { const c = x * 100003 + y; if (!cells.has(c)) cells.set(c, []); cells.get(c).push(id); } } });
@@ -107,19 +108,19 @@ function tangle(list) {
   }
   const runs = []; hits.forEach((c, k) => {
     const t = T[k], w = (list[k].r ?? R) * 2.6; c.sort((a, b) => a.s - b.s);
-    const rest = (a, b) => { let from = a; for (let s = a + t.h; s < b; s += t.h) if (deep(t, s) * deep(t, s - t.h) < 0) { runs.push({ k, a: from, b: s, s: -1, z: deep(t, (from + s) / 2) }); from = s; } runs.push({ k, a: from, b, s: -1, z: deep(t, (from + b) / 2) }); }; // no crossing here, but a needle may pass through
+    const rest = (a, b) => { let from = a; for (let s = a + t.h; s < b; s += t.h) if (deep(t, s) * deep(t, s - t.h) < 0 || band(deep(t, s)) !== band(deep(t, s - t.h))) { runs.push({ k, a: from, b: s, s: -1, z: deep(t, (from + s) / 2) }); from = s; } runs.push({ k, a: from, b, s: -1, z: deep(t, (from + b) / 2) }); }; // no crossing here, but a needle may pass through
     let end = 0; c.forEach((x, i) => { const lo = i ? (c[i - 1].s + x.s) / 2 : 0, hi = i < c.length - 1 ? (x.s + c[i + 1].s) / 2 : t.long, a = Math.max(lo, x.s - w), b = Math.min(hi, x.s + w); if (a > end + 1e-6) rest(end, a); runs.push({ k, a, b, ...x }); end = b; }); if (end < t.long) rest(end, t.long);
   });
-  for (let i = 0; i < runs.length - 1; i++) { const x = runs[i], y = runs[i + 1]; if (x.k !== y.k || (x.s >= 0 && y.s >= 0) || (x.z * y.z < 0 && Math.min(Math.abs(x.z), Math.abs(y.z)) > 0.3)) continue; const keep = x.s >= 0 ? x : y; runs.splice(i, 2, { ...keep, a: x.a, b: y.b }); i--; } // a stretch with no crossing joins its neighbor
+  for (let i = 0; i < runs.length - 1; i++) { const x = runs[i], y = runs[i + 1]; if (x.k !== y.k || (x.s >= 0 && y.s >= 0) || band(x.z) !== band(y.z) || (x.z * y.z < 0 && Math.min(Math.abs(x.z), Math.abs(y.z)) > 0.3)) continue; const keep = x.s >= 0 ? x : y; runs.splice(i, 2, { ...keep, a: x.a, b: y.b }); i--; } // a stretch with no crossing joins its neighbor
   runs.forEach((x, i) => { x.a0 = x.a; x.b0 = x.b; for (const y of [runs[i - 1], runs[i + 1]]) if (y && y.k === x.k && y.z > x.z) { const more = Math.min(T[x.k].h0 * 2.4, (y.b - y.a) * 0.8); if (Math.abs(y.a - (x.b0 ?? x.b)) < 1e-6) x.b1 = x.b0 + more; else x.a1 = x.a0 - more; } });
   runs.forEach((x) => { x.a = x.a1 ?? x.a; x.b = x.b1 ?? x.b; }); runs.sort((a, b) => a.z - b.z); W = { T, runs }; tangles.set(list, W); return W;
 }
 /** Yarns or ropes that cross each other or themselves: woven, knitted, knotted. list: [{ pts: [[x, y, z], ...], and anything yarn() takes }].
  *  The larger z is in front at each crossing, so give real depths and every over and under comes out right.
  *  Keep `list` in a constant when it doesn't change: the crossings are then found only once.
- *  o: { shadow (height above the page), to: [lengths to draw each one to], between: [{ z, draw }] (other things at a depth, such as a needle) } */
+ *  o: { shadow (height above the page), to: [lengths to draw each one to], between: [{ z, draw }] (other things at a depth, such as a needle), split: true (a yarn may pass from behind one of them to in front of it) } */
 export function yarns(g, look, list, o = {}) {
-  const { T, runs } = tangle(list), end = (k) => Math.min(T[k].long, o.to?.[k] ?? list[k].to ?? Infinity), extra = [...(o.between ?? [])].sort((a, b) => a.z - b.z), view = seen(g), own = list.map((y) => ({ ...y, view })), dark = (l) => l.map(([w, k]) => [w, alpha(look.shadow, k)]), soft = dark([[3.8, 0.09], [3.2, 0.12], [2.6, 0.17]]), hard = dark([[3.4, 0.13], [2.6, 0.2]]);
+  const { T, runs } = tangle(list, o.split ? o.between.map((x) => x.z) : []), end = (k) => Math.min(T[k].long, o.to?.[k] ?? list[k].to ?? Infinity), extra = [...(o.between ?? [])].sort((a, b) => a.z - b.z), view = seen(g), own = list.map((y) => ({ ...y, view })), dark = (l) => l.map(([w, k]) => [w, alpha(look.shadow, k)]), soft = dark([[3.8, 0.09], [3.2, 0.12], [2.6, 0.17]]), hard = dark([[3.4, 0.13], [2.6, 0.2]]);
   if (o.shadow) list.forEach((y, k) => { const r = y.r ?? R; for (const [s, e] of pieces(view, T[k], 0, end(k), r)) drop(g, look, T[k], r, s, e, o.shadow); });
   for (const x of runs) {
     while (extra.length && extra[0].z < x.z) extra.shift().draw();

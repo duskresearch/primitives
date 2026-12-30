@@ -100,7 +100,7 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
     let mine = null; el.addEventListener("pointerdown", (e) => { if (!G.on || e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); mine = closest(e, G); mine.take(e); });
     el.addEventListener("pointermove", (e) => { if (mine) return mine.carry(e); if (e.pointerType === "mouse") { const n = closest(e, G); if (n !== G) { el.style.zIndex = ""; n.el.style.zIndex = 5; } } });
     el.addEventListener("pointerup", () => { mine?.leave(true); mine = null; }); el.addEventListener("pointercancel", () => { mine?.leave(false); mine = null; });
-    G.take = (e) => { tap = flip ? [e.clientX, e.clientY] : null; const at = st.toScreen(h.at(st.state, st.env)); grab = [e.clientX - at[0], e.clientY - at[1] - stage.getBoundingClientRect().top]; active = G; stage.classList.add("dragging"); el.classList.add("held"); if (!h.keeps) reset(); };
+    G.take = (e) => { tap = flip ? [e.clientX, e.clientY] : null; const at = st.toScreen(h.at(st.state, st.env)); grab = [e.clientX - at[0], e.clientY - at[1] - stage.getBoundingClientRect().top]; active = G; h.grab?.(st.state); stage.classList.add("dragging"); el.classList.add("held"); if (!h.keeps) reset(); };
     G.carry = (e) => {
       if (!grab) return; if (tap) { if (Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 8) return; tap = null; }
       const y0 = stage.getBoundingClientRect().top, p = st.toWorld([e.clientX - grab[0], e.clientY - y0 - grab[1]]), v = follow(G, p);
@@ -127,7 +127,7 @@ export function mount(study, look, { quiet = [], bars = null } = {}) {
   // A tap brings the grip to the finger, for hands that can't drag
   stage.addEventListener("click", (e) => {
     if (e.target.closest("a, button:not(.enter), .grip") || performance.now() - freed < 400) return; const q = [e.clientX, e.clientY - stage.getBoundingClientRect().top], p = st.toWorld(q); let best = null;
-    for (const G of grips) if (G.on) { const to = follow(G, p, true), d = dist(st.toScreen(G.h.at({ ...st.state, ...to }, st.env)), q); if (d < 80 && (!best || d < best.d)) best = { d, G, to }; }
+    for (const G of grips) if (G.on) { G.h.grab?.(st.state); const to = follow(G, p, true), d = dist(st.toScreen(G.h.at({ ...st.state, ...to }, st.env)), q); if (d < 80 && (!best || d < best.d)) best = { d, G, to }; }
     if (!best) return; if (!best.G.h.keeps) reset(); for (const k in best.to) hold(k, best.to[k], true);
   });
   // What a screen reader says for a grip: the drawing's own sentence if it has one, or a number with no more digits than anyone would say

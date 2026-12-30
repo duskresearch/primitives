@@ -11,24 +11,28 @@ const Rt = 3.1, S = 18.7, CASE = 80, CATCH = 0.586, LAG = 36; // thread, thread 
 const up = (deg) => [-Math.sin(rad(deg)), -Math.cos(rad(deg))], from = (deg, r) => [up(deg)[0] * r, CY + up(deg)[1] * r]; // 0 is straight up, turning to the left
 const frac = (n) => n - Math.floor(n), feed = (u) => P * phase(u, 0.02, 0.24), eyeY = (u) => -23 - 150 * Math.cos(TAU * u);
 export const turned = (u) => 720 * (u - CATCH); // two turns to a stitch
+const NOTCH = 318, TIP = 83.6, SLIT = 73.4; // where the finger sits, how far its tip is from the middle, and where the thread passes under it, in the notch
 export const see = ([x, y, z = 0], yaw) => [x * Math.cos(yaw) + z * Math.sin(yaw), y, z];
 
 // ---- the two threads. Points are [x, y, z].
 /** Rounded corners for a path of points. A fourth number on a point is how wide its own corner is. */
-function round(pts, r = 6) {
+export function round(pts, r = 6) {
   const out = [pts[0]]; for (let i = 1; i < pts.length - 1; i++) { const a = pts[i - 1], b = pts[i], c = pts[i + 1], la = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) || 1, lc = Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]) || 1, A = b.map((v, j) => lerp(v, a[j], Math.min((b[3] ?? r) / la, 0.5))).slice(0, 3), C = b.map((v, j) => lerp(v, c[j], Math.min((b[3] ?? r) / lc, 0.5))).slice(0, 3), m = b[3] > 9 ? 14 : 6; for (let k = 0; k <= m; k++) { const t = k / m, q = 1 - t; out.push(b.slice(0, 3).map((v, j) => q * q * A[j] + 2 * q * t * v + t * t * C[j])); } }
   out.push(pts.at(-1)); return out;
 }
+export const FINGER = (([x, y]) => [[74, 33, 0], [74, y - 26, 0], [x, y, 0]])(from(NOTCH, TIP)), DEEP = 14;
 /** Where the two threads hook around each other in a finished hole. pull: 0 in the middle of the cloth, 1 the blue thread pulled tight (up), -1 too loose (down). */
 const lock = (x, pull, end = 13) => {
   const mid = -S * pull, low = mid + 6.4 * (1 - Math.max(0, pull)), high = mid - 6.4 * (1 + Math.min(0, pull)), side = (y, s, z) => [[x - 13, s * S, 0], [x - 8, lerp(s * 12.5, mid, Math.abs(pull) * 0.5), -z * 0.5], [x - 4.6, mid, -z], [x, y, 0], [x + 4.6, mid, z], [x + 8, lerp(s * 12.5, mid, Math.abs(pull) * 0.5), z * 0.5], [x + end, s * S, 0]];
   return { blue: side(low, -1, 5), red: side(high, 1, -5) };
 };
 const mix3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+/** How far around the end of the loop has slipped, after the hook has let go of it. */
+const lapse = (u) => { const t = (u - 0.886) / 0.069; return lerp(180, 335, 0.32 * t + 0.68 * t * t); };
 /** The end of the loop, all through a stitch: carried by the hook, slipping off it, drawn up into the cloth. */
 export function loopEnd(u) {
   if (u < 0.886) return from(Math.max(0, turned(u) - LAG), 100);
-  if (u < 0.955) { const t = (u - 0.886) / 0.069; return from(lerp(180, 335, 0.32 * t + 0.68 * t * t), lerp(100, 86, smooth(t))); }
+  if (u < 0.955) return from(lapse(u), lerp(100, 86, smooth((u - 0.886) / 0.069)));
   const t = phase(u, 0.955, 1), q = 1 - t, A = from(335, 86); return [0, 1].map((i) => q * q * q * A[i] + 3 * q * q * t * [3, 112][i] + 3 * q * t * t * [0, 62][i] + t * t * t * [0, 6.4][i]);
 }
 /** A side of the loop from a to b, passing the bobbin's case at depth z. */
@@ -36,7 +40,15 @@ function past(a, b, z) {
   const d = sub(b, a), L2 = d[0] ** 2 + d[1] ** 2 || 1, f = clamp((-a[0] * d[0] + (CY - a[1]) * d[1]) / L2), near = Math.hypot(a[0] + d[0] * f, a[1] + d[1] * f - CY), half = Math.sqrt(Math.max(0, (CASE + 3) ** 2 - near ** 2) / L2), over = smooth((CASE + 3 - near) / 22); if (!half) return [];
   return [f - half, f + half].map((t) => { const c = clamp(t); return [a[0] + d[0] * c, a[1] + d[1] * c, lerp(lerp(a[2], b[2], c), z, over)]; });
 }
-function threads(n, pull, left) {
+/** The near side of the loop, from a to b by way of `mid`, stays in front of the finger wherever the two come close on the page. */
+function ahead(a, b, mid) {
+  const way = [a, ...mid, b]; let best = [99];
+  for (let i = 1; i < way.length; i++) for (let k = 0; k <= 60; k++) { const p = mix3(way[i - 1].slice(0, 3), way[i].slice(0, 3), k / 60); for (let j = 1; j < FINGER.length; j++) { const A = FINGER[j - 1], B = FINGER[j], d = sub(B, A), t = clamp(((p[0] - A[0]) * d[0] + (p[1] - A[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)), q = Math.hypot(p[0] - A[0] - d[0] * t, p[1] - A[1] - d[1] * t); if (q < best[0]) best = [q, i, p]; } }
+  const [near, i, p] = best, k = 1 - phase(near, 7.4, 13); if (k <= 0) return mid;
+  const d = [(b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1]), (b[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1])], z = Math.max(p[2], lerp(p[2], 27, k)), far = (q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const lift = [-13, 0, 13].map((m) => [p[0] + d[0] * m, p[1] + d[1] * m, z]).filter((_, m) => m === 1 || (m ? far(b) : far(a)) > 14); return [...mid.slice(0, i - 1).filter((q) => far(q) > 15), ...lift, ...mid.slice(i - 1).filter((q) => far(q) > 15)]; // three points at one depth, or the thread would dip toward the finger on either side
+}
+export function threads(n, pull, left) {
   const u = frac(n), ey = eyeY(u), x1 = -feed(u), many = Math.max(1, Math.ceil((x1 - left) / P) + 1), blue = [], red = [], E = [0, ey, 0], T = loopEnd(u);
   for (let j = many; j >= 0; j--) if (j) { const k = lock(x1 - j * P, pull); blue.push(...k.blue); red.push(...k.red); } else { const k = lock(x1, pull), t = -x1 / P; blue.push(...k.blue.slice(0, 6), [x1 + lerp(8.5, 13, t), -S, 0.4]); red.push(...k.red.slice(0, 6), [Math.min(x1 + 13, 7), S, 0]); }
   const next = lock(0, pull), up1 = u > 0.955 ? smooth((58 - T[1]) / 51.6) : 0; // how far the new knot has formed
@@ -46,8 +58,8 @@ function threads(n, pull, left) {
     blue.push([-13 * v, -S, 0.4 - 0.8 * v], a1, a2); // under the needle's depth from here on, so it goes behind it
     if (u > 0.5) {
       const slack = 127 - ey, room = Math.max(1, ey - 24), a = Math.sqrt(4 * slack * room) / Math.PI, g = phase(u, CATCH, 0.65), wide = lerp(70, 5, smooth(g * 1.5)), flat = phase(u, 0.955, 0.985); // a small loop bows out by as much as the needle has risen
-      const back = mix3([-5, lerp(24, ey, 0.34), -4 - a], [...T, lerp(-27, 0, flat)], g).concat(wide), front = mix3([-4, lerp(24, ey, 0.72), -4 - a], [...T, lerp(2, 0, flat)], g).concat(wide);
-      blue.push(...past(a2, back, lerp(back[2], -42, g)), back, front, ...past(front, b1, lerp(front[2], 27, g)), b1, b2, [8.5 * w, Math.min(-S, ey) * w + ey * (1 - w), 0]);
+      const back = mix3([-5, lerp(24, ey, 0.34), -4 - a], [...T, lerp(-27, 0, flat)], g).concat(wide), w0 = u < 0.886 || u > 0.955 ? 0 : 1 - phase(Math.abs(lapse(u) - NOTCH), 7.4, 10.6), slip = from(NOTCH + clamp(lapse(u) - NOTCH, -10.4, 10.4), SLIT), front = mix3([-4, lerp(24, ey, 0.72), -4 - a], [lerp(T[0], slip[0], w0), lerp(T[1], slip[1], w0), lerp(lerp(2, 0, flat), 14, w0)], g).concat(lerp(wide, 1, w0)); // passing the finger, the near side of the loop dips into the notch and slips through under the tip
+      blue.push(...past(a2, back, lerp(back[2], -42, g)), back, front, ...ahead(front, b1, past(front, b1, lerp(front[2], 27, g))), b1, b2, [8.5 * w, Math.min(-S, ey) * w + ey * (1 - w), 0]);
     }
   }
   blue.push(E, [0, ey - 10, 7], [0, ey - 138, 7], [-13, ey - 156, 9], [-30, Math.min(-420, ey - 300), 9]);
@@ -85,7 +97,7 @@ function hook(g, look, turnedBy, yaw) {
   });
 }
 // ---- the bobbin, in the case that keeps it
-const NOTCH = 318, RIM = ring(CASE, 120).map((p) => { const a = (Math.atan2(-p[0], -p[1]) * 180) / Math.PI, d = Math.abs(((a - NOTCH + 540) % 360) - 180); return d < 5.4 ? [p[0] * 0.87, p[1] * 0.87] : p; });
+const RIM = ring(CASE, 240).map((p) => { const a = (Math.atan2(-p[0], -p[1]) * 180) / Math.PI, d = Math.abs(((a - NOTCH + 540) % 360) - 180); return d < 10.6 ? [p[0] * 0.884, p[1] * 0.884] : p; }); // the notch is wide and deep enough for the finger and the thread
 const caseBack = (g, look, yaw) => wall(g, look, ring(CASE, 150), -4, -36, yaw, shade(look.steel, -0.22));
 function bobbin(g, look, spin, yaw) {
   const A = look.steel, M = look.madder, bore = ring(70.5);
@@ -101,8 +113,11 @@ function bobbin(g, look, spin, yaw) {
   });
   wall(g, look, bore, 22, 12, yaw, shade(A, -0.3), true);
   plane(g, 22, yaw, () => { g.poly([RIM, bore], { fill: sheen(g, A), stroke: look.edge, width: 1.6, rule: "evenodd" }).circle([0, 0], 72.2, { stroke: shade(A, 0.8), thick: 1, alpha: 0.6 }); });
-  // a finger fixed to the machine sits in the notch, so the case can't turn with the hook
-  const [fx, fy] = from(NOTCH, 76), x0 = 74, path = round([[x0, 33, 0], [x0, fy - 26, 0], [fx, fy, 0]], 16).map((p) => see([p[0], p[1], 14], yaw).slice(0, 2)), foot = path[0], tip = path.at(-1); g.circle(tip, 4.8, { fill: look.edge }).circle(tip, 4, { fill: shade(A, -0.1) }); g.line(path, { stroke: look.edge, thick: 9.6, cap: "butt" }).line(path, { stroke: A, thick: 8, cap: "butt" }).line(path.map(([x, y]) => [x - 2.2, y - 0.6]), { stroke: shade(A, 0.75), thick: 1.8, cap: "butt" }).line(path.map(([x, y]) => [x + 2.6, y + 0.4]), { stroke: shade(A, -0.45), thick: 2, cap: "butt" });
+}
+/** A finger fixed to the machine sits in the notch, so the case can't turn with the hook. The near side of the loop runs in front of the finger, and slips through under its tip. */
+function finger(g, look, yaw) {
+  const A = look.steel;
+  const path = round(FINGER, 16).map((p) => see([p[0], p[1], 14], yaw).slice(0, 2)), foot = path[0], tip = path.at(-1); g.circle(tip, 4.8, { fill: look.edge }).circle(tip, 4, { fill: shade(A, -0.1) }); g.line(path, { stroke: look.edge, thick: 9.6, cap: "butt" }).line(path, { stroke: A, thick: 8, cap: "butt" }).line(path.map(([x, y]) => [x - 2.2, y - 0.6]), { stroke: shade(A, 0.75), thick: 1.8, cap: "butt" }).line(path.map(([x, y]) => [x + 2.6, y + 0.4]), { stroke: shade(A, -0.45), thick: 2, cap: "butt" });
   g.rect(foot[0] - 9.5, 31.4, 19, 5.4, { r: 1.4, fill: g.linear([0, 31.4], [0, 36.8], [[0, shade(A, -0.1)], [0.3, shade(A, 0.5)], [1, shade(A, -0.45)]]), stroke: look.edge, width: 1.3 }); // screwed to the plate above it
 }
 
@@ -142,6 +157,7 @@ export function machine(g, look, s) {
     { z: -3, draw: () => { caseBack(g, look, yaw); hook(g, look, turned(u), yaw); } },
     { z: 0.5, draw: () => needle(g, look, ey) },
     { z: 14, draw: () => bobbin(g, look, s.n * 0.9, yaw) },
-  ] });
+    { z: 14.1, draw: () => finger(g, look, yaw) },
+  ], split: true });
   return g;
 }

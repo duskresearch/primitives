@@ -275,7 +275,7 @@
   "last": "2026-12-30"
  },
  "astronomy/light-year": {
-  "key": "809270a9f5",
+  "key": "f624090735",
   "first": "2026-12-25",
   "last": "2026-12-30"
  },
@@ -1230,7 +1230,7 @@
   "last": "2026-12-30"
  },
  "devices/noise-canceling": {
-  "key": "399f701aaa",
+  "key": "cee4e371ce",
   "first": "2026-12-26",
   "last": "2026-12-30"
  },
@@ -3140,9 +3140,9 @@
   "last": "2026-12-27"
  },
  "textiles/lockstitch": {
-  "key": "1540e17b8e",
+  "key": "b6f588ffd1",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-30"
  },
  "textiles/overhand-knot": {
   "key": "578ad11b6a",

@@ -407,8 +407,8 @@
   "poster": "Rings spread out evenly from one small point, each a light year farther than the last. A few stars shine among them.",
   "pose1": "Friends with lanterns stand in a wide ring around a small house. They all walked for five minutes, so they are all equally far away.",
   "pose3": "A shell of light spreads from Earth in every direction. Its edge has just reached the Sun, eight light minutes away.",
-  "pose5": "Light spreads from one point in two growing domes. An arrow to the outer one marks a light year, 9.5 trillion kilometers.",
-  "pose7": "Rings of light spread from the star Vega, one for each year. The outermost, in orange, has just reached a person on Earth, 25 light years away."
+  "pose5": "A dome of light has spread from one point for a year. An arrow from the middle to its edge marks a light year, 9.5 trillion kilometers.",
+  "pose7": "Pale rings around the star Vega mark each light year. One ring of light, in orange, has just reached a person on Earth, 25 light years away."
  },
  "/astronomy/magnitude": {
   "poster": "Stars of many magnitudes, from bright to faint, shine above a tree and a person at dusk. The Sun is drawn below the horizon.",
@@ -1697,7 +1697,7 @@
   "pose1": "The noise of an airplane, drawn as a thick purple wave, snakes past the headrest to the small white earphone in a passenger’s ear.",
   "pose3": "An earphone cut open. A microphone picks up the purple noise, a chip flips the wave, and a tiny speaker sends a white copy into the ear.",
   "pose4": "Two waves run down the ear canal toward the eardrum. Wherever the purple noise is high, its white copy is low.",
-  "pose6": "The purple noise and its white copy flatten into one straight line just before the eardrum, which hardly moves."
+  "pose6": "The purple noise and its white copy flatten into one almost straight line just before the eardrum, which hardly moves."
  },
  "/economics": {
   "poster": "A gold coin on its ridged edge stands for economics. The words “From hand to hand” arch over a wreath and the number 1."
@@ -4290,7 +4290,7 @@
   "pose1": "A sewing machine needle pushes its blue thread down through two layers of cloth. A red thread runs down to the bobbin below.",
   "pose3": "Under the cloth, the point of a turning steel hook has caught the blue thread and pulls it into a wide loop beside the red bobbin.",
   "pose5": "The blue loop goes around the whole red bobbin, one side behind it and one in front. A steel finger keeps the bobbin case from turning.",
-  "pose7": "The needle has gone back up, and its blue thread stays hooked around the red one. Together they make a row of lockstitches in the cloth."
+  "pose7": "The needle is out of the cloth, and its blue thread stays hooked around the red one. Together they make a row of lockstitches in the cloth."
  },
  "/textiles/grain": {
   "poster": "A paper sewing pattern marked “Pants front” is pinned to cloth off the grain. Its red grain arrow slants across the blue threads.",

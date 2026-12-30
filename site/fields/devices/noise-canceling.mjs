@@ -8,36 +8,38 @@ import { HEAD, head, round, speakerCut } from "./parts.mjs";
 // Waves are drawn far too short for their pitch, and the words say so. What counts is true: how far the copy lags behind, as a part of one wave, is pitch times delay.
 const S = 0.13, DRUM = 520, FROM = 158, MEET = [385, 478], HIGH = 31, K1 = 1.75, LIPS = [-K1 * HEAD.ear[0], -K1 * HEAD.ear[1]];
 const length = (f) => 190 * Math.sqrt(100 / f), pitch = (lam) => 100 * (190 / lam) ** 2, lag = (s) => (s.f * s.late) / 1000; // late is in thousandths of a second, lag in waves
-const left = (s) => Math.sqrt(Math.max(0, 1 + s.on ** 2 - 2 * s.on * Math.cos(TAU * lag(s)))); // what the eardrum still feels: 1 is the bare noise, 2 is twice as much
-const shape = (p, spike) => (Math.sin(p) + spike * 0.55 * Math.sin(2 * p + 0.6)) / (1 + 0.22 * spike);
+const left = (s, f = s.f) => Math.sqrt(Math.max(0, 1 + s.on ** 2 - 2 * s.on * Math.cos((TAU * f * s.late) / 1000))); // what the eardrum still feels: 1 is the bare noise, 2 is twice as much
 const clock = { t: null, q: 0 }; function count(t, rate) { const d = clock.t == null ? -1 : t - clock.t; clock.q = d < 0 || d > 0.25 ? t * rate : clock.q + d * rate; clock.t = t; return clock.q; } // waves gone by, added up so that nothing jumps when the pitch changes
 /** The two waves in the ear at x: the noise, the copy, and both added. They ease into their sum on the way to the eardrum. */
-function waves(s, q, x) { const lam = length(s.f), p = TAU * ((x - FROM) / lam - q), n = shape(p, s.spike), c = -s.on * shape(p + TAU * lag(s), s.spike), m = smooth(clamp((x - MEET[0]) / (MEET[1] - MEET[0]))); return { n: lerp(n, n + c, m), c: lerp(c, n + c, m), sum: n + c }; }
+function waves(s, q, x) { const lam = length(s.f), p = TAU * ((x - FROM) / lam - q), n = Math.sin(p), c = -s.on * Math.sin(p + TAU * lag(s)), m = smooth(clamp((x - MEET[0]) / (MEET[1] - MEET[0]))); return { n: lerp(n, n + c, m), c: lerp(c, n + c, m), sum: n + c }; }
 const spin = ([x, y], tall) => (tall ? [-y, x] : [x, y]), out = (p, tall) => spin(p, tall).map((v) => v * S), into = ([x, y], tall) => (tall ? [y / S, -x / S] : [x / S, y / S]), cut = (x, y, w, h) => [x * S, y * S, w * S, h * S], down = (x, y, w, h) => [-(y + h) * S, x * S, h * S, w * S];
 // The grip on the copy sits on one of its hollows. A higher pitch crowds the waves, so it takes a later one, and never slides back into the earphone.
-const crest = (f) => 1.25 + Math.ceil(clamp((1.2 * f) / 1000 - 0.7, 0, 3)), still = { x: (s) => FROM + length(s.f) * (crest(s.f) - lag(s)), hum: (s) => FROM + length(s.f) * 1.25 };
+const crest = (f) => 1.25 + Math.ceil(clamp((1.5 * f) / 1000 - 0.7, 0, 3)), still = { x: (s) => FROM + length(s.f) * (crest(s.f) - lag(s)), hum: (s) => FROM + length(s.f) * 1.25 };
 
 export default {
   ask: "How can adding sound make it quieter?",
   live: true, still: 0.7,
-  opening: { open: 0, f: 100, late: 0.05, on: 0, spike: 0, go: 1, wire: 0, tag: 0, pan: 0 },
+  opening: { open: 0, f: 100, late: 0.05, on: 0, go: 1, wire: 0, tag: 0, pan: 0 },
   frame: [-330, -250, 700, 440], tall: [-210, -330, 420, 560],
   title: { set: {}, frame: [-232, -390, 790, 486], tall: [-190, -300, 380, 560], at: "tr", room: [0, 0, 1, 1], tallRoom: [0, 0.1, 1, 1] },
   beats: [
     { say: "The roar of the engines comes through the wall as a wave in the air. It pushes at your ear and then pulls, about 100 times a second.", at: "r", set: { pan: 1 }, frame: [-176, -132, 372, 262], tall: [-150, -190, 260, 350] },
     { say: "Cut the ear open. Some of the roar slips past the earphone and shakes the eardrum. (Waves drawn far too short: this one is 3.4 meters long.)", at: "bl", set: { open: 1, pan: 1 }, frame: cut(-300, -190, 960, 380), tall: down(-150, -190, 700, 380) },
-    { say: "A tiny microphone on the outside hears the roar coming. A chip turns the wave upside down, and the earphone plays that copy.", at: "br", set: { open: 1, wire: 1, on: 1 }, frame: cut(-190, -124, 400, 226), tall: down(-160, -124, 380, 248) },
+    { say: "A tiny microphone on the outside hears the roar coming. A chip turns the wave upside down and fits its strength and timing to what slips past the tip. The earphone plays that copy.", at: "br", set: { open: 1, wire: 1, on: 1 }, frame: cut(-190, -124, 400, 226), tall: down(-160, -124, 380, 248) },
     { say: "When the noise pushes,\nthe copy pulls.", size: "l", at: "bl", set: { open: 1, wire: 1, on: 1 }, frame: cut(60, -160, 590, 320), tall: down(70, -170, 530, 340) },
-    { say: "Now a baby cries. The shrill part of the cry is so quick that the copy, 50 millionths of a second late in this example, no longer fits. The copy takes away only a little of it.", at: "br", set: { open: 1, wire: 1, on: 1, f: 3000, spike: 1 }, frame: cut(60, -160, 590, 320), tall: down(70, -170, 530, 340) },
-    { say: "Push and pull reach the eardrum together and undo each other. The plane is as loud as ever, and the eardrum hardly moves.", at: "bl", set: { open: 1, wire: 1, on: 1, tag: 1 }, frame: cut(338, -100, 330, 200), tall: down(340, -130, 350, 260) },
+    { say: "Now a baby cries. This shrill part of the cry swings 3,000 times a second. The copy, 50 millionths of a second late in this example, hardly fits any more, and takes away less than a tenth.", at: "br", set: { open: 1, wire: 1, on: 1, f: 3000, tag: 1 }, frame: cut(60, -160, 590, 320), tall: down(90, -160, 620, 320) },
+    { say: "Back to the low hum of the engines. For so slow a wave the copy is hardly late at all, so push and pull undo each other. The plane is as loud as ever, but the hum pushes on the eardrum only 3 percent as hard.", at: "bl", set: { open: 1, wire: 1, on: 1, tag: 1 }, frame: cut(338, -100, 330, 200), tall: down(340, -130, 350, 260) },
   ],
-  play: { say: "Slide the copy until the eardrum stands still. Then raise the pitch and try again. Late enough, the copy makes the noise louder.", at: "bl", set: { open: 1, wire: 1, on: 1, go: 0, f: 260, late: 1, spike: 0, tag: 1 }, frame: cut(80, -140, 560, 290), tall: down(90, -160, 600, 320) },
+  play: { say: "Slide the white copy until the eardrum stands still. Then leave it a little late and raise the pitch of the purple noise. Find where the copy makes it louder.", at: "bl", set: { open: 1, wire: 1, on: 1, go: 0, f: 260, late: 1, tag: 1 }, frame: cut(80, -140, 560, 290), tall: down(90, -160, 600, 320) },
   handles: [
-    { key: "late", min: -1, max: 1.2, label: "The copy, in thousandths of a second late", from: 7, at: (s, env) => { const x = still.x(s); return out([x, -HIGH * waves(s, 0, x).c], env.tall); }, drag: (p, s, env) => { const x = into(p, env.tall)[0]; return ((crest(s.f) - (x - FROM) / length(s.f)) * 1000) / s.f; }, value: (s) => `${Math.abs(s.late).toFixed(2)} thousandths of a second ${s.late < 0 ? "early" : "late"}. ${Math.round(100 * left(s))} percent of the noise reaches the eardrum` },
-    { key: "f", min: 100, max: 2000, label: "Pitch of the noise, in swings a second", from: 7, at: (s, env) => { const x = still.hum(s); return out([x, -HIGH * waves(s, 0, x).n], env.tall); }, drag: (p, s, env) => pitch(clamp((into(p, env.tall)[0] - FROM) / 1.25, 42, 190)), value: (s) => `${Math.round(s.f)} swings a second. ${Math.round(100 * left(s))} percent of the noise reaches the eardrum` },
+    { key: "late", min: -1, max: 1.5, label: "The copy, in thousandths of a second late", from: 7, at: (s, env) => { const x = still.x(s); return out([x, -HIGH * waves(s, 0, x).c], env.tall); }, drag: (p, s, env) => { const x = into(p, env.tall)[0]; const v = ((crest(s.f) - (x - FROM) / length(s.f)) * 1000) / s.f; return Math.abs(v) < 0.09 ? 0 : v; }, value: (s) => `${Math.abs(s.late).toFixed(2)} thousandths of a second ${s.late < 0 ? "early" : "late"}. ${Math.round(100 * left(s))} percent of the push is left at the eardrum` },
+    { key: "f", min: 100, max: 2100, label: "Pitch of the noise, in swings a second", from: 7, at: (s, env) => { const x = still.hum(s); return out([x, -HIGH * waves(s, 0, x).n], env.tall); }, drag: (p, s, env) => pitch(clamp((into(p, env.tall)[0] - FROM) / 1.25, 41.4, 190)), value: (s) => `${Math.round(s.f)} swings a second. ${Math.round(100 * left(s))} percent of the push is left at the eardrum` },
   ],
-  audioLabel: "Hear what gets through",
-  audio(ac, out2) { const v = voices(ac, out2, 1, "reed"); return { update(s) { v.set(0, s.f, clamp(0.5 * (s.open > 0.5 ? left(s) : 1))); }, stop: v.stop }; },
+  audioLabel: "Hear it at the eardrum",
+  audio(ac, out2) { // The slow hum of the engines gets overtones, or a small loudspeaker couldn't play it. The copy meets each of them at its own pitch. Everything higher is the one pure tone of the drawing.
+    const v = voices(ac, out2, 1, "pure"), B = [1, 0.5, 0.35, 0.25, 0.18], sum = (l) => l.reduce((a, b) => a + b, 0);
+    return { update(s) { const rough = clamp((240 - s.f) / 120), tones = B.map((b, i) => (i ? b * rough : b)), rest = tones.map((b, i) => b * (s.open > 0.5 ? left(s, s.f * (i + 1)) : 1)); v.shape(0, rest); v.set(0, s.f, clamp((0.5 * sum(rest)) / sum(tones))); }, stop: v.stop };
+  },
   draw(g, s, env) {
     const { look: K, t, tall, view: [x0, y0, x1, y1] } = env, q = count(t, s.go * lerp(0.55, 1.5, clamp((s.f - 100) / 2900))) % 1 * smooth(s.go), far = Math.hypot(x1 - x0, y1 - y0) + 60, ring = lerp(100 * S, far, smooth(s.open) ** 3), hole = range(64, (i) => [ring * Math.cos((i / 64) * TAU), ring * Math.sin((i / 64) * TAU)]);
     g.flood(K.ground);
@@ -84,7 +86,7 @@ export default {
     if (s.on > 0.01) this.ribbon(g, K, range(230, (i) => lerp(FROM - 62, DRUM - 12 + Math.min(0, d), i / 229)).map((x) => [x, -HIGH * waves(s, q, x).c * smooth(clamp((x - FROM + 62) / 60))]), mix(K.glass, K.ink, 0.3), 6.5, clamp(s.on * 1.5)); });
     if (s.tag > 0) g.with({ alpha: s.tag, at: tall ? [667, 0] : [430, -96], rot: tall ? -Math.PI / 2 : 0 }, () => g.label(`${Math.round(100 * size)} percent is left`, [0, 0], { size: 19, bold: true, color: K.edge }));
     // the noise outside
-    const lam = length(s.f) * 1.35, pts = range(260, (i) => { const x = lerp(-900, -106, i / 259); return [x, -64 * shape(TAU * ((x + 106) / lam - q), s.spike) * smooth(clamp((-100 - x) / 60))]; }); this.ribbon(g, K, pts, K.field, 12);
+    const lam = length(s.f) * 1.35, pts = range(260, (i) => { const x = lerp(-900, -106, i / 259); return [x, -64 * Math.sin(TAU * ((x + 106) / lam - q)) * smooth(clamp((-100 - x) / 60))]; }); this.ribbon(g, K, pts, K.field, 12);
   },
   /** The earphone: a microphone looking out, a chip, a small loudspeaker looking in, and a soft tip that seals the ear. */
   phone(g, K, s, q) {
@@ -97,13 +99,13 @@ export default {
     g.rect(-44, -70, 82, 28, { r: 5, fill: mix(K.graphite, K.silicon, 0.22), stroke: K.edge, width: 1.3 }).rect(38, -62, 5, 12, { r: 1.5, fill: K.silicon, stroke: K.edge, width: 1 }).line([[-38, -66], [32, -66]], { stroke: K.ink, thick: 1.4, alpha: 0.3, cap: "round" }).line([[24, -60], [24, -50]], { stroke: K.coral, thick: 2.4 }).line([[19, -55], [29, -55]], { stroke: K.coral, thick: 2.4 }).line([[-34, -55], [-26, -55]], { stroke: K.charge, thick: 2.4 });
     speakerCut(g, K, { at: [48, 0], r: 38, push: s.on * waves(s, q, FROM - 62).c });
     if (s.wire > 0) { // the wave on its way through the chip, which turns it over
-      const f = 0.16, small = (x, m) => [x, -15 * m * shape(TAU * (x / 24 - q), s.spike)]; g.with({ alpha: s.wire }, () => { this.ribbon(g, K, range(40, (i) => small(lerp(-62, -26, i / 39), clamp((i / 39) * 6) * clamp((39 - i) / 5))), K.field, 3); this.ribbon(g, K, range(40, (i) => small(lerp(-22, 12, i / 39), -clamp((i / 39) * 6) * clamp((39 - i) / 5))), mix(K.glass, K.ink, 0.3), 3); g.line([[-24, -20], [-24, 20]], { stroke: K.silicon, thick: 1.6, dash: [3, 4] }); });
+      const f = 0.16, small = (x, m) => [x, -15 * m * Math.sin(TAU * (x / 24 - q))]; g.with({ alpha: s.wire }, () => { this.ribbon(g, K, range(40, (i) => small(lerp(-62, -26, i / 39), clamp((i / 39) * 6) * clamp((39 - i) / 5))), K.field, 3); this.ribbon(g, K, range(40, (i) => small(lerp(-22, 12, i / 39), -clamp((i / 39) * 6) * clamp((39 - i) / 5))), mix(K.glass, K.ink, 0.3), 3); g.line([[-24, -20], [-24, 20]], { stroke: K.silicon, thick: 1.6, dash: [3, 4] }); });
     }
   },
   notes: {
     answer: "Sound is air that pushes and pulls. A small microphone on the earphone hears the noise, and the earphone plays it again upside down, pulling whenever the noise pushes. The two land on your eardrum together and undo each other, so it hardly moves. This is how noise-canceling headphones work, and they do best with low, steady sounds.",
-    meet: [["Airplanes and trains", "Their noise is low and steady, which is the easiest kind to match. That is where the difference is easiest to hear."], ["Voices in the next row", "They get through better than the engines do. The high parts of speech change faster than the copy can follow."], ["The soft tip", "High sounds are softened by the seal in your ear. The electronics take care of the low ones, which pass through almost anything."], ["Pilots", "Headsets that cancel engine noise were made for pilots before they were sold to passengers."]],
-    number: ["3%", "What is left of a hum of 100 swings a second when the copy comes 50 millionths of a second late. At 1,000 swings a second, 31 percent is left."],
+    meet: [["Airplanes and trains", "Their noise is low and steady, which is the easiest kind to match. That is where the difference is easiest to hear."], ["Voices in the next row", "They get through better than the engines do. The high parts of speech change faster than the copy can follow."], ["The soft tip", "High sounds are softened by the seal in your ear. The electronics take care of the low ones, which slip past the seal more easily."], ["Pilots", "Headsets that cancel engine noise were made for pilots before they were sold to passengers."]],
+    number: ["3%", "How hard a hum of 100 swings a second still pushes on the eardrum when the copy comes 50 millionths of a second late, as in this example. At 1,000 swings a second it is 31 percent."],
     wrong: ["The earphones block the sound out.", "The soft tip blocks some of it. The rest is met by a second sound, played on purpose."],
     about: { name: "Active noise control", wiki: "https://en.wikipedia.org/wiki/Active_noise_control" }, see: ["optics/interference", "devices/loudspeaker", "music/beats"],
   },
