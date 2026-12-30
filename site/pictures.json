@@ -201,6 +201,13 @@
   "pose5": "Three small combs have square, six-sided and triangular cells. In all of them the cells share their walls and leave no gaps.",
   "pose7": "Bars show how much wall a triangle, a square and a hexagon need for the same honey. The red extra is longest for the triangle, shortest for the hexagon."
  },
+ "/animals/web-building": {
+  "poster": "A garden spider sits in a half-built web beside a thorny branch at dawn. Outside her are close white rows, inside her bare spokes and a wide golden spiral.",
+  "pose2": "A garden spider sits on a branch at dawn. A single thread hangs in a long curve from her to another branch far away.",
+  "pose5": "Three tight threads form a Y between two branches and a third one below, where the garden spider stands. A straight line runs across the top.",
+  "pose7": "A garden spider hangs on one spoke near the edge of her web. Her two front legs, in red, reach for the next spoke and end in the air, short of it.",
+  "pose9": "Close up, a garden spider walks along a golden thread and lays a new row beside it. The rows below her carry small drops. Above her, the golden spiral is wide."
+ },
  "/animals/spider-web": {
   "poster": "A garden spider hangs in the middle of her round web, dark against a large orange sun.",
   "pose1": "A garden spider with a white cross on her back hangs head down in the middle of her web, with every foot on a thread.",
@@ -732,7 +739,7 @@
   "pose3": "One GPS satellite calls to a phone on the Earth. Small clocks and curved waves travel along the line between them.",
   "pose4": "A big clock next to the phone reads 70 thousandths of a second. That is how late the satellite’s call arrived.",
   "pose5": "Lines of equal length fan out from a GPS satellite and end in a ring on the ground. The phone stands on that ring.",
-  "pose9": "Three GPS satellites each make a ring on the Earth, and the rings meet at the phone. A dial reads “0 km, the rings meet.”"
+  "pose10": "Four GPS satellites hold strings to a phone on the Earth. Beside a paler phone, high on a brass rod, the fourth string ends too short, and red fills the gap."
  },
  "/cells": {
   "poster": "A cell pinches in two. Fibers pull one set of coiled DNA threads, purple with one in red, toward each half."
@@ -2238,6 +2245,13 @@
   "pose3": "A router’s pointer turns to the cable signed 203.0.113, the first part of the address on the card, 203.0.113.7.",
   "pose7": "The stop beside the friend’s phone shows a 1. Green tokens with a 1 run from it along the cables to all of its neighbors.",
   "pose9": "A web of numbered stops between two phones. The cards follow a red path through 5, 4, 3, 2 and 1 to the friend’s phone."
+ },
+ "/internet/home-router": {
+  "poster": "A house at night with its front cut away. A phone upstairs sends a question card to a box in the hall, and a lit cable runs from the box under the garden.",
+  "pose1": "Blue arcs of radio rise from the Wi-Fi box in the hall, through the floor, to a phone in the bedroom. All four of its curved bars are lit.",
+  "pose4": "The question card slides along a glowing cable under the garden, from the box in the hall toward the street, where an excavator is parked.",
+  "pose6": "An excavator has torn the cable under the street. The end toward the house is dark, and the other end still glows.",
+  "pose8": "The phone upstairs shows four full bars and the words No internet. The question card leans against the wall near the box, and the cable is dark."
  },
  "/internet/wi-fi": {
   "poster": "A phone sends hello to a Wi-Fi box. The radio waves are drawn as orange ripples that spread across the floor.",

@@ -65,7 +65,7 @@ export default {
     answer: "However fast you chase a beam of light through empty space, it still leaves you at full speed. Speed is distance divided by time, and both change as you move. Your clock slows, your ship shrinks and your “now” shifts, by the right amount to keep light at 299,792 kilometers per second. You never gain on it.",
     meet: [
       ["Geneva, 1964", "Physicists at CERN timed light given off by particles that were themselves moving at more than 99.9 percent of light speed. The light went no faster than any other light."],
-      ["Finding your way by phone", "Your phone times radio signals from satellites, and radio travels at the speed of light. A timing error of one millionth of a second would put you 300 meters off."],
+      ["Finding your way by phone", "Your phone times radio signals from satellites, and radio travels at the speed of light. A timing error of one millionth of a second makes a distance wrong by 300 meters."],
       ["Calls to the Moon", "When Mission Control spoke to the Apollo astronauts, the answer took about 2.5 seconds to come back. That is the light time there and back."],
       ["The meter", "Since 1983 a meter has been defined as the distance light covers in 1/299,792,458 of a second."],
     ],

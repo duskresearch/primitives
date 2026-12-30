@@ -29,6 +29,21 @@ export function crossing(a, p, b, q, near, other = false) {
   return place(o(one) > o(two) !== other ? one : two);
 }
 
+/** The places that fit three satellites. Their strings keep the lengths they have when the phone stands at `home` with the right clock. If the clock may be wrong, there is one such place at every height:
+ *  higher up all three strings are shorter by the same amount, and that is what turning back the clock does to them. fitting() gives (up, in thousands of km) => { p: the place in space, back: by how much every string is shorter,
+ *  far: how long the string of the fourth satellite was, before the clock was turned back, if the phone is there }. Lengths in page units, 100 to the radius of the Earth. */
+export function fitting(home, sats, fourth) {
+  const S = sats.map((v) => v.map((q) => q * ORBIT)), F = fourth.map((q) => q * ORBIT), P0 = vec(home).map((q) => q * R), gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), long = S.map((q) => gap(q, P0));
+  const x = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], n = [x(S[1], S[2]), x(S[2], S[0]), x(S[0], S[1])], D = S[0][0] * n[0][0] + S[0][1] * n[0][1] + S[0][2] * n[0][2], known = new Map();
+  return (up) => {
+    const old = known.get(up); if (old) return old;
+    // with the clock turned back by b, and the height given, the three distances are three straight equations for the place. The right b is the one that puts that place at that height
+    const r = R + up * 1000 * KM, at = (b) => { const c = long.map((q) => (ORBIT * ORBIT + r * r - (q - b) ** 2) / (2 * D)); return [0, 1, 2].map((i) => c[0] * n[0][i] + c[1] * n[1][i] + c[2] * n[2][i]); }, off = (b) => Math.hypot(...at(b)) - r;
+    let a = 0.8 * (r - R), b = 0.9 * (r - R) + 1e-6; for (let i = 0; i < 20 && Math.abs(b - a) > 1e-10; i++) { const u = off(a), v = off(b); [a, b] = [b, u === v ? b : b - (v * (b - a)) / (v - u)]; }
+    const p = at(b), out = { p, back: b, far: gap(F, p) + b }; if (known.size > 400) known.clear(); known.set(up, out); return out;
+  };
+}
+
 /** The six orbits as brass bands, like the rings of an old armillary sphere: the far half (side -1) or the near half (side 1). */
 export function bands(g, look, side, view, { wide = 9, ground }) {
   const lit = unit3([-0.55, -0.62, 0.6]), base = side > 0 ? look.brass : mix(look.brass, ground, 0.6), edge = side > 0 ? look.edge : mix(look.edge, ground, 0.5);
@@ -71,8 +86,8 @@ export function small(g, look, c, r, v) {
   g.line(range(10, (i) => [at(i * 10, 0.86), at(i * 10, i % 5 ? 0.72 : 0.62)]), { stroke: look.edge, thick: r * 0.05, cap: "butt" });
   g.poly([tip, add(c, n), at(v, -0.24), add(c, n, -1)], { fill: look.edge }).circle(c, r * 0.12, { fill: look.brass, stroke: look.edge, thick: r * 0.05 });
 }
-/** The phone's own clock. Its hand goes around once in a tenth of a second. sent: thousandths, the time inside the call. gap: 0-1 opens the wedge between the two. */
-export function clock(g, look, c, r, { now, sent, gap = 1, tags = 1, ink = look.ink }) {
+/** The phone's own clock. Its hand goes around once in a tenth of a second. sent: thousandths, the time inside the call. gap: 0-1 opens the wedge between the two. was: where the hand stood before it was turned back. note: where the unit is written, -1 below the middle, 1 at the upper left, clear of a hand that turns back, 0 nowhere. */
+export function clock(g, look, c, r, { now, sent, gap = 1, tags = 1, ink = look.ink, was = now, note = -1 }) {
   const at = (v, q) => polar(r * q, (v / 100) * TAU - Math.PI / 2);
   return g.with({ at: c }, () => { // the hands stop short of the figures, so that both numbers can be read
     for (const [d, k] of [[0.14, 0.09], [0.09, 0.12]]) g.circle([r * d, r * d], r * 1.13, { fill: look.shadow, alpha: k });
@@ -82,10 +97,17 @@ export function clock(g, look, c, r, { now, sent, gap = 1, tags = 1, ink = look.
     g.line(range(100, (i) => [at(i, 0.96), at(i, i % 5 ? 0.92 : 0.88)]), { stroke: look.edge, thick: r * 0.008 }).line(range(10, (i) => [at(i * 10, 0.96), at(i * 10, 0.86)]), { stroke: look.edge, thick: r * 0.02 });
     range(10, (i) => g.type(String(i * 10), at(i * 10, 0.74), r * 0.15, { fill: look.edge, weight: 600 }));
     const hand = (v, fill, l, w) => { const p = at(v, l), q = at(v + 25, w); g.poly([p, q, at(v, -0.16), [-q[0], -q[1]]], { fill, stroke: look.edge, thick: r * 0.012 }); };
+    if (was - now > 0.5) { const a = (v) => (v / 100) * TAU - Math.PI / 2, k = clamp((was - now) / 6); g.with({ alpha: 0.3 * k }, () => hand(was, look.slate, 0.64, 0.055)); if (was - now > 4) g.spin([0, 0], r * 0.62, a(was - 1.5), a(now + 2), { stroke: look.edge, width: 2.2, head: 9, alpha: clamp((was - now - 4) / 4) }); }
     hand(sent, look.straw, 0.64, 0.055); hand(now, look.slate, 0.64, 0.055);
-    g.circle([0, 0], r * 0.07, { fill: look.brass, stroke: look.edge, thick: r * 0.012 }).type("thousandths of a second", [0, r * 0.3], r * 0.078, { fill: look.edge, italic: true, weight: 600 });
+    g.circle([0, 0], r * 0.07, { fill: look.brass, stroke: look.edge, thick: r * 0.012 });
+    if (note) (note > 0 ? [["thousandths", -0.36, -0.24], ["of a second", -0.36, -0.13]] : [["thousandths of a second", 0, 0.3]]).forEach(([q, x, y]) => g.type(q, [r * x, r * y], r * 0.078, { fill: look.edge, italic: true, weight: 600 }));
     if (tags > 0.01) for (const [v, text] of [[sent, "sent"], [now, "now"]]) { const q = at(v, 1.13 + (13 * g.px) / r); g.label(text, q, { size: 17, bold: true, color: ink, alpha: tags, anchor: q[0] < -r * 0.3 ? "end" : q[0] > r * 0.3 ? "start" : "middle" }); }
   });
+}
+/** The line of places as a brass rod through the page points pts. Every `each` points there is a mark, 1,000 km from the last. */
+export function rod(g, look, pts, each, { alpha = 1 } = {}) {
+  const w = 5 * g.px, side = (i, k) => add(pts[i], perp(unit(sub(pts[Math.min(i + 1, pts.length - 1)], pts[Math.max(i - 1, 0)]))), k * g.px), marks = range(Math.floor((pts.length - 1) / each) + 1, (i) => [side(i * each, -8), side(i * each, 8)]);
+  return g.with({ alpha }, () => { g.line(marks, { stroke: look.edge, width: 4.6, cap: "butt" }).line(marks, { stroke: shade(look.brass, 0.25), width: 2.2, cap: "butt" }).line(pts, { stroke: look.edge, thick: w + 2.4 * g.px }).line(pts, { stroke: look.brass, thick: w }).line(pts.map((_, i) => side(i, -1.2)), { stroke: shade(look.brass, 0.5), width: 1.2 }); });
 }
 /** The screw that sets the phone's clock: v from `lo` (slow) to `hi` (fast), in thousandths of a second. */
 export const TURN = 30, dialAt = (v, c, r) => polar(r, rad((v - 0.7) * TURN - 90), c);
@@ -99,11 +121,11 @@ export function dial(g, look, c, r, v, [big, small] = []) {
   if (big) g.type(big, add(c, [0, r * 0.5]), r * 0.3, { fill: look.edge, weight: 700 }).type(small, add(c, [0, r * 0.74]), r * 0.16, { fill: look.edge, italic: true, weight: 600 });
   g.poly([tip, add(c, n, r * 0.07), add(c, u, -r * 0.26), add(c, n, -r * 0.07)], { fill: look.slate, stroke: look.edge, width: 1.1 }).circle(c, r * 0.1, { fill: look.brass, stroke: look.edge, width: 1.1 });
 }
-/** A phone standing on the ground at page point p, h high, turned by rot. unsure: 0-1 is the size of the pale ring around the dot on its map. */
+/** A phone standing on the ground at page point p, h high, turned by rot. rests: 0-1, whether it casts a shadow there. unsure: 0-1 is the size of the pale ring around the dot on its map. */
 export function phone(g, look, p, h, o = {}) {
-  const { rot = 0, unsure = 0 } = o, w = h * 0.5, r = h * 0.075;
+  const { rot = 0, unsure = 0, rests = 1 } = o, w = h * 0.5, r = h * 0.075;
   return g.with({ at: p, rot }, () => {
-    g.poly([[-w / 2, 0], [w / 2, 0], [w * 1.05, h * 0.09], [w * 0.1, h * 0.09]], { fill: look.shadow, alpha: 0.28 });
+    g.poly([[-w / 2, 0], [w / 2, 0], [w * 1.05, h * 0.09], [w * 0.1, h * 0.09]], { fill: look.shadow, alpha: 0.28 * rests });
     g.rect(-w / 2, -h, w, h, { r, fill: g.linear([-w / 2, 0], [w / 2, 0], [[0, shade(look.slate, 0.3)], [0.2, look.slate], [1, shade(look.slate, -0.4)]]), stroke: look.edge, width: 1.3 });
     const s = [-w * 0.43, -h * 0.955, w * 0.86, h * 0.91], X = (u, v) => [s[0] + u * s[2], s[1] + v * s[3]], dot = X(0.5, 0.46); g.rect(...s, { r: r * 0.7, fill: look.paper, stroke: look.edge, width: 0.9 });
     const q = r * 0.7, round = [[1, 0, -90], [1, 1, 0], [0, 1, 90], [0, 0, 180]].flatMap(([a, b, from]) => range(7, (i) => polar(q, rad(from + i * 15), [s[0] + (a ? s[2] - q : q), s[1] + (b ? s[3] - q : q)]))); // the glass has round corners, and the map fills it

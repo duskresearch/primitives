@@ -154,6 +154,11 @@
   "first": "2026-12-25",
   "last": "2026-12-27"
  },
+ "animals/web-building": {
+  "key": "3d7b826354",
+  "first": "2026-12-30",
+  "last": "2026-12-30"
+ },
  "animals/wingbeat": {
   "key": "bab0e017da",
   "first": "2026-12-25",
@@ -500,9 +505,9 @@
   "last": "2026-12-25"
  },
  "cartography/gps": {
-  "key": "ca2b732e64",
+  "key": "24f7c40e0b",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "cartography/great-circle": {
   "key": "b88add8a28",
@@ -1627,6 +1632,11 @@
  "internet/hash": {
   "key": "b5ae10078c",
   "first": "2026-12-25",
+  "last": "2026-12-30"
+ },
+ "internet/home-router": {
+  "key": "1bcb2a68b7",
+  "first": "2026-12-30",
   "last": "2026-12-30"
  },
  "internet/key-exchange": {
@@ -2915,9 +2925,9 @@
   "last": "2026-12-30"
  },
  "spacetime/speed-of-light": {
-  "key": "d11ba956bf",
+  "key": "5de7a5fcb0",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "spacetime/twin-paradox": {
   "key": "f70e7e9523",
