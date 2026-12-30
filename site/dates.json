@@ -1874,6 +1874,11 @@
   "first": "2026-12-26",
   "last": "2026-12-27"
  },
+ "materials/papermaking": {
+  "key": "6d38eeba7b",
+  "first": "2026-12-30",
+  "last": "2026-12-30"
+ },
  "materials/plastic": {
   "key": "7a26d53ca6",
   "first": "2026-12-26",
@@ -3448,6 +3453,11 @@
   "key": "5ce09e385d",
   "first": "2026-12-25",
   "last": "2026-12-26"
+ },
+ "water/lava-lamp": {
+  "key": "49c7dcbbd8",
+  "first": "2026-12-30",
+  "last": "2026-12-30"
  },
  "water/lift-pump": {
   "key": "33e3be1c55",

@@ -2549,6 +2549,13 @@
   "pose6": "One bright rubber molecule lies crumpled between two knots. Faint lines around it show many other shapes it can take.",
   "pose8": "The two sides of a stretched rubber band, with the molecules inside pulled partly straight. Orange waves of heat pass over them."
  },
+ "/materials/papermaking": {
+  "poster": "Water drains through a wooden frame over a tub of milky water. It pours where the fibers lie thin, and only drips where they lie in heaps.",
+  "pose1": "A hand dips a wooden frame with a brass screen into a tub of cloudy water.",
+  "pose5": "Fibers lie in heaps on a brass screen. Scattered drops fall below the heaps, and thick threads of water fall below the gap.",
+  "pose7": "The fibers now lie in a nearly even layer on the screen, and small drops fall evenly from all of it into the tub.",
+  "pose9": "A hand holds a finished sheet of paper against a bright window. Light comes through it, with only faint clouds."
+ },
  "/materials/paper": {
   "poster": "The wet bottom of a brown paper bag has torn open in the rain, and oranges are falling out.",
   "pose1": "A hand carries a dry brown paper bag by its handles. The bag is full of oranges, and it holds.",
@@ -4625,6 +4632,13 @@
   "pose3": "The two pistons from above. The small one is a single patch with one weight, and the big one has room for sixteen patches, each with its own.",
   "pose4": "One arrow points down at the small piston. The big piston is lifted off, and sixteen arrows of the same size point up from the water below it.",
   "pose6": "The small piston has sunk by a stack of sixteen red slices of water. On the wide side, the same red water is one thin layer."
+ },
+ "/water/lava-lamp": {
+  "poster": "A lava lamp lit from below. A glowing orange blob of wax climbs through blue water, still tied to the pool at the bottom by a long, thin neck.",
+  "pose1": "A lava lamp that is switched off stands on a shelf. The bulb is dark, and the red wax lies flat at the bottom of the water.",
+  "pose5": "The bulb is on, and a ball of wax rises from the pool. On a hanging balance, the ball of water sinks and the ball of wax goes up.",
+  "pose8": "A round, darker blob sinks through the middle of the lamp. The balance has tipped the other way, and now the ball of wax hangs lower.",
+  "pose9": "Close up on the bottom of the lamp, a red blob rests on a ring of coiled wire. A short neck now joins it to the pool of wax below."
  },
  "/water/float-valve": {
   "poster": "A cow drinks from an old bathtub that has a float valve. A brass ball floats on the water, and its arm lets water run in from a pipe.",
