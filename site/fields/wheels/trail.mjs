@@ -120,7 +120,7 @@ export default {
       ["Strollers", "The front wheels swing on upright pivots like a cart's. Run only with a stroller made for running, and only when its front wheel is fixed or locked straight."],
     ],
     number: ["56 mm", "The trail of this bicycle as it was built. Its steering tube leans back 17 degrees, and the fork carries the wheel 45 millimeters forward."],
-    wrong: ["A bike runs straight only because its spinning wheels act as gyroscopes.", "They do help. But in 2011 engineers built a test bike that canceled the spin of its wheels and had no trail either. It still balanced by itself, by steering into its falls. Where a bike carries its weight matters too."],
+    wrong: ["A bike runs straight only because its spinning wheels act as gyroscopes.", "They do help. But in 2011 engineers built a test bike with extra disks that spun backward and canceled this. Its front tire also touched the road a little ahead of the steering line, the opposite of trail. It still balanced by itself, by steering into its falls. Where a bike carries its weight matters too."],
     about: { name: "Bicycle and motorcycle geometry", wiki: "https://en.wikipedia.org/wiki/Bicycle_and_motorcycle_geometry" }, see: ["wheels/countersteering", "motion/gyroscope", "mechanics/leverage"],
   },
 };

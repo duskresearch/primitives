@@ -80,7 +80,7 @@ export default {
     answer: "A language model gives every word it knows a score for how well it fits after the text so far. The scores become odds that add up to 100 percent, and usually one word is picked at random by those odds. The word joins the text, and the whole model runs again for the next one. This is called next token prediction.",
     meet: [
       ["Phone keyboards", "The three words above the keys are the top of a list like this one. Tapping the middle one again and again writes a strange sentence."],
-      ["Watching an answer appear", "Chatbots type their answers bit by bit because that is how they are made. Each bit is one full run of the model."],
+      ["Watching an answer appear", "Chatbots type their answers bit by bit because that is how they are made. Each bit is usually one full run of the model."],
       ["Asking twice", "The same question can bring two different answers, since each word is a fresh pick. One early word that differs can turn the rest of the answer."],
       ["Claude Shannon", "In 1948 he wrote English-looking sentences by hand, picking each word by which words tend to follow the last. The idea is older than the machines that made it famous."],
     ],

@@ -74,7 +74,7 @@ export default {
     { say: "A wooden peg goes across the joint instead, half in the shelf and half in the side. (The side nearest you is left off, so that you can see.)", at: "r", set: { u: 2 }, frame: on(2, [-18, 36, 4], 100, 72, 14, 2), tall: on(2, [-14, 36, 6], 88, 104) },
     { say: "On one round peg,\nthe shelf turns\nlike a wheel.", size: "l", at: "r", set: { u: 3 }, frame: on(3, [-60, 0, -28], 250, 226), tall: on(3, [-60, 0, -28], 220, 260) },
     { say: "A second peg stops that. To swing around the first one, it would have to plow along the blue path, through solid wood.", at: "l", set: { u: 4 }, frame: on(4, [-40, -10, -30], 236, 222), tall: on(4, [-50, -4, -28], 216, 256) },
-    { say: "Cut open, a peg fits its hole like a piston, with wet glue at the bottom. As the peg goes in, the glue escapes along the grooves until it coats the whole peg.", at: "r", set: { u: 5 }, frame: on(5, [-1, RIGHT, 0], 58, 40), tall: on(5, [0, RIGHT, 0], 46, 52) },
+    { say: "Cut open, a peg fits its hole like a piston, with wet glue at the bottom. As the peg goes in, it squeezes the glue up the grooves. With enough glue, it reaches all the way to the mouth of the hole.", at: "r", set: { u: 5 }, frame: on(5, [-1, RIGHT, 0], 58, 40), tall: on(5, [0, RIGHT, 0], 46, 52) },
     { say: "The glue sets hard, and solid wood now crosses the joint in two places. To turn on one peg, the shelf would have to snap the other.", at: "l", set: { u: 6 }, frame: on(6, [-56, 0, -8], 226, 206), tall: on(6, [-44, 0, 0], 210, 220) },
   ],
   play: { say: "Swing the shelf by its corner. Then slide the right peg back in, and try to make it swing.", at: "l", set: { u: 7, out: 1, ang: 34 }, frame: on(7, [-66, -6, -30], 262, 240), tall: on(7, [-64, -4, -30], 226, 268) },

@@ -62,7 +62,7 @@ export default {
     { ...FREE, at: "r", size: "l", say: "Bring all four patches together, and they cover one sheet of paper.", set: { ...UNDER, yaw: -146, pitch: -66, ...FAR, fx: -CAR.base / 2, fy: 0, cut: 1, fly: 0.84, sheet: 1, car: 1 }, frame: see(680, 0.305, 0.5), tall: hold(400, 0.5, 0.5) },
     { ...FREE, at: "bl", say: "That sheet carries the whole car. Each tire flattens only until the air inside can hold up its share of the weight.", set: { ...WHOLE, ...FAR, cut: 1, fly: 1, sheet: 1 }, frame: see(4700, 0.66, 0.44), tall: hold(2760, 0.47, 0.56) },
   ],
-  play: { ...FREE, at: "l", say: "Drag the needle. Let out air until the tire stands on more than 300 squares. Each of them then holds up only half as much.", set: { ...UNDER, ...FAR, fx: 0, car: 0, cut: 0, fly: 0, sheet: 0, speed: 0, path: 0, press: 1, bar: 2, hand: 0, gauge: 1 }, frame: see(860, 0.67, 0.38), tall: hold(560, 0.5, 0.4) },
+  play: { ...FREE, at: "l", say: "Drag the needle. Let out air until the tire stands on twice as many squares. On average, each of them then holds up half as much.", set: { ...UNDER, ...FAR, fx: 0, car: 0, cut: 0, fly: 0, sheet: 0, speed: 0, path: 0, press: 1, bar: 2, hand: 0, gauge: 1 }, frame: see(860, 0.67, 0.38), tall: hold(560, 0.5, 0.4) },
   handles: [{ key: "bar", min: 0.8, max: 4.2, label: "Pressure in the tire, in bar", from: 9, value: (s) => `${s.bar.toFixed(1)} bar. The tire is flat for ${Math.round(longOf(s.bar) / 10)} centimeters and stands on about ${count(s.bar)} squares`, at: (s, env) => polar(DIAL.r - 12, needle(s.bar), dialAt(env)) }],
   draw(g, s, env) {
     if (env.tall && s.path > 0) s = { ...s, yaw: s.yaw - 45 * s.path, pitch: s.pitch + 27 * s.path }; // on a phone the road runs away from us, so all of the arch fits

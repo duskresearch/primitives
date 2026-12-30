@@ -55,7 +55,7 @@
   "last": "2026-12-30"
  },
  "ai/next-word": {
-  "key": "6cb00c7ee2",
+  "key": "45ea41b28b",
   "first": "2026-12-25",
   "last": "2026-12-30"
  },
@@ -265,9 +265,9 @@
   "last": "2026-12-27"
  },
  "astronomy/fusion": {
-  "key": "55f5a721dd",
+  "key": "dba29f076a",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-30"
  },
  "astronomy/life-of-a-star": {
   "key": "f400a204f6",
@@ -770,9 +770,9 @@
   "last": "2026-12-27"
  },
  "cinema/180-degree-rule": {
-  "key": "ab1352afa3",
+  "key": "4fb248eead",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-30"
  },
  "cinema/dolly-zoom": {
   "key": "9a3c25767a",
@@ -795,7 +795,7 @@
   "last": "2026-12-27"
  },
  "cinema/geneva-drive": {
-  "key": "a405ecd265",
+  "key": "5d55574bfd",
   "first": "2026-12-25",
   "last": "2026-12-30"
  },
@@ -1065,9 +1065,9 @@
   "last": "2026-12-26"
  },
  "cooking/protein-setting": {
-  "key": "73df3f81b1",
+  "key": "97be77fbb3",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "cooking/salting": {
   "key": "1d5fe659a9",
@@ -1255,9 +1255,9 @@
   "last": "2026-12-27"
  },
  "devices/wireless-charging": {
-  "key": "89959f8d1c",
+  "key": "5977568fed",
   "first": "2026-12-26",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "economics": {
   "key": "53aac8a08b",
@@ -1470,7 +1470,7 @@
   "last": "2026-12-27"
  },
  "flight/points-of-sail": {
-  "key": "59a44ff5c6",
+  "key": "76f597a521",
   "first": "2026-12-25",
   "last": "2026-12-30"
  },
@@ -1495,9 +1495,9 @@
   "last": "2026-12-28"
  },
  "flight/tacking": {
-  "key": "7cc3015d43",
+  "key": "a377cb50b4",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "flight/thermal": {
   "key": "7d02bf3add",
@@ -1680,9 +1680,9 @@
   "last": "2026-12-27"
  },
  "joinery/dowel": {
-  "key": "91f2f491b9",
+  "key": "f8679e73f4",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-30"
  },
  "joinery/finger-joint": {
   "key": "1a89ba0614",
@@ -1820,9 +1820,9 @@
   "last": "2026-12-27"
  },
  "materials/composite": {
-  "key": "6a2d482681",
+  "key": "1573d1c742",
   "first": "2026-12-26",
-  "last": "2026-12-26"
+  "last": "2026-12-30"
  },
  "materials/concrete": {
   "key": "8f90ca07e4",
@@ -1910,9 +1910,9 @@
   "last": "2026-12-29"
  },
  "mathematics/galton-board": {
-  "key": "6a44b4b13b",
+  "key": "d610ebbbc7",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-30"
  },
  "mathematics/independence": {
   "key": "10f5dee728",
@@ -2175,7 +2175,7 @@
   "last": "2026-12-30"
  },
  "motion/newtons-cradle": {
-  "key": "c74076ed8d",
+  "key": "3c12e3b1ee",
   "first": "2026-12-25",
   "last": "2026-12-30"
  },
@@ -2350,9 +2350,9 @@
   "last": "2026-12-26"
  },
  "objects/kettle-switch": {
-  "key": "fe2847e248",
+  "key": "fee392c033",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "objects/lighter": {
   "key": "f6f8f94250",
@@ -2590,7 +2590,7 @@
   "last": "2026-12-26"
  },
  "perception/moon-illusion": {
-  "key": "7d18f98803",
+  "key": "8a50a8b521",
   "first": "2026-12-25",
   "last": "2026-12-30"
  },
@@ -2940,9 +2940,9 @@
   "last": "2026-12-30"
  },
  "sports/knuckleball": {
-  "key": "a081058d93",
+  "key": "b14741e11b",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-30"
  },
  "sports/magnus-effect": {
   "key": "a41068902b",
@@ -3110,9 +3110,9 @@
   "last": "2026-12-27"
  },
  "textiles/grain": {
-  "key": "5183f684be",
+  "key": "b7dfcf51c7",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "textiles/gusset": {
   "key": "b85882646b",
@@ -3260,9 +3260,9 @@
   "last": "2026-12-26"
  },
  "voting/borda-count": {
-  "key": "b847a60bbc",
+  "key": "9bbf1301ea",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "voting/condorcet-paradox": {
   "key": "bf6ab9e7d8",
@@ -3435,9 +3435,9 @@
   "last": "2026-12-27"
  },
  "water/siphon": {
-  "key": "0a5c67381a",
+  "key": "6331d887b5",
   "first": "2026-12-25",
-  "last": "2026-12-26"
+  "last": "2026-12-30"
  },
  "water/stability": {
   "key": "fa1d003ec8",
@@ -3550,9 +3550,9 @@
   "last": "2026-12-26"
  },
  "wheels/contact-patch": {
-  "key": "c4a9c1ad75",
+  "key": "dfd85ef684",
   "first": "2026-12-25",
-  "last": "2026-12-27"
+  "last": "2026-12-30"
  },
  "wheels/countersteering": {
   "key": "3afc35930a",
@@ -3615,7 +3615,7 @@
   "last": "2026-12-26"
  },
  "wheels/trail": {
-  "key": "c6ab60c7ff",
+  "key": "ad25956ae9",
   "first": "2026-12-25",
   "last": "2026-12-30"
  }

@@ -92,7 +92,7 @@ export default {
   notes: {
     answer: "Glass breaks because cracks run through it. Drawn into threads thinner than a hair, it has almost no cracks and is about 35 times as strong. Set in glue, thousands of threads share the load, and a crack has to turn aside at each one. Two materials working together like this are a composite.",
     meet: [
-      ["The first one", "Ray Greene, a boat builder in Ohio, made a small boat of glass threads and glue in 1942. It is usually called the first."],
+      ["The first one", "Ray Greene, a boat builder in Ohio, made a sailboat of glass threads and a new glue, polyester resin, in 1942. It is usually called the first of its kind."],
       ["Mud bricks", "Straw in dried mud does the same job. It is one of the oldest composites there is."],
       ["Wood", "A tree is a composite too: stiff fibers in a natural glue. It splits easily along the grain, where only the glue holds."],
       ["Racing bikes", "They use threads of carbon in place of glass. They are lighter and stretch less."],

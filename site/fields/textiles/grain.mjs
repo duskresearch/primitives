@@ -37,7 +37,7 @@ export default {
   notes: {
     answer: "The arrow marks the grain, the direction of the long threads in the cloth. Cloth barely stretches along a thread, so threads that hang straight down carry the weight and keep their place. Cut the piece a little crooked and its threads swing toward straight down, pulling the seams around with them.",
     meet: [
-      ["Jeans", "The weave of denim leans to one side, so a leg can twist as it shrinks in the wash. Mills pull the cloth crooked that same way first, so it has no turning left to do."],
+      ["Jeans", "The weave of denim leans to one side, so a leg can twist as it shrinks in the wash. Many mills pull the cloth crooked beforehand, the way it would turn in the wash, so it has little turning left to do."],
       ["Chanel jackets", "A fine metal chain is sewn inside the hem. Its weight keeps the jacket hanging straight."],
       ["Curtains", "To cut a true edge, a curtain maker pulls one thread out of the cloth and cuts along the gap it leaves."],
       ["Old T-shirts", "A side seam that has crept around to the front looks the same, but the cause is different. The yarn was twisted, and washing let its loops lean."],

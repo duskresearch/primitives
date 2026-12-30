@@ -67,7 +67,7 @@ export default {
     meet: [
       ["Eurovision", "Each jury ranks the songs and gives 12, 10, 8 and then 7 down to 1. A song can win without being the favorite of most countries."],
       ["Sports awards", "Voters for college football's Heisman Trophy name three players. First is worth three points, second two and third one."],
-      ["Slovenia", "The Italian and Hungarian minorities each elect one member of the National Assembly by a Borda count."],
+      ["Nauru", "This island nation in the Pacific elects its parliament with a relative of the Borda count. First place is worth one point, second a half, third a third, and so on."],
       ["Paris, 1770", "Jean-Charles de Borda, a naval officer, later said he took it to the Academy of Sciences that year. It was printed in the 1780s. Told that voters could cheat, he is said to have answered that it was meant for honest men."],
     ],
     number: ["0.8", "Once second place is worth more than 0.8 points on these nine ballots, Tulip beats Sun. First place is worth two the whole time."],

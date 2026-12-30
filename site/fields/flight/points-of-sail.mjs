@@ -175,7 +175,7 @@ export default {
       ["Windward and leeward", "The side the wind comes from is windward, and the other side is leeward. Boats often anchor on the leeward side of an island, where the land keeps off the wind."],
     ],
     number: ["45°", "About as close to the wind as an ordinary sailboat can go. A racing yacht can get nearer."],
-    wrong: ["A sailboat is fastest with the wind straight behind it.", "Most are fastest with the wind from the side, or a little behind. A boat running with the wind can never go faster than the wind, and it feels less of it the faster it goes."],
+    wrong: ["A sailboat is fastest with the wind straight behind it.", "Most are fastest with the wind from the side, or a little behind. No sail can push a boat straight downwind faster than the wind, and the boat feels less of it the faster it goes."],
     about: { name: "Point of sail", wiki: "https://en.wikipedia.org/wiki/Point_of_sail" }, see: ["flight/tacking", "flight/keel", "flight/airfoil"],
   },
 };

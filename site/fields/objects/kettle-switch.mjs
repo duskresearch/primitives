@@ -152,7 +152,7 @@ export default {
       ["Hair dryers", "A small disc of two metals sits near the heater. If the air stops moving, it gets too hot, bends and cuts the power."],
     ],
     number: ["30°", "About how far a kettle's disc has to cool, in Celsius, before it pops back to its first shape."],
-    wrong: ["A thermometer in the water turns the kettle off.", "In most kettles the switch never touches the water. With the lid open it may never click off, and the kettle can boil dry."],
+    wrong: ["A thermometer in the water turns the kettle off.", "In most kettles the switch never touches the water. With the lid open it may never click off, and the kettle can boil dry. Many kettles have a second switch under the heater that cuts the power then."],
     about: { name: "Bimetallic strip", wiki: "https://en.wikipedia.org/wiki/Bimetallic_strip" }, see: ["chemistry/boiling", "chemistry/pressure-and-boiling", "electricity/circuit", "objects/toaster"],
   },
 };
