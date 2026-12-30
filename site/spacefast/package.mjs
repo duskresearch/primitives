@@ -24,7 +24,7 @@ export function put(file, text) { writeFileSync(file + ".new", text); renameSync
 
 // ---- the sources
 // What the pages are drawn from, and what prepare.mjs adds to them. Left out is what changes no page: notes, tests, the tools that send and export, and the two lists a release writes itself
-const AFTER = /\.md$|\.test\.mjs$|^site\/(dates\.json|addresses\.json|public\.mjs|indexnow\.mjs)$/;
+const AFTER = /\.md$|\.test\.mjs$|^site\/(dates\.json|addresses\.json|public\.mjs|indexnow\.mjs|work\.mjs|worker\.ts|release\.mjs|wrangler\.jsonc|workflow-[a-z]+\.js)$/;
 export const PAGES = (p) => !AFTER.test(p) && (!p.startsWith("site/spacefast/") || /^site\/spacefast\/(rules\.mjs|sp\/lib\/rules\.ts)$/.test(p));
 export const BOARD = (p) => !AFTER.test(p) && /^site\/(plan|subjects|ideas)\.mjs$|^site\/spacefast\/((prepare|visits|again|space|rules|short)\.mjs|short\.json$|sp\/|[a-z]+\.config\.ts$|package\.json$)/.test(p);
 /** The commit, a fingerprint of the committed sources, and the ones that are not committed. */
@@ -50,6 +50,15 @@ export function named(gone) {
 
 /** The fields and drawings readers know that a build would leave out. */
 export const dropped = (built, { pages, retired = {} } = known()) => { const have = new Set(built); return named(pages.filter((a) => !PLAIN.includes(a) && !have.has(a) && !(a in retired))); };
+
+/**
+ * The redirects readers can use now that a package would lose or send elsewhere. was: the live version's _redirects, next: the package's. pages: the addresses in the package.
+ * A word from a film is typed years later, so it never goes away by accident. One that is given up on purpose goes on the list "gone" in site/addresses.json, and one whose page moved follows "retired".
+ */
+export function strayed(was, next, pages, { retired = {}, gone = [] } = known()) {
+  const now = new Map(redirects(next).map(([a, to]) => [a, to])), have = new Set(pages), given = new Set(gone);
+  return redirects(was).filter(([a, to]) => !have.has(a) && !given.has(a) && !(now.has(a) && [to, retired[to]].includes(now.get(a)))).map(([a, to]) => (now.has(a) ? `${a} leads to ${to} on the live site, and would lead to ${now.get(a)}` : `${a} leads to ${to} on the live site, and would be gone`));
+}
 
 const SITE = "https://primitiv.es", ASKED = new Set([".html", ".js", ".json", ".css", ".xml", ".txt", ".md", ".webmanifest"]), BUILT_IN = /^\/(requests\/list$|wp-json\/)/; // the board answers these two itself
 const PLAIN = ["/", "/about", "/all", "/requests", "/404"];

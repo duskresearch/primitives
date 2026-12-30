@@ -1,5 +1,6 @@
 // Draws what people see when they share a page: card.jpg, a picture, and for the main pages and the fields also clip.mp4, a few seconds that start on that picture and go around. Both come from the drawing itself, frame by frame, so nothing is ever dropped or blurred.
 //   node site/share.mjs                     every page that is built and has changed. It may be stopped at any time and goes on where it was
+//   node site/share.mjs --check             draws nothing: which share pictures are older than their page?
 //   node site/share.mjs optics chess/fork   only these (optics is the field with all its primitives, optics/film the field page alone).   --pictures  no videos.   --force  also what has not changed.   --out <folder>  put them there and leave site/.stills alone.   --part 0/2  every second page, to share the work between two
 // They are kept in site/.stills/<page>, and site/build.mjs puts them on the site. How a card is composed is in site/share/draw.mjs, and which move each page makes in site/share/moves.mjs.
 import { spawn } from "node:child_process"; import { createHash } from "node:crypto"; import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs"; import http from "node:http"; import { loadavg } from "node:os"; import { dirname, join } from "node:path"; import { fileURLToPath } from "node:url";
@@ -61,6 +62,12 @@ export async function moments(t, at) {
 }
 /** Only the main pages and the fields have a video. A primitive has a picture for now. --videos draws them for primitives too. */
 export const hasVideo = (t) => !t.includes("/") || t.endsWith("/film") || has("videos");
+/** The pages whose card was drawn from something else than what is here now: another name, question, drawing or tagline. Draws nothing. */
+export async function stale(targets, { missing = true } = {}) {
+  const old = [], place = (t) => (OWN[t] || SPECIAL.includes(t) ? join(kept, "_" + t) : folderOf(t)); for (let i = 0; i < targets.length; i += 24) await Promise.all(targets.slice(i, i + 24).map(async (t) => { const f = join(place(t), "card.json"); if (existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).key !== (await job(t)).key : missing) old.push(t); })); return old.sort();
+}
+/** Every page that has a card. */
+export const everyPage = () => [...Object.keys(OWN), ...SPECIAL, ...fields.flatMap((f) => [f.slug, ...f.primitives.map((p) => p.href.slice(1))]).filter(isBuilt)];
 export async function share(targets, { pictures = false, force = false, out, say = console.log } = {}) {
   const place = (t) => (out ? join(out, t.replace("/", "--")) : OWN[t] || SPECIAL.includes(t) ? join(kept, "_" + t) : folderOf(t)), jobs = [], still = (t) => pictures || !hasVideo(t);
   for (const t of targets) { const j = await job(t), f = join(place(t), "card.json"); if (existsSync(f)) { const k = JSON.parse(readFileSync(f, "utf8")); if (!force && k.key === j.key && (still(t) || k.mp4)) continue; } jobs.push(j); }
@@ -71,6 +78,7 @@ export async function share(targets, { pictures = false, force = false, out, say
   await S.close(); return { made: jobs.length - failed.length, failed };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const part = has("part") ? opt("part").split("/").map(Number) : [0, 1], only = args.filter((a, i) => !a.startsWith("--") && !["--out", "--part"].includes(args[i - 1])), all = [...Object.keys(OWN), ...SPECIAL, ...fields.flatMap((f) => [f.slug, ...f.primitives.map((p) => p.href.slice(1))]).filter(isBuilt)], want = only.length ? all.filter((t) => only.some((o) => t === o || t.startsWith(o + "/") || t + "/film" === o)) : all, mine = want.filter((_, i) => i % part[1] === part[0]);
+  const part = has("part") ? opt("part").split("/").map(Number) : [0, 1], only = args.filter((a, i) => !a.startsWith("--") && !["--out", "--part"].includes(args[i - 1])), all = everyPage(), want = only.length ? all.filter((t) => only.some((o) => t === o || t.startsWith(o + "/") || t + "/film" === o)) : all, mine = want.filter((_, i) => i % part[1] === part[0]);
+  if (has("check")) { const old = await stale(mine); console.log(old.length ? `${old.length} of ${mine.length} share pictures are older than their page: ${old.slice(0, 12).join(", ")}${old.length > 12 ? " and more" : ""}` : `All ${mine.length} share pictures belong to what is here`); process.exit(old.length ? 1 : 0); }
   const r = await share(mine, { pictures: has("pictures"), force: has("force"), out: opt("out") }); console.log(`${mine.length} pages, ${r.made} drawn, ${r.failed.length} failed`); process.exitCode = r.failed.length ? 1 : 0;
 }

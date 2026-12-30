@@ -2,7 +2,7 @@
 //                                          node site/build.mjs --all      also fields that are only partly built (for looking, never for the live site). Add --quick to redraw no pictures
 //                                          node site/build.mjs --only optics,chess   a preview of these fields (or "all"), unchecked, in site/.shots/preview. Leaves site/dist alone
 // A field is published when its film and every one of its primitives exist and pass site/check.mjs.
-import { hasVideo } from "./share.mjs";
+import { everyPage, hasVideo, stale } from "./share.mjs";
 import { createHash } from "node:crypto";
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -55,6 +55,8 @@ step(`${live.length} fields, ${pages.length} primitives`);
 const targets = [...live.map((f) => f.slug), ...pages.map((p) => p.href.slice(1))], PICTURE = { wide: "diagram", tall: "diagram-tall", thumb: "small", mini: "mini", cover: "cover", share: "card" };
 // Every picture has words that somebody compared with it (site/pictures.mjs). A preview may lack some
 { const { wrong, open } = await described(targets, !all), stop = all ? wrong : [...wrong, ...open]; if (all && open.length) console.log(`Pictures here without words, or drawn again since: ${open.length}. node site/pictures.mjs says which`); if (stop.length) { console.log("✗ " + stop.slice(0, 40).join("\n✗ ") + (stop.length > 40 ? `\n✗ and ${stop.length - 40} more pictures` : "")); if (!few) process.exit(1); } }
+// Share pictures are not in git, so a copy can have old ones: with the tagline of last week, or a question that was changed since
+if (!few) { const old = await stale(everyPage(), { missing: false }); if (old.length) { console.log(`✗ ${old.length} share pictures are older than their page: ${old.slice(0, 8).join(", ")}${old.length > 8 ? " and more" : ""}. Draw them again: node site/share.mjs --keep`); process.exit(1); } }
 rmSync(dist, { recursive: true, force: true }); mkdirSync(join(dist, "a/fonts"), { recursive: true });
 // What people see when they share a page: a picture and a video, drawn by site/share.mjs. Without them a page has the simpler picture from stills.mjs, and no video
 const card = (dir) => { const f = join(dir, "card.json"); return existsSync(f) && existsSync(join(dir, "card.jpg")) ? { dir, ...JSON.parse(readFileSync(f, "utf8")) } : null; };
